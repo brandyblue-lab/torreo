@@ -60,7 +60,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 .pitch li{display:flex;gap:10px;align-items:flex-start}
 .pitch li i{flex:none;width:9px;height:9px;border-radius:9px;margin-top:7px;background:var(--crema)}
 .pitch small{display:block;margin-top:28px;font-size:13px;color:#A9C7BA}
-.app{position:relative;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.app{position:relative;width:100%;height:100%;--sat:env(safe-area-inset-top,0px);padding-top:var(--sat);box-sizing:border-box;background:linear-gradient(var(--deep),var(--deep)) top/100% var(--sat) no-repeat,var(--bg);display:flex;flex-direction:column;overflow:hidden}
 @media (min-width:960px){
  .pitch{display:block}
  .app{width:420px;height:min(880px,calc(100% - 48px));border-radius:32px;box-shadow:0 30px 80px -20px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.06)}
@@ -337,7 +337,7 @@ details.how summary::-webkit-details-marker{display:none}
 .stg{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mid);padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--mid) 14%,transparent)}
 
 /* sheet */
-.shw{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.shw{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--sat,0px) + 8px)}
 .shw[hidden]{display:none}
 .scrim{position:absolute;inset:0;background:rgb(10 12 10/.45);animation:fd .2s ease}
 .sh{position:relative;background:var(--bg);border-radius:24px 24px 0 0;max-height:88%;display:flex;flex-direction:column;animation:shup .3s cubic-bezier(.2,.8,.2,1)}
@@ -411,11 +411,11 @@ details.how summary::-webkit-details-marker{display:none}
 .dh .ph{border-radius:20px;box-shadow:0 18px 30px -12px rgb(0 0 0/.35)}
 
 /* toast */
-.toast{position:absolute;left:50%;top:14px;z-index:30;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:500;width:max-content;max-width:calc(100% - 40px);box-shadow:var(--sh);transition:opacity .2s,transform .2s;display:flex;gap:8px;align-items:center}
+.toast{position:absolute;left:50%;top:calc(14px + var(--sat,0px));z-index:30;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:500;width:max-content;max-width:calc(100% - 40px);box-shadow:var(--sh);transition:opacity .2s,transform .2s;display:flex;gap:8px;align-items:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* onboarding */
-.ob{position:absolute;inset:0;z-index:40;background:var(--deep);color:#fff;display:flex;flex-direction:column}
+.ob{position:absolute;inset:0;z-index:40;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding-top:var(--sat,0px)}
 .ob[hidden]{display:none}
 .obs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .obs::-webkit-scrollbar{display:none}
@@ -1524,7 +1524,7 @@ function renderOb(){
  const el=$('#ob');
  if(S.onb){el.hidden=true;el.innerHTML='';return}
  const p=S.prefs;
- el.innerHTML=`<div style="position:absolute;top:14px;right:16px;z-index:2">${langSw(true)}</div><div class="obs" id="obs">
+ el.innerHTML=`<div style="position:absolute;top:calc(14px + var(--sat,0px));right:16px;z-index:2">${langSw(true)}</div><div class="obs" id="obs">
 <section><div class="art">${beanSonar()}</div><div style="display:flex;align-items:center;gap:10px">${mark(40,'#F1D9A8','#fff','#173F33')}<b style="font:700 26px/1 Unbounded,sans-serif;letter-spacing:-.03em">torréo</b></div><h2>${t('Les cafés en grains vraiment en vente près de toi','Whole-bean coffees actually on sale near you')}</h2><p>${t('Torréo regarde ce que les coffee shops ont en rayon aujourd’hui. Tu choisis selon tes goûts, et tu ne te déplaces plus pour rien.','Torréo checks what coffee shops have on the shelf today. Pick by taste, and never make a wasted trip again.')}</p></section>
 <section><div class="art"><div class="srcart"><div><i style="background:#7FD9A6"></i>${t('Stock vérifié par le shop','Stock verified by the shop')}<small>${t('à l’instant','just now')}</small></div><div><i style="background:#7FD9A6"></i>${t('Synchro de son e-shop','Synced from its e-shop')}<small>${t('il y a 3 h','3 h ago')}</small></div><div><i style="background:#F2B866"></i>${t('Compte relié','Linked account')}<small>${t('il y a 9 h','9 h ago')}</small></div><div><i style="background:#FF9479"></i>${t('À vérifier','To check')}<small>${t('hier','yesterday')}</small></div></div></div><h2>${t('Des infos sourcées et datées','Sourced, time-stamped info')}</h2><p>${t('Chaque café dit d’où vient l’info et quand elle a été relevée. Tu passes au shop ? Confirme ou signale en un geste.','Every coffee shows where its info comes from and when it was checked. Passing by? Confirm or report in one tap.')}</p></section>
 <section><div class="art" style="align-content:center;gap:22px;width:100%;justify-items:start;display:grid"><div class="fld" style="width:100%"><span class="lb">${t('Tu fais surtout…','You mostly make…')}</span><div class="chips">${[['Filtre',t('Du filtre','Filter')],['Espresso',t('De l’espresso','Espresso')],['',t('Les deux','Both')]].map(m=>`<button class="chip" data-a="opref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div><div class="fld" style="width:100%"><span class="lb">${t('Tu aimes les cafés…','You like coffees that are…')}</span><div class="chips">${FAMS.map(x=>`<button class="chip" data-a="opref" data-k="fam" data-v="${x}" aria-pressed="${p.fam.includes(x)}">${en()?famN(x).toLowerCase():x.toLowerCase()+'s'}</button>`).join('')}</div></div></div><h2>${t('Ton café, c’est plutôt quoi ?','What’s your coffee like?')}</h2><p>${t('On s’en sert pour te proposer les bons sachets. Tu pourras changer ça dans ton profil.','We use it to suggest the right bags. You can change it any time in your profile.')}</p></section>
