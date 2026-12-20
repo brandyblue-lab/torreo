@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '17'
+VER = '18'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -63,15 +63,15 @@ function banQ(q){
  if(q.trim().length<3){BANP=0;return}
  BANP=1;
  BANT=setTimeout(async()=>{
-  const h=here(),qq=/paris|750\\d\\d/i.test(q)?q:q+' Paris';
+  const h=here(),qq=q;
   const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(4)+'&lon='+h[1].toFixed(4);
   let j=null;
   for(const u of ['https://data.geopf.fr/geocodage/search?index=address&','https://api-adresse.data.gouv.fr/search/?']){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
   }
   BANP=0;
-  const out=((j&&j.features)||[]).filter(f=>/^75\\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=+p.postcode.slice(3);
-   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):'Paris')+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
+  const out=((j&&j.features)||[]).filter(f=>/^(75|92|93|94)\\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
+   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||'Paris'))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
   BAN={q,r:out};
   const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
  },200);
@@ -118,7 +118,7 @@ function mountMapGL(){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
    GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||14.6,minZoom:11,maxZoom:18.5,
-    maxBounds:[[2.12,48.75],[2.55,48.97]],attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
+    maxBounds:[[1.95,48.68],[2.75,49.05]],attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
   GLM.touchZoomRotate.disableRotation();GLM.keyboard.disableRotation();
