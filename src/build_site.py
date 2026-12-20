@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '13'
+VER = '14'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -139,11 +139,11 @@ function mountMapGL(){
  SHOPS.forEach(s0=>{
   const s=shop(s0.id);if(!isFinite(s.lat)||!isFinite(s.lng))return;
   const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
-  const b=document.createElement('button');b.className='mk gm '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
+  const b=document.createElement('button');b.className='mk gm '+(n&&f.c!=='f-old'?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
   b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
-  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;
+  b.innerHTML=`<b>${n&&f.c!=='f-old'?n:''}</b><span>${esc(s.name)}</span>`;
   const m=new maplibregl.Marker({element:b,anchor:'top-left'}).setLngLat([s.lng,s.lat]).addTo(GLM);
-  m.getElement().style.zIndex=n?2:1;GLMK.push(m);
+  m.getElement().style.zIndex=n&&f.c!=='f-old'?2:1;GLMK.push(m);
  });
  if(!GLME){
   const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Ton repère','Your pin'));

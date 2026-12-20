@@ -1219,9 +1219,9 @@ function mountRaster(){
   if(!isFinite(la)&&!s.live){const r=s.dist/111,a=s.brg*Math.PI/180;la=h[0]+r*Math.cos(a);lo=h[1]+r*Math.sin(a)/Math.cos(h[0]*Math.PI/180)}
   if(!isFinite(la))return;
   const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
-  const b=document.createElement('button');b.className='mk '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
+  const b=document.createElement('button');b.className='mk '+(n&&f.c!=='f-old'?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
   b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
-  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;b.style.zIndex=n?2:1;
+  b.innerHTML=`<b>${n&&f.c!=='f-old'?n:''}</b><span>${esc(s.name)}</span>`;b.style.zIndex=n&&f.c!=='f-old'?2:1;
   ov.appendChild(b);mks.push([b,la,lo]);
  });
  const me=document.createElement('div');me.className='me';me.setAttribute('role','img');me.setAttribute('aria-label',t('Ton repère','Your pin'));ov.appendChild(me);
@@ -1465,7 +1465,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=13',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=14',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1492,11 +1492,11 @@ function mountMapGL(){
  SHOPS.forEach(s0=>{
   const s=shop(s0.id);if(!isFinite(s.lat)||!isFinite(s.lng))return;
   const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
-  const b=document.createElement('button');b.className='mk gm '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
+  const b=document.createElement('button');b.className='mk gm '+(n&&f.c!=='f-old'?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
   b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
-  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;
+  b.innerHTML=`<b>${n&&f.c!=='f-old'?n:''}</b><span>${esc(s.name)}</span>`;
   const m=new maplibregl.Marker({element:b,anchor:'top-left'}).setLngLat([s.lng,s.lat]).addTo(GLM);
-  m.getElement().style.zIndex=n?2:1;GLMK.push(m);
+  m.getElement().style.zIndex=n&&f.c!=='f-old'?2:1;GLMK.push(m);
  });
  if(!GLME){
   const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Ton repère','Your pin'));
@@ -1553,7 +1553,7 @@ V.radar=()=>{
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
  return `<header class="top"><h1 style="font-size:26px">${t('Carte','Map')}</h1><button class="locp" data-a="loc">${ic(I.pin,16)}<span>${esc(locN())}</span>${ic(I.down,14)}</button></header>
 <div class="mapw" style="margin-top:8px"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des coffee shops','Map of coffee shops')}"></div>${S.pick?`<div class="maph">${t('Touche la carte pour placer ton repère','Tap the map to drop your pin')}</div>`:''}<div class="mapc"><button data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}" style="${S.pick?'background:#1E5B47;color:#fff':''}">${ic(I.pin,20)}</button></div></div>
-<div class="leg2 pad"><span><i class="dot" style="background:#7FD9A6"></i>${t('À jour','Up to date')}</span><span><i class="dot" style="background:#F2B866"></i>${t('Récent','Recent')}</span><span><i class="dot" style="background:#FF9479"></i>${t('À vérifier','To check')}</span><span><i class="dot zd"></i>${t('Référencé','Listed')}</span></div>
+<div class="leg2 pad"><span><i class="dot" style="background:#7FD9A6"></i>${t('À jour','Up to date')}</span><span><i class="dot" style="background:#F2B866"></i>${t('Récent','Recent')}</span><span><i class="dot zd"></i>${t('Référencé','Listed')}</span></div>
 <p class="sub pad" style="margin:6px 0 0">${t('Le chiffre sur chaque shop : cafés qui correspondent à tes filtres. Déplace ton repère rouge pour changer de point de départ.','The number on each shop is how many coffees match your filters. Drag your red pin to change your starting point.')}</p>
 <section class="sec"><div class="sec-h"><h2>${t('Par distance','By distance')}</h2></div><div class="rows">${shops.map(s=>{const d=hasD(s.id),n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length;return `<button class="row" data-a="shop" data-id="${s.id}" style="${s.dist>S.f.radius?'opacity:.6':''}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${km(s.dist)} · ${walk(s.dist)}</span>${d?`<span class="row-m">${freshP(s)}<span>· ${L(SRC[s.src].t)}</span></span>`:''}</span><span class="row-p">${d?`<b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small>`:`<small style="max-width:84px;text-align:right;line-height:1.25">${NOD()}</small>`}</span></button>`}).join('')}</div></section><div style="height:80px"></div>`;
 };
