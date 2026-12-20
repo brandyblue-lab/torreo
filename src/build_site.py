@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '16'
+VER = '17'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -23,7 +23,7 @@ rep('window.__t=f=>eval(f);\n', '')
 rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     '<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, près de chez toi.">\n'
-    '<meta name="theme-color" content="#173F33">\n'
+    '<meta name="theme-color" content="#3B2418">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
@@ -104,8 +104,8 @@ function glRad(){
  const d=circ(here(),S.f.radius),src=GLM.getSource('rad');
  if(src){src.setData(d);return}
  GLM.addSource('rad',{type:'geojson',data:d});
- GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#7FCDAA':'#1E5B47','fill-opacity':.05}});
- GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#7FCDAA':'#173F33','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
+ GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#D9A877':'#6B3F24','fill-opacity':.05}});
+ GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#D9A877':'#3B2418','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
 }
 function mountMap(){if(glOK()&&mountMapGL())return;mountRaster()}
 window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
@@ -190,7 +190,7 @@ json.dump({
     'name': 'Torréo', 'short_name': 'Torréo', 'lang': 'fr',
     'description': 'Les cafés en grains en vente en ce moment dans les coffee shops de Paris.',
     'start_url': './', 'scope': './', 'display': 'standalone',
-    'background_color': '#173F33', 'theme_color': '#173F33',
+    'background_color': '#3B2418', 'theme_color': '#3B2418',
     'icons': [
         {'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
         {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},

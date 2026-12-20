@@ -1,13 +1,13 @@
 import json
 PAL={
- 'light':dict(bg='#F4EEE4',water='#A9CBC8',waterline='#93B9B5',park='#D3DEC4',wood='#C7D6B5',sand='#EEE3CC',
+ 'light':dict(bg='#F1E7D6',water='#B4CAC6',waterline='#9DB7B2',park='#DDD5B8',wood='#D2C9A6',sand='#EEE3CC',
    building='#E6DDCE',building_line='#DACFBC',minor='#FFFDF8',minor_case='#E3D8C6',major='#F6E6C2',major_case='#E0CDA2',
-   motorway='#F0D9A8',motorway_case='#D9C08E',path='#D9CDB9',rail='#C2B6A2',ink='#173F33',ink2='#4E6F62',ink3='#7D8F84',
-   halo='#FAF8F4',water_ink='#3E6F6A',boundary='#B9A99A',accent='#B83C26'),
- 'dark':dict(bg='#151A18',water='#1F3533',waterline='#2B4744',park='#1C2A21',wood='#1F2F24',sand='#22231D',
-   building='#1E2321',building_line='#272D2A',minor='#2A302D',minor_case='#1A1F1D',major='#3A3A2C',major_case='#24251C',
-   motorway='#4A4430',motorway_case='#2C2A1E',path='#2C322E',rail='#3A403C',ink='#E7EDE8',ink2='#B4C6BC',ink3='#88998F',
-   halo='#151A18',water_ink='#8FB9B3',boundary='#4A4F4B',accent='#FF9479')}
+   motorway='#F0D9A8',motorway_case='#D9C08E',path='#D9CDB9',rail='#C2B6A2',ink='#3B2418',ink2='#6E5442',ink3='#9A8470',
+   halo='#F6EEE2',water_ink='#3E6F6A',boundary='#B9A99A',accent='#B83C26'),
+ 'dark':dict(bg='#17120E',water='#1E2C2B',waterline='#29403D',park='#231F16',wood='#262217',sand='#22231D',
+   building='#211A15',building_line='#2C231C',minor='#30271F',minor_case='#1C1611',major='#3A3A2C',major_case='#24251C',
+   motorway='#4A4430',motorway_case='#2C2A1E',path='#33291F',rail='#43382D',ink='#F1E6D6',ink2='#CBB79E',ink3='#9C8873',
+   halo='#17120E',water_ink='#8FB9B3',boundary='#54473A',accent='#FF9479')}
 F_REG=['Noto Sans Regular'];F_BOLD=['Noto Sans Bold'];F_IT=['Noto Sans Italic']
 def z(*pairs,base=1.5):return ['interpolate',['exponential',base],['zoom'],*[v for p in pairs for v in p]]
 def lz(*pairs):return ['interpolate',['linear'],['zoom'],*[v for p in pairs for v in p]]
