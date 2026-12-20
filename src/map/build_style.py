@@ -57,7 +57,7 @@ def style(name,c):
  L.append({'id':'place-city','type':'symbol','source':'ofm','source-layer':'place','maxzoom':13,'filter':['in',['get','class'],['literal',['city','town']]],
   'layout':{'text-field':['coalesce',['get','name:fr'],['get','name']],'text-font':F_BOLD,'text-size':lz((8,13),(12,20)),'text-letter-spacing':.06},'paint':{'text-color':c['ink'],**halo}})
  return {'version':8,'name':f'Torréo {name}','metadata':{'torreo:palette':c},
-  'sources':{'ofm':{'type':'vector','url':'https://tiles.openfreemap.org/planet','attribution':'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}},
+  'sources':{'ofm':{'type':'vector','url':'https://tiles.openfreemap.org/planet'}},
   'glyphs':'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf','layers':L}
 for n,c in PAL.items():
   json.dump(style(n,c),open(f'/home/claude/torreo-map/torreo-{n}.json','w'),ensure_ascii=False,indent=1)

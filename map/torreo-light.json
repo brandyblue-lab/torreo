@@ -31,8 +31,7 @@
  "sources": {
   "ofm": {
    "type": "vector",
-   "url": "https://tiles.openfreemap.org/planet",
-   "attribution": "<a href=\"https://openfreemap.org\" target=\"_blank\">OpenFreeMap</a> © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a>"
+   "url": "https://tiles.openfreemap.org/planet"
   }
  },
  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
