@@ -228,6 +228,15 @@ main.fade{animation:fd .2s ease}
 .tl .z{position:absolute;top:12px;height:6px;border-radius:6px;background:color-mix(in srgb,var(--br) 45%,transparent)}
 .tl .mk{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:20px;background:var(--sf);border:3px solid var(--ink)}
 .tl-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
+.fi{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);padding:0 12px;font:inherit;font-size:16px;color:var(--ink)}
+.fi:focus{outline:none;border-color:var(--br)}textarea.fi{min-height:96px;padding:10px 12px;resize:vertical}select.fi{appearance:auto}
+.fi2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shb .fld{margin-bottom:12px}.fld label{font-size:13px;font-weight:600;color:var(--mu)}
+.ownr{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:14px 18px 0;padding:14px 16px;border-radius:16px;border:1.5px dashed var(--ln);text-align:left;color:var(--ink)}
+.ownr span{flex:1;display:grid}.ownr small{font-size:12.5px;color:var(--mu)}
+.mday{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin:6px 0}.mday b{font-size:13.5px}.mday .fi{min-height:40px;padding:0 6px;font-size:15px}
+.mcl{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}.mcl input{width:18px;height:18px;accent-color:var(--brf)}
+.mcf{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--ln)}.mcr{display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;align-items:center}.mcr .fi{min-height:40px}
+.btn[disabled]{opacity:.45;pointer-events:none}
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .vote button{height:46px;border-radius:12px;font-size:14px;font-weight:600;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .vote .y{color:var(--br)}.vote .n2{color:var(--ch)}
@@ -1016,7 +1025,7 @@ const shopRaw=id=>SHOPS.find(s=>s.id===id)||DEMO_SHOPS.find(s=>s.id===id);
 function liveShop(s){const g=geoD(here(),[s.lat,s.lng]),ws=weekState(s.week);return Object.assign({},s,g,ws,{h:s.at?Math.max(0,(Date.now()-s.at)/3.6e6):9999})}
 function shopCalc(id){const s0=shopRaw(id);if(!s0)return s0;const s=s0.live?liveShop(s0):s0;if(id==='gn'&&S.pro.pubAt)return Object.assign({},s,{src:'partner',h:(Date.now()-S.pro.pubAt)/3.6e6});return s}
 let MEMO={k:null};
-function memo(){const k=[JSON.stringify(S.loc),GEO?GEO.join():'',S.pro.added.length,S.pro.pubAt,C.length,SHOPS.length,LIVE?1:0,Math.floor(Date.now()/6e4)].join('|');if(MEMO.k!==k)MEMO={k,sh:{},a:null,by:null};return MEMO}
+function memo(){const k=[JSON.stringify(S.loc),GEO?GEO.join():'',S.pro.added.length,S.pro.pubAt,C.length,CREV,SHOPS.length,LIVE?1:0,Math.floor(Date.now()/6e4)].join('|');if(MEMO.k!==k)MEMO={k,sh:{},a:null,by:null};return MEMO}
 function shop(id){const m=memo();return m.sh[id]||(m.sh[id]=shopCalc(id))}
 function all(){const m=memo();return m.a||(m.a=C.concat(S.pro.added).map(c=>Object.assign({},c,{shop:shop(c.s)})))}
 const byId=id=>{const m=memo();if(!m.by)m.by=new Map(all().map(c=>[c.id,c]));return m.by.get(id)};
@@ -1265,6 +1274,162 @@ function mountRaster(){
  MAP={gl:false,destroy(){ro.disconnect();cancelAnimationFrame(raf);MAP=null},zoom(d){zoomAt(st.z+d,W/2,Hh/2)},center(){st.c=here();if(st.z<15)st.z=15;req();save2()}};
 }
 
+/* ---------- contributions & shop space (Supabase; on torreo.fr only) ---------- */
+const ONLINE=!window.claude;
+const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
+let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null;
+const CID=(()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}})();
+const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
+const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
+async function contribute(row){
+ if(!ONLINE)return offline();
+ try{
+  const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({client_id:CID,payload:{}},row))});
+  if(!r.ok){const tx=await r.text();toast(/rate_limited/.test(tx)?t('Merci, ça fait beaucoup pour aujourd’hui : reviens demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return false}
+  return true;
+ }catch(e){toast(t('Pas de connexion : réessaie plus tard','No connection: try again later'));return false}
+}
+async function loadShopLive(){
+ if(!ONLINE)return;
+ try{const r=await fetch(SB.u+'/rest/v1/shop_live?select=*',{headers:{apikey:SB.k}});if(!r.ok)return;LIVEROWS=await r.json();if(LIVEROWS.length){applyShopLive();render()}}catch(e){}
+}
+function applyShopLive(){
+ if(!LIVE)return;
+ LIVEROWS.forEach(row=>{
+  const s=SHOPS.find(x=>x.id===row.shop_id);if(!s)return;
+  const at=Date.parse(row.updated_at)||Date.now();
+  s.verified=true;s.snote=typeof row.note==='string'?row.note.slice(0,280):'';
+  if(Array.isArray(row.week)&&row.week.length===7)s.week=row.week;
+  if(Array.isArray(row.coffees)){
+   C=C.filter(c=>c.s!==s.id);
+   row.coffees.slice(0,80).forEach((x,i)=>{
+    const price=+x.price;if(!x||!x.name||!(price>0))return;
+    const notes=(Array.isArray(x.notes)?x.notes:String(x.notes||'').split(/[,;·]/)).map(v=>String(v).trim()).filter(Boolean).slice(0,6);
+    C.push({id:s.id+'~'+i,live:true,s:s.id,lot:null,name:String(x.name).slice(0,80),co:String(x.origin||'Assemblage').slice(0,40),reg:String(x.region||'').slice(0,60),prod:null,var:String(x.variety||'').slice(0,60),proc:String(x.process||'').slice(0,40),alt:null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:famOf(notes),price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':'in',b:null,dec:!!x.decaf,first:at,nw:false,url:'',img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''});
+   });
+   s.src='partner';s.at=at;
+  }
+ });
+ CREV++;
+}
+async function sb(){
+ if(SBC)return SBC;
+ const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ SBC=m.createClient(SB.u,SB.k,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+ const {data}=await SBC.auth.getSession();SBUSER=data&&data.session?data.session.user:null;
+ SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null});
+ return SBC;
+}
+async function loadClaims(){
+ const c=await sb();CLAIMS={};if(!SBUSER)return;
+ const {data}=await c.from('shop_claims').select('shop_id,status');(data||[]).forEach(x=>{CLAIMS[x.shop_id]=x.status});
+}
+async function authReturn(){
+ if(!ONLINE)return;
+ const q=new URLSearchParams(location.search),sid=q.get('shop');
+ if(!/access_token|error_description/.test(location.hash)&&!sid)return;
+ try{await sb();await loadClaims()}catch(e){}
+ history.replaceState(null,'',location.pathname);
+ if(sid&&SHOPS.some(s=>s.id===sid)){
+  if(SBUSER&&!CLAIMS[sid]){try{await SBC.from('shop_claims').insert({shop_id:sid,email:SBUSER.email});CLAIMS[sid]='pending'}catch(e){}}
+  openSheet('claim',sid);
+ }
+}
+function mineInit(id){
+ const s=shop(id),row=LIVEROWS.find(r=>r.shop_id===id);
+ const wk=(row&&row.week)||s.week||[null,null,null,null,null,null,null];
+ const days=wk.map(d=>Array.isArray(d)&&d.length?{c:false,o:d[0][0],e:d[d.length-1][1]}:{c:Array.isArray(d),o:'09:00',e:'18:00'});
+ const src=row&&Array.isArray(row.coffees)?row.coffees:all().filter(c=>c.s===id&&inRayon(c)).map(c=>({name:cName(c),price:c.price,grams:c.gu?null:c.g,origin:c.co==='Assemblage'?'':c.co,process:c.proc,notes:c.notes,use:c.use,available:true,imageUrl:c.iu||''}));
+ MINE={id,days,cf:src.map(x=>Object.assign({},x)),note:row&&row.note||''};
+}
+function mineSync(){
+ if(!MINE)return;
+ MINE.days.forEach((d,i)=>{const c=$('#mc'+i),o=$('#mo'+i),e=$('#me'+i);if(c)d.c=c.checked;if(o)d.o=o.value;if(e)d.e=e.value});
+ MINE.cf.forEach((x,i)=>{const n=$('#cn'+i),p=$('#cp'+i),g=$('#cg'+i),a=$('#ca'+i);if(n)x.name=n.value.trim().slice(0,80);if(p)x.price=parseFloat(String(p.value).replace(',','.'))||null;if(g)x.grams=+g.value||null;if(a)x.available=a.checked});
+ const n=$('#mnote');if(n)MINE.note=n.value.slice(0,280);
+}
+const mineView=({id})=>{
+ const s=shop(id);if(!MINE||MINE.id!==id)mineInit(id);
+ const st=CLAIMS[id];
+ const gsel=(i,v)=>`<select id="cg${i}" class="fi" aria-label="${t('Format','Size')}">${[[250,'250 g'],[200,'200 g'],[500,'500 g'],[1000,'1 kg'],[100,'100 g'],[0,t('Autre','Other')]].map(o=>`<option value="${o[0]}"${(+v||0)===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+ return `<div class="proh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span></div>
+<span style="font-size:13px;font-weight:600;opacity:.75">${t('Espace coffee shop','Shop space')}</span><h1>${esc(s.name)}</h1><p>${esc(s.addr)}</p></div>
+${st!=='verified'?`<div class="card blk"><h3>${t('Vérification en cours','Verification in progress')}</h3><div class="sub">${t('Tu pourras publier dès que Torréo aura vérifié ton adresse e-mail, en général sous 24 h.','You’ll be able to publish once Torréo has checked your e-mail address, usually within 24 h.')}</div></div>`:''}
+<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3>${MINE.days.map((d,i)=>`<div class="mday"><b>${L(DAYF[i]).slice(0,3)}.</b><input type="time" id="mo${i}" class="fi" value="${esc(d.o)}" aria-label="${L(DAYF[i])} ${t('ouverture','opening')}"><input type="time" id="me${i}" class="fi" value="${esc(d.e)}" aria-label="${L(DAYF[i])} ${t('fermeture','closing')}"><label class="mcl"><input type="checkbox" id="mc${i}"${d.c?' checked':''}> ${t('Fermé','Closed')}</label></div>`).join('')}<button class="lnk" data-a="mcopy">${t('Copier le lundi sur tous les jours ouverts','Copy Monday to all open days')}</button></div>
+<div class="card blk"><h3>${t('Cafés en grains en rayon','Whole-bean coffees in stock')}</h3><div class="sub">${t('Décoche « En rayon » quand un café est épuisé : il reste dans ta liste pour son retour.','Untick “In stock” when a coffee sells out: it stays in your list for when it’s back.')}</div>
+${MINE.cf.map((x,i)=>`<div class="mcf"><input id="cn${i}" class="fi" value="${esc(x.name||'')}" maxlength="80" placeholder="${t('Nom du café','Coffee name')}" aria-label="${t('Nom du café','Coffee name')}"><div class="mcr"><input id="cp${i}" class="fi" inputmode="decimal" value="${x.price!=null?esc(String(x.price).replace('.',en()?'.':',')):''}" placeholder="${t('Prix €','Price €')}" aria-label="${t('Prix','Price')}">${gsel(i,x.grams)}<label class="mcl"><input type="checkbox" id="ca${i}"${x.available!==false?' checked':''}> ${t('En rayon','In stock')}</label><button class="ibtn" data-a="mdel" data-i="${i}" aria-label="${t('Retirer','Remove')}">${ic(I.close,18)}</button></div></div>`).join('')}
+<button class="btn sec2" data-a="madd" style="width:100%">${ic('<path d="M12 5v14M5 12h14"/>',18)} ${t('Ajouter un café','Add a coffee')}</button></div>
+<div class="card blk"><h3>${t('Message aux clients','Message to customers')}</h3><textarea id="mnote" class="fi" maxlength="280" placeholder="${t('ex. Fermé exceptionnellement le 24 décembre','e.g. Closed on 24 December')}">${esc(MINE.note)}</textarea></div>
+<div class="act"><button class="btn sec2" data-a="mout">${t('Se déconnecter','Sign out')}</button><button class="btn pri" data-a="msave"${st==='verified'?'':' disabled'}>${t('Publier','Publish')}</button></div>`;
+};
+const CA={
+ seen:(e)=>{if(!ONLINE)return offline();openSheet('seen',e.dataset.id)},
+ hrsfix:(e)=>{if(!ONLINE)return offline();openSheet('hrsfix',e.dataset.id)},
+ seensend:async(e)=>{
+  const id=e.dataset.id,n=($('#sn')?.value||'').trim();
+  if(n.length<2){toast(t('Indique au moins le nom du café','Enter at least the coffee name'));$('#sn')?.focus();return}
+  const p=parseFloat(String($('#sp')?.value||'').replace(',','.'));
+  const ok=await contribute({kind:'coffee_seen',shop_id:id,payload:{name:n.slice(0,80),price:p>0&&p<500?p:null,grams:+($('#sg')?.value)||null,origin:($('#so')?.value||'').trim().slice(0,40),notes:($('#sx')?.value||'').trim().slice(0,160)}});
+  if(ok){closeSheet();toast(t('Merci ! Torréo vérifie et l’ajoute sous 24 h','Thanks! Torréo checks it and adds it within 24 h'))}
+ },
+ hrssend:async(e)=>{
+  const tx=($('#ht')?.value||'').trim();if(tx.length<4){toast(t('Décris les bons horaires','Describe the right hours'));return}
+  if(await contribute({kind:'hours',shop_id:e.dataset.id,payload:{text:tx.slice(0,400)}})){closeSheet();toast(t('Merci ! Les horaires seront vérifiés','Thanks! The hours will be checked'))}
+ },
+ claim:async(e)=>{
+  if(!ONLINE)return offline();const id=e.dataset.id;openSheet('claim',id);
+  try{await sb();await loadClaims()}catch(x){}
+  if(sheet&&sheet.k==='claim')renderSheet();
+ },
+ claimsend:async(e)=>{
+  const em=($('#cle')?.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(t('Adresse e-mail invalide','Invalid e-mail address'));return}
+  try{const c=await sb();const {error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+'?shop='+encodeURIComponent(e.dataset.id)}});
+   if(error){toast(/rate|security/i.test(error.message)?t('Trop de demandes : réessaie dans quelques minutes','Too many requests: try again in a few minutes'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return}
+   CLAIMSENT=em;renderSheet();
+  }catch(x){toast(t('Pas de connexion : réessaie plus tard','No connection: try again later'))}
+ },
+ claimreq:async(e)=>{
+  const id=e.dataset.id;try{const c=await sb();const {error}=await c.from('shop_claims').insert({shop_id:id,email:SBUSER.email});if(error&&!/duplicate/i.test(error.message))throw error;CLAIMS[id]='pending';renderSheet()}catch(x){toast(t('Demande impossible pour l’instant','Couldn’t send the request right now'))}
+ },
+ mine:(e)=>{const id=e.dataset.id;closeSheet();MINE=null;nav('mine',id)},
+ mcopy:()=>{mineSync();const d0=MINE.days[0];MINE.days.forEach((d,i)=>{if(i&&!d.c){d.o=d0.o;d.e=d0.e}});render()},
+ madd:()=>{mineSync();MINE.cf.push({name:'',price:null,grams:250,available:true});render();setTimeout(()=>$('#cn'+(MINE.cf.length-1))?.focus(),50)},
+ mdel:(e)=>{mineSync();MINE.cf.splice(+e.dataset.i,1);render()},
+ mout:async()=>{try{const c=await sb();await c.auth.signOut()}catch(x){}SBUSER=null;CLAIMS={};MINE=null;A.back();toast(t('Déconnecté','Signed out'))},
+ msave:async(e)=>{
+  mineSync();const id=MINE.id;
+  const bad=MINE.days.some(d=>!d.c&&!(d.o&&d.e&&d.o<d.e));if(bad){toast(t('Vérifie les horaires : ouverture avant fermeture','Check the hours: opening before closing'));return}
+  const week=MINE.days.map(d=>d.c?[]:[[d.o,d.e]]);
+  const coffees=MINE.cf.filter(x=>x.name&&x.price>0).map(x=>({name:x.name,price:Math.round(x.price*100)/100,grams:x.grams||null,origin:x.origin||'',process:x.process||'',notes:x.notes||[],use:x.use||'Omni',available:x.available!==false,imageUrl:x.imageUrl||''}));
+  e.disabled=true;
+  try{const c=await sb();const {error}=await c.from('shop_live').upsert({shop_id:id,week,coffees,note:MINE.note||null,updated_by:SBUSER.id},{onConflict:'shop_id'});if(error)throw error;
+   LIVEROWS=LIVEROWS.filter(r=>r.shop_id!==id).concat([{shop_id:id,week,coffees,note:MINE.note,updated_at:new Date().toISOString()}]);applyShopLive();render();toast(t('Publié : visible tout de suite sur Torréo','Published: live on Torréo right away'));
+  }catch(x){e.disabled=false;toast(t('Publication impossible pour l’instant','Couldn’t publish right now'))}
+ }
+};
+function contribSheet(k,id){
+ const s=id?shop(id):null;
+ if(k==='seen')return {t:t('J’ai vu un café ici','I saw a coffee here'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Un café en grains en rayon chez ${esc(s.name)}${NB}? Torréo le vérifie puis l’ajoute pour tout le monde.`,`A whole-bean coffee on the shelf at ${esc(s.name)}? Torréo checks it, then adds it for everyone.`)}</p>
+<div class="fld"><label for="sn">${t('Nom du café','Coffee name')} *</label><input id="sn" class="fi" maxlength="80" placeholder="${t('ex. Éthiopie Guji','e.g. Ethiopia Guji')}"></div>
+<div class="fi2"><div class="fld"><label for="sp">${t('Prix (€)','Price (€)')}</label><input id="sp" class="fi" inputmode="decimal" placeholder="14,50"></div><div class="fld"><label for="sg">${t('Format','Size')}</label><select id="sg" class="fi"><option value="250">250 g</option><option value="200">200 g</option><option value="500">500 g</option><option value="1000">1 kg</option><option value="">${t('Je ne sais pas','Not sure')}</option></select></div></div>
+<div class="fld"><label for="so">${t('Origine','Origin')}</label><input id="so" class="fi" maxlength="40" placeholder="${t('ex. Éthiopie','e.g. Ethiopia')}"></div>
+<div class="fld"><label for="sx">${t('Process, arômes (facultatif)','Process, flavours (optional)')}</label><input id="sx" class="fi" maxlength="160" placeholder="${t('ex. Lavé, agrumes, jasmin','e.g. Washed, citrus, jasmine')}"></div>`,f:`<button class="btn pri" data-a="seensend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
+ if(k==='hrsfix')return {t:t('Horaires incorrects ?','Wrong opening hours?'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Indique les horaires que tu as vus chez ${esc(s.name)} (vitrine, site…).`,`Tell us the hours you saw at ${esc(s.name)} (door sign, website…).`)}</p><textarea id="ht" class="fi" maxlength="400" placeholder="${t('ex. Lun–ven 8h–18h, sam 9h–19h, fermé dim','e.g. Mon–Fri 8–18, Sat 9–19, closed Sun')}"></textarea>`,f:`<button class="btn pri" data-a="hrssend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
+ if(k==='claim'){
+  const st=CLAIMS[id];
+  let b,f='';
+  if(!SBC)b=`<p class="sub">${t('Chargement…','Loading…')}</p>`;
+  else if(!SBUSER&&CLAIMSENT)b=`<p style="margin:0 0 10px;font-size:15px"><b>${t('Regarde ta boîte mail','Check your inbox')}</b></p><p class="sub" style="font-size:14px">${t(`Un lien de connexion a été envoyé à ${esc(CLAIMSENT)}. Ouvre-le sur cet appareil : tu reviendras ici, connecté.`,`A sign-in link was sent to ${esc(CLAIMSENT)}. Open it on this device to come back here, signed in.`)}</p>`;
+  else if(!SBUSER){b=`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Mets à jour toi-même les horaires et les cafés en rayon de ${esc(s.name)}, gratuitement. Ta fiche passe en « Stock vérifié ».`,`Update ${esc(s.name)}’s opening hours and coffees in stock yourself, for free. Your listing shows as “Verified stock”.`)}</p><div class="fld"><label for="cle">${t('E-mail professionnel du shop','Shop’s business e-mail')}</label><input id="cle" class="fi" type="email" autocomplete="email" placeholder="contact@${esc((s.site||'monshop.fr').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}"></div><p class="sub" style="margin:10px 0 0;font-size:12.5px">${t('Utilise l’adresse publiée sur le site ou les réseaux du shop : c’est elle qui nous permet de vérifier que c’est bien toi.','Use the address published on the shop’s website or social pages: that’s how we check it’s really you.')}</p>`;f=`<button class="btn pri" data-a="claimsend" data-id="${esc(id)}" style="flex:1">${t('Recevoir le lien de connexion','Get a sign-in link')}</button>`}
+  else if(!st){b=`<p class="sub" style="margin:0 0 6px;font-size:14px">${t(`Connecté en tant que ${esc(SBUSER.email)}.`,`Signed in as ${esc(SBUSER.email)}.`)}</p><p class="sub" style="font-size:14px">${t(`Demande la gestion de ${esc(s.name)}. Torréo vérifie que cette adresse appartient bien au shop, en général sous 24 h.`,`Ask to manage ${esc(s.name)}. Torréo checks that this address belongs to the shop, usually within 24 h.`)}</p>`;f=`<button class="btn pri" data-a="claimreq" data-id="${esc(id)}" style="flex:1">${t('Demander la gestion','Request access')}</button>`}
+  else if(st==='pending'){b=`<p style="margin:0 0 8px;font-size:15px"><b>${t('Demande reçue','Request received')}</b></p><p class="sub" style="font-size:14px">${t('Torréo vérifie ton adresse, en général sous 24 h. Tu peux déjà préparer ta fiche.','Torréo is checking your address, usually within 24 h. You can already prepare your listing.')}</p>`;f=`<button class="btn pri" data-a="mine" data-id="${esc(id)}" style="flex:1">${t('Préparer ma fiche','Prepare my listing')}</button>`}
+  else if(st==='verified'){b=`<p class="sub" style="font-size:14px">${t(`Tu gères ${esc(s.name)} sur Torréo.`,`You manage ${esc(s.name)} on Torréo.`)}</p>`;f=`<button class="btn pri" data-a="mine" data-id="${esc(id)}" style="flex:1">${t('Ouvrir mon espace','Open my space')}</button>`}
+  else b=`<p class="sub" style="font-size:14px">${t('Cette adresse n’a pas pu être reliée au shop. Refais une demande avec l’adresse e-mail publiée sur son site ou ses réseaux.','This address couldn’t be linked to the shop. Try again with the e-mail published on its website or social pages.')}</p>`;
+  return {t:t('Gérer ma fiche','Manage my listing'),b,f};
+ }
+ return null;
+}
+
 let GLM=null,GLEL=null,GLMK=[],GLME=null,GLSTY='',GLBAD=false;
 function glOK(){
  if(GLBAD||!window.maplibregl)return false;
@@ -1285,7 +1450,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=5',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=6',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1332,6 +1497,7 @@ function mountMapGL(){
 
 /* ---------- views ---------- */
 const V={};
+V.mine=a=>mineView(a);
 V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c));
  const shopsN=new Set(near.map(c=>c.s)).size,news=near.filter(c=>c.nw),lows=near.filter(c=>stockOf(c)==='low');
@@ -1414,12 +1580,15 @@ V.shop=({id})=>{
  return `<div class="shh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span></div>
 <span class="av" style="background:${s.col};width:56px;height:56px;border-radius:18px;font-size:18px;box-shadow:0 0 0 3px rgb(255 255 255/.15)">${esc(ini(s.name))}</span>
 <h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
-<div class="fr"><span class="pill">${openT(s)}</span><span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
+<div class="fr">${s.verified?`<span class="pill">${ic(I.check,14,2.6)} ${t('Fiche gérée par le shop','Managed by the shop')}</span>`:''}<span class="pill">${openT(s)}</span><span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="btns"><button class="btn gh" data-a="follow" data-id="${id}" aria-pressed="${fol}">${fol?ic(I.check,18):ic(I.bell,18)} ${fol?t('Suivi','Following'):t('Suivre','Follow')}</button><button class="btn lt" data-a="route" data-id="${id}">${ic(I.route,18)} ${t('Itinéraire','Directions')}</button></div></div>
 <div class="card blk" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px"><span class="av" style="background:var(--sf2);color:var(--br);font-size:13px">${SRC[s.src].i}</span><div><div style="font-weight:600;font-size:14px">${L(SRC[s.src].t)} · <span class="${f.c}">${f.t.toLowerCase()}</span></div><div class="sub" style="font-size:13px">${t('Stock','Stock')} ${L(SRC[s.src].l)}${s.src==='pending'?'':', '+ago(s.h)}.</div></div></div>
 <section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')}${hasD(id)?` (${inr.length})`:''}</h2></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.map(row).join('')||`<div class="card empty"><h3>${!hasD(id)?NOD():t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3>${!hasD(id)&&s.live&&s.catalog!=='none'?`<span>${s.catalog==='pending'?t('Ce shop n’a pas encore été relevé. Il le sera lors d’un prochain passage.','This shop hasn’t been checked yet. It will be on an upcoming run.'):t('Son e-shop n’a pas pu être lu lors du dernier relevé.','Its online shop couldn’t be read on the last run.')}</span>`:''}${s.live&&s.catalog==='none'?`<span>${t('Ce shop ne publie pas son stock en ligne. Il pourra le déclarer lui-même dans Torréo.','This shop doesn’t publish its stock online. It will be able to declare it in Torréo.')}</span>`:''}</div>`}</div></section>
 ${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemment','Recently sold out')}</h2></div><div class="rows out">${out.map(c=>`<div class="row"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-t">${esc(procN(c.proc))} · ${esc(c.notes.map(noteN).join(', '))}</span></span><span class="row-p"><small>${t('Épuisé','Sold out')}</small></span></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${t('Suis ce shop pour être prévenu d’un retour en rayon.','Follow this shop to hear when it’s back.')}</p></section>`:''}
+${s.snote?`<div class="card blk"><h3>${t('Message du shop','From the shop')}</h3><div style="font-size:15px">${esc(s.snote)}</div></div>`:''}
 <div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><dl class="hrs">${s.hours.length?'':`<dt>${t('Pas encore relevés','Not checked yet')}</dt><dd></dd>`}${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl></div>
+${s.live?`<div class="card blk"><h3>${t('Tu y es passé ?','Been there?')}</h3><div class="sub">${t('Signale ce que tu as vu : Torréo vérifie et met la fiche à jour pour tout le monde.','Tell us what you saw: Torréo checks it and updates the listing for everyone.')}</div><div class="vote"><button class="y" data-a="seen" data-id="${id}">${ic('<path d="M12 5v14M5 12h14"/>',18,2.4)} ${t('J’ai vu un café','I saw a coffee')}</button><button class="n2" data-a="hrsfix" data-id="${id}">${ic(I.clock,18)} ${t('Horaires faux ?','Wrong hours?')}</button></div></div>
+<button class="ownr" data-a="claim" data-id="${id}"><span><b>${t('Vous gérez ce coffee shop ?','Do you run this coffee shop?')}</b><small>${t('Mettez à jour vos horaires et vos cafés, gratuitement','Update your hours and coffees, for free')}</small></span>${ic(I.chev,18)}</button>`:''}
 ${s.live?`<p class="note">${t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale. Cafés : relevés sur l’e-shop du shop.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale. Coffees: read from the shop’s online shop.')}${s.site&&/^https:\/\//.test(s.site)?` <a href="${esc(s.site)}" target="_blank" rel="noopener">${t('Site du shop','Shop website')}</a>`:''}</p>`:dataNote()}`;
 };
 
@@ -1508,6 +1677,7 @@ ${tog('src','insta',S.pro.insta,t('Compte Instagram','Instagram account'),t('Rel
 
 /* ---------- sheets ---------- */
 function sheetHTML(k,id){
+ const cs=contribSheet(k,id);if(cs)return cs;
  if(k==='taste')return {t:t('Mes goûts','My taste'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t('Torréo classe les cafés selon ce que tu aimes : le score « pour toi » et la section Pour toi de l’accueil en dépendent.','Torréo ranks coffees by what you like: the “for you” score and the For you section on the home screen depend on it.')}</p>${tasteHTML()}`,f:`<button class="btn pri" data-a="close" style="flex:1">${t('Enregistrer','Save')}</button>`};
  if(k==='filters'){
   const f=S.f,n=all().filter(c=>match(c)).length;
@@ -1640,7 +1810,7 @@ const A={
  cmp:(e)=>{const id=e.dataset.id;if(!S.cmp.includes(id)&&S.cmp.length>=3){toast(t('3 cafés maximum : retires-en un','3 coffees max: remove one first'));return}S.cmp=tgl(S.cmp,id);render()},
  cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
  compare:()=>nav('compare'),
- vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes);if(o[id]===v)delete o[id];else o[id]=v;S.votes=o;render()},
+ vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute({kind:v==='yes'?'in_stock':'out_of_stock',shop_id:c.s,coffee_id:String(id).slice(0,200)})},
  route:(e)=>{const s=shop(e.dataset.id);toast(t('Itinéraire vers ','Directions to ')+s.name+' : '+walk(s.dist))},
  share:()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast(t('Lien de la fiche copié','Link copied')),()=>toast(t('Copie impossible ici','Can’t copy here')))}catch(x){toast(t('Copie impossible ici','Can’t copy here'))}},
  proc:(e)=>openSheet('proc',e.dataset.v),
@@ -1661,6 +1831,7 @@ const A={
  close:()=>{closeSheet();if(cur().r==='search')refreshSearch()}
 };
 
+Object.assign(A,CA);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(fn){e.preventDefault();fn(el)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.id==='locq'){e.preventDefault();const b=$('#locres [data-a=setplace]');if(b)b.click()}
@@ -1736,7 +1907,7 @@ function dataNote(){
   const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
   clearTimeout(timer);
   const sd=docs(ss);if(!sd.length)return demoMode();
-  applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();
+  applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
  }catch(e){clearTimeout(timer);demoMode()}
 })();
 }
