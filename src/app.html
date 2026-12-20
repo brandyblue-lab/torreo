@@ -79,7 +79,7 @@ main.fade{animation:fd .2s ease}
 .hs::-webkit-scrollbar{display:none}
 .hs>*{scroll-snap-align:start;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips.hs{flex-wrap:nowrap}
+.chips.hs{flex-wrap:nowrap;scroll-snap-type:none;scroll-padding-inline:18px}.chips.hs>*{flex:none}
 .chip{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
 .chip[aria-pressed=true]{background:var(--brf);border-color:var(--brf);color:#fff}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf2);border-radius:12px;padding:3px;gap:3px}
