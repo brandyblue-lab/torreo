@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, près de chez toi.">
+<meta name="theme-color" content="#173F33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Torréo">
+<meta property="og:title" content="Torréo">
+<meta property="og:description" content="Les cafés en grains en rayon dans les coffee shops de Paris.">
+<meta property="og:image" content="https://torreo.fr/icons/og.png">
+<meta property="og:url" content="https://torreo.fr/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script async src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onload="window.__glReady&&window.__glReady()"></script>
+<title>Torréo</title>
+<meta name="claude:search" content="Torréo est une appli web mobile, en français et en anglais, qui montre quels cafés en grains sont en vente en ce moment dans les coffee shops autour de soi. On filtre par méthode, arômes, process et budget, on consulte la fiche de chaque café, on compare plusieurs cafés et on suit ses shops favoris. Vert profond, radar de distance, sachets illustrés. Prototype de comparateur de cafés de spécialité, avec données fictives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F4,#121110);--sf:light-dark(#FFFFFF,#1C1A18);--sf2:light-dark(#F1EEE8,#25231F);
+--ink:light-dark(#1A1815,#F3F0EA);--mu:light-dark(#655F56,#AFA89C);--ln:light-dark(#E5E0D7,#35312B);
+--br:light-dark(#1E5B47,#7FCDAA);--brf:light-dark(#1E5B47,#2C7A5F);--brt:light-dark(#E2EEE8,#1D3129);
+--ch:light-dark(#B83C26,#FF9479);--cht:light-dark(#F8E5DF,#3B231D);
+--ok:light-dark(#1D7448,#74D19C);--mid:light-dark(#8A5400,#F2B866);--old:light-dark(#B83C26,#FF9479);
+--deep:light-dark(#173F33,#0D221B);--kraft:#CDAA7D;--crema:#F1D9A8;
+--r:16px;--sh:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Unbounded,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,select{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px;border-radius:10px}
+.sonar{overflow:visible;max-width:100%;height:auto}
+.sw2{transform-origin:0 0;animation:spin 4.2s linear infinite}
+.sonar .bn{transform-box:fill-box;transform-origin:center;opacity:0;animation:bean 4.2s ease-out infinite}
+.sonar .bp{fill:none;stroke:#F1D9A8;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:bping 4.2s ease-out infinite}
+.sonar .cp{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes bean{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:scale(1.25)}9%{transform:scale(1)}62%{opacity:.95}100%{opacity:0;transform:scale(.9)}}
+@keyframes bping{0%{opacity:0;transform:scale(.4)}3%{opacity:.8}30%{opacity:0;transform:scale(2.6)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sonar .bn{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* stage */
+.stage{height:100%;display:flex;justify-content:center;align-items:center;gap:64px}
+.pitch{display:none;color:#EAF3EE;max-width:380px}
+.pitch .lock{display:flex;align-items:center;gap:14px;color:#fff}
+.pitch .lock b{font:700 52px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.pitch p{font-size:17px;line-height:1.55;color:#CFE3DA;margin:22px 0 26px}
+.pitch ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px;color:#DCEBE4}
+.pitch li{display:flex;gap:10px;align-items:flex-start}
+.pitch li i{flex:none;width:9px;height:9px;border-radius:9px;margin-top:7px;background:var(--crema)}
+.pitch small{display:block;margin-top:28px;font-size:13px;color:#A9C7BA}
+.app{position:relative;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:960px){
+ .pitch{display:block}
+ .app{width:420px;height:min(880px,calc(100% - 48px));border-radius:32px;box-shadow:0 30px 80px -20px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.06)}
+}
+main:focus{outline:none}
+main.cbp{padding-bottom:76px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto}
+main.in-r{animation:inr .28s cubic-bezier(.2,.8,.2,1)}
+main.in-l{animation:inl .28s cubic-bezier(.2,.8,.2,1)}
+main.fade{animation:fd .2s ease}
+@keyframes inr{from{transform:translateX(28px);opacity:.4}}
+@keyframes inl{from{transform:translateX(-28px);opacity:.4}}
+@keyframes fd{from{opacity:.3}}
+
+/* shared bits */
+.pad{padding-inline:18px}
+.sec{padding:22px 18px 4px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.sec-h h2{font-size:18px}
+.sec-h .lnk,.lnk{font-size:14px;font-weight:600;color:var(--br);min-height:44px;display:inline-flex;align-items:center}
+.sub{font-size:14px;color:var(--mu)}
+.note{font-size:13px;color:var(--mu);text-align:center;padding:26px 24px 30px}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 10px;margin-inline:-18px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{scroll-snap-align:start;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.hs{flex-wrap:nowrap}
+.chip{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+.chip[aria-pressed=true]{background:var(--brf);border-color:var(--brf);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf2);border-radius:12px;padding:3px;gap:3px}
+.seg button{height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mu);text-align:center;white-space:nowrap;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.btn{height:52px;border-radius:14px;padding:0 20px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--brf);color:#fff}
+.btn.sec2{border:1.5px solid var(--br);color:var(--br);background:var(--sf)}
+.btn.sec2[aria-pressed=true]{background:var(--brt)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.ibtn{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ibtn.o{border:1px solid var(--ln);background:var(--sf)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.p-new{background:var(--brt);color:var(--br)}
+.p-low{background:var(--cht);color:var(--ch)}
+.p-dec{background:var(--sf2);color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:8px;flex:none;display:inline-block}
+.f-ok{color:var(--ok)}.f-mid{color:var(--mid)}.f-old{color:var(--old)}
+.f-ok .dot{background:var(--ok)}.f-mid .dot{background:var(--mid)}.f-old .dot{background:var(--old)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:40px 28px;color:var(--mu)}
+.empty h3{font-size:16px;color:var(--ink)}
+
+/* top bars */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--br)}
+.brand b{font:700 21px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.locp{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:13px;font-weight:600;max-width:60%}
+.locp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar h1{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptitle{padding:18px 18px 6px}
+.ptitle h1{font-size:28px;line-height:1.1}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs[hidden]{display:none}
+.tabs button{display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;font-size:11px;font-weight:600;color:var(--mu);border-radius:12px;position:relative}
+.tabs button[aria-current=page]{color:var(--br)}
+.tabs .bdg{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--ch);color:#fff;font-size:10px;line-height:17px;text-align:center;padding:0 4px}
+
+/* hero */
+.hero{margin:10px 18px 0;border-radius:24px;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;overflow:hidden;position:relative}
+.hero .tx{padding:20px 0 20px 20px;display:grid;gap:8px}
+.hero h1{font-size:22px;line-height:1.15}
+.hero p{margin:0;font-size:13px;color:#BFD9CD}
+.hero .go{justify-self:start;margin-top:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--crema);color:#1A1815;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.hmap{position:relative;align-self:stretch;min-height:168px;overflow:hidden;display:block;cursor:pointer}
+.hmap img{position:absolute;width:512px;height:512px;max-width:none}
+.hmap::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0,rgb(23 63 51/.35) 38%,rgb(23 63 51/0) 70%);pointer-events:none}
+.hmap .me{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none}
+.srch{margin:14px 18px 0;display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);color:var(--mu);font-size:15px;width:calc(100% - 36px)}
+.qk{padding:12px 18px 0}
+
+/* coffee card (carousel) */
+.cc{width:164px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cc-a{height:132px;display:grid;place-items:center;position:relative}
+.cc-a .pill{position:absolute;left:8px;top:8px}
+.cc-b{padding:10px 12px 12px;display:grid;gap:2px}
+.cc-n{font-weight:600;font-size:14px;line-height:1.25}
+.cc-m{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-p{font-size:14px;font-weight:600;margin-top:4px}
+.cc-p small{font-weight:500;color:var(--mu);font-size:12px}
+
+/* row card */
+.rows{display:grid;gap:10px}
+.row{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 8px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;min-height:76px}
+.row-a{width:56px;height:62px;flex:none;border-radius:12px;display:grid;place-items:center}
+.row-b{flex:1;display:grid;gap:2px}
+.row-n{font-weight:600;font-size:15px;line-height:1.25}
+.row-m,.row-t{font-size:12px;color:var(--mu)}
+.row-m{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row-g{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.row-g .pill{padding:2px 8px;font-size:11px}
+.row-p{flex:none;display:grid;justify-items:end;gap:1px}
+.row-p b{font-size:15px}
+.row-p small{font-size:11px;color:var(--mu)}
+
+/* shop card */
+.scd{width:200px;padding:14px;display:grid;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:18px}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 15px/1 Unbounded,sans-serif;color:#fff}
+.scd .top2{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.scd b{font-size:15px}
+.scd .m{font-size:12px;color:var(--mu)}
+.scd .o{font-size:12px;font-weight:600}
+.open{color:var(--ok)}.closed{color:var(--mu)}
+
+/* search */
+.sbox{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);padding:0 12px;color:var(--mu)}
+.sbox input{flex:1;border:0;outline:0;background:transparent;height:44px}
+.fbtn{position:relative}
+.fbtn .n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--ch);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 10px}
+.rhead b{font-size:14px}
+
+/* radar */
+.rwrap{padding:4px 18px 0}
+.rcard{border-radius:24px;background:var(--deep);padding:14px 10px 8px;position:relative}
+.rcard svg{display:block;width:100%;height:auto;max-height:380px}
+.leg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#CFE3DA;padding:4px 0 6px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.sweep{transform-origin:0 0;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-origin:0 0;animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(.6);opacity:.7}to{transform:scale(2.6);opacity:0}}
+.rdot{cursor:pointer}
+.rdot:focus{outline:none}
+.rdot:focus-visible .hit{stroke:#fff;stroke-width:2}
+
+/* detail */
+.dh{position:relative;display:grid;place-items:center;padding:14px 0 18px}
+.dh .bag{filter:drop-shadow(0 18px 18px rgb(0 0 0/.18))}
+.dt{padding:4px 18px 0;display:grid;gap:8px}
+.dt .k{font-size:13px;font-weight:600;color:var(--mu)}
+.dt h1{font-size:28px;line-height:1.08}
+.dt .at{font-size:14px;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.dt .at button{font-weight:600;color:var(--br);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.pr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:6px}
+.pr .big{font:600 30px/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.pr .per{font-size:13px;color:var(--mu);margin-top:6px}
+.blk{margin:16px 18px 0;padding:16px;display:grid;gap:12px}
+.blk h3{font-size:15px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;font-size:14px}
+.kv>*{padding:10px 0;border-bottom:1px solid var(--ln)}
+.kv>*:nth-last-child(-n+2){border-bottom:0}
+.kv dt{color:var(--mu)}
+.kv dd{margin:0;text-align:right;font-weight:600;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.kv dd button{color:var(--br);display:inline-flex}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:72px minmax(0,1fr) 30px;align-items:center;gap:10px;font-size:13px;color:var(--mu)}
+.bars i{display:block;height:8px;border-radius:8px;background:var(--sf2);overflow:hidden}
+.bars i b{display:block;height:100%;border-radius:8px;background:var(--br)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tl{position:relative;height:30px;margin-top:4px}
+.tl .tr{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:6px;background:var(--sf2)}
+.tl .z{position:absolute;top:12px;height:6px;border-radius:6px;background:color-mix(in srgb,var(--br) 45%,transparent)}
+.tl .mk{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:20px;background:var(--sf);border:3px solid var(--ink)}
+.tl-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vote button{height:46px;border-radius:12px;font-size:14px;font-weight:600;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.vote .y{color:var(--br)}.vote .n2{color:var(--ch)}
+.vote .y[aria-pressed=true]{background:var(--brf);border-color:var(--brf);color:#fff}
+.vote .n2[aria-pressed=true]{background:var(--ch);border-color:var(--ch);color:#fff}
+.act{position:sticky;bottom:0;z-index:4;display:flex;gap:10px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln);margin-top:20px}
+.act .btn.pri{flex:1}
+.src{font-size:13px;line-height:1.5;color:var(--mu)}
+
+/* shop page */
+.shh{background:var(--deep);color:#fff;padding:0 18px 22px;display:grid;gap:10px}
+.shh .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}
+.shh .bar .ibtn{border-color:rgb(255 255 255/.25);background:rgb(255 255 255/.1);color:#fff}
+.shh h1{font-size:26px;line-height:1.1}
+.shh p{margin:0;font-size:14px;color:#C6DDD3}
+.shh .fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.shh .fr .pill{background:rgb(255 255 255/.12);color:#fff}
+.shh .btns{display:flex;gap:10px;margin-top:6px}
+.shh .btns .btn{height:46px;flex:1}
+.shh .btn.lt{background:#fff;color:#173F33}
+.shh .btn.gh{border:1.5px solid rgb(255 255 255/.5);color:#fff}
+.shh .btn.gh[aria-pressed=true]{background:rgb(255 255 255/.15)}
+.hrs{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px}
+.hrs>*{padding:8px 0;border-bottom:1px solid var(--ln)}
+.hrs dd{margin:0;text-align:right;font-weight:600}
+.hrs>*:nth-last-child(-n+2){border-bottom:0}
+.out{opacity:.55}
+
+/* compare */
+.cmpg{display:grid;gap:0;padding:0 12px}
+.cmph{display:grid;gap:8px;padding:6px 6px 14px}
+.cmph .hd{display:grid;justify-items:center;text-align:center;gap:4px;position:relative}
+.cmph .hd b{font-size:13px;line-height:1.25}
+.cmph .hd small{font-size:11px;color:var(--mu)}
+.cmph .hd .x{position:absolute;top:-4px;right:-4px;width:32px;height:32px;border-radius:16px;background:var(--sf2);display:grid;place-items:center}
+.crow{padding:12px 6px;border-top:1px solid var(--ln)}
+.crow h4{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--mu)}
+.crow .v{display:grid;gap:8px;font-size:13px;font-weight:600}
+.crow .v>div{display:grid;gap:5px;align-content:start}
+.cb{height:8px;border-radius:8px;background:var(--sf2);overflow:hidden}
+.cb b{display:block;height:100%;background:var(--br);border-radius:8px}
+.best{color:var(--ok)}
+.best::after{content:" · le moins cher";font-weight:500}
+
+/* compare bar */
+.cbar{position:absolute;left:12px;right:12px;bottom:76px;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:up .25s ease}
+.cbar.low{bottom:96px}
+.cbar .t{flex:1;font-size:14px;font-weight:600}
+.cbar .mini{display:flex}
+.cbar .mini span{width:28px;height:32px;margin-left:-8px;display:grid;place-items:center}
+.cbar .go{height:40px;padding:0 14px;border-radius:10px;background:var(--crema);color:#1A1815;font-size:13px;font-weight:700}
+.cbar .ibtn{width:40px;height:40px;color:var(--bg)}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+
+/* follow / profile */
+.alerts{display:grid;gap:10px}
+.al{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;width:100%}
+.al .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.al .b{flex:1;display:grid;gap:3px}
+.al .b small{font-size:12px;color:var(--mu)}
+.al .b strong{font-size:12px}
+.al .unr{width:9px;height:9px;border-radius:9px;background:var(--ch);margin-top:6px;flex:none}
+.grp{margin:14px 18px 0;padding:16px;display:grid;gap:16px}
+.grp h3{font-size:15px}
+.fld{display:grid;gap:8px}
+.fld>label,.fld>.lb{font-size:13px;font-weight:600}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:52px;padding:6px 0}
+.tg .l{display:grid;gap:1px}
+.tg .l b{font-size:14px;font-weight:600}
+.tg .l small{font-size:12px;color:var(--mu)}
+.sw{width:46px;height:28px;border-radius:28px;background:var(--ln);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:22px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .2s}
+.tg[aria-checked=true] .sw{background:var(--brf)}
+.tg[aria-checked=true] .sw::after{transform:translateX(18px)}
+input[type=range]{width:100%;accent-color:var(--brf);height:32px}
+.rg-v{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.rg-v b{color:var(--ink)}
+.procard{margin:14px 18px 0;padding:18px;border-radius:20px;background:var(--ink);color:var(--bg);display:grid;gap:8px;text-align:left;width:calc(100% - 36px)}
+.procard b{font:600 17px/1.2 Unbounded,sans-serif}
+.procard span{font-size:13px;opacity:.75}
+.lst{display:grid}
+.lst button,.lst a{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-size:15px;font-weight:500;border-bottom:1px solid var(--ln);color:var(--ink);text-decoration:none}
+.lst>*:last-child{border-bottom:0}
+details.how{border-top:1px solid var(--ln)}
+details.how summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+.srcs{display:grid;gap:12px;padding-bottom:12px}
+.srcs div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;font-size:13px;color:var(--mu)}
+.srcs b{display:block;color:var(--ink);font-size:14px}
+.srcs i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px/1 Unbounded,sans-serif;font-style:normal}
+
+/* pro */
+.proh{background:var(--ink);color:var(--bg);padding:0 18px 20px;display:grid;gap:6px}
+.proh .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}
+.proh .bar .ibtn{border-color:color-mix(in srgb,var(--bg) 30%,transparent);background:color-mix(in srgb,var(--bg) 10%,transparent);color:var(--bg)}
+.proh h1{font-size:24px}
+.proh p{margin:0;font-size:14px;opacity:.75}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{border-radius:14px;background:color-mix(in srgb,var(--bg) 10%,transparent);padding:10px 12px;display:grid}
+.stats b{font:600 22px/1.1 Unbounded,sans-serif}
+.stats span{font-size:12px;opacity:.75}
+.pst{display:grid;gap:10px;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+.pst .h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pst .h b{font-size:15px}
+.pst .h small{font-size:12px;color:var(--mu)}
+.seg.st button[aria-pressed=true].s-in{background:var(--brf);color:#fff}
+.seg.st button[aria-pressed=true].s-low{background:var(--mid);color:#fff}
+.seg.st button[aria-pressed=true].s-out{background:var(--ch);color:#fff}
+.stg{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mid);padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--mid) 14%,transparent)}
+
+/* sheet */
+.shw{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.shw[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgb(10 12 10/.45);animation:fd .2s ease}
+.sh{position:relative;background:var(--bg);border-radius:24px 24px 0 0;max-height:88%;display:flex;flex-direction:column;animation:shup .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes shup{from{transform:translateY(40%);opacity:.5}}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--ln);margin:8px auto 0;flex:none}
+.shh2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px 6px 20px;flex:none}
+.shh2 h2{font-size:19px}
+.card.blk:has(> .kv:empty){display:none}
+#sht:focus{outline:none}
+.shb{overflow-y:auto;padding:6px 20px 16px;display:grid;gap:22px}
+.shf{display:flex;gap:10px;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);background:var(--sf);flex:none}
+.shf .btn.pri{flex:1}
+.frm{display:grid;gap:14px}
+.frm label{font-size:13px;font-weight:600;display:grid;gap:6px}
+.frm input,.frm select{height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:0 12px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts{display:grid}
+.opts button{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--ln);font-size:15px;font-weight:500}
+.opts button[aria-pressed=true]{color:var(--br);font-weight:700}
+
+/* map */
+.leg2{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mu)}
+.leg2 span{display:inline-flex;align-items:center;gap:6px}
+.leg2 .dot{width:10px;height:10px;border-radius:10px;display:inline-block}
+.mapw{position:relative;isolation:isolate;margin:0 18px;border-radius:22px;overflow:hidden;background:#F4EEE4;height:min(58vh,520px);min-height:340px;box-shadow:var(--sh)}
+#map{position:absolute;inset:0;background:#F4EEE4;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#map:active{cursor:grabbing}
+#map .mt,#map .mo{position:absolute;inset:0}
+#map .mo{pointer-events:none}
+#map .mt img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
+:root[data-theme=dark] #map .mt,:root[data-theme=dark] .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #map .mt,:root:not([data-theme=light]) .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}}
+.glw{position:absolute;inset:0}.glw .maplibregl-ctrl-attrib{font-size:10.5px}.mk.gm,.me.gm{position:absolute}.maplibregl-marker.mk{will-change:transform}
+.mrad{position:absolute;left:0;top:0;border-radius:50%;border:1.5px dashed rgb(23 63 51/.45);background:rgb(30 91 71/.05);pointer-events:none}
+.matt{position:absolute;right:0;bottom:0;font-size:10.5px;background:rgb(255 255 255/.85);color:#333;padding:2px 6px;border-top-left-radius:6px}
+.matt a{color:#1E5B47}
+.mk{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;width:max-content;pointer-events:auto;margin:-15px 0 0 -15px}
+.mk:focus-visible{outline:none}.mk:focus-visible b{outline:3px solid #1E5B47;outline-offset:2px}
+.mk b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:15px;font:700 13px/1 Inter,sans-serif;color:#173F33;background:#7FD9A6;border:2.5px solid #fff;box-shadow:0 3px 8px rgb(0 0 0/.25)}
+.mk.f-mid b{background:#F2B866}.mk.f-old b{background:#FF9479}
+.mk.z{margin:-8px 0 0 -8px}.mk.z b{background:#fff;color:#8A847A;min-width:16px;width:16px;height:16px;padding:0;border:3px solid #8A847A}
+.mk span{display:none;font:600 12px/1.2 Inter,sans-serif;color:#1A1815;background:rgb(255 255 255/.92);padding:3px 7px;border-radius:7px;box-shadow:0 1px 4px rgb(0 0 0/.15);white-space:nowrap}
+.zl .mk:not(.z) span,.zl2 .mk span{display:block}
+.mk.nd b{border-style:dashed}
+.me{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#B83C26;border:3px solid #fff;box-shadow:0 0 0 7px rgb(184 60 38/.22),0 3px 8px rgb(0 0 0/.3);pointer-events:auto;cursor:grab;z-index:3;touch-action:none}
+.me.drag{box-shadow:0 0 0 12px rgb(184 60 38/.25),0 8px 16px rgb(0 0 0/.35)}
+.mapc{position:absolute;right:10px;top:10px;z-index:5;display:grid;gap:8px}
+.mapc button{width:44px;height:44px;border-radius:12px;background:#fff;color:#1A1815;display:grid;place-items:center;box-shadow:0 2px 8px rgb(0 0 0/.2)}
+.maph{position:absolute;left:10px;right:64px;top:10px;z-index:5;background:rgb(23 63 51/.92);color:#fff;font-size:13px;font-weight:500;padding:9px 12px;border-radius:12px;pointer-events:none}
+.mapfb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#655F56;font-size:14px}
+.rvs{display:flex;gap:10px;align-items:center}
+.rvs .seg{flex:1}
+/* location search */
+.lsr{position:relative;margin-bottom:6px}
+.lsr input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--ln);background:var(--sf2);padding:0 14px 0 44px;font-size:16px}
+.lsr input:focus{outline:none;border-color:var(--br);background:var(--sf)}
+.lsr svg{position:absolute;left:14px;top:15px;color:var(--mu)}
+.lres button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:58px;border-bottom:1px solid var(--ln);text-align:left}
+.lres .li{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--sf2);color:var(--br);font:700 11px/1 Inter,sans-serif}
+.lres .li.m{background:#1E5B47;color:#fff}.lres .li.r{background:#2E6E8E;color:#fff}
+.lres b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lres small{display:block;font-size:12.5px;color:var(--mu)}
+.lres mark{background:none;color:var(--br);font-weight:700}
+.lres[aria-busy=true]{opacity:.6}
+.lhd{font-size:12px;font-weight:600;color:var(--mu);margin:16px 0 2px}
+.lnone{padding:18px 4px;color:var(--mu);font-size:14px}
+/* photos */
+.ph{display:block;border-radius:12px;overflow:hidden;background:#fff;flex:none;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.dh .ph{border-radius:20px;box-shadow:0 18px 30px -12px rgb(0 0 0/.35)}
+
+/* toast */
+.toast{position:absolute;left:50%;top:14px;z-index:30;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:500;width:max-content;max-width:calc(100% - 40px);box-shadow:var(--sh);transition:opacity .2s,transform .2s;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* onboarding */
+.ob{position:absolute;inset:0;z-index:40;background:var(--deep);color:#fff;display:flex;flex-direction:column}
+.ob[hidden]{display:none}
+.obs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.obs::-webkit-scrollbar{display:none}
+.obs>section{flex:none;width:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px 8px;gap:14px;overflow-y:auto}
+.obs .art{flex:1;display:grid;place-items:center;min-height:200px}
+.obs h2{font-size:27px;line-height:1.12}
+.obs p{margin:0;font-size:15px;line-height:1.55;color:#CFE3DA}
+.obs .chip{background:transparent;border-color:rgb(255 255 255/.35);color:#fff}
+.obs .chip[aria-pressed=true]{background:var(--crema);border-color:var(--crema);color:#1A1815}
+.obs .lb{font-size:13px;font-weight:600;color:#CFE3DA}
+.obf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 26px calc(22px + env(safe-area-inset-bottom,0px))}
+.obd{display:flex;gap:6px}
+.obd i{width:8px;height:8px;border-radius:8px;background:rgb(255 255 255/.3);transition:width .2s,background .2s}
+.obd i.on{width:22px;background:var(--crema)}
+.obf .btn{height:50px}
+.obf .lt{background:var(--crema);color:#1A1815}
+.obf .sk{color:#CFE3DA;font-weight:600;min-height:44px;padding:0 6px}
+.srcart{display:grid;gap:10px;width:100%;max-width:300px}
+.srcart div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgb(255 255 255/.08);font-size:14px;font-weight:600}
+.srcart div i{width:10px;height:10px;border-radius:10px;flex:none}
+.srcart small{margin-left:auto;font-weight:500;color:#A9C7BA;font-size:12px}
+.lsw{display:inline-flex;background:var(--sf2);border-radius:999px;padding:3px;gap:2px;flex:none}
+.lsw button{height:34px;min-width:38px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;color:var(--mu);text-align:center}
+.lsw button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.lsw.dk{background:rgb(255 255 255/.12)}.lsw.dk button{color:#CFE3DA}.lsw.dk button[aria-pressed=true]{background:var(--crema);color:#1A1815}
+.top .locp{max-width:118px}
+</style>
+</head>
+<body>
+<div class="stage">
+ <aside class="pitch" id="pitch"></aside>
+ <div class="app" id="app">
+  <main id="main" tabindex="-1"><div class="note">…</div></main>
+  <div id="cbar"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="shw" id="sheet" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="ob" id="ob" hidden></div>
+ </div>
+</div>
+<script>
+{
+/* ---------- data (fictive) ---------- */
+const DEMO_SHOPS=[
+ {id:'gn',name:'Grain Noir',kind:['Coffee shop & torréfaction','Coffee shop & roastery'],area:'Paris 11e',addr:'14 rue des Fèves, 75011 Paris',dist:.4,brg:20,src:'insta',h:5,open:true,closes:['19 h','7 pm'],col:'#2E2925',hours:[[['Lundi – vendredi','Monday – Friday'],['8 h – 19 h','8 am – 7 pm']],[['Samedi – dimanche','Saturday – Sunday'],['9 h – 19 h','9 am – 7 pm']]]},
+ {id:'ac',name:'Atelier Cerise',kind:['Coffee shop','Coffee shop'],area:'Paris 11e',addr:'3 passage du Moulin, 75011 Paris',dist:.9,brg:200,src:'eshop',h:3,open:true,closes:['18 h','6 pm'],col:'#B83C26',hours:[[['Mardi – samedi','Tuesday – Saturday'],['8 h 30 – 18 h','8:30 am – 6 pm']],[['Dimanche','Sunday'],['10 h – 16 h','10 am – 4 pm']],[['Lundi','Monday'],['Fermé','Closed']]]},
+ {id:'mp',name:'Maison Pivot',kind:['Torréfacteur','Roaster'],area:'Paris 10e',addr:'27 rue de la Crémaillère, 75010 Paris',dist:1.2,brg:320,src:'partner',h:1.5,open:true,closes:['19 h 30','7:30 pm'],col:'#4F6D9A',hours:[[['Lundi – samedi','Monday – Saturday'],['9 h – 19 h 30','9 am – 7:30 pm']],[['Dimanche','Sunday'],['Fermé','Closed']]]},
+ {id:'cm',name:'Le Comptoir Moka',kind:['Coffee shop','Coffee shop'],area:'Paris 12e',addr:'8 cour des Brûleurs, 75012 Paris',dist:1.6,brg:150,src:'insta',h:28,open:true,closes:['20 h','8 pm'],col:'#8A5400',hours:[[['Tous les jours','Every day'],['8 h – 20 h','8 am – 8 pm']]]},
+ {id:'ts',name:'Torréfaction Sillon',kind:['Torréfacteur','Roaster'],area:'Paris 20e',addr:'51 rue du Sillon, 75020 Paris',dist:2.8,brg:110,src:'partner',h:.5,open:true,closes:['19 h','7 pm'],col:'#1E5B47',hours:[[['Mercredi – dimanche','Wednesday – Sunday'],['10 h – 19 h','10 am – 7 pm']],[['Lundi – mardi','Monday – Tuesday'],['Fermé','Closed']]]},
+ {id:'cl',name:'Café Lisière',kind:['Coffee shop','Coffee shop'],area:'Paris 3e',addr:'2 impasse des Lisières, 75003 Paris',dist:4.2,brg:255,src:'eshop',h:9,open:false,opens:['demain 8 h','tomorrow 8 am'],col:'#6B5B95',hours:[[['Lundi – vendredi','Monday – Friday'],['8 h – 17 h','8 am – 5 pm']],[['Week-end','Weekend'],['Fermé','Closed']]]}
+];
+const DEMO_C=[
+ {id:'c1',s:'gn',lot:'guji',name:'Éthiopie Guji',co:'Éthiopie',reg:'Guji, Oromia',prod:['Petits producteurs de la station de lavage locale','Smallholders at the local washing station'],var:'Heirloom',proc:'Nature',alt:2100,use:'Filtre',notes:['Fraise','Bergamote','Cacao'],fam:['Fruité','Floral'],price:16.5,g:250,roast:6,stock:'in',b:[70,45,80]},
+ {id:'c2',s:'gn',lot:'cerrado',name:'Brésil Cerrado',co:'Brésil',reg:'Cerrado Mineiro',prod:['Ferme familiale du Minas Gerais','Family farm in Minas Gerais'],var:'Catuaí jaune',proc:'Nature',alt:1100,use:'Espresso',notes:['Chocolat noir','Noisette'],fam:['Chocolaté','Caramel'],price:12,g:250,roast:4,stock:'in',b:[25,85,65]},
+ {id:'c3',s:'gn',name:'Honduras Marcala',co:'Honduras',reg:'Marcala, La Paz',prod:['Coopérative de Marcala','Marcala cooperative'],var:'Lempira, Catuaí',proc:'Lavé',alt:1500,use:'Omni',notes:['Caramel','Orange'],fam:['Caramel','Fruité'],price:13,g:250,roast:8,stock:'low',b:[50,60,75]},
+ {id:'c4',s:'ac',name:'Kenya Nyeri AA',co:'Kenya',reg:'Nyeri',prod:['Coopérative de producteurs de Nyeri','Nyeri farmers’ cooperative'],var:'SL28, SL34',proc:'Lavé',alt:1800,use:'Filtre',notes:['Cassis','Pamplemousse'],fam:['Fruité'],price:18,g:250,roast:9,stock:'low',b:[90,55,60]},
+ {id:'c5',s:'ac',name:'Colombie Huila',co:'Colombie',reg:'Huila',prod:['Producteur indépendant de Pitalito','Independent grower in Pitalito'],var:'Caturra',proc:'Lavé',alt:1750,use:'Omni',notes:['Pomme verte','Panela'],fam:['Fruité','Caramel'],price:14,g:250,roast:5,stock:'in',b:[60,60,75]},
+ {id:'c6',s:'ac',name:'Costa Rica Tarrazú',co:'Costa Rica',reg:'Tarrazú',prod:['Micro-moulin familial','Family micro-mill'],var:'Catuaí',proc:'Honey',alt:1600,use:'Omni',notes:['Miel','Abricot'],fam:['Fruité','Caramel'],price:15,g:250,roast:7,stock:'in',b:[55,60,85],nw:1},
+ {id:'c7',s:'mp',lot:'guji',name:'Éthiopie Guji',co:'Éthiopie',reg:'Guji, Oromia',prod:['Petits producteurs de la station de lavage locale','Smallholders at the local washing station'],var:'Heirloom',proc:'Nature',alt:2100,use:'Filtre',notes:['Fraise','Bergamote','Cacao'],fam:['Fruité','Floral'],price:15.5,g:250,roast:3,stock:'in',b:[70,45,80]},
+ {id:'c8',s:'mp',name:'Burundi Kayanza',co:'Burundi',reg:'Kayanza',prod:['Station de lavage des collines de Kayanza','Kayanza hills washing station'],var:'Red Bourbon',proc:'Nature',alt:1900,use:'Filtre',notes:['Fraise des bois','Hibiscus'],fam:['Fruité','Floral'],price:17,g:250,roast:2,stock:'in',b:[75,50,80],nw:1},
+ {id:'c9',s:'mp',name:'Mexique Chiapas déca',co:'Mexique',reg:'Chiapas',prod:['Coopérative de la Sierra Madre','Sierra Madre cooperative'],var:'Bourbon, Typica',proc:'Lavé',alt:1400,use:'Espresso',notes:['Chocolat au lait','Noisette'],fam:['Chocolaté','Caramel'],price:14,g:250,roast:6,stock:'in',b:[30,70,70],dec:1},
+ {id:'c10',s:'cm',name:'Guatemala Huehuetenango',co:'Guatemala',reg:'Huehuetenango',prod:['Finca familiale','Family finca'],var:'Bourbon',proc:'Lavé',alt:1650,use:'Espresso',notes:['Chocolat au lait','Caramel'],fam:['Chocolaté','Caramel'],price:13,g:250,roast:11,stock:'in',b:[40,75,80]},
+ {id:'c11',s:'cm',name:'Rwanda Nyamasheke',co:'Rwanda',reg:'Nyamasheke',prod:['Station de lavage du lac Kivu','Lake Kivu washing station'],var:'Red Bourbon',proc:'Lavé',alt:1900,use:'Filtre',notes:['Thé noir','Hibiscus'],fam:['Floral','Fruité'],price:16,g:250,roast:12,stock:'low',b:[75,45,65]},
+ {id:'c12',s:'ts',name:'Panama Geisha',co:'Panama',reg:'Boquete, Chiriquí',prod:['Domaine familial de Boquete','Family estate in Boquete'],var:'Geisha',proc:'Lavé',alt:1700,use:'Filtre',notes:['Jasmin','Pêche','Bergamote'],fam:['Floral','Fruité'],price:32,g:100,roast:5,stock:'low',b:[80,40,85],nw:1},
+ {id:'c13',s:'ts',name:'Éthiopie Yirgacheffe',co:'Éthiopie',reg:'Yirgacheffe',prod:['Coopérative de Yirgacheffe','Yirgacheffe cooperative'],var:'Heirloom',proc:'Lavé',alt:2000,use:'Filtre',notes:['Jasmin','Citron'],fam:['Floral','Fruité'],price:17,g:250,roast:6,stock:'in',b:[85,35,70]},
+ {id:'c14',s:'ts',name:'Pérou Cajamarca',co:'Pérou',reg:'Cajamarca',prod:['Coopérative de producteurs bio','Organic farmers’ cooperative'],var:'Typica, Caturra',proc:'Lavé',alt:1800,use:'Espresso',notes:['Cacao','Amande'],fam:['Chocolaté'],price:13.5,g:250,roast:4,stock:'in',b:[35,70,65]},
+ {id:'c15',s:'ts',lot:'cerrado',name:'Brésil Cerrado',co:'Brésil',reg:'Cerrado Mineiro',prod:['Ferme familiale du Minas Gerais','Family farm in Minas Gerais'],var:'Catuaí jaune',proc:'Nature',alt:1100,use:'Espresso',notes:['Chocolat noir','Noisette'],fam:['Chocolaté','Caramel'],price:11.5,g:250,roast:9,stock:'in',b:[25,85,65]},
+ {id:'c16',s:'cl',name:'Colombie Nariño',co:'Colombie',reg:'Nariño',prod:['Association de producteurs de La Unión','La Unión growers’ association'],var:'Castillo, Caturra',proc:'Lavé',alt:2000,use:'Filtre',notes:['Mandarine','Sucre roux'],fam:['Fruité','Caramel'],price:16,g:250,roast:7,stock:'in',b:[70,50,75]},
+ {id:'c17',s:'cl',name:'Sumatra Gayo',co:'Indonésie',reg:'Gayo, Aceh',prod:['Coopérative des hauts plateaux de Gayo','Gayo highlands cooperative'],var:'Ateng, Tim Tim',proc:'Semi-lavé',alt:1500,use:'Espresso',notes:['Cèdre','Chocolat noir','Épices'],fam:['Chocolaté'],price:13,g:250,roast:10,stock:'in',b:[20,90,55]},
+ {id:'c18',s:'cm',name:'Brésil Mogiana',co:'Brésil',reg:'Alta Mogiana',prod:['Fazenda familiale','Family fazenda'],var:'Mundo Novo',proc:'Nature',alt:1000,use:'Espresso',notes:['Noisette','Caramel'],fam:['Chocolaté','Caramel'],price:11,g:250,roast:14,stock:'out',b:[25,80,70]}
+];
+let SHOPS=DEMO_SHOPS,C=DEMO_C,LIVE=null,LOADING=true,META=null,GEO=null;
+if(LOADING){SHOPS=[];C=[]}
+const COL={'Assemblage':'#7A5C3E','Nicaragua':'#3F7F6A','El Salvador':'#2E6E8E','Tanzanie':'#9A5B2E','Ouganda':'#7C6A2A','Papouasie-Nouvelle-Guinée':'#4E7D5B','Équateur':'#B06A3B','Bolivie':'#8B4C70','Inde':'#A8642A','Yémen':'#8C3F2F','Chine':'#6F7F3A','Laos':'#4C7A70','Salvador':'#2E6E8E','Éthiopie':'#C8553D','Brésil':'#3B6E4F','Honduras':'#4F6D9A','Kenya':'#8E3B5A','Colombie':'#C28A1E','Costa Rica':'#2F8C7A','Burundi':'#B4562E','Mexique':'#6B5B95','Guatemala':'#5C7A3A','Rwanda':'#A0465F','Panama':'#1F6F8B','Pérou':'#C0752D','Indonésie':'#56664A'};
+const CO_EN={'Jamaïque':'Jamaica','Vietnam':'Vietnam','La Réunion':'Réunion','République dominicaine':'Dominican Republic','États-Unis':'United States','Équateur':'Ecuador','Assemblage':'Blend','Tanzanie':'Tanzania','Ouganda':'Uganda','Papouasie-Nouvelle-Guinée':'Papua New Guinea','Équateur':'Ecuador','Bolivie':'Bolivia','Inde':'India','Yémen':'Yemen','Chine':'China','Éthiopie':'Ethiopia','Brésil':'Brazil','Colombie':'Colombia','Mexique':'Mexico','Pérou':'Peru','Indonésie':'Indonesia'};
+const FAM_EN={'Fruité':'Fruity','Floral':'Floral','Chocolaté':'Chocolatey','Caramel':'Caramel'};
+const PROC_EN={'Lavé':'Washed','Nature':'Natural','Honey':'Honey','Semi-lavé':'Wet-hulled'};
+const NOTE_EN={"Chocolat":"Chocolate","Fruité":"Fruity","Agrumes":"Citrus","Gourmand":"Indulgent","Floral":"Floral","Myrtille":"Blueberry","Mangue":"Mango","Épicé":"Spicy","Chocolaté":"Chocolatey","Fruit de la passion":"Passion fruit","Fruits tropicaux":"Tropical fruit","Mirabelle":"Mirabelle plum","Fleurs blanches":"White flowers","Mélasse":"Molasses","Sucré":"Sweet","Fruits secs":"Dried fruit","Sucre de canne":"Cane sugar","Boisé":"Woody","Praliné":"Praline","Citronnelle":"Lemongrass","Groseille":"Redcurrant","Rhum":"Rum","Poivre":"Pepper","Zeste de citron":"Lemon zest","Zeste d'orange":"Orange zest","Litchi":"Lychee","Thé vert":"Green tea","Cranberry":"Cranberry","Cerise noire":"Black cherry","Épices douces":"Sweet spices","Lavande":"Lavender","Chocolat blanc":"White chocolate","Nectarine":"Nectarine","Doux":"Smooth","Raisin blanc":"White grape","Raisin sec":"Raisin","Fleur d'oranger":"Orange blossom","Fève de cacao":"Cocoa nib","Bonbon cerise":"Cherry candy","Coco":"Coconut","Chèvrefeuille":"Honeysuckle","Papaye":"Papaya","Poire":"Pear","Grenade":"Pomegranate","Cannelle":"Cinnamon","Raisins secs":"Raisins","Sucre brun":"Brown sugar","Pastèque":"Watermelon","Earl Grey":"Earl Grey","Pain grillé":"Toast","Noix":"Walnut","Abricot confit":"Candied apricot","Gingembre":"Ginger","Citron confit":"Candied lemon","Cardamome":"Cardamom","Rhubarbe":"Rhubarb","Cassonade":"Brown sugar","Pivoine":"Peony",'Pomme':'Apple','Toffee':'Toffee','Prune':'Plum','Cerise':'Cherry','Raisin':'Grape','Framboise':'Raspberry','Mûre':'Blackberry','Vanille':'Vanilla','Fleur':'Flower','Rose':'Rose','Citron vert':'Lime','Ananas':'Pineapple','Mangue':'Mango','Fruits rouges':'Red fruit','Fruits jaunes':'Stone fruit','Biscuit':'Biscuit','Réglisse':'Liquorice','Fraise':'Strawberry','Bergamote':'Bergamot','Cacao':'Cocoa','Chocolat noir':'Dark chocolate','Noisette':'Hazelnut','Caramel':'Caramel','Orange':'Orange','Cassis':'Blackcurrant','Pamplemousse':'Grapefruit','Pomme verte':'Green apple','Panela':'Panela','Miel':'Honey','Abricot':'Apricot','Fraise des bois':'Wild strawberry','Hibiscus':'Hibiscus','Chocolat au lait':'Milk chocolate','Thé noir':'Black tea','Jasmin':'Jasmine','Pêche':'Peach','Citron':'Lemon','Amande':'Almond','Mandarine':'Mandarin','Sucre roux':'Brown sugar','Cèdre':'Cedar','Épices':'Spices'};
+let ALERTS=[
+ {id:'a1',k:'new',c:'c8',txt:['Burundi Kayanza vient d’arriver chez Maison Pivot','Burundi Kayanza just arrived at Maison Pivot'],when:['il y a 2 h','2 h ago']},
+ {id:'a2',k:'low',c:'c12',txt:['Panama Geisha : plus que quelques sachets chez Torréfaction Sillon','Panama Geisha: only a few bags left at Torréfaction Sillon'],when:['il y a 5 h','5 h ago']},
+ {id:'a3',k:'back',c:'c4',txt:['Kenya Nyeri AA est de nouveau en rayon chez Atelier Cerise','Kenya Nyeri AA is back on the shelf at Atelier Cerise'],when:['hier','yesterday']}
+];
+const PROC_INFO={
+ 'Lavé':['La pulpe est retirée et le grain fermente dans l’eau avant séchage. Tasse nette, acidité claire, arômes précis.','The fruit is removed and the bean ferments in water before drying. Clean cup, bright acidity, precise flavours.'],
+ 'Nature':['La cerise sèche entière au soleil avant qu’on retire le grain. Tasse fruitée, sucrée, au corps rond.','The whole cherry dries in the sun before the bean is removed. Fruity, sweet cup with a round body.'],
+ 'Honey':['On retire la peau mais une partie du mucilage sucré reste pendant le séchage. Douceur de miel, entre lavé et nature.','The skin is removed but some sticky mucilage stays on while drying. Honey-like sweetness, between washed and natural.'],
+ 'Semi-lavé':['Méthode typique d’Indonésie : la parche est retirée quand le grain est encore humide. Notes boisées, épicées, beaucoup de corps.','Typical of Indonesia: the parchment is removed while the bean is still wet. Woody, spicy notes and lots of body.']
+};
+const SRC={none:{t:['Sans e-shop','No online shop'],l:['non publié en ligne par le shop','not published online by the shop'],i:'–'},partner:{t:['Stock vérifié','Verified stock'],l:['déclaré par le shop lui-même','declared by the shop itself'],i:'S'},pending:{t:['Pas encore relevé','Not checked yet'],l:['pas encore relevé par Torréo','not checked by Torréo yet'],i:'…'},eshop:{t:['Synchro e-shop','E-shop sync'],l:['synchronisé depuis son e-shop','synced from its online shop'],i:'E'},insta:{t:['Compte relié','Linked account'],l:['lu sur son compte Instagram, relié avec son accord','read from its Instagram account, linked with its consent'],i:'I'}};
+const LOCS=[['Position actuelle','Current location'],['Paris 11e · Oberkampf','Paris 11e · Oberkampf'],['Paris 10e · Canal Saint-Martin','Paris 10e · Canal Saint-Martin'],['Paris 12e · Nation','Paris 12e · Nation'],['Paris 20e · Ménilmontant','Paris 20e · Ménilmontant'],['Paris 18e · Montmartre','Paris 18e · Montmartre'],['Paris 2e · Bourse','Paris 2e · Bourse'],['Paris 4e · Hôtel de Ville','Paris 4e · Hôtel de Ville'],['Paris 6e · Saint-Germain','Paris 6e · Saint-Germain'],['Paris 15e · Grenelle','Paris 15e · Grenelle'],['Paris 19e · Buttes-Chaumont','Paris 19e · Buttes-Chaumont']];
+const GEO_RAW=`S|Porte de Saint-Cloud|48.83779|2.25656
+S|Pont du Garigliano|48.83930|2.27066
+S|Balard|48.83640|2.27838
+S|Exelmans|48.84300|2.26005
+S|Michel-Ange - Molitor|48.84501|2.26111
+S|Chardon-Lagache|48.84543|2.26713
+S|Porte d'Auteuil|48.84809|2.25875
+S|Michel-Ange - Auteuil|48.84800|2.26417
+S|Mirabeau|48.84681|2.27170
+S|Javel - André Citroën|48.84618|2.27828
+S|Jasmin|48.85256|2.26818
+S|Église d'Auteuil|48.84731|2.26864
+S|Avenue du Président Kennedy|48.85323|2.28017
+S|Porte de Versailles|48.83243|2.28795
+S|Lourmel|48.83874|2.28215
+S|Porte de Vanves|48.82768|2.30548
+S|Convention|48.83729|2.29665
+S|Vaugirard|48.83959|2.30128
+S|Charles Michels|48.84647|2.28588
+S|Boucicaut|48.84108|2.28792
+S|Félix Faure|48.84268|2.29178
+S|Dupleix|48.85041|2.29366
+S|Avenue Émile Zola|48.84698|2.29532
+S|Commerce|48.84471|2.29386
+S|La Motte-Picquet - Grenelle|48.84910|2.29817
+S|Cambronne|48.84752|2.30295
+S|La Muette|48.85798|2.27406
+S|Ranelagh|48.85558|2.27022
+S|Boulainvilliers|48.85657|2.27517
+S|Avenue Henri Martin|48.86455|2.27215
+S|Rue de la Pompe|48.86407|2.27815
+S|Porte Dauphine|48.87155|2.27746
+S|Avenue Foch|48.87056|2.27526
+S|Passy|48.85750|2.28578
+S|Bir-Hakeim|48.85389|2.28938
+S|Champ de Mars - Tour Eiffel|48.85671|2.28976
+S|Trocadéro|48.86305|2.28719
+S|Iéna|48.86461|2.29373
+S|École Militaire|48.85466|2.30607
+S|Alma-Marceau|48.86487|2.30029
+S|Pont de l'Alma|48.86255|2.29999
+S|Victor Hugo|48.86994|2.28607
+S|Kléber|48.87168|2.29352
+S|Boissière|48.86704|2.29009
+S|Porte Maillot|48.87774|2.28270
+S|Argentine|48.87534|2.29013
+S|George V|48.87208|2.30042
+S|Ternes|48.87831|2.29907
+S|Charles de Gaulle - Étoile|48.87441|2.29551
+S|Courcelles|48.87941|2.30436
+S|Porte d'Orléans|48.82363|2.32561
+S|Cité Universitaire|48.82059|2.33901
+S|Tolbiac|48.82609|2.35735
+S|Maison Blanche|48.82148|2.35889
+S|Porte de Choisy|48.82012|2.36479
+S|Porte d'Italie|48.81905|2.35941
+S|Porte d'Ivry|48.82160|2.36934
+S|Olympiades|48.82704|2.36642
+S|Pernety|48.83400|2.31818
+S|Plaisance|48.83177|2.31404
+S|Gare Montparnasse|48.84006|2.31911
+S|Alésia|48.82803|2.32704
+S|Mouton-Duvernet|48.83128|2.32987
+S|Gaîté|48.83864|2.32251
+S|Denfert-Rochereau|48.83426|2.33264
+S|Raspail|48.83892|2.33074
+S|Volontaires|48.84153|2.30801
+S|Pasteur|48.84293|2.31259
+S|Ségur|48.84698|2.30745
+S|Sèvres-Lecourbe|48.84562|2.30958
+S|Falguière|48.84449|2.31797
+S|Duroc|48.84684|2.31663
+S|Saint-François-Xavier|48.85145|2.31442
+S|Montparnasse-Bienvenüe|48.84393|2.32410
+S|Edgar Quinet|48.84111|2.32507
+S|Notre-Dame des Champs|48.84468|2.32880
+S|Saint-Placide|48.84710|2.32702
+S|Vavin|48.84222|2.32901
+S|Vaneau|48.84915|2.32185
+S|Sèvres-Babylone|48.85125|2.32699
+S|Rennes|48.84820|2.32778
+S|Saint-Sulpice|48.85110|2.33070
+S|Saint-Jacques|48.83298|2.33682
+S|Glacière|48.83115|2.34349
+S|Port Royal|48.84001|2.33708
+S|Corvisart|48.82980|2.35048
+S|Place d'Italie|48.83094|2.35589
+S|Censier - Daubenton|48.84065|2.35193
+S|Les Gobelins|48.83563|2.35267
+S|Campo-Formio|48.83512|2.35820
+S|Luxembourg|48.84547|2.33981
+S|Mabillon|48.85289|2.33494
+S|Saint-Germain-des-Prés|48.85363|2.33447
+S|Odéon|48.85230|2.33937
+S|Cluny - La Sorbonne|48.85109|2.34416
+S|Saint-Michel Notre-Dame|48.85335|2.34578
+S|Cardinal Lemoine|48.84653|2.35184
+S|Place Monge|48.84291|2.35228
+S|Jussieu|48.84596|2.35480
+S|Maubert - Mutualité|48.85006|2.34843
+S|Pont Marie|48.85379|2.35659
+S|La Tour Maubourg|48.85756|2.31032
+S|Invalides|48.86017|2.31450
+S|Varenne|48.85623|2.31497
+S|Solférino|48.85866|2.32299
+S|Rue du Bac|48.85518|2.32577
+S|Assemblée Nationale|48.86058|2.32117
+S|Musée d'Orsay|48.86059|2.32591
+S|Concorde|48.86621|2.32238
+S|Tuileries|48.86452|2.32963
+S|Franklin D. Roosevelt|48.86903|2.30993
+S|Saint-Philippe du Roule|48.87224|2.31005
+S|Champs-Élysées - Clemenceau|48.86749|2.31407
+S|Miromesnil|48.87372|2.31450
+S|Opéra|48.87064|2.33233
+S|Auber|48.87220|2.32985
+S|Saint-Augustin|48.87447|2.32179
+S|Europe|48.87877|2.32228
+S|Saint-Lazare|48.87542|2.32535
+S|Havre - Caumartin|48.87375|2.32743
+S|Trinité d'Estienne d'Orves|48.87631|2.33264
+S|Haussmann - Saint-Lazare|48.87500|2.32870
+S|Liège|48.87960|2.32704
+S|Pont Neuf|48.85858|2.34222
+S|Palais Royal - Musée du Louvre|48.86249|2.33604
+S|Pyramides|48.86575|2.33447
+S|Les Halles|48.86245|2.34606
+S|Louvre - Rivoli|48.86081|2.34113
+S|Châtelet|48.85878|2.34741
+S|Cité|48.85532|2.34754
+S|Hôtel de Ville|48.85754|2.35154
+S|Châtelet - Les Halles|48.86164|2.34704
+S|Réaumur - Sébastopol|48.86625|2.35261
+S|Étienne Marcel|48.86387|2.34903
+S|Arts et Métiers|48.86547|2.35611
+S|Rambuteau|48.86176|2.35379
+S|Quatre Septembre|48.86959|2.33587
+S|Chaussée d'Antin - La Fayette|48.87304|2.33321
+S|Richelieu - Drouot|48.87197|2.33925
+S|Bourse|48.86865|2.34144
+S|Grands Boulevards|48.87144|2.34350
+S|Sentier|48.86772|2.34576
+S|Notre-Dame de Lorette|48.87604|2.33742
+S|Saint-Georges|48.87845|2.33747
+S|Le Peletier|48.87490|2.34023
+S|Cadet|48.87601|2.34448
+S|Bonne Nouvelle|48.87053|2.34874
+S|Strasbourg - Saint-Denis|48.86930|2.35429
+S|Château d'Eau|48.87289|2.35635
+S|Poissonnière|48.87712|2.34874
+S|Gare de l'Est|48.87620|2.35791
+S|Gare du Nord|48.87957|2.35721
+S|Nationale|48.83320|2.36283
+S|Saint-Marcel|48.83828|2.36083
+S|Chevaleret|48.83495|2.36810
+S|Bibliothèque François Mitterrand|48.82973|2.37705
+S|Quai de la Gare|48.83704|2.37286
+S|Bercy|48.84014|2.37993
+S|Gare d'Austerlitz|48.84240|2.36499
+S|Quai de la Rapée|48.84648|2.36590
+S|Sully - Morland|48.85140|2.36182
+S|Bastille|48.85299|2.36886
+S|Gare de Lyon|48.84517|2.37256
+S|Ledru-Rollin|48.85129|2.37603
+S|Faidherbe - Chaligny|48.85016|2.38422
+S|Cour Saint-Émilion|48.83354|2.38597
+S|Dugommier|48.83904|2.38972
+S|Daumesnil|48.83959|2.39623
+S|Porte de Charenton|48.83306|2.40119
+S|Michel Bizot|48.83707|2.40246
+S|Porte Dorée|48.83528|2.40618
+S|Montgallet|48.84430|2.39020
+S|Rue des Boulets|48.85258|2.38879
+S|Reuilly - Diderot|48.84736|2.38680
+S|Nation|48.84768|2.39552
+S|Avron|48.85150|2.39822
+S|Bel-Air|48.84134|2.40091
+S|Picpus|48.84518|2.40052
+S|Buzenval|48.85182|2.40133
+S|Maraîchers|48.85273|2.40613
+S|Porte de Montreuil|48.85354|2.41066
+S|Porte de Vincennes|48.84734|2.40809
+S|Saint-Paul|48.85538|2.36041
+S|Chemin Vert|48.85744|2.36814
+S|Richard Lenoir|48.86022|2.37205
+S|Bréguet-Sabin|48.85664|2.37042
+S|Temple|48.86649|2.36071
+S|Oberkampf|48.86411|2.36942
+S|Filles du Calvaire|48.86332|2.36663
+S|Saint-Sébastien - Froissart|48.86118|2.36723
+S|Charonne|48.85474|2.38530
+S|Voltaire|48.85818|2.37982
+S|Parmentier|48.86536|2.37390
+S|Saint-Ambroise|48.86104|2.37473
+S|Rue Saint-Maur|48.86434|2.37948
+S|Ménilmontant|48.86670|2.38335
+S|Jacques Bonsergent|48.87112|2.36075
+S|République|48.86762|2.36370
+S|Goncourt|48.86999|2.37107
+S|Château Landon|48.87891|2.36243
+S|Colonel Fabien|48.87741|2.37100
+S|Belleville|48.87204|2.37688
+S|Couronnes|48.86905|2.38045
+S|Buttes Chaumont|48.87840|2.38120
+S|Pyrénées|48.87386|2.38526
+S|Philippe Auguste|48.85824|2.39016
+S|Alexandre Dumas|48.85634|2.39444
+S|Père Lachaise|48.86292|2.38741
+S|Gambetta|48.86493|2.39805
+S|Porte de Bagnolet|48.86460|2.40718
+S|Jourdain|48.87509|2.38933
+S|Botzaris|48.87951|2.38859
+S|Place des Fêtes|48.87687|2.39321
+S|Saint-Fargeau|48.87152|2.40431
+S|Pelleport|48.86810|2.40132
+S|Télégraphe|48.87550|2.39897
+S|Porte des Lilas|48.87697|2.40642
+S|Porte de Champerret|48.88583|2.29310
+S|Pereire|48.88479|2.29831
+S|Wagram|48.88405|2.30374
+S|Monceau|48.88032|2.30864
+S|Malesherbes|48.88298|2.30900
+S|Villiers|48.88112|2.31491
+S|Pont Cardinet|48.88951|2.31534
+S|Rome|48.88230|2.32133
+S|Place de Clichy|48.88348|2.32729
+S|Brochant|48.89058|2.32020
+S|La Fourche|48.88697|2.32582
+S|Guy Môquet|48.89274|2.32734
+S|Porte de Clichy|48.89482|2.31327
+S|Porte de Saint-Ouen|48.89716|2.32884
+S|Blanche|48.88353|2.33359
+S|Abbesses|48.88480|2.33864
+S|Pigalle|48.88230|2.33809
+S|Anvers|48.88288|2.34426
+S|Funiculaire de Montmartre|48.88469|2.34266
+S|Lamarck - Caulaincourt|48.88976|2.33877
+S|Jules Joffrin|48.89253|2.34465
+S|Barbès - Rochechouart|48.88375|2.34970
+S|Magenta|48.88080|2.35871
+S|Marcadet - Poissonniers|48.89114|2.34974
+S|Château Rouge|48.88729|2.34955
+S|Porte de Clignancourt|48.89740|2.34485
+S|Simplon|48.89385|2.34784
+S|Porte de la Chapelle|48.89769|2.35926
+S|La Chapelle|48.88441|2.36031
+S|Louis Blanc|48.88133|2.36536
+S|Stalingrad|48.88424|2.36707
+S|Jaurès|48.88259|2.37033
+S|Marx Dormoy|48.89051|2.36000
+S|Bolivar|48.88093|2.37391
+S|Laumière|48.88516|2.37944
+S|Riquet|48.88848|2.37422
+S|Crimée|48.89085|2.37737
+S|Rosa Parks|48.89649|2.37406
+S|Corentin Cariou|48.89473|2.38230
+S|Danube|48.88182|2.39422
+S|Ourcq|48.88708|2.38664
+S|Porte de Pantin|48.88866|2.39268
+S|Pré Saint-Gervais|48.88028|2.39888
+S|Porte de la Villette|48.89740|2.38559
+A|Paris 1er|48.86198|2.33592
+A|Paris 2e|48.86770|2.34113
+A|Paris 3e|48.86254|2.35932
+A|Paris 4e|48.85407|2.35688
+A|Paris 5e|48.84541|2.35138
+A|Paris 6e|48.84950|2.33060
+A|Paris 7e|48.85486|2.31156
+A|Paris 8e|48.87327|2.31111
+A|Paris 9e|48.87706|2.33786
+A|Paris 10e|48.87597|2.36243
+A|Paris 11e|48.86009|2.38154
+A|Paris 12e|48.84020|2.38800
+A|Paris 13e|48.83025|2.36570
+A|Paris 14e|48.82969|2.32297
+A|Paris 15e|48.84168|2.29382
+A|Paris 16e|48.86370|2.27660
+A|Paris 17e|48.88740|2.30499
+A|Paris 18e|48.89194|2.34869
+A|Paris 19e|48.88712|2.38778
+A|Paris 20e|48.86252|2.39670
+Q|Plaisance|48.83139|2.31409
+Q|Saint-Lambert|48.83442|2.29678
+Q|La Muette|48.86100|2.27500
+Q|Auteuil|48.84700|2.26500
+Q|Gros-Caillou|48.85740|2.30012
+Q|École Militaire|48.85013|2.31074
+Q|Champs-Élysées|48.86842|2.30918
+Q|Faubourg-du-Roule|48.87406|2.30397
+Q|Europe|48.87828|2.31515
+Q|Chaillot|48.86870|2.29247
+Q|Porte-Dauphine|48.87158|2.27105
+Q|Ternes|48.88011|2.29079
+Q|Plaine-de-Monceau|48.88577|2.30098
+Q|Necker|48.84206|2.31022
+Q|Grenelle|48.85055|2.29187
+Q|Javel|48.83910|2.27900
+Q|Bel-Air|48.84000|2.40500
+Q|Bercy|48.83529|2.38695
+Q|Picpus|48.84300|2.40000
+Q|Quartier de la Gare|48.82766|2.37320
+Q|Amérique|48.88246|2.39658
+Q|Maison-Blanche|48.82368|2.35407
+Q|Parc-de-Montsouris|48.82447|2.33695
+Q|Petit-Montrouge|48.82693|2.32511
+Q|Les Halles|48.86213|2.34504
+Q|Île de la Cité · Île Saint-Louis|48.85159|2.35496
+Q|Palais-Royal|48.86450|2.33626
+Q|Saint-Germain-l'Auxerrois|48.86022|2.33456
+Q|Saint-Gervais|48.85557|2.35851
+Q|Vendôme|48.86696|2.32857
+Q|Jardin-des-Plantes|48.84220|2.35751
+Q|Val-de-Grâce|48.84221|2.34334
+Q|Saint-Victor|48.84785|2.35550
+Q|Sorbonne|48.84923|2.34536
+Q|Notre-Dame-des-Champs|48.84606|2.32668
+Q|Odéon|48.84691|2.33709
+Q|Monnaie|48.85453|2.34035
+Q|Saint-Germain-des-Prés|48.85561|2.33281
+Q|Saint-Thomas-d'Aquin|48.85495|2.32615
+Q|Invalides|48.85773|2.31782
+Q|Madeleine|48.87088|2.31891
+Q|Vivienne|48.86887|2.33947
+Q|Mail|48.86796|2.34447
+Q|Bonne-Nouvelle|48.86704|2.35047
+Q|Saint-Georges|48.88006|2.33361
+Q|Rochechouart|48.88012|2.34454
+Q|Chaussée-d'Antin|48.87325|2.33261
+Q|Faubourg-Montmartre|48.87370|2.34290
+Q|Saint-Vincent-de-Paul|48.88012|2.35892
+Q|Hôpital Saint-Louis|48.87670|2.36809
+Q|Porte-Saint-Martin|48.87183|2.36180
+Q|Arts-et-Métiers|48.86634|2.35767
+Q|Enfants-Rouges|48.86425|2.36276
+Q|Archives|48.85958|2.36183
+Q|Croulebarbe|48.83396|2.34836
+Q|Salpêtrière|48.83795|2.36333
+Q|Montparnasse|48.83770|2.33178
+Q|Gaillon|48.86922|2.33251
+Q|Saint-Merri|48.85845|2.35195
+Q|Sainte-Avoye|48.86274|2.35419
+Q|Porte-Saint-Denis|48.87337|2.35298
+Q|Arsenal|48.85156|2.36480
+Q|Folie-Méricourt|48.86727|2.37348
+Q|Saint-Ambroise|48.86201|2.37716
+Q|Sainte-Marguerite|48.85233|2.38653
+Q|La Roquette|48.85739|2.38134
+Q|Quinze-Vingts|48.84674|2.37443
+Q|Charonne|48.85589|2.40545
+Q|La Villette|48.88626|2.37478
+Q|Combat|48.87897|2.37989
+Q|Saint-Fargeau|48.87039|2.40468
+Q|Belleville|48.87128|2.38656
+Q|Père-Lachaise|48.86367|2.39474
+Q|Batignolles|48.88901|2.31403
+Q|Épinettes|48.89400|2.31986
+Q|La Chapelle|48.89311|2.36532
+Q|Goutte-d'Or|48.89267|2.35470
+Q|Clignancourt|48.89176|2.34525
+Q|Grandes-Carrières|48.89182|2.33490
+Q|Pont-de-Flandre|48.89439|2.38448
+P|Montmartre · Sacré-Cœur|48.88671|2.34306
+P|Canal Saint-Martin|48.87170|2.36580
+P|Le Marais|48.85900|2.36000
+P|Place de la République|48.86735|2.36369
+P|Place de la Bastille|48.85322|2.36916
+P|Buttes-Chaumont|48.88000|2.38250
+P|Jardin du Luxembourg|48.84620|2.33720
+P|Tour Eiffel|48.85826|2.29450
+P|Louvre|48.86061|2.33760
+P|Notre-Dame|48.85297|2.34990
+P|Pigalle · SoPi|48.88000|2.33900
+P|Oberkampf|48.86500|2.37700
+P|Batignolles|48.88600|2.31800
+P|Belleville|48.87200|2.37700
+P|Bercy Village|48.83270|2.38630
+P|Butte-aux-Cailles|48.82700|2.35000
+P|Saint-Germain-des-Prés|48.85400|2.33340
+P|Quartier latin|48.84900|2.34600
+P|Montparnasse|48.84210|2.32100
+P|Opéra|48.87110|2.33160
+P|Champs-Élysées|48.86980|2.30780
+P|Gare de Lyon|48.84430|2.37430
+P|Gare du Nord|48.88090|2.35530
+P|Gare de l'Est|48.87700|2.35950
+P|Gare Saint-Lazare|48.87650|2.32520
+P|Gare Montparnasse|48.84000|2.31910
+P|Gare d'Austerlitz|48.84240|2.36500
+P|La Villette|48.89370|2.39070
+P|Bassin de la Villette|48.88600|2.37400
+P|Père-Lachaise|48.86140|2.39330`;
+const LXY=[null,[48.8650,2.3770],[48.8710,2.3650],[48.8483,2.3958],[48.8663,2.3833],[48.8867,2.3431],[48.8687,2.3412],[48.8566,2.3522],[48.8539,2.3338],[48.8470,2.2950],[48.8800,2.3820]];
+const here=()=>S.loc&&typeof S.loc==='object'&&isFinite(S.loc.lat)?[S.loc.lat,S.loc.lng]:S.loc===0?(GEO||[48.8589,2.3470]):(LXY[S.loc]||LXY[1]);
+function geoD(a,b){const r=Math.PI/180,dy=(b[0]-a[0])*r,dx=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),d=Math.hypot(dx,dy)*6371;return {dist:d<1?Math.round(d*100)/100:Math.round(d*10)/10,brg:(Math.atan2(dx,dy)/r+360)%360}}
+const METH=['Filtre','Espresso'],FAMS=['Fruité','Floral','Chocolaté','Caramel'],PROCS=['Lavé','Nature','Honey','Semi-lavé'],RADS=[1,3,5,10];
+
+/* ---------- state ---------- */
+const KEY='torreo.v1';
+const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
+const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:3,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
+ prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:90,radius:3,decaf:false},notif:{arr:true,back:true,low:false},
+ favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
+ pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
+let S=DEF();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(DEF(),s,{stack:[]})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- i18n helpers ---------- */
+const en=()=>S.lang==='en';
+const t=(fr,e)=>en()?e:fr;
+const L=a=>Array.isArray(a)?(en()?a[1]:a[0]):a;
+const coN=c=>en()?(CO_EN[c]||c):c;
+const famN=f=>en()?(FAM_EN[f]||f):f;
+const procN=p=>en()?(PROC_EN[p]||String(p||'').replace(/^Lavé/,'Washed').replace(/^Nature/,'Natural').replace(/anaérobie/i,'anaerobic').replace(/choc thermique/i,'thermal shock').replace(/Macération carbonique/i,'Carbonic maceration').replace(/Co-fermenté/i,'Co-fermented').replace(/Anaérobie/,'Anaerobic')):p;
+const noteN=n=>en()?(NOTE_EN[n]||n):n;
+const cName=c=>en()?c.name.replace(c.co,coN(c.co)).replace(' déca',' decaf'):c.name;
+const useN=u=>({Filtre:t('Filtre','Filter'),Espresso:'Espresso',Omni:t('Filtre & espresso','Filter & espresso')}[u]);
+const locN=()=>S.loc&&typeof S.loc==='object'?String(S.loc.n||''):typeof S.loc==='number'?L(LOCS[S.loc]||LOCS[1]):String(S.loc||'');
+
+/* ---------- formatting ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const NB='\u00a0';
+const eur=n=>{const v=(Math.round(n*100)/100).toFixed(2);return en()?'€'+v.replace('.00',''):v.replace('.',',').replace(',00','')+NB+'€'};
+const kgP=c=>c.price*1000/c.g;
+const gT=c=>c.gu?t('format ?','size ?'):c.g+NB+'g';
+const kgT=c=>c.gu?t('prix/kg ?','price/kg ?'):en()?'€'+Math.round(kgP(c))+'/kg':Math.round(kgP(c))+NB+'€/kg';
+const km=d=>d<1?Math.round(d*20)*50+NB+'m':(en()?String(d):String(d).replace('.',','))+NB+'km';
+const walk=d=>{const m=Math.round(d*13);return m<60?m+NB+t('min à pied','min walk'):Math.round(m/6)/10+NB+t('h à pied','h walk')};
+const ago=h=>h>=9000?t('pas encore relevé','not checked yet'):h<0.02?t('à l’instant','just now'):h<1?t('il y a ','')+Math.max(1,Math.round(h*60))+NB+'min'+t('',' ago'):h<24?t('il y a ','')+Math.round(h)+NB+'h'+t('',' ago'):h<48?t('hier','yesterday'):t('il y a ','')+Math.round(h/24)+NB+t('j','d')+t('',' ago');
+const fr=h=>h<6?{t:t('À jour','Up to date'),c:'f-ok'}:h<24?{t:t('Récent','Recent'),c:'f-mid'}:{t:t('À vérifier','To check'),c:'f-old'};
+const pl=(n,f,e)=>n+' '+(en()?e:f)+(n>1?'s':'');
+const ini=n=>String(n).replace(/\(.*?\)/g,' ').replace(/^(Le|La|Les|L[’'])\s*/i,'').split(/[\s\-]+/).filter(w=>/^[\p{L}\d]/u.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'·';
+const tint=(c,p=16)=>`color-mix(in srgb,${COL[c.co]||'#888'} ${p}%,var(--sf))`;
+const DAYS=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
+const hhF=x=>{const [h,m]=x.split(':');return [h.replace(/^0(?=\d)/,'')+NB+'h'+(m!=='00'?NB+m:''),(+h%12||12)+(m!=='00'?':'+m:'')+(+h<12?NB+'am':NB+'pm')]};
+const spanF=d=>d&&d.length?[d.map(r=>hhF(r[0])[0]+' – '+hhF(r[1])[0]).join(', '),d.map(r=>hhF(r[0])[1]+' – '+hhF(r[1])[1]).join(', ')]:['Fermé','Closed'];
+function weekState(w){
+ if(!Array.isArray(w)||w.length!==7)return {open:null,hours:[]};
+ let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;now={d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))}}catch(e){const x=new Date();now={d:(x.getDay()+6)%7,m:x.getHours()*60+x.getMinutes()}}
+ const mn=x=>{const [h,m]=x.split(':');return +h*60+(+m)};
+ const today=w[now.d]||[],cur=today.find(r=>mn(r[0])<=now.m&&now.m<mn(r[1]));
+ const hours=[];for(let i=0;i<7;){let j=i;while(j<6&&JSON.stringify(w[j+1])===JSON.stringify(w[i]))j++;const lbl=i===j?DAYS[i]:[DAYS[i][0]+' – '+DAYS[j][0].toLowerCase(),DAYS[i][1]+' – '+DAYS[j][1]];hours.push([lbl,spanF(w[i])]);i=j+1}
+ if(cur)return {open:true,closes:hhF(cur[1]),hours};
+ const later=today.find(r=>mn(r[0])>now.m);if(later)return {open:false,opens:[hhF(later[0])[0],hhF(later[0])[1]],hours};
+ for(let k=1;k<=7;k++){const d=(now.d+k)%7,r=(w[d]||[])[0];if(r){const h=hhF(r[0]);return {open:false,opens:k===1?['demain '+h[0],'tomorrow '+h[1]]:[DAYS[d][0].toLowerCase()+' '+h[0],DAYS[d][1]+' '+h[1]],hours}}}
+ return {open:false,opens:['—','—'],hours};
+}
+const openT=s=>s.open==null?t('Horaires non relevés','Hours not checked yet'):s.open?t('Ouvert · ferme à ','Open · closes ')+L(s.closes):t('Fermé · ouvre ','Closed · opens ')+L(s.opens);
+const ic=(d,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',plus:'<path d="M12 5v14M5 12h14"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',cmp:'<rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/>',
+ share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',gps:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+const heartF=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${I.heart}</svg>`;
+const mark=(s=28,ring='currentColor',bean='currentColor',slit='var(--bg)')=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="${ring}" stroke-width="2.8" stroke-dasharray="103.7 22" transform="rotate(-13.5 24 24)" stroke-linecap="round"/><circle cx="38.1" cy="9.9" r="2.8" fill="${ring}"/><g transform="rotate(30 24 24)"><ellipse cx="24" cy="24" rx="9" ry="13" fill="${bean}"/><path d="M24 11.6c-4.4 6.4 4.4 18.4 0 24.8" fill="none" stroke="${slit}" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;
+const langSw=(dark)=>`<div class="lsw${dark?' dk':''}" role="group" aria-label="${t('Langue','Language')}"><button data-a="lang" data-v="fr" aria-pressed="${!en()}" lang="fr">FR</button><button data-a="lang" data-v="en" aria-pressed="${en()}" lang="en">EN</button></div>`;
+
+function bag(c,w=90){
+ if(c.img&&/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(c.img))return `<span class="ph" style="width:${w}px;height:${Math.round(w*1.25)}px"><img src="${c.img}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.visibility='hidden'"></span>`;
+ const col=COL[c.co]||'#777',tx=coN(c.co),fs=Math.min(10.5,58/(tx.length*0.72)),h=Math.round(w*1.25);
+ return `<svg class="bag" width="${w}" height="${h}" viewBox="0 0 120 150" aria-hidden="true">
+<ellipse cx="60" cy="144" rx="40" ry="4.5" fill="#000" opacity=".12"/>
+<path d="M22 16Q22 9 29 9H91Q98 9 98 16L103 134Q103 141 96 141H24Q17 141 17 134Z" fill="var(--kraft)"/>
+<path d="M78 9H91Q98 9 98 16L103 134Q103 141 96 141H82Z" fill="#000" opacity=".09"/>
+<path d="M22 16Q22 9 29 9H91Q98 9 98 16L98.4 22H21.6Z" fill="#000" opacity=".14"/>
+<path d="M27 26L25 130" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="60" cy="36" r="5" fill="#000" opacity=".16"/><circle cx="60" cy="36" r="2" fill="#000" opacity=".22"/>
+<rect x="30" y="52" width="60" height="66" rx="5" fill="${col}"/>
+<g transform="translate(60 72) rotate(30) scale(.55)"><ellipse rx="9" ry="13" fill="#fff" opacity=".92"/><path d="M0-12.4c-4.4 6.4 4.4 18.4 0 24.8" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="60" y="98" text-anchor="middle" font-family="Unbounded,Inter,sans-serif" font-weight="600" font-size="${fs.toFixed(1)}" fill="#fff">${esc(tx)}</text>
+<text x="60" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="7" fill="#fff" opacity=".85">${esc(procN(c.proc))} · ${gT(c)}</text>
+${c.dec?`<rect x="38" y="122" width="44" height="12" rx="6" fill="#1A1815"/><text x="60" y="130.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" fill="#fff">${t('DÉCA','DECAF')}</text>`:''}
+</svg>`;
+}
+
+/* ---------- model ---------- */
+const shopRaw=id=>SHOPS.find(s=>s.id===id)||DEMO_SHOPS.find(s=>s.id===id);
+function liveShop(s){const g=geoD(here(),[s.lat,s.lng]),ws=weekState(s.week);return Object.assign({},s,g,ws,{h:s.at?Math.max(0,(Date.now()-s.at)/3.6e6):9999})}
+function shopCalc(id){const s0=shopRaw(id);if(!s0)return s0;const s=s0.live?liveShop(s0):s0;if(id==='gn'&&S.pro.pubAt)return Object.assign({},s,{src:'partner',h:(Date.now()-S.pro.pubAt)/3.6e6});return s}
+let MEMO={k:null};
+function memo(){const k=[JSON.stringify(S.loc),GEO?GEO.join():'',S.pro.added.length,S.pro.pubAt,C.length,SHOPS.length,LIVE?1:0,Math.floor(Date.now()/6e4)].join('|');if(MEMO.k!==k)MEMO={k,sh:{},a:null,by:null};return MEMO}
+function shop(id){const m=memo();return m.sh[id]||(m.sh[id]=shopCalc(id))}
+function all(){const m=memo();return m.a||(m.a=C.concat(S.pro.added).map(c=>Object.assign({},c,{shop:shop(c.s)})))}
+const byId=id=>{const m=memo();if(!m.by)m.by=new Map(all().map(c=>[c.id,c]));return m.by.get(id)};
+const stockOf=c=>S.pro.stock[c.id]||c.stock;
+const inRayon=c=>stockOf(c)!=='out';
+function score(c){
+ const p=S.prefs;let s=50;
+ if(p.method){if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
+ s+=Math.min(2,c.fam.filter(f=>p.fam.includes(f)).length)*12;
+ if(p.proc.length&&p.proc.includes(c.pb||c.proc))s+=8;
+ if(kgP(c)>p.budget)s-=16;
+ if(p.decaf&&!c.dec)s-=30;
+ return Math.max(5,Math.min(98,s));
+}
+function match(c,f=S.f,q=S.q){
+ if(c.shop.dist>f.radius||!inRayon(c))return false;
+ if(f.method&&c.use!==f.method&&c.use!=='Omni')return false;
+ if(f.fam.length&&!c.fam.some(x=>f.fam.includes(x)))return false;
+ if(f.proc.length&&!f.proc.includes(c.pb||c.proc))return false;
+ if(f.maxKg<150&&kgP(c)>f.maxKg)return false;
+ if(f.openNow&&!c.shop.open)return false;
+ if(f.decaf&&!c.dec)return false;
+ if(f.fresh&&c.shop.h>=24)return false;
+ if(q){const txt=norm([c.name,cName(c),c.co,coN(c.co),c.reg,c.shop.name,c.var,c.proc,procN(c.proc),c.notes.join(' '),c.notes.map(noteN).join(' '),c.fam.join(' '),c.fam.map(famN).join(' ')].join(' '));if(!norm(q).split(/\s+/).every(w=>txt.includes(w)))return false}
+ return true;
+}
+const fCount=()=>{const f=S.f;return (f.method?1:0)+f.fam.length+f.proc.length+(f.maxKg<150?1:0)+(f.openNow?1:0)+(f.decaf?1:0)+(f.fresh?1:0)+(f.radius!==3?1:0)};
+function results(){
+ const r=all().filter(c=>match(c));
+ const so={dist:(a,b)=>a.shop.dist-b.shop.dist||kgP(a)-kgP(b),kg:(a,b)=>kgP(a)-kgP(b),fresh:(a,b)=>a.shop.h-b.shop.h,score:(a,b)=>score(b)-score(a)}[S.sort];
+ return r.sort((a,b)=>(S.votes[a.id]==='no')-(S.votes[b.id]==='no')||so(a,b));
+}
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+
+/* ---------- components ---------- */
+const freshP=s=>{const f=fr(s.h);return `<span class="${f.c}" style="display:inline-flex;align-items:center;gap:5px;font-weight:600"><span class="dot"></span>${f.t}</span>`};
+function badges(c){
+ const v=S.votes[c.id],st=stockOf(c),o=[];
+ if(v==='no')o.push(`<span class="pill p-low">${t('Signalé épuisé · à confirmer','Reported sold out · unconfirmed')}</span>`);
+ else if(st==='low')o.push(`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`);
+ if(v==='yes')o.push(`<span class="pill p-new">${ic(I.check,12,2.6)} ${t('Confirmé','Confirmed')}</span>`);
+ if(c.nw)o.push(`<span class="pill p-new">${t('Nouveau','New')}</span>`);
+ if(c.dec)o.push(`<span class="pill p-dec">${t('Déca','Decaf')}</span>`);
+ return o.join('');
+}
+const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(c.shop.name)} · ${km(c.shop.dist)} ${freshP(c.shop)}</span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${eur(c.price)}</b><small>${gT(c)} · ${kgT(c)}</small></span></button>`;
+const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour toi',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m">${esc(c.shop.name)} · ${km(c.shop.dist)}</span><span class="cc-p">${eur(c.price)} <small>· ${kgT(c)}</small></span></span></button>`;
+const hasD=id=>!LIVE||C.some(c=>c.s===id);
+const NOD=()=>t('Données insuffisantes','Not enough data');
+function miniMap(){
+ const h=here(),[x,y]=wpx(h[0],h[1],13),tx=Math.floor(x/512),ty=Math.floor(y/512),W=132,Hh=168;
+ let im='';for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const X=tx+dx,Y=ty+dy;im+=`<img src="tiles/12/${X}/${Y}.jpg?v=3" alt="" style="left:${(X*512-x+W/2).toFixed(0)}px;top:${(Y*512-y+Hh/2).toFixed(0)}px" onerror="this.remove()">`}
+ return `<span class="hmap" data-a="tab" data-v="radar" aria-hidden="true">${im}<span class="me"></span></span>`;
+}
+function beanSonar(){
+ const P=4.2,beans=[[28,62,20],[71,118,-30],[104,92,40],[147,138,10],[189,70,-50],[222,128,25],[256,104,-15],[293,140,50],[322,84,-35],[8,132,15],[205,40,60],[132,52,-20]];
+ const bn=beans.map(([b,r,rot],i)=>{const a=(b-90)*Math.PI/180,x=(r*Math.cos(a)).toFixed(1),y=(r*Math.sin(a)).toFixed(1),d=(((b-40+360)%360)/360*P).toFixed(2),sz=(.8+((i*37)%5)/10).toFixed(2);
+  return `<g transform="translate(${x} ${y})"><circle class="bp" r="10" style="animation-delay:${d}s"/><g class="bn" style="animation-delay:${d}s"><g transform="rotate(${rot}) scale(${sz})"><ellipse rx="7.5" ry="10.5" fill="#F1D9A8"/><path d="M0 -9c-3.6 5.2 3.6 12.8 0 18" fill="none" stroke="#173F33" stroke-width="2" stroke-linecap="round"/></g></g></g>`}).join('');
+ return `<svg class="sonar" viewBox="-170 -170 340 340" width="270" height="270" aria-hidden="true"><defs><radialGradient id="sg0"><stop offset="0" stop-color="#2C7A5F" stop-opacity=".55"/><stop offset="1" stop-color="#173F33" stop-opacity="0"/></radialGradient><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1D9A8" stop-opacity="0"/><stop offset="1" stop-color="#F1D9A8" stop-opacity=".42"/></linearGradient></defs>
+<circle r="160" fill="url(#sg0)"/>${[50,100,150].map(r=>`<circle r="${r}" fill="none" stroke="#F1D9A8" stroke-opacity=".16" stroke-width="1.2"/>`).join('')}<path d="M-158 0H158M0 -158V158" stroke="#F1D9A8" stroke-opacity=".08"/>
+<g class="sw2" style="animation-duration:${P}s"><path d="M0 0L0 -158A158 158 0 0 1 101.6 -121Z" fill="url(#sg1)"/><path d="M0 0L101.6 -121" stroke="#F1D9A8" stroke-opacity=".6" stroke-width="1.5"/></g>${bn}
+<circle class="cp" r="14" fill="#F1D9A8" opacity=".25"/><circle r="9" fill="#F1D9A8"/><circle r="4" fill="#173F33"/></svg>`;
+}
+function shopCard(s){
+ const n=all().filter(c=>c.s===s.id&&inRayon(c)).length,f=fr(s.h);
+ return `<button class="scd" data-a="shop" data-id="${s.id}"><span class="top2"><span class="av" style="background:${s.col}">${esc(ini(s.name))}</span><span class="${f.c}" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600"><span class="dot"></span>${ago(s.h)}</span></span><b>${esc(s.name)}</b><span class="m">${esc(L(s.kind))} · ${km(s.dist)}</span><span class="o ${s.open?'open':'closed'}">${openT(s)}</span><span class="m">${hasD(s.id)?pl(n,'café','coffee')+' '+t('en rayon','in stock'):NOD()}</span></button>`;
+}
+const chip=(a,k,v,on,lbl)=>`<button class="chip" data-a="${a}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${on?ic(I.check,14,2.6):''}${esc(lbl||v)}</button>`;
+const tog=(a,k,on,lbl,sub)=>`<button class="tg" role="switch" aria-checked="${on}" data-a="${a}" data-k="${k}"><span class="l"><b>${lbl}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sw"></span></button>`;
+const back=(ti='',right='')=>`<div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><h1>${ti}</h1>${right}</div>`;
+
+function radar(mode){
+ const sc=d=>66*Math.sqrt(Math.min(d,5.4)),hero=mode==='hero',fc={'f-ok':'#7FD9A6','f-mid':'#F2B866','f-old':'#FF9479'};
+ const rings=[1,3,5].map(d=>`<circle r="${sc(d).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="${hero?.18:.16}" stroke-width="1"${d===S.f.radius&&!hero?' stroke-dasharray="3 4" stroke-opacity=".55"':''}/>${hero?'':`<text x="4" y="${(-sc(d)-5).toFixed(1)}" fill="#CFE3DA" font-size="10" font-family="Inter,sans-serif">${d} km</text>`}`).join('');
+ const lim=hero?5:S.f.radius;
+ const TOPL=new Set(SHOPS.map(s0=>shop(s0.id)).filter(s=>s.dist<=lim).map(s=>[s.id,all().filter(c=>c.s===s.id&&inRayon(c)).length]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]));
+ const dots=SHOPS.map(s0=>{const s=shop(s0.id),a=(s.brg-90)*Math.PI/180,r=sc(s.dist),x=(r*Math.cos(a)).toFixed(1),y=(r*Math.sin(a)).toFixed(1),n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h),inr=s.dist<=lim,rr=hero?5:7+Math.min(n,4)*1.4;
+  const Lft=(+x>50)||(+x<0&&+x>=-50),lbl=hero||(s.live&&(!n||!TOPL.has(s.id)))?'':`<text pointer-events="none" x="${+x+(Lft?-(rr+6):rr+6)}" y="${+y+4}" text-anchor="${Lft?'end':'start'}" fill="#fff" font-size="11.5" font-weight="600" font-family="Inter,sans-serif" opacity="${inr?1:.45}">${esc(s.name)}</text>`;
+  return hero?`<circle cx="${x}" cy="${y}" r="${rr}" fill="${fc[f.c]}"/>`:`<g class="rdot" tabindex="0" role="button" aria-label="${esc(s.name)}, ${km(s.dist)}, ${pl(n,'café','coffee')}" data-a="rshop" data-id="${s.id}" opacity="${inr?1:.5}"><circle class="hit" cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="${rr+5}" fill="${fc[f.c]}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${rr}" fill="${fc[f.c]}"/><text x="${x}" y="${+y+3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Inter,sans-serif" fill="#173F33">${n||''}</text>${lbl}</g>`;
+ }).join('');
+ const gid='swg'+(mode||'r');
+ return `<svg class="${hero?'rd':''}" viewBox="-170 -170 340 340" ${hero?'aria-hidden="true"':`role="group" aria-label="${t('Radar des coffee shops autour de toi','Radar of coffee shops around you')}"`}><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FD9A6" stop-opacity="0"/><stop offset="1" stop-color="#7FD9A6" stop-opacity=".28"/></linearGradient></defs>${rings}<g class="sweep"><path d="M0 0L0 -158A158 158 0 0 1 111.7 -111.7Z" fill="url(#${gid})"/></g><circle class="pulse" r="8" fill="#F1D9A8"/><circle r="6" fill="#F1D9A8" stroke="#173F33" stroke-width="2"/>${dots}</svg>`;
+}
+
+/* ---------- places index (OpenStreetMap) + predictive search ---------- */
+const TYP={S:['Métro · RER','Metro · RER'],A:['Arrondissement','Arrondissement'],Q:['Quartier','Neighbourhood'],P:['Lieu','Place'],R:['Rue','Street'],H:['Coffee shop','Coffee shop']};
+const ABR={bd:'boulevard',bld:'boulevard',boul:'boulevard',av:'avenue',ave:'avenue',r:'rue',pl:'place',st:'saint',ste:'sainte',fg:'faubourg',fbg:'faubourg',sq:'square',imp:'impasse',pass:'passage',qu:'quai',all:'allee',ch:'chemin',bis:'',ter:''};
+const nrm=s=>norm(s).replace(/[’'`\-–—.,/()]/g,' ').replace(/\s+/g,' ').trim();
+let PLACES=null,STREETS=[],STREETS_ST=0,LRES=[];
+function places(){
+ if(!PLACES)PLACES=GEO_RAW.split('\n').map(l=>{const [k,n,a,b]=l.split('|');return {k,n,lat:+a,lng:+b,s:nrm(n)}});
+ const sh=SHOPS.filter(s=>s.live||!LIVE).map(s=>({k:'H',n:s.name,lat:s.lat,lng:s.lng,s:nrm(s.name+' '+(s.addr||'')),sub:s.addr,id:s.id})).filter(p=>isFinite(p.lat));
+ return PLACES.concat(sh,STREETS);
+}
+async function loadStreets(){
+ if(STREETS_ST)return;STREETS_ST=1;
+ try{const db=window.claude&&await window.claude.use('db');if(!db){STREETS_ST=0;return}
+  const ss=await db.collection('geo').get();const out=[];
+  ss.docs.forEach(d=>{const x=d.data()||{},arr=String(x.arr||'');String(x.d||'').split('\n').forEach(l=>{const [n,a,b]=l.split('|');if(n&&isFinite(+a)&&isFinite(+b))out.push({k:'R',n:n.slice(0,80),lat:+a,lng:+b,s:nrm(n),arr})})});
+  STREETS=out;STREETS_ST=2;const q=$('#locq');if(q&&q.value){const r=$('#locres');if(r)r.innerHTML=locRes(q.value)}
+ }catch(e){STREETS_ST=0}
+}
+function hiL(name,toks){let h=esc(name);const n=nrm(name);toks.forEach(w=>{if(!w)return;const i=n.indexOf(w);if(i>=0&&n.length===name.length)h=esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+w.length))+'</mark>'+esc(name.slice(i+w.length))});return h}
+const arrOf=(lat,lng)=>{let b=null,bd=1e9;(PLACES||[]).forEach(p=>{if(p.k!=='A')return;const d=(p.lat-lat)**2+((p.lng-lng)*.66)**2;if(d<bd){bd=d;b=p}});return b?b.n.replace('Paris ',''):''};
+let BAN={q:'',r:[]},BANP=0,BANT=0;
+function banQ(q){
+ clearTimeout(BANT);q=String(q||'').slice(0,80);
+ if(q.trim().length<3){BANP=0;return}
+ BANP=1;
+ BANT=setTimeout(async()=>{
+  const h=here(),qq=/paris|750\d\d/i.test(q)?q:q+' Paris';
+  const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(4)+'&lon='+h[1].toFixed(4);
+  let j=null;
+  for(const u of ['https://data.geopf.fr/geocodage/search?index=address&','https://api-adresse.data.gouv.fr/search/?']){
+   try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
+  }
+  BANP=0;
+  const out=((j&&j.features)||[]).filter(f=>/^75\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=+p.postcode.slice(3);
+   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):'Paris')+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
+  BAN={q,r:out};
+  const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
+ },200);
+}
+function locRes(q){
+ q=String(q||'').slice(0,80);
+ const m=q.match(/^\s*(\d{1,4})\s*(bis|ter|b|t)?\b[\s,]*(.*)$/i),num=m&&m[3]?m[1]+(m[2]?' '+m[2].toLowerCase():''):'',rest=m&&m[3]?m[3]:q;
+ const toks=nrm(rest).split(' ').filter(Boolean).map(w=>ABR[w]??w).filter(Boolean);
+ if(!toks.length){
+  LRES=[];
+  const cur=S.loc&&typeof S.loc==='object'?S.loc:null;
+  return `<button data-a="pickmap">${'<span class="li m">'+ic(I.pin,18)+'</span>'}<span><b>${t('Choisir sur la carte','Pick on the map')}</b><small>${t('Place ton repère exactement où tu es','Drop your pin exactly where you are')}</small></span></button>
+<button data-a="usegeo"><span class="li">${ic(I.gps,18)}</span><span><b>${t('Position actuelle','Current location')}</b><small>${t('Si ton navigateur l’autorise','If your browser allows it')}</small></span></button>
+<div class="lhd">${t('Quartiers','Neighbourhoods')}</div>${LOCS.slice(1).map((l,j)=>`<button data-a="preset" data-v="${j+1}"><span class="li">${ic(I.pin,16)}</span><span><b>${esc(L(l))}</b></span>${(cur&&cur.n===L(l))||S.loc===j+1?ic(I.check,18):''}</button>`).join('')}`;
+ }
+ const wt={H:9,A:8,P:7,Q:6,S:5,R:4};
+ const res=[];
+ for(const p of places()){
+  const s=p.s;let sc=0;
+  if(!toks.every(w=>s.includes(w)))continue;
+  const full=toks.join(' ');
+  if(s===full)sc=120;else if(s.startsWith(full))sc=100;else if((' '+s).includes(' '+full))sc=80;
+  else if(toks.every(w=>(' '+s).includes(' '+w)))sc=60;else sc=30;
+  if(p.k==='R'&&/^(rue|avenue|boulevard|place|quai|passage|impasse|allee|cite|villa|square|cour|chemin|sentier|galerie|rond point|port|pont|parvis|esplanade|jardin|promenade)\b/.test(full)&&s.startsWith(full))sc+=15;
+  res.push([sc+wt[p.k]-Math.min(10,s.length/8),p]);
+ }
+ res.sort((a,b)=>b[0]-a[0]);
+ const seen=new Set();LRES=[];
+ for(const [,p] of res){const key=p.k+p.s+(p.arr||'');if(seen.has(key))continue;seen.add(key);LRES.push(Object.assign({},p,{label:(p.k==='R'&&num?num+' ':'')+p.n}));if(LRES.length>=8)break}
+ if(BAN.q===q&&BAN.r.length){const b=BAN.r.filter(x=>!LRES.some(p=>Math.abs(p.lat-x.lat)<2e-4&&Math.abs(p.lng-x.lng)<2e-4)).map(x=>Object.assign({},x,{label:x.n}));LRES=(num||!LRES.length||LRES[0].k==='R'?b.concat(LRES):LRES.concat(b)).slice(0,8)}
+ if(!LRES.length)return `<div class="lnone">${STREETS_ST===1||BANP?t('Chargement des rues…','Loading streets…'):t('Aucun résultat dans Paris. Essaie une station de métro, un quartier, ou place ton repère sur la carte.','No result in Paris. Try a metro station, a neighbourhood, or drop your pin on the map.')}</div><button data-a="pickmap"><span class="li m">${ic(I.pin,18)}</span><span><b>${t('Choisir sur la carte','Pick on the map')}</b></span></button>`;
+ return LRES.map((p,i)=>{const ab=p.k==='S'?'M':p.k==='R'?'':p.k==='A'?(p.n.match(/\d+/)||[''])[0]:'';const sub=p.k==='H'||p.k==='B'?p.sub:p.k==='R'?L(TYP.R)+' · '+(p.arr?p.arr:arrOf(p.lat,p.lng))+(num?' · '+t('au niveau de la rue','street level'):''):p.k==='A'?'Paris':L(TYP[p.k])+' · '+arrOf(p.lat,p.lng);
+  return `<button data-a="setplace" data-i="${i}" role="option"><span class="li${p.k==='S'?' m':p.k==='H'?' r':''}">${p.k==='R'||p.k==='Q'||p.k==='P'||p.k==='B'?ic(I.pin,16):p.k==='H'?mark(20,'#fff','#fff','#2E6E8E'):esc(ab)}</span><span><b>${p.k==='R'&&num?esc(num)+' ':''}${hiL(p.n,toks)}</b><small>${esc(sub||'')}</small></span><span></span></button>`}).join('')+(STREETS_ST===2||!window.claude?'':`<div class="lnone" style="padding-top:10px;font-size:12.5px">${t('Les rues se chargent…','Streets are loading…')}</div>`);
+}
+function setPlace(p){
+ S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};S.pick=false;S.mc=null;
+ if(sheet)closeSheet();render();toast(t('Position : ','Location: ')+S.loc.n);
+}
+
+/* ---------- real map: a small slippy map over OpenStreetMap tiles stored with the app ---------- */
+let MAP=null;
+const TB=[[48.80686,2.24121],[48.90806,2.42798]];
+const MZ=[12,17.5];
+const wpx=(la,lo,z)=>{const n=256*2**z,s=Math.sin(la*Math.PI/180);return [(lo+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+const wll=(x,y,z)=>{const n=256*2**z,lo=x/n*360-180,k=Math.PI-2*Math.PI*y/n;return [180/Math.PI*Math.atan(Math.sinh(k)),lo]};
+function mountRaster(){
+ const el=$('#map');if(!el)return;
+ if(MAP)MAP.destroy();
+ const h=here();
+ const st={z:S.mz||15,c:S.mc||h};
+ el.innerHTML=`<div class="mt"></div><div class="mrad"></div><div class="mo"></div><div class="matt">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
+ const tl=el.querySelector('.mt'),ov=el.querySelector('.mo'),rad=el.querySelector('.mrad'),tiles=new Map();
+ // markers
+ const mks=[];
+ SHOPS.forEach(s0=>{
+  const s=shop(s0.id);let la=s.lat,lo=s.lng;
+  if(!isFinite(la)&&!s.live){const r=s.dist/111,a=s.brg*Math.PI/180;la=h[0]+r*Math.cos(a);lo=h[1]+r*Math.sin(a)/Math.cos(h[0]*Math.PI/180)}
+  if(!isFinite(la))return;
+  const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
+  const b=document.createElement('button');b.className='mk '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
+  b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
+  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;b.style.zIndex=n?2:1;
+  ov.appendChild(b);mks.push([b,la,lo]);
+ });
+ const me=document.createElement('div');me.className='me';me.setAttribute('role','img');me.setAttribute('aria-label',t('Ton repère','Your pin'));ov.appendChild(me);
+ let W=0,Hh=0;
+ const size=()=>{W=el.clientWidth;Hh=el.clientHeight};
+ const clampC=()=>{st.c=[Math.min(TB[1][0],Math.max(TB[0][0],st.c[0])),Math.min(TB[1][1],Math.max(TB[0][1],st.c[1]))]};
+ const toScr=(la,lo)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z),[x,y]=wpx(la,lo,st.z);return [x-cx+W/2,y-cy+Hh/2]};
+ const toLL=(sx,sy)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z);return wll(cx+sx-W/2,cy+sy-Hh/2,st.z)};
+ function draw(){
+  if(!W)size();
+  const nz=Math.max(12,Math.min(15,Math.round(st.z))),fz=nz-1,sc=2**(st.z-nz),ts=512*sc;
+  const [cx,cy]=wpx(st.c[0],st.c[1],nz);const ox=W/2-cx*sc,oy=Hh/2-cy*sc;
+  const x0=Math.floor(-ox/ts),x1=Math.floor((W-ox)/ts),y0=Math.floor(-oy/ts),y1=Math.floor((Hh-oy)/ts);
+  const want=new Set();
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
+   const k=fz+'/'+x+'/'+y;want.add(k);let im=tiles.get(k);
+   if(!im){im=new Image();im.alt='';im.draggable=false;im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};im.src='tiles/'+k+'.jpg?v=3';tiles.set(k,im);tl.appendChild(im)}
+   im.style.transform=`translate(${(ox+x*ts).toFixed(1)}px,${(oy+y*ts).toFixed(1)}px)`;im.style.width=im.style.height=(ts+.6).toFixed(1)+'px';
+  }
+  // keep the previous level under the new one while it loads, drop the rest
+  for(const [k,im] of tiles){if(want.has(k))continue;if(+k.split('/')[0]===fz||tiles.size>160){im.remove();tiles.delete(k)}else{im.style.zIndex=0}}
+  for(const k of want)tiles.get(k).style.zIndex=1;
+  for(const [b,la,lo] of mks){const [x,y]=toScr(la,lo);b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
+  const [mx,my]=toScr(h[0],h[1]);me.style.transform=`translate(${mx.toFixed(1)}px,${my.toFixed(1)}px)`;
+  const mpp=156543.03*Math.cos(h[0]*Math.PI/180)/2**st.z,r=S.f.radius*1000/mpp;
+  rad.style.transform=`translate(${(mx-r).toFixed(1)}px,${(my-r).toFixed(1)}px)`;rad.style.width=rad.style.height=(2*r).toFixed(1)+'px';
+  el.classList.toggle('zl',st.z>=14.6);el.classList.toggle('zl2',st.z>=15.6);
+ }
+ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+ const zoomAt=(nz,sx,sy)=>{nz=Math.max(MZ[0],Math.min(MZ[1],nz));const ll=toLL(sx,sy);st.z=nz;const [x,y]=wpx(ll[0],ll[1],nz);st.c=wll(x-sx+W/2,y-sy+Hh/2,nz);clampC();req();save2()};
+ const save2=()=>{S.mc=st.c.slice();S.mz=Math.round(st.z*100)/100};
+ // gestures
+ const P=new Map();let g=null,moved=false;
+ el.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.mk,.matt'))return;
+  const onPin=!!e.target.closest('.me');
+  el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX??0,e.clientX,e.clientY]);moved=false;
+  const r=el.getBoundingClientRect();
+  if(P.size===1)g={t:onPin?'pin':'pan',x:e.clientX,y:e.clientY,c:wpx(st.c[0],st.c[1],st.z),r};
+  else if(P.size===2){const [a,b]=[...P.values()];g={t:'pinch',d:Math.hypot(a[1]-b[1],a[2]-b[2]),z:st.z,m:[(a[1]+b[1])/2-r.left,(a[2]+b[2])/2-r.top],r}}
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,[0,e.clientX,e.clientY]);
+  if(g.t==='pinch'&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[1]-b[1],a[2]-b[2]);moved=true;zoomAt(g.z+Math.log2(d/g.d),g.m[0],g.m[1]);return}
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;
+  if(g.t==='pin'){const [x,y]=[e.clientX-g.r.left,e.clientY-g.r.top];me.style.transform=`translate(${x}px,${y}px)`;me.classList.add('drag');return}
+  st.c=wll(g.c[0]-dx,g.c[1]-dy,st.z);clampC();req();
+ });
+ const up=e=>{
+  if(!P.has(e.pointerId))return;P.delete(e.pointerId);
+  if(g&&g.t==='pinch'){if(P.size<2){g=null;save2()}return}
+  const r=el.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
+  if(g&&g.t==='pin'&&moved){const ll=toLL(sx,sy);g=null;S.mc=st.c.slice();S.mz=st.z;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:ll[0],lng:ll[1]};S.pick=false;render();toast(t('Repère déplacé','Pin moved'));return}
+  if(g&&!moved&&S.pick&&e.type==='pointerup'){const ll=toLL(sx,sy);g=null;S.mc=st.c.slice();S.mz=st.z;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:ll[0],lng:ll[1]};S.pick=false;render();toast(t('Repère placé','Pin dropped'));return}
+  g=null;save2();
+ };
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{e.preventDefault();const r=el.getBoundingClientRect();zoomAt(st.z+(e.deltaY<0?.5:-.5),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ el.addEventListener('dblclick',e=>{if(e.target.closest('.mk'))return;const r=el.getBoundingClientRect();zoomAt(st.z+1,e.clientX-r.left,e.clientY-r.top)});
+ el.addEventListener('keydown',e=>{if(e.target!==el)return;const k={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];
+  if(k){e.preventDefault();const [cx,cy]=wpx(st.c[0],st.c[1],st.z);st.c=wll(cx+k[0],cy+k[1],st.z);clampC();req();save2()}
+  if(e.key==='+'||e.key==='='){zoomAt(st.z+1,W/2,Hh/2)}if(e.key==='-'){zoomAt(st.z-1,W/2,Hh/2)}});
+ const ro=new ResizeObserver(()=>{size();req()});ro.observe(el);
+ size();draw();
+ MAP={gl:false,destroy(){ro.disconnect();cancelAnimationFrame(raf);MAP=null},zoom(d){zoomAt(st.z+d,W/2,Hh/2)},center(){st.c=here();if(st.z<15)st.z=15;req();save2()}};
+}
+
+let GLM=null,GLEL=null,GLMK=[],GLME=null,GLSTY='',GLBAD=false;
+function glOK(){
+ if(GLBAD||!window.maplibregl)return false;
+ try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}
+}
+const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function circ(c,km){const pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([c[1]+km/111.32*Math.sin(a)/Math.cos(c[0]*Math.PI/180),c[0]+km/110.57*Math.cos(a)])}return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[pts]}}}
+function glRad(){
+ if(!GLM||!GLM.isStyleLoaded())return;
+ const d=circ(here(),S.f.radius),src=GLM.getSource('rad');
+ if(src){src.setData(d);return}
+ GLM.addSource('rad',{type:'geojson',data:d});
+ GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#7FCDAA':'#1E5B47','fill-opacity':.05}});
+ GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#7FCDAA':'#173F33','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
+}
+function mountMap(){if(glOK()&&mountMapGL())return;mountRaster()}
+window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
+function mountMapGL(){
+ const el=$('#map');if(!el)return false;
+ if(MAP&&!MAP.gl)MAP.destroy();
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=1',h=here(),c0=S.mc||h;
+ el.innerHTML='';el.style.cursor='auto';
+ if(!GLM){
+  GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
+  try{
+   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||14.6,minZoom:11,maxZoom:18.5,
+    maxBounds:[[2.12,48.75],[2.55,48.97]],attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
+  }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
+  GLSTY=sty;
+  GLM.touchZoomRotate.disableRotation();GLM.keyboard.disableRotation();
+  GLM.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}),'bottom-right');
+  GLM.on('style.load',glRad);
+  GLM.on('error',e=>{if(e&&e.error&&/webgl|context/i.test(String(e.error.message||''))){GLBAD=true}});
+  GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100});
+  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6)};
+  GLM.on('zoom',zc);zc();
+  GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
+ }else{
+  el.appendChild(GLEL);GLM.resize();
+  if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
+  if(!S.mc)GLM.jumpTo({center:[h[1],h[0]],zoom:Math.max(GLM.getZoom(),14.6)});
+ }
+ GLM.getCanvas().style.cursor=S.pick?'crosshair':'';
+ GLMK.forEach(m=>m.remove());GLMK=[];
+ SHOPS.forEach(s0=>{
+  const s=shop(s0.id);if(!isFinite(s.lat)||!isFinite(s.lng))return;
+  const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
+  const b=document.createElement('button');b.className='mk gm '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
+  b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
+  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;
+  const m=new maplibregl.Marker({element:b,anchor:'top-left'}).setLngLat([s.lng,s.lat]).addTo(GLM);
+  m.getElement().style.zIndex=n?2:1;GLMK.push(m);
+ });
+ if(!GLME){
+  const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Ton repère','Your pin'));
+  GLME=new maplibregl.Marker({element:d,anchor:'top-left',draggable:true});
+  GLME.on('dragstart',()=>d.classList.add('drag'));
+  GLME.on('dragend',()=>{d.classList.remove('drag');const p=GLME.getLngLat(),c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:p.lat,lng:p.lng};S.pick=false;render();toast(t('Repère déplacé','Pin moved'))});
+ }
+ GLME.setLngLat([h[1],h[0]]).addTo(GLM);GLME.getElement().style.zIndex=3;
+ glRad();
+ MAP={gl:true,destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(15,GLM.getZoom())})}};
+ return true;
+}
+
+/* ---------- views ---------- */
+const V={};
+V.discover=()=>{
+ const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c));
+ const shopsN=new Set(near.map(c=>c.s)).size,news=near.filter(c=>c.nw),lows=near.filter(c=>stockOf(c)==='low');
+ const fy=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist).slice(0,8);
+ const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
+ const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
+ const newest=Math.min(99,...shops.filter(s=>s.dist<=p.radius).map(s=>s.h));
+ const quick=[['m','Filtre',t('Filtre','Filter')],['m','Espresso','Espresso'],['fam','Fruité',famN('Fruité')],['fam','Chocolaté',famN('Chocolaté')],['open','1',t('Ouvert maintenant','Open now')],['dec','1',t('Déca','Decaf')]];
+ return `<header class="top"><div class="brand">${mark(30)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
+<section class="hero"><div class="tx"><h1>${LOADING?t('Relevé des cafés en rayon…','Loading coffees in stock…'):near.length?t(`${near.length} cafés en grains en rayon à moins de ${p.radius}${NB}km`,`${near.length} whole-bean coffees in stock within ${p.radius}${NB}km`):shops.some(s=>s.dist<=p.radius&&hasD(s.id))?t(`Aucun café en rayon à moins de ${p.radius}${NB}km pour l’instant`,`No coffee in stock within ${p.radius}${NB}km right now`):t('Données insuffisantes autour de toi','Not enough data around you')}</h1><p>${near.length?pl(shopsN,'coffee shop','coffee shop')+' · '+t('dernier relevé','last check')+' '+ago(newest):t(`Aucun shop relevé à moins de ${p.radius}${NB}km. Élargis le rayon ou change de position.`,`No shop checked within ${p.radius}${NB}km. Widen the radius or change location.`)}</p><button class="go" data-a="tab" data-v="radar">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
+<button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Origine, arôme, coffee shop…','Origin, flavour, coffee shop…')}</span></button>
+<div class="qk"><div class="chips hs" role="group" aria-label="${t('Raccourcis','Shortcuts')}">${quick.map(x=>`<button class="chip" data-a="quick" data-k="${x[0]}" data-v="${x[1]}">${x[2]}</button>`).join('')}</div></div>
+<section class="sec"><div class="sec-h"><div><h2>${t('Pour toi','For you')}</h2><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="tab" data-v="profile">${t('Modifier','Edit')}</button></div>
+${fy.length?`<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div>`:`<div class="card empty"><h3>${t('Rien qui colle à ton profil ici','Nothing matches your taste here')}</h3><span>${t('Élargis le rayon ou ajuste tes goûts dans le profil.','Widen the radius or adjust your taste in your profile.')}</span></div>`}</section>
+${news.length?`<section class="sec"><div class="sec-h"><h2>${t('Arrivages','New arrivals')}</h2><button class="lnk" data-a="search">${t('Tout voir','See all')}</button></div><div class="rows">${news.slice(0,5).map(row).join('')}</div></section>`:''}
+${lows.length?`<section class="sec"><div class="sec-h"><h2>${t('Derniers sachets','Last bags')}</h2></div><div class="hs">${lows.slice(0,10).map(c=>card(c)).join('')}</div></section>`:''}
+<section class="sec"><div class="sec-h"><h2>${t('Coffee shops autour','Coffee shops nearby')}</h2><button class="lnk" data-a="tab" data-v="radar">Radar</button></div><div class="hs">${shops.slice(0,12).map(shopCard).join('')}</div></section>
+${dataNote()}`;
+};
+
+V.search=()=>{
+ const n=fCount();
+ return `<div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, shop…','Origin, flavour, shop…')}" value="${esc(S.q)}" autocomplete="off" aria-label="${t('Rechercher un café','Search coffees')}"></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
+<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,S.f.method===m,useN(m))).join('')}${chip('f','openNow','1',S.f.openNow,t('Ouvert','Open'))}${chip('f','fresh','1',S.f.fresh,t('Infos < 24 h','Info < 24 h'))}${chip('f','decaf','1',S.f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,S.f.fam.includes(x),famN(x))).join('')}</div></div>
+<div id="res">${resHTML()}</div>`;
+};
+let LIM=60,QT;
+function resHTML(){
+ const r=results(),ns=new Set(r.map(c=>c.s)).size;
+ const sorts=[['dist',t('Distance','Distance')],['kg',t('Prix/kg','Price/kg')],['fresh',t('Fraîcheur','Freshness')],['score',t('Pour toi','For you')]];
+ return `<div class="rhead"><b>${r.length||SHOPS.some(s0=>{const s=shop(s0.id);return s.dist<=S.f.radius&&hasD(s.id)})?pl(r.length,'café','coffee')+' · '+pl(ns,'shop','shop'):NOD()}</b><span class="sub">≤ ${S.f.radius}${NB}km</span></div>
+<div class="pad" style="margin-bottom:12px"><div class="seg" role="group" aria-label="${t('Trier par','Sort by')}">${sorts.map(s=>`<button data-a="sort" data-v="${s[0]}" aria-pressed="${S.sort===s[0]}">${s[1]}</button>`).join('')}</div></div>
+<div class="pad rows" id="list">${r.length?r.slice(0,LIM).map(row).join('')+(r.length>LIM?`<button class="btn sec2" data-a="more" style="width:100%">${t('Afficher plus','Show more')} (${r.length-LIM})</button>`:''):(SHOPS.some(s0=>{const s=shop(s0.id);return s.dist<=S.f.radius&&hasD(s.id)})?`<div class="card empty"><h3>${t('Aucun café ne correspond','No coffee matches')}</h3><span>${t('Élargis le rayon ou retire un filtre.','Widen the radius or remove a filter.')}</span><button class="btn sec2" data-a="fclear" style="height:44px">${t('Effacer les filtres','Clear filters')}</button></div>`:`<div class="card empty"><h3>${NOD()}</h3><span>${t(`Aucun shop relevé à moins de ${S.f.radius}${NB}km de ta position.`,`No shop checked within ${S.f.radius}${NB}km of your location.`)}</span><button class="btn sec2" data-a="f" data-k="radius" data-v="5" style="height:44px">${t('Élargir à 5 km','Widen to 5 km')}</button></div>`)}</div><div style="height:90px"></div>`;
+}
+
+V.radar=()=>{
+ const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
+ return `<header class="top"><h1 style="font-size:26px">${t('Carte','Map')}</h1><button class="locp" data-a="loc">${ic(I.pin,16)}<span>${esc(locN())}</span>${ic(I.down,14)}</button></header>
+<div class="mapw" style="margin-top:8px"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des coffee shops','Map of coffee shops')}"></div>${S.pick?`<div class="maph">${t('Touche la carte pour placer ton repère','Tap the map to drop your pin')}</div>`:''}<div class="mapc"><button data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}" style="${S.pick?'background:#1E5B47;color:#fff':''}">${ic(I.pin,20)}</button></div></div>
+<div class="leg2 pad"><span><i class="dot" style="background:#7FD9A6"></i>${t('À jour','Up to date')}</span><span><i class="dot" style="background:#F2B866"></i>${t('Récent','Recent')}</span><span><i class="dot" style="background:#FF9479"></i>${t('À vérifier','To check')}</span><span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 2.5px #8A847A"></i>${NOD()}</span></div>
+<p class="sub pad" style="margin:6px 0 0">${t('Le chiffre sur chaque shop : cafés qui correspondent à tes filtres. Déplace ton repère rouge pour changer de point de départ.','The number on each shop is how many coffees match your filters. Drag your red pin to change your starting point.')}</p>
+<section class="sec"><div class="sec-h"><h2>${t('Par distance','By distance')}</h2></div><div class="rows">${shops.map(s=>{const d=hasD(s.id),n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length;return `<button class="row" data-a="shop" data-id="${s.id}" style="${s.dist>S.f.radius?'opacity:.6':''}"><span class="av" style="background:${s.col};margin-left:4px">${esc(ini(s.name))}</span><span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${km(s.dist)} · ${walk(s.dist)}</span><span class="row-m">${freshP(s)}<span>· ${L(SRC[s.src].t)}</span></span></span><span class="row-p">${d?`<b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small>`:`<small style="max-width:84px;text-align:right;line-height:1.25">${NOD()}</small>`}</span></button>`}).join('')}</div></section><div style="height:80px"></div>`;
+};
+
+V.coffee=({id})=>{
+ const c=byId(id);if(!c)return back(t('Café introuvable','Coffee not found'));
+ const s=c.shop,f=fr(s.h),st=stockOf(c),v=S.votes[c.id],fav=S.favs.includes(c.id),inC=S.cmp.includes(c.id);
+ const near=all().filter(x=>x.shop.dist<=5&&inRayon(x)),med=median(near.map(kgP)),ratio=kgP(c)/med;
+ const pct=Math.round(Math.abs(ratio-1)*100);
+ const vs=ratio>1.6?t(`${String(Math.round(ratio*10)/10).replace('.',',')}${NB}× le prix médian du coin`,`${Math.round(ratio*10)/10}× the local median price`):Math.abs(ratio-1)<.04?t('Dans le prix médian du coin','Around the local median price'):ratio<1?t(`${pct}${NB}% sous le prix médian du coin`,`${pct}% below the local median price`):t(`${pct}${NB}% au-dessus du prix médian du coin`,`${pct}% above the local median price`);
+ const z={Filtre:[7,30],Espresso:[10,40],Omni:[7,35]}[c.use],mx=45,uL={Filtre:t('un filtre','filter'),Espresso:t('un espresso','espresso'),Omni:t('filtre et espresso','filter and espresso')}[c.use];
+ const same=all().filter(x=>x.lot&&x.lot===c.lot&&x.id!==c.id&&inRayon(x));
+ const sim=all().filter(x=>x.id!==c.id&&x.lot!==c.lot&&inRayon(x)&&x.shop.dist<=5&&x.fam.some(y=>c.fam.includes(y))&&(x.use===c.use||x.use==='Omni'||c.use==='Omni')).sort((a,b)=>a.shop.dist-b.shop.dist).slice(0,6);
+ const stT=v==='no'?t('Signalé épuisé','Reported sold out'):st==='low'?t('Derniers sachets','Last bags'):t('En rayon','In stock');
+ const roastMsg=c.roast<z[0]?t(` : encore un peu jeune, il s’ouvrira dans ${z[0]-c.roast}${NB}j`,`: still a little young, it will open up in ${z[0]-c.roast} days`):c.roast<=z[1]?t(' : dans la bonne fenêtre',': right in the window'):t(' : à boire vite',': drink it soon');
+ return `<div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span><button class="ibtn o" data-a="share" aria-label="${t('Copier le lien','Copy link')}">${ic(I.share)}</button><button class="ibtn o" data-a="fav" data-id="${c.id}" aria-pressed="${fav}" aria-label="${fav?t('Ne plus suivre','Unfollow'):t('Suivre ce café','Follow this coffee')}" style="color:${fav?'var(--ch)':'inherit'}">${fav?heartF(20):ic(I.heart)}</button></div>
+<div class="dh" style="background:linear-gradient(${tint(c,26)},var(--bg))">${bag(c,150)}</div>
+<div class="dt"><span class="k">${esc([coN(c.co),c.reg].filter(Boolean).join(' · '))}</span><h1>${esc(cName(c))}</h1>
+<div class="at">${t('chez','at')} <button data-a="shop" data-id="${s.id}">${esc(s.name)}</button><span>· ${km(s.dist)} · ${walk(s.dist)}</span></div>
+<div class="row-g" style="margin-top:2px"><span class="pill ${v==='no'||st==='low'?'p-low':'p-new'}">${stT}</span>${c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:''}${c.dec?`<span class="pill p-dec">${t('Déca','Decaf')}</span>`:''}<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.t} · ${ago(s.h)}</span></div>
+<div class="pr"><div><div class="big">${eur(c.price)}</div><div class="per">${gT(c)} · ${kgT(c)}</div></div><div class="sub" style="text-align:right;max-width:52%">${vs}</div></div>
+<div class="chips" style="margin-top:6px">${c.notes.map(n=>`<span class="pill" style="background:${tint(c,22)};color:var(--ink);font-size:13px;padding:6px 12px">${esc(noteN(n))}</span>`).join('')}</div></div>
+${c.b?`<div class="card blk"><h3>${t('En tasse','In the cup')}</h3><div class="bars">${[[t('Acidité','Acidity'),c.b[0]],[t('Corps','Body'),c.b[1]],[t('Douceur','Sweetness'),c.b[2]]].map(x=>`<div><span>${x[0]}</span><i><b style="width:${x[1]}%"></b></i><em>${Math.round(x[1]/10)}/10</em></div>`).join('')}</div><div class="sub">${t('Torréfié pour','Roasted for')} ${uL}.</div></div>`:''}
+${c.roast!=null?`<div class="card blk"><h3>${t('Fraîcheur de torréfaction','Roast freshness')}</h3><div class="sub" style="color:var(--ink)">${t(`Torréfié il y a ${c.roast}${NB}j`,`Roasted ${c.roast} days ago`)}${roastMsg}.</div>
+<div class="tl" aria-hidden="true"><div class="tr"></div><div class="z" style="left:${z[0]/mx*100}%;width:${(z[1]-z[0])/mx*100}%"></div><div class="mk" style="left:${Math.min(c.roast,mx)/mx*100}%"></div></div><div class="tl-l"><span>${t('Torréfaction','Roast')}</span><span>${t(`Repère : ${z[0]} à ${z[1]}${NB}j`,`Guide: ${z[0]} to ${z[1]} days`)}</span><span>${mx}${NB}${t('j','d')}</span></div></div>`:''}
+<div class="card blk"><h3>${t('Origine','Origin')}</h3><dl class="kv"><dt>${t('Pays','Country')}</dt><dd>${esc(coN(c.co))}</dd>${c.prod?`<dt>${t('Producteur','Producer')}</dt><dd>${esc(L(c.prod))}</dd>`:''}${c.reg?`<dt>${t('Région','Region')}</dt><dd>${esc(c.reg)}</dd>`:''}${c.var?`<dt>${t('Variété','Variety')}</dt><dd>${esc(c.var)}</dd>`:''}${c.proc?`<dt>Process</dt><dd>${esc(procN(c.proc))}${PROC_INFO[c.pb||c.proc]?`<button data-a="proc" data-v="${esc(c.pb||c.proc)}" aria-label="${t('Qu’est-ce que ce process ?','What is this process?')}">${ic(I.info,18)}</button>`:''}</dd>`:''}${c.alt?`<dt>Altitude</dt><dd>${c.alt.toLocaleString(en()?'en-GB':'fr-FR')+NB+'m'}</dd>`:''}</dl></div>
+${same.length?`<section class="sec"><div class="sec-h"><h2>${t('Même lot ailleurs','Same lot elsewhere')}</h2></div><div class="rows">${same.map(x=>{const d=x.price*250/x.g-c.price*250/c.g;return `<button class="row" data-a="coffee" data-id="${x.id}"><span class="av" style="background:${x.shop.col};margin-left:4px">${esc(ini(x.shop.name))}</span><span class="row-b"><span class="row-n">${esc(x.shop.name)}</span><span class="row-m">${km(x.shop.dist)} · ${t(`torréfié il y a ${x.roast}${NB}j`,`roasted ${x.roast} days ago`)}</span><span class="row-m" style="font-weight:600;color:${d<0?'var(--ok)':'var(--mu)'}">${d<0?eur(-d)+' '+t('moins cher','cheaper'):d>0?eur(d)+' '+t('plus cher','more'):t('Même prix','Same price')}</span></span><span class="row-p"><b>${eur(x.price)}</b><small>${kgT(x)}</small></span></button>`}).join('')}</div></section>`:''}
+<div class="card blk"><h3>${t('Encore en rayon ?','Still in stock?')}</h3><div class="sub">${t(`Tu es passé chez ${esc(s.name)}${NB}? Ton retour met l’info à jour pour tout le monde.`,`Been to ${esc(s.name)}? Your feedback updates the info for everyone.`)}</div>
+<div class="vote"><button class="y" data-a="vote" data-id="${c.id}" data-v="yes" aria-pressed="${v==='yes'}">${ic(I.check,18,2.4)} ${t('Il y est','It’s there')}</button><button class="n2" data-a="vote" data-id="${c.id}" data-v="no" aria-pressed="${v==='no'}">${ic(I.close,18,2.4)} ${t('Plus en stock','Sold out')}</button></div>
+${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Le café passe en « à confirmer » et le shop est prévenu. Au 2e signalement, il sort des résultats.','Thanks! The coffee is now marked “unconfirmed” and the shop is notified. After a second report it leaves the results.'):t('Merci ! Ta confirmation remet l’info à jour.','Thanks! Your confirmation refreshes the info.')}</div>`:''}</div>
+${sim.length?`<section class="sec"><div class="sec-h"><h2>${t('Dans le même esprit','In the same spirit')}</h2></div><div class="hs">${sim.map(x=>card(x)).join('')}</div></section>`:''}
+<div class="card blk"><h3>${t('D’où viennent ces infos','Where this info comes from')}</h3><div class="src">${t('Stock','Stock')} ${L(SRC[s.src].l)}, ${ago(s.h)}. ${c.live?t('Fiche relevée sur l’e-shop du torréfacteur.','Details read from the roaster’s online shop.'):t('Fiche technique extraite de la page du torréfacteur, complétée par celle de l’importateur.','Details taken from the roaster’s page, completed with the importer’s.')}${c.url&&/^https:\/\//.test(c.url)?` <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:600">${t('Voir la fiche','See the page')}</a>`:''}</div></div>
+<div class="act"><button class="btn sec2" data-a="cmp" data-id="${c.id}" aria-pressed="${inC}">${ic(inC?I.check:I.cmp,18)} ${inC?t('Comparé','Added'):t('Comparer','Compare')}</button><button class="btn pri" data-a="route" data-id="${s.id}">${ic(I.route,18)} ${t('Y aller','Go')} · ${km(s.dist)}</button></div>`;
+};
+
+V.shop=({id})=>{
+ const s=shop(id),f=fr(s.h),fol=S.follows.includes(id);
+ const cs=all().filter(c=>c.s===id),inr=cs.filter(inRayon).sort((a,b)=>score(b)-score(a)),out=cs.filter(c=>!inRayon(c));
+ return `<div class="shh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span></div>
+<span class="av" style="background:${s.col};width:56px;height:56px;border-radius:18px;font-size:18px;box-shadow:0 0 0 3px rgb(255 255 255/.15)">${esc(ini(s.name))}</span>
+<h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
+<div class="fr"><span class="pill">${openT(s)}</span><span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
+<div class="btns"><button class="btn gh" data-a="follow" data-id="${id}" aria-pressed="${fol}">${fol?ic(I.check,18):ic(I.bell,18)} ${fol?t('Suivi','Following'):t('Suivre','Follow')}</button><button class="btn lt" data-a="route" data-id="${id}">${ic(I.route,18)} ${t('Itinéraire','Directions')}</button></div></div>
+<div class="card blk" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px"><span class="av" style="background:var(--sf2);color:var(--br);font-size:13px">${SRC[s.src].i}</span><div><div style="font-weight:600;font-size:14px">${L(SRC[s.src].t)} · <span class="${f.c}">${f.t.toLowerCase()}</span></div><div class="sub" style="font-size:13px">${t('Stock','Stock')} ${L(SRC[s.src].l)}${s.src==='pending'?'':', '+ago(s.h)}.</div></div></div>
+<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')}${hasD(id)?` (${inr.length})`:''}</h2></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.map(row).join('')||`<div class="card empty"><h3>${!hasD(id)?NOD():t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3>${!hasD(id)&&s.live&&s.catalog!=='none'?`<span>${s.catalog==='pending'?t('Ce shop n’a pas encore été relevé. Il le sera lors d’un prochain passage.','This shop hasn’t been checked yet. It will be on an upcoming run.'):t('Son e-shop n’a pas pu être lu lors du dernier relevé.','Its online shop couldn’t be read on the last run.')}</span>`:''}${s.live&&s.catalog==='none'?`<span>${t('Ce shop ne publie pas son stock en ligne. Il pourra le déclarer lui-même dans Torréo.','This shop doesn’t publish its stock online. It will be able to declare it in Torréo.')}</span>`:''}</div>`}</div></section>
+${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemment','Recently sold out')}</h2></div><div class="rows out">${out.map(c=>`<div class="row"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-t">${esc(procN(c.proc))} · ${esc(c.notes.map(noteN).join(', '))}</span></span><span class="row-p"><small>${t('Épuisé','Sold out')}</small></span></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${t('Suis ce shop pour être prévenu d’un retour en rayon.','Follow this shop to hear when it’s back.')}</p></section>`:''}
+<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><dl class="hrs">${s.hours.length?'':`<dt>${t('Pas encore relevés','Not checked yet')}</dt><dd></dd>`}${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl></div>
+${s.live?`<p class="note">${t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale. Cafés : relevés sur l’e-shop du shop.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale. Coffees: read from the shop’s online shop.')}${s.site&&/^https:\/\//.test(s.site)?` <a href="${esc(s.site)}" target="_blank" rel="noopener">${t('Site du shop','Shop website')}</a>`:''}</p>`:dataNote()}`;
+};
+
+V.compare=()=>{
+ const cs=S.cmp.map(byId).filter(Boolean);
+ if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty"><div style="color:var(--br)">${ic(I.cmp,40,1.6)}</div><h3>${t('Ajoute au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvre la fiche d’un café et touche « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
+ const cols=`grid-template-columns:repeat(${cs.length},minmax(0,1fr))`,maxKg=Math.max(...cs.map(kgP)),minKg=Math.min(...cs.map(kgP)),maxD=Math.max(...cs.map(c=>c.shop.dist));
+ const r=(ti,fn)=>`<div class="crow"><h4>${ti}</h4><div class="v" style="${cols}">${cs.map(c=>`<div>${fn(c)}</div>`).join('')}</div></div>`;
+ const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
+ return back(t('Comparer','Compare'),`<button class="lnk" data-a="cmpclear" style="padding:0 6px">${t('Vider','Clear')}</button>`)+`<div class="cmpg"><div class="cmph" style="${cols}">${cs.map(c=>`<div class="hd"><button class="x" data-a="cmp" data-id="${c.id}" aria-label="${t('Retirer','Remove')} ${esc(cName(c))}">${ic(I.close,16)}</button><button data-a="coffee" data-id="${c.id}" style="display:grid;justify-items:center;gap:4px"><span style="display:grid;place-items:center;width:84px;height:96px;border-radius:16px;background:${tint(c,22)}">${bag(c,66)}</span><b>${esc(cName(c))}</b></button><small>${esc(c.shop.name)}</small></div>`).join('')}</div>
+${r(t('Prix','Price'),c=>`${eur(c.price)}<span class="sub" style="font-weight:500;font-size:12px">${gT(c)}</span>`)}
+${r(t('Prix au kilo','Price per kilo'),c=>`<span class="${kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`)}
+${r('Distance',c=>`${km(c.shop.dist)}${bar(c.shop.dist,maxD)}`)}
+${r(t('Fraîcheur de l’info','Info freshness'),c=>freshP(c.shop))}
+${r(t('Méthode','Method'),c=>useN(c.use))}
+${r('Process',c=>esc(procN(c.proc)))}
+${r('Altitude',c=>c.alt?c.alt.toLocaleString(en()?'en-GB':'fr-FR')+NB+'m':'—')}
+${r(t('Variété','Variety'),c=>esc(c.var||'—'))}
+${r(t('Torréfié il y a','Roasted'),c=>c.roast==null?'—':t(c.roast+NB+'j',c.roast+' days ago'))}
+${cs.every(c=>c.b)?`${r(t('Acidité','Acidity'),c=>bar(c.b[0],100))}${r(t('Corps','Body'),c=>bar(c.b[1],100))}${r(t('Douceur','Sweetness'),c=>bar(c.b[2],100))}`:''}
+${r(t('Notes','Notes'),c=>`<span style="font-weight:500">${esc(c.notes.map(noteN).join(', '))}</span>`)}
+</div><p class="note">${t('Touche un sachet pour ouvrir sa fiche.','Tap a bag to open its page.')}</p>`;
+};
+
+V.follow=()=>{
+ const fc=S.favs.map(byId).filter(Boolean),fs=S.follows.map(id=>shop(id)).filter(Boolean),unr=ALERTS.filter(a=>!S.read.includes(a.id)).length;
+ const segs=[['cafes',t('Cafés','Coffees')+' ('+fc.length+')'],['shops','Shops ('+fs.length+')'],['alerts',t('Alertes','Alerts')+(unr?' ('+unr+')':'')]];
+ const kl={new:t('Arrivage','New arrival'),low:t('Derniers sachets','Last bags'),back:t('De retour','Back in stock')};
+ let body='';
+ if(S.seg==='cafes')body=fc.length?`<div class="rows">${fc.map(row).join('')}</div><p class="sub" style="margin-top:12px">${t('Tu seras prévenu quand un café suivi passe en derniers sachets ou revient en rayon.','You’ll be notified when a coffee you follow is running low or back in stock.')}</p>`:`<div class="card empty"><div style="color:var(--ch)">${ic(I.heart,36,1.6)}</div><h3>${t('Aucun café suivi','No coffees followed')}</h3><span>${t('Touche le cœur sur la fiche d’un café pour le suivre.','Tap the heart on a coffee to follow it.')}</span></div>`;
+ if(S.seg==='shops')body=fs.length?`<div class="rows">${fs.map(s=>{const n=all().filter(c=>c.s===s.id&&inRayon(c)).length;return `<button class="row" data-a="shop" data-id="${s.id}"><span class="av" style="background:${s.col};margin-left:4px">${esc(ini(s.name))}</span><span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${km(s.dist)} · ${freshP(s)}</span></span><span class="row-p">${hasD(s.id)?`<b>${n}</b><small>${t('en rayon','in stock')}</small>`:`<small style="max-width:84px;text-align:right;line-height:1.25">${NOD()}</small>`}</span></button>`}).join('')}</div>`:`<div class="card empty"><h3>${t('Aucun shop suivi','No shops followed')}</h3><span>${t('Suis un coffee shop pour connaître ses arrivages.','Follow a coffee shop to hear about new arrivals.')}</span></div>`;
+ if(S.seg==='alerts')body=`<div class="alerts">${ALERTS.map(a=>{const r=S.read.includes(a.id),low=a.k==='low';return `<button class="al" data-a="alert" data-id="${a.id}"><span class="ic" style="background:${low?'var(--cht)':'var(--brt)'};color:${low?'var(--ch)':'var(--br)'}">${ic(low?I.clock:a.k==='new'?I.spark:I.up,20)}</span><span class="b"><strong style="color:${low?'var(--ch)':'var(--br)'}">${kl[a.k]}</strong><span style="font-size:14px;font-weight:${r?500:600}">${esc(L(a.txt))}</span><small>${L(a.when)}</small></span>${r?'':`<span class="unr" aria-label="${t('Non lue','Unread')}"></span>`}</button>`}).join('')}</div>${unr?`<div style="text-align:center;margin-top:8px"><button class="lnk" data-a="readall">${t('Tout marquer comme lu','Mark all as read')}</button></div>`:''}`;
+ return `<header class="ptitle"><h1>${t('Suivis','Following')}</h1></header><div class="pad" style="margin:8px 0 16px"><div class="seg" role="group">${segs.map(s=>`<button data-a="seg" data-v="${s[0]}" aria-pressed="${S.seg===s[0]}">${s[1]}</button>`).join('')}</div></div><div class="pad">${body}</div><div style="height:90px"></div>`;
+};
+
+V.profile=()=>{
+ const p=S.prefs,n=S.notif,bud=p.budget>=150?t('Sans limite','No limit'):(en()?'€'+p.budget+'/kg':p.budget+NB+'€/kg');
+ return `<header class="ptitle"><h1>${t('Profil','Profile')}</h1></header>
+<div class="card grp"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;align-items:center;gap:10px">${ic(I.globe,20)}<div style="display:grid"><b style="font-size:15px">${t('Langue','Language')}</b><small class="sub" style="font-size:12px">${t('Français ou anglais','French or English')}</small></div></div>${langSw()}</div></div>
+<div class="card grp"><h3>${t('Ton profil de goût','Your taste profile')}</h3>
+<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
+<div class="fld"><span class="lb">${t('Arômes que tu aimes','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
+<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
+<div class="fld"><label for="budget">${t('Budget max au kilo','Max budget per kilo')}</label><input id="budget" type="range" min="30" max="150" step="5" value="${p.budget}"><div class="rg-v"><span>${eur(30).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(150)}+</span></div></div>
+<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
+${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}
+</div>
+<div class="card grp"><h3>Notifications</h3>
+${tog('notif','arr',n.arr,t('Arrivages','New arrivals'),t('Chez les shops que tu suis','At shops you follow'))}
+${tog('notif','back',n.back,t('Retours en rayon','Back in stock'),t('Pour les cafés que tu suis','For coffees you follow'))}
+${tog('notif','low',n.low,t('Derniers sachets','Last bags'),t('Quand un café suivi va manquer','When a coffee you follow is running low'))}
+</div>
+${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Tu tiens un coffee shop ?','Run a coffee shop?')}</b><span>${t('Déclare ton stock en quelques secondes et apparais en « Stock vérifié ».','Declare your stock in seconds and show up as “Verified stock”.')}</span><span style="opacity:1;font-weight:600;display:inline-flex;align-items:center;gap:4px">${t('Ouvrir l’espace pro','Open the shop space')} ${ic(I.chev,16)}</span></button>`}
+<div class="card grp" style="gap:0;padding-block:6px">
+<details class="how"><summary style="border-top:0">${t('Comment Torréo trouve les stocks','How Torréo finds the stock')} ${ic(I.down,18)}</summary><div class="srcs">
+<div><i style="background:var(--brt);color:var(--br)">S</i><span><b>${t('Stock vérifié','Verified stock')}</b>${t('Le coffee shop déclare lui-même son stock. C’est la source la plus fiable, elle passe devant les autres.','The shop declares its own stock. It’s the most reliable source and ranks first.')}</span></div>
+<div><i style="background:var(--sf2);color:var(--ink)">E</i><span><b>${t('Synchro e-shop','E-shop sync')}</b>${t('Lecture automatique de son e-shop, toutes les 2 à 6 h.','Automatic read of its online shop, every 2 to 6 hours.')}</span></div>
+<div><i style="background:var(--sf2);color:var(--ink)">I</i><span><b>${t('Compte relié','Linked account')}</b>${t('Posts du compte Instagram pro, relié avec l’accord du shop via l’accès officiel de Meta.','Posts from the shop’s Instagram business account, linked with its consent through Meta’s official access.')}</span></div>
+<div><i style="background:var(--cht);color:var(--ch)">✓</i><span><b>${t('Tes retours','Your feedback')}</b>${t('Confirmations et signalements des clients. Au 2e « plus en stock », le café sort des résultats.','Customer confirmations and reports. After a second “sold out”, the coffee leaves the results.')}</span></div>
+</div></details>
+<div class="lst"><button data-a="reintro">${t('Revoir l’introduction','Replay the intro')} ${ic(I.chev,18)}</button><button data-a="reset">${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')} ${ic(I.chev,18)}</button></div></div>
+<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops parisiens.`,`${n} coffees tracked across ${SHOPS.length} Paris shops.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
+};
+
+V.pro=()=>{
+ const s=shop('gn'),d=S.pro.draft,cs=DEMO_C.filter(c=>c.s==='gn').concat(S.pro.added,d.added);
+ const dirty=Object.keys(d.stock).length+d.added.length;
+ const cur=c=>d.stock[c.id]||S.pro.stock[c.id]||c.stock;
+ return `<div class="proh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span></div>
+<span style="font-size:13px;font-weight:600;opacity:.75">${t('Espace coffee shop','Shop space')}</span><h1>Grain Noir</h1><p>${esc(s.addr)}</p>
+<div class="stats"><div><b>312</b><span>${t('vues, 7 j','views, 7 d')}</span></div><div><b>47</b><span>${t('itinéraires','directions')}</span></div><div><b>89</b><span>${t('abonnés','followers')}</span></div></div><span style="font-size:12px;opacity:.6;margin-top:4px">${t('Chiffres de démonstration','Demo figures')}</span></div>
+<section class="sec"><div class="sec-h"><h2>${t('Ton stock','Your stock')}</h2><span class="sub">${S.pro.pubAt?t('Publié ','Published ')+ago((Date.now()-S.pro.pubAt)/3.6e6):t('Dernier relevé ','Last check ')+ago(s.h)}</span></div>
+${dirty?`<div class="stg" style="margin-bottom:10px">${ic(I.clock,16)} ${pl(dirty,'modification','change')} ${t('à publier','to publish')}</div>`:''}
+<div class="rows">${cs.map(c=>{const v=cur(c),isNew=d.added.includes(c);return `<div class="pst"><div class="h"><div style="display:grid"><b>${esc(cName(c))}</b><small>${esc(procN(c.proc))} · ${eur(c.price)} · ${gT(c)}${isNew?' · '+t('nouveau','new'):''}</small></div></div><div class="seg st" role="group" aria-label="${esc(cName(c))}">${[['in',t('En stock','In stock')],['low',t('Derniers','Low')],['out',t('Épuisé','Sold out')]].map(o=>`<button class="s-${o[0]}" data-a="pstock" data-id="${c.id}" data-v="${o[0]}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join('')}</div></div>`}).join('')}</div>
+<button class="btn sec2" data-a="addc" style="width:100%;margin-top:12px">${ic(I.plus,18)} ${t('Ajouter un café','Add a coffee')}</button></section>
+<div class="card grp"><h3>${t('Sources connectées','Connected sources')}</h3>
+${tog('src','eshop',S.pro.eshop,'E-shop',t('Synchro automatique toutes les 2 à 6 h','Automatic sync every 2 to 6 hours'))}
+${tog('src','insta',S.pro.insta,t('Compte Instagram','Instagram account'),t('Relié via l’accès officiel de Meta','Linked through Meta’s official access'))}
+<div class="sub" style="font-size:13px">${t('La saisie ici passe toujours devant les autres sources.','What you enter here always ranks above other sources.')}</div></div>
+<div class="act"><button class="btn pri" data-a="publish">${ic(I.up,18)} ${t('Publier mon stock','Publish my stock')}</button></div>`;
+};
+
+/* ---------- sheets ---------- */
+function sheetHTML(k,id){
+ if(k==='filters'){
+  const f=S.f,n=all().filter(c=>match(c)).length;
+  return {t:t('Filtres','Filters'),b:`<div class="fld"><span class="lb">${t('Rayon','Radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="f" data-k="radius" data-v="${r}" aria-pressed="${f.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
+<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="chips">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}</div></div>
+<div class="fld"><span class="lb">${t('Arômes','Flavours')}</span><div class="chips">${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}</div></div>
+<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('f','proc',x,f.proc.includes(x),procN(x))).join('')}</div></div>
+<div class="fld"><label for="maxkg">${t('Prix max au kilo','Max price per kilo')}</label><input id="maxkg" type="range" min="30" max="150" step="5" value="${f.maxKg}"><div class="rg-v"><span>${eur(30)}</span><b id="mkv">${mkT()}</b><span>${eur(150)}+</span></div></div>
+<div>${tog('f','openNow',f.openNow,t('Ouvert maintenant','Open now'))}${tog('f','fresh',f.fresh,t('Infos de moins de 24 h','Info less than 24 h old'),t('Masque les stocks à vérifier','Hides stock to check'))}${tog('f','decaf',f.decaf,t('Déca uniquement','Decaf only'))}</div>`,
+  f:`<button class="btn sec2" data-a="fclear">${t('Effacer','Clear')}</button><button class="btn pri" data-a="close" id="fgo">${t('Voir','Show')} ${pl(n,'café','coffee')}</button>`};
+ }
+ if(k==='loc')return {t:t('Ta position','Your location'),b:`<div class="lsr">${ic(I.search,20)}<input id="locq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${t('Adresse, rue, métro, quartier…','Address, street, metro, area…')}" aria-label="${t('Chercher une adresse','Search an address')}" aria-controls="locres"></div><div id="locres" class="lres" role="listbox">${locRes('')}</div><p class="sub" style="margin:14px 0 0;font-size:12.5px">${t('Adresses : Base Adresse Nationale. Stations et quartiers : © contributeurs OpenStreetMap.','Addresses: Base Adresse Nationale. Stations and areas: © OpenStreetMap contributors.')}</p>`};
+ if(k==='proc')return {t:'Process '+esc(procN(id)),b:`<p style="margin:0;font-size:16px;line-height:1.6">${L(PROC_INFO[id])}</p>`,f:`<button class="btn pri" data-a="close">${t('Compris','Got it')}</button>`};
+ if(k==='rshop'){const s=shop(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),f=fr(s.h);
+  return {t:esc(s.name),b:`<div class="sub">${esc(L(s.kind))} · ${km(s.dist)} · ${walk(s.dist)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.t} · ${ago(s.h)}</span></div>${hasD(id)?`<div class="rows">${cs.slice(0,3).map(row).join('')}</div>`:`<div class="card empty" style="padding:22px 18px"><h3>${NOD()}</h3><span>${t('Pas encore d’information sur les cafés en vente ici.','No information yet on the coffees sold here.')}</span></div>`}`,f:`<button class="btn pri" data-a="shop" data-id="${id}">${hasD(id)&&cs.length?t('Voir les','See all')+' '+pl(cs.length,'café','coffee'):t('Voir le shop','See the shop')}</button>`};}
+ if(k==='addc')return {t:t('Ajouter un café','Add a coffee'),b:`<form class="frm" id="addf"><label>${t('Nom affiché','Display name')}<input id="an" required placeholder="${t('ex. Éthiopie Sidama','e.g. Ethiopia Sidama')}"></label>
+<div class="two"><label>${t('Pays','Country')}<select id="aco">${Object.keys(COL).map(c=>`<option value="${c}">${coN(c)}</option>`).join('')}</select></label><label>Process<select id="apr">${PROCS.map(p=>`<option value="${p}">${procN(p)}</option>`).join('')}</select></label></div>
+<div class="two"><label>${t('Méthode','Method')}<select id="ause"><option value="Filtre">${t('Filtre','Filter')}</option><option value="Espresso">Espresso</option><option value="Omni">${t('Les deux','Both')}</option></select></label><label>${t('Poids','Weight')}<select id="ag"><option>250</option><option>1000</option><option>100</option></select></label></div>
+<div class="two"><label>${t('Prix (€)','Price (€)')}<input id="ap" type="number" inputmode="decimal" min="1" step="0.5" required placeholder="15"></label><label>Altitude (m)<input id="aal" type="number" inputmode="numeric" min="0" step="50" placeholder="1800"></label></div>
+<label>${t('Notes de dégustation','Tasting notes')}<input id="ano" placeholder="${t('Pêche, jasmin, miel','Peach, jasmine, honey')}"></label>
+<div class="fld"><span class="lb">${t('Famille d’arômes','Flavour family')}</span><div class="chips">${FAMS.map(x=>`<button type="button" class="chip" data-a="afam" data-v="${x}" aria-pressed="${afam.includes(x)}">${famN(x)}</button>`).join('')}</div></div>
+</form>`,f:`<button class="btn pri" type="submit" form="addf">${ic(I.plus,18)} ${t('Ajouter au stock','Add to stock')}</button>`};
+ return {t:'',b:''};
+}
+const mkT=()=>S.f.maxKg>=150?t('Sans limite','No limit'):(en()?'€'+S.f.maxKg+'/kg':S.f.maxKg+NB+'€/kg');
+let sheet=null,lastFocus=null,afam=[];
+function openSheet(k,id){lastFocus=document.activeElement;sheet={k,id};renderSheet(true)}
+function renderSheet(first){
+ const el=$('#sheet');
+ if(!sheet){el.hidden=true;el.innerHTML='';return}
+ const h=sheetHTML(sheet.k,sheet.id),sc=first?0:(el.querySelector('.shb')?.scrollTop||0);
+ el.innerHTML=`<div class="scrim" data-a="close"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sht"${first?'':' style="animation:none"'}><div class="grab"></div><div class="shh2"><h2 id="sht" tabindex="-1">${h.t}</h2><button class="ibtn" data-a="close" aria-label="${t('Fermer','Close')}">${ic(I.close)}</button></div><div class="shb">${h.b}</div>${h.f?`<div class="shf">${h.f}</div>`:''}</div>`;
+ if(!first)el.querySelector('.scrim').style.animation='none';
+ el.hidden=false;el.querySelector('.shb').scrollTop=sc;
+ if(first)el.querySelector('#sht').focus();
+}
+function closeSheet(){sheet=null;renderSheet();lastFocus?.focus?.()}
+
+/* ---------- onboarding ---------- */
+function renderOb(){
+ const el=$('#ob');
+ if(S.onb){el.hidden=true;el.innerHTML='';return}
+ const p=S.prefs;
+ el.innerHTML=`<div style="position:absolute;top:14px;right:16px;z-index:2">${langSw(true)}</div><div class="obs" id="obs">
+<section><div class="art">${beanSonar()}</div><div style="display:flex;align-items:center;gap:10px">${mark(40,'#F1D9A8','#fff','#173F33')}<b style="font:700 26px/1 Unbounded,sans-serif;letter-spacing:-.03em">torréo</b></div><h2>${t('Les cafés en grains vraiment en vente près de toi','Whole-bean coffees actually on sale near you')}</h2><p>${t('Torréo regarde ce que les coffee shops ont en rayon aujourd’hui. Tu choisis selon tes goûts, et tu ne te déplaces plus pour rien.','Torréo checks what coffee shops have on the shelf today. Pick by taste, and never make a wasted trip again.')}</p></section>
+<section><div class="art"><div class="srcart"><div><i style="background:#7FD9A6"></i>${t('Stock vérifié par le shop','Stock verified by the shop')}<small>${t('à l’instant','just now')}</small></div><div><i style="background:#7FD9A6"></i>${t('Synchro de son e-shop','Synced from its e-shop')}<small>${t('il y a 3 h','3 h ago')}</small></div><div><i style="background:#F2B866"></i>${t('Compte relié','Linked account')}<small>${t('il y a 9 h','9 h ago')}</small></div><div><i style="background:#FF9479"></i>${t('À vérifier','To check')}<small>${t('hier','yesterday')}</small></div></div></div><h2>${t('Des infos sourcées et datées','Sourced, time-stamped info')}</h2><p>${t('Chaque café dit d’où vient l’info et quand elle a été relevée. Tu passes au shop ? Confirme ou signale en un geste.','Every coffee shows where its info comes from and when it was checked. Passing by? Confirm or report in one tap.')}</p></section>
+<section><div class="art" style="align-content:center;gap:22px;width:100%;justify-items:start;display:grid"><div class="fld" style="width:100%"><span class="lb">${t('Tu fais surtout…','You mostly make…')}</span><div class="chips">${[['Filtre',t('Du filtre','Filter')],['Espresso',t('De l’espresso','Espresso')],['',t('Les deux','Both')]].map(m=>`<button class="chip" data-a="opref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div><div class="fld" style="width:100%"><span class="lb">${t('Tu aimes les cafés…','You like coffees that are…')}</span><div class="chips">${FAMS.map(x=>`<button class="chip" data-a="opref" data-k="fam" data-v="${x}" aria-pressed="${p.fam.includes(x)}">${en()?famN(x).toLowerCase():x.toLowerCase()+'s'}</button>`).join('')}</div></div></div><h2>${t('Ton café, c’est plutôt quoi ?','What’s your coffee like?')}</h2><p>${t('On s’en sert pour te proposer les bons sachets. Tu pourras changer ça dans ton profil.','We use it to suggest the right bags. You can change it any time in your profile.')}</p></section>
+</div><div class="obf"><button class="sk" data-a="obdone">${t('Passer','Skip')}</button><div class="obd" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i===S.obi?'on':''}"></i>`).join('')}</div><button class="btn lt" data-a="obnext">${S.obi===2?t('C’est parti','Let’s go'):t('Suivant','Next')}</button></div>`;
+ el.hidden=false;
+ const obs=$('#obs');obs.scrollLeft=S.obi*obs.clientWidth;
+ obs.addEventListener('scroll',()=>{const i=Math.round(obs.scrollLeft/obs.clientWidth);if(i!==S.obi&&!S.onb&&el.querySelector('[data-a=obnext]')){S.obi=i;el.querySelectorAll('.obd i').forEach((d,j)=>d.classList.toggle('on',j===i));el.querySelector('[data-a=obnext]').textContent=i===2?t('C’est parti','Let’s go'):t('Suivant','Next')}},{passive:true});
+}
+
+/* ---------- static text (desktop pitch, document) ---------- */
+function renderStatic(){
+ document.documentElement.lang=S.lang;
+ document.title='Torréo';
+ const P=$('#pitch');if(!P)return;
+ P.innerHTML=`<div class="lock">${mark(54,'#F1D9A8','#fff','#173F33')}<b>torréo</b></div>
+<p>${t('Les cafés en grains vraiment en vente, dans les coffee shops autour de toi. Filtre selon tes goûts, compare, et ne te déplace plus pour rien.','The whole-bean coffees actually on sale in the coffee shops around you. Filter by taste, compare, and never make a wasted trip again.')}</p>
+<ul><li><i></i>${t('Stock déclaré par les shops, synchro e-shop ou compte relié','Stock declared by shops, synced from e-shops or linked accounts')}</li><li><i></i>${t('Chaque info affiche son âge, les clients la confirment','Every piece of info shows its age, and customers confirm it')}</li><li><i></i>${t('Fiche producteur, process, altitude et prix au kilo','Producer, process, altitude and price per kilo')}</li></ul>
+<div style="margin-top:26px">${langSw(true)}</div>
+<small>${LIVE?t('Données réelles, relevées chaque jour sur les e-shops des torréfacteurs parisiens','Real data, checked daily on Paris roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
+ $('#tabs').setAttribute('aria-label',t('Navigation principale','Main navigation'));
+}
+
+/* ---------- render ---------- */
+let lastKey='';
+const cur=()=>S.stack.length?S.stack[S.stack.length-1]:{r:S.tab};
+function render(anim){
+ const c=cur(),key=c.r+(c.id||''),main=$('#main'),same=key===lastKey,st=main.scrollTop;
+ main.innerHTML=V[c.r](c);
+ if(c.r==='radar'&&S.rv!=='radar')mountMap();else if(MAP)MAP.destroy();
+ main.scrollTop=same?st:0;
+ if(!same&&anim){main.classList.remove('in-r','in-l','fade');void main.offsetWidth;main.classList.add(anim)}
+ lastKey=key;
+ const unr=ALERTS.filter(a=>!S.read.includes(a.id)).length;
+ const T=[['discover',t('Découvrir','Discover'),I.compass],['radar',t('Carte','Map'),I.pin],['follow',t('Suivis','Following'),I.heart],['profile',t('Profil','Profile'),I.user]];
+ const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
+ tabs.innerHTML=T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join('');
+ const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
+ cb.innerHTML=show?`<div class="cbar${c.r==='coffee'?' low':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
+ if(c.r==='coffee'&&show)cb.firstChild.style.bottom='92px';
+ main.classList.toggle('cbp',!!show&&c.r!=='coffee');
+ save();
+}
+function nav(r,id){S.stack.push({r,id});render('in-r');$('#main').focus({preventScroll:true})}
+function goBack(){S.stack.pop();render('in-l')}
+function setTab(x){S.tab=x;S.stack=[];render('fade')}
+let tt;
+function toast(m){const el=$('#toast');el.innerHTML=ic(I.check,18,2.4)+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+const tgl=(a,v)=>a.includes(v)?a.filter(x=>x!==v):a.concat([v]);
+function refreshSearch(){const r=$('#res');if(r)r.innerHTML=resHTML();const fb=$('.fbtn');if(fb){const n=fCount();fb.innerHTML=ic(I.sliders)+(n?`<span class="n">${n}</span>`:'')}}
+
+/* ---------- actions ---------- */
+const A={
+ lang:(e)=>{if(S.lang===e.dataset.v)return;S.lang=e.dataset.v;renderStatic();if(!S.onb)renderOb();if(sheet)renderSheet();render();toast(t('Langue : français','Language: English'))},
+ tab:(e)=>setTab(e.dataset.v),
+ back:goBack,
+ coffee:(e)=>{if(sheet)closeSheet();nav('coffee',e.dataset.id)},
+ shop:(e)=>{if(sheet){sheet=null;renderSheet()}nav('shop',e.dataset.id)},
+ search:()=>{nav('search');setTimeout(()=>$('#q')?.focus(),50)},
+ quick:(e)=>{const k=e.dataset.k,v=e.dataset.v;S.f=Object.assign(DEF().f,{radius:S.prefs.radius});S.q='';if(k==='m')S.f.method=v;if(k==='fam')S.f.fam=[v];if(k==='open')S.f.openNow=true;if(k==='dec')S.f.decaf=true;nav('search')},
+ loc:()=>{openSheet('loc');loadStreets();setTimeout(()=>$('#locq')?.focus(),60)},
+ setplace:(e)=>{const p=LRES[+e.dataset.i];if(!p)return;setPlace({n:p.label,lat:p.lat,lng:p.lng})},
+ pickmap:()=>{closeSheet();S.rv='map';S.pick=true;setTab('radar');toast(t('Touche la carte pour placer ton repère','Tap the map to drop your pin'))},
+ rv:(e)=>{S.rv=e.dataset.v;S.pick=false;render()},
+ mappick:()=>{S.pick=!S.pick;render()},
+ mapme:()=>{if(MAP)MAP.center()},
+ mzin:()=>{if(MAP)MAP.zoom(1)},
+ mzout:()=>{if(MAP)MAP.zoom(-1)},
+ usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1]})},()=>toast(t('La localisation n’est pas disponible ici : cherche ton adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherche ton adresse','Location isn’t available here: search your address'))}},
+ preset:(e)=>{S.locSet=true;const i=+e.dataset.v;setPlace({n:L(LOCS[i]),lat:LXY[i][0],lng:LXY[i][1]})},
+ setloc:(e)=>{S.loc=+e.dataset.v;closeSheet();render();toast(t('Position : ','Location: ')+locN());if(S.loc===0&&!GEO){try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];render()},()=>toast(t('Position indisponible ici : centre de Paris utilisé','Location unavailable here: using central Paris')),{timeout:8000})}catch(x){}}},
+ filters:()=>openSheet('filters'),
+ more:()=>{LIM+=60;refreshSearch()},
+ f:(e)=>{LIM=60;const k=e.dataset.k,v=e.dataset.v,f=S.f;
+  if(k==='radius')f.radius=+v;else if(k==='method')f.method=f.method===v?null:v;else if(k==='fam'||k==='proc')f[k]=tgl(f[k],v);else f[k]=!f[k];
+  if(sheet)renderSheet();
+  const sl=$('#main .chips.hs')?.scrollLeft;render();const h=$('#main .chips.hs');if(h&&sl)h.scrollLeft=sl},
+ fclear:()=>{S.f=Object.assign(DEF().f,{radius:S.f.radius});S.q='';if(sheet)renderSheet();render()},
+ sort:(e)=>{S.sort=e.dataset.v;refreshSearch();save()},
+ fav:(e)=>{const id=e.dataset.id,on=!S.favs.includes(id);S.favs=tgl(S.favs,id);render();toast(on?t('Café suivi : on te prévient s’il va manquer','Following: we’ll tell you if it runs low'):t('Café retiré de tes suivis','Coffee unfollowed'))},
+ follow:(e)=>{const id=e.dataset.id,on=!S.follows.includes(id);S.follows=tgl(S.follows,id);render();toast(on?t('Shop suivi : tu sauras ses arrivages','Following: you’ll hear about new arrivals'):t('Shop retiré de tes suivis','Shop unfollowed'))},
+ cmp:(e)=>{const id=e.dataset.id;if(!S.cmp.includes(id)&&S.cmp.length>=3){toast(t('3 cafés maximum : retires-en un','3 coffees max: remove one first'));return}S.cmp=tgl(S.cmp,id);render()},
+ cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
+ compare:()=>nav('compare'),
+ vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes);if(o[id]===v)delete o[id];else o[id]=v;S.votes=o;render()},
+ route:(e)=>{const s=shop(e.dataset.id);toast(t('Itinéraire vers ','Directions to ')+s.name+' : '+walk(s.dist))},
+ share:()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast(t('Lien de la fiche copié','Link copied')),()=>toast(t('Copie impossible ici','Can’t copy here')))}catch(x){toast(t('Copie impossible ici','Can’t copy here'))}},
+ proc:(e)=>openSheet('proc',e.dataset.v),
+ rshop:(e)=>openSheet('rshop',e.dataset.id),
+ seg:(e)=>{S.seg=e.dataset.v;render()},
+ readall:()=>{S.read=ALERTS.map(a=>a.id);render()},
+ alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
+ pref:(e)=>{const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render()},
+ notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
+ pro:()=>nav('pro'),
+ pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},
+ addc:()=>{afam=[];openSheet('addc')},
+ afam:(e)=>{const v=e.dataset.v;afam=tgl(afam,v);e.setAttribute('aria-pressed',afam.includes(v))},
+ publish:()=>{const d=S.pro.draft,n=Object.keys(d.stock).length+d.added.length;Object.assign(S.pro.stock,d.stock);S.pro.added=S.pro.added.concat(d.added);S.pro.draft={stock:{},added:[]};S.pro.pubAt=Date.now();render();toast(n?t('Stock publié : visible à l’instant','Stock published: live now'):t('Stock confirmé : badge « Stock vérifié » à jour','Stock confirmed: “Verified stock” badge refreshed'))},
+ src:(e)=>{const k=e.dataset.k;S.pro[k]=!S.pro[k];render();toast(S.pro[k]?(k==='eshop'?t('E-shop connecté','E-shop connected'):t('Compte relié','Account linked')):t('Source déconnectée','Source disconnected'))},
+ obnext:()=>{if(S.obi>=2){A.obdone();return}S.obi++;const o=$('#obs');o.scrollTo({left:S.obi*o.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
+ obdone:()=>{S.onb=true;S.obi=0;renderOb();render();save()},
+ opref:(e)=>{const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else p.fam=tgl(p.fam,v);e.closest('.chips').querySelectorAll('.chip').forEach(b=>{b.setAttribute('aria-pressed',k==='method'?(p.method||'')===b.dataset.v:p.fam.includes(b.dataset.v))});save()},
+ reintro:()=>{S.onb=false;S.obi=0;renderOb()},
+ reset:()=>{const lg=S.lang;try{localStorage.removeItem(KEY)}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(t('Démo réinitialisée','Demo reset'))},
+ close:()=>{closeSheet();if(cur().r==='search')refreshSearch()}
+};
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(fn){e.preventDefault();fn(el)}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.id==='locq'){e.preventDefault();const b=$('#locres [data-a=setplace]');if(b)b.click()}
+ if((e.key==='ArrowDown')&&e.target.id==='locq'){e.preventDefault();$('#locres button')?.focus()}
+ if(e.key==='Escape'&&sheet){closeSheet();if(cur().r==='search')refreshSearch()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.rdot')){e.preventDefault();A.rshop(e.target)}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='q'){S.q=el.value;LIM=60;clearTimeout(QT);QT=setTimeout(()=>{const r=$('#res');if(r)r.innerHTML=resHTML()},120)}
+ if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value);banQ(el.value)}
+ if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
+ if(el.id==='budget'){S.prefs.budget=+el.value;$('#budv').textContent=S.prefs.budget>=150?t('Sans limite','No limit'):(en()?'€'+S.prefs.budget+'/kg':S.prefs.budget+NB+'€/kg');save()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(cur().r==='search')refreshSearch();save()}});
+document.addEventListener('submit',e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==='locf'){const v=$('#loci').value.trim();if(!v)return;S.loc=v.slice(0,60);closeSheet();render();toast(t('Position : ','Location: ')+S.loc)}
+ if(f.id==='addf'){
+  const name=$('#an').value.trim(),price=parseFloat(String($('#ap').value).replace(',','.'));
+  if(!name||!(price>0))return;
+  const co=$('#aco').value,id='p'+Date.now();
+  S.pro.draft.added.push({id,s:'gn',name:name.slice(0,40),co,reg:coN(co),prod:['Renseigné par Grain Noir','Provided by Grain Noir'],var:t('Non précisée','Not specified'),proc:$('#apr').value,alt:+$('#aal').value||0,use:$('#ause').value,notes:($('#ano').value||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,4).map(x=>x.slice(0,24)),fam:afam.length?afam.slice():['Fruité'],price,g:+$('#ag').value,roast:0,stock:'in',b:[55,55,65],nw:1});
+  closeSheet();render();toast(t('Café ajouté : publie pour le rendre visible','Coffee added: publish to make it visible'));
+ }
+});
+addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c=>({[t('Café','Coffee')]:cName(c),Shop:c.shop.name,Distance:km(c.shop.dist),Process:procN(c.proc),[t('Prix','Price')]:eur(c.price)+' / '+c.g+' g',[t('Prix au kilo','Price per kilo')]:kgT(c),Notes:c.notes.map(noteN).join(', ')})))});
+
+const H=window.claude?.hot;
+H?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);renderStatic();renderOb();render();autoLoc()};
+function autoLoc(){
+ if(S.locSet||!navigator.geolocation)return;
+ try{navigator.geolocation.getCurrentPosition(p=>{
+  const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
+  if(la>48.79&&la<48.93&&lo>2.2&&lo<2.48){S.loc={n:t('Autour de toi','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  else toast(t('Torréo couvre Paris pour l’instant : choisis un quartier','Torréo covers Paris for now: pick a neighbourhood'));
+ },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
+}
+H?.ready?H.ready(start):start(H?.data);
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- live data (shops: OpenStreetMap · coffees: shops' e-shops) ---------- */
+const PAL=['#1E5B47','#B83C26','#4F6D9A','#8A5400','#6B5B95','#2E2925','#3B6E4F','#8E3B5A','#2F8C7A','#C28A1E'];
+const hcol=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const FAMK=[['Fruité',/fruit|fraise|framboise|cerise|pomme|poire|p[eê]che|abricot|prune|raisin|cassis|m[uû]re|agrume|orange|citron|mandarine|pamplemousse|ananas|mangue|bergamote/],['Floral',/fleur|floral|jasmin|rose|hibiscus|lavande|bergamote|th[eé]/],['Chocolaté',/chocolat|cacao|noisette|amande|noix|praline|biscuit/],['Caramel',/caramel|toffee|sucre|miel|panela|vanille|m[eé]lasse|r[eé]glisse/]];
+const famOf=notes=>{const s=norm(notes.join(' '));return FAMK.filter(f=>f[1].test(s)).map(f=>f[0])};
+const procBase=p=>{const s=norm(p||'');return /^lav/.test(s)?'Lavé':/^nat/.test(s)?'Nature':/^hon/.test(s)?'Honey':/^semi/.test(s)?'Semi-lavé':(p||'')};
+const KIND={roaster:['Torréfacteur','Roaster'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & torréfaction','Coffee shop & roastery']};
+function applyLive(shops,coffees,meta){
+ const now=Date.now();
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/750(\d\d)/)||[])[1];return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):'Paris',addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ const ids=new Set(SHOPS.map(s=>s.id));
+ C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||'Assemblage'),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:''}}).filter(c=>ids.has(c.s)&&c.price>0);
+ const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
+ C.forEach(c=>{c.nw=!!c.first&&c.first-f0[c.s]>36*36e5&&now-c.first<7*864e5});
+ SHOPS.forEach(s=>{const src=s.catalogFrom;if(src&&src!==s.id&&byShop[src]&&!byShop[s.id])byShop[src].forEach(c=>{c.lot=c.lot||c.id;C.push(Object.assign({},c,{id:c.id+'@'+s.id,s:s.id}))})});
+ const cids=new Set(C.map(c=>c.id));
+ S.favs=S.favs.filter(i=>cids.has(i));S.follows=S.follows.filter(i=>ids.has(i));S.cmp=S.cmp.filter(i=>cids.has(i));
+ ALERTS=C.filter(c=>c.nw&&(S.follows.includes(c.s)||S.favs.includes(c.id))).slice(0,10).map(c=>({id:'n-'+c.id,k:'new',c:c.id,txt:[`${c.name} vient d’arriver chez ${shopRaw(c.s).name}`,`${c.name} just arrived at ${shopRaw(c.s).name}`],when:['cette semaine','this week']}));
+ LIVE=true;META=meta;renderStatic();
+}
+function demoMode(){LOADING=false;if(!LIVE){SHOPS=DEMO_SHOPS;C=DEMO_C}render()}
+function dataNote(){
+ if(LIVE)return `<p class="note">${t('Données réelles : adresses © contributeurs OpenStreetMap (ODbL) et Base Adresse Nationale, cafés relevés sur les e-shops des shops','Real data: addresses © OpenStreetMap contributors (ODbL) and Base Adresse Nationale, coffees read from the shops’ online shops')}${META&&META.lastRun?' · '+t('dernier relevé ','last run ')+ago((Date.now()-Date.parse(META.lastRun))/3.6e6):''}.</p>`;
+ return `<p class="note">${LOADING?t('Chargement des données réelles…','Loading real data…'):t('Coffee shops, cafés et stocks fictifs : données de démonstration.','Coffee shops, coffees and stock are fictional: demo data.')}</p>`;
+}
+(async()=>{
+ const timer=setTimeout(demoMode,12000);
+ const docs=o=>Object.entries(o||{}).map(([id,x])=>({id,data:()=>x}));
+ try{
+  const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
+  clearTimeout(timer);
+  const sd=docs(ss);if(!sd.length)return demoMode();
+  applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();
+ }catch(e){clearTimeout(timer);demoMode()}
+})();
+}
+</script>
+</body>
+</html>
