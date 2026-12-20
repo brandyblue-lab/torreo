@@ -43,7 +43,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 :focus-visible{outline:3px solid var(--br);outline-offset:2px;border-radius:10px}
 .sonar{overflow:visible;max-width:100%;height:auto}
 .sw2{transform-origin:0 0;animation:spin 4.2s linear infinite}
-.spl .sw2{animation-duration:1.5s}
+.spl .sw2{animation-duration:1.1s}
 .sonar .bn{transform-box:fill-box;transform-origin:center;opacity:0;animation:bean 4.2s ease-out infinite}
 .sonar .bp{fill:none;stroke:#F1D9A8;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:bping 4.2s ease-out infinite}
 .sonar .cp{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
@@ -419,7 +419,22 @@ details.how summary::-webkit-details-marker{display:none}
 /* onboarding */
 .ob{position:absolute;inset:0;z-index:40;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding-top:var(--sat,0px)}
 .ob[hidden]{display:none}
+.tbtn{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:14px 18px 0;padding:12px 14px;border-radius:18px;background:var(--brt);color:var(--ink);text-align:left}
+.tbtn .ti{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brf);color:#fff}
+.tbtn .tt{flex:1;display:grid;gap:1px;min-width:0}.tbtn .tt b{font-size:15px}.tbtn .tt small{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn .tg2{flex:none;font-size:13px;font-weight:700;color:var(--br)}
+.tbtn.new{background:var(--deep);color:#fff}.tbtn.new .ti{background:var(--crema);color:#173F33}.tbtn.new .tt small{color:#CFE3DA}.tbtn.new .tg2{background:var(--crema);color:#1A1815;padding:7px 12px;border-radius:999px}
 .ob.spl{display:grid;place-items:center;transition:opacity .3s ease}.ob.spl.out{opacity:0}
+.splc .spls{transform-origin:center}
+.ob.zoom{background:transparent}
+.ob.zoom::before{content:"";position:absolute;inset:0;background:var(--deep);-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--hole),#000 calc(var(--hole) + 1px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--hole),#000 calc(var(--hole) + 1px));animation:splhole .9s cubic-bezier(.6,0,.2,1) forwards}
+.ob.zoom .splc{position:relative;z-index:1}
+.ob.zoom .spls{animation:splbob .9s cubic-bezier(.5,0,.3,1) forwards}
+.ob.zoom .splb{animation:splfade .25s ease forwards}
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes splhole{0%,38%{--hole:0px}100%{--hole:150vmax}}
+@keyframes splbob{0%{transform:scale(1)}18%{transform:scale(.82)}30%{transform:scale(.9)}40%{transform:scale(.86)}100%{transform:scale(9);opacity:0}}
+@keyframes splfade{to{opacity:0;transform:translateY(8px)}}
 .splc{display:grid;justify-items:center;gap:6px;animation:splin .35s ease-out both}.splc .sonar{width:min(64vw,240px)}
 .splb{display:flex;align-items:center;gap:9px}.splb b{font:700 24px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff}
 @keyframes splin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
@@ -1270,7 +1285,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=4',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=5',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1329,7 +1344,8 @@ V.discover=()=>{
 <section class="hero"><div class="tx"><h1>${LOADING?t('Relevé des cafés en rayon…','Loading coffees in stock…'):near.length?t(`${near.length} cafés en grains en rayon à moins de ${p.radius}${NB}km`,`${near.length} whole-bean coffees in stock within ${p.radius}${NB}km`):shops.some(s=>s.dist<=p.radius&&hasD(s.id))?t(`Aucun café en rayon à moins de ${p.radius}${NB}km pour l’instant`,`No coffee in stock within ${p.radius}${NB}km right now`):t('Données insuffisantes autour de toi','Not enough data around you')}</h1><p>${near.length?pl(shopsN,'coffee shop','coffee shop')+' · '+t('dernier relevé','last check')+' '+ago(newest):t(`Aucun shop relevé à moins de ${p.radius}${NB}km. Élargis le rayon ou change de position.`,`No shop checked within ${p.radius}${NB}km. Widen the radius or change location.`)}</p><button class="go" data-a="tab" data-v="radar">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Origine, arôme, coffee shop…','Origin, flavour, coffee shop…')}</span></button>
 <div class="qk"><div class="chips hs" role="group" aria-label="${t('Raccourcis','Shortcuts')}">${quick.map(x=>`<button class="chip" data-a="quick" data-k="${x[0]}" data-v="${x[1]}">${x[2]}</button>`).join('')}</div></div>
-<section class="sec"><div class="sec-h"><div><h2>${t('Pour toi','For you')}</h2><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="tab" data-v="profile">${t('Modifier','Edit')}</button></div>
+<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dis-nous ce que tu aimes','Tell us what you like')}</b><small>${S.tasteSet?esc(prof):t('Méthode, arômes, process, budget : 20 secondes','Method, flavours, process, budget: 20 seconds')}</small></span><span class="tg2">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
+<section class="sec"><div class="sec-h"><div><h2>${t('Pour toi','For you')}</h2><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="taste">${t('Modifier','Edit')}</button></div>
 ${fy.length?`<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div>`:`<div class="card empty"><h3>${t('Rien qui colle à ton profil ici','Nothing matches your taste here')}</h3><span>${t('Élargis le rayon ou ajuste tes goûts dans le profil.','Widen the radius or adjust your taste in your profile.')}</span></div>`}</section>
 ${news.length?`<section class="sec"><div class="sec-h"><h2>${t('Arrivages','New arrivals')}</h2><button class="lnk" data-a="search">${t('Tout voir','See all')}</button></div><div class="rows">${news.slice(0,5).map(row).join('')}</div></section>`:''}
 ${lows.length?`<section class="sec"><div class="sec-h"><h2>${t('Derniers sachets','Last bags')}</h2></div><div class="hs">${lows.slice(0,10).map(c=>card(c)).join('')}</div></section>`:''}
@@ -1439,17 +1455,21 @@ V.follow=()=>{
  return `<header class="ptitle"><h1>${t('Suivis','Following')}</h1></header><div class="pad" style="margin:8px 0 16px"><div class="seg" role="group">${segs.map(s=>`<button data-a="seg" data-v="${s[0]}" aria-pressed="${S.seg===s[0]}">${s[1]}</button>`).join('')}</div></div><div class="pad">${body}</div><div style="height:90px"></div>`;
 };
 
+function tasteHTML(){
+ const p=S.prefs,bud=p.budget>=150?t('Sans limite','No limit'):(en()?'€'+p.budget+'/kg':p.budget+NB+'€/kg');
+ return `<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
+<div class="fld"><span class="lb">${t('Arômes que tu aimes','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
+<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
+<div class="fld"><label for="budget">${t('Budget max au kilo','Max budget per kilo')}</label><input id="budget" type="range" min="30" max="150" step="5" value="${p.budget}"><div class="rg-v"><span>${eur(30).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(150)}+</span></div></div>
+<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
+${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}`;
+}
 V.profile=()=>{
  const p=S.prefs,n=S.notif,bud=p.budget>=150?t('Sans limite','No limit'):(en()?'€'+p.budget+'/kg':p.budget+NB+'€/kg');
  return `<header class="ptitle"><h1>${t('Profil','Profile')}</h1></header>
 <div class="card grp"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;align-items:center;gap:10px">${ic(I.globe,20)}<div style="display:grid"><b style="font-size:15px">${t('Langue','Language')}</b><small class="sub" style="font-size:12px">${t('Français ou anglais','French or English')}</small></div></div>${langSw()}</div></div>
 <div class="card grp"><h3>${t('Ton profil de goût','Your taste profile')}</h3>
-<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
-<div class="fld"><span class="lb">${t('Arômes que tu aimes','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
-<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
-<div class="fld"><label for="budget">${t('Budget max au kilo','Max budget per kilo')}</label><input id="budget" type="range" min="30" max="150" step="5" value="${p.budget}"><div class="rg-v"><span>${eur(30).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(150)}+</span></div></div>
-<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
-${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}
+${tasteHTML()}
 </div>
 <div class="card grp"><h3>Notifications</h3>
 ${tog('notif','arr',n.arr,t('Arrivages','New arrivals'),t('Chez les shops que tu suis','At shops you follow'))}
@@ -1488,6 +1508,7 @@ ${tog('src','insta',S.pro.insta,t('Compte Instagram','Instagram account'),t('Rel
 
 /* ---------- sheets ---------- */
 function sheetHTML(k,id){
+ if(k==='taste')return {t:t('Mes goûts','My taste'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t('Torréo classe les cafés selon ce que tu aimes : le score « pour toi » et la section Pour toi de l’accueil en dépendent.','Torréo ranks coffees by what you like: the “for you” score and the For you section on the home screen depend on it.')}</p>${tasteHTML()}`,f:`<button class="btn pri" data-a="close" style="flex:1">${t('Enregistrer','Save')}</button>`};
  if(k==='filters'){
   const f=S.f,n=all().filter(c=>match(c)).length;
   return {t:t('Filtres','Filters'),b:`<div class="fld"><span class="lb">${t('Rayon','Radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="f" data-k="radius" data-v="${r}" aria-pressed="${f.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
@@ -1530,13 +1551,19 @@ function renderOb(){}
 let SPLASHED=false;
 function splash(){
  const el=$('#ob');if(!el||SPLASHED)return;SPLASHED=true;
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=rm?500:1500;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,P=1.1;
  el.className='ob spl';el.setAttribute('aria-hidden','true');
- el.innerHTML=`<div class="splc">${beanSonar(1.5)}<div class="splb">${mark(34,'#F1D9A8','#fff','#173F33')}<b>torréo</b></div></div>`;
+ el.innerHTML=`<div class="splc"><div class="spls">${beanSonar(P)}</div><div class="splb">${mark(34,'#F1D9A8','#fff','#173F33')}<b>torréo</b></div></div>`;
  el.hidden=false;
- const go=()=>{if(el.hidden||el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>{el.hidden=true;el.innerHTML='';el.className='ob'},320)};
+ let done=false;
+ const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob'};
+ const go=()=>{if(done)return;done=true;
+  if(rm){el.classList.add('out');setTimeout(end,320);return}
+  const s=el.querySelector('.spls').getBoundingClientRect(),r=el.getBoundingClientRect();
+  el.style.setProperty('--cx',(s.left+s.width/2-r.left)+'px');el.style.setProperty('--cy',(s.top+s.height/2-r.top)+'px');
+  el.classList.add('zoom');setTimeout(end,900)};
  el.addEventListener('pointerdown',go,{once:true});
- setTimeout(go,dur);
+ setTimeout(go,rm?450:P*1000+80);
 }
 
 /* ---------- static text (desktop pitch, document) ---------- */
@@ -1621,7 +1648,8 @@ const A={
  seg:(e)=>{S.seg=e.dataset.v;render()},
  readall:()=>{S.read=ALERTS.map(a=>a.id);render()},
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
- pref:(e)=>{const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render()},
+ taste:()=>openSheet('taste'),
+ pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
  pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},
@@ -1645,7 +1673,7 @@ document.addEventListener('input',e=>{
  if(el.id==='q'){S.q=el.value;LIM=60;clearTimeout(QT);QT=setTimeout(()=>{const r=$('#res');if(r)r.innerHTML=resHTML()},120)}
  if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value);banQ(el.value)}
  if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
- if(el.id==='budget'){S.prefs.budget=+el.value;$('#budv').textContent=S.prefs.budget>=150?t('Sans limite','No limit'):(en()?'€'+S.prefs.budget+'/kg':S.prefs.budget+NB+'€/kg');save()}
+ if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value;$('#budv').textContent=S.prefs.budget>=150?t('Sans limite','No limit'):(en()?'€'+S.prefs.budget+'/kg':S.prefs.budget+NB+'€/kg');save()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(cur().r==='search')refreshSearch();save()}});
 document.addEventListener('submit',e=>{
@@ -1663,7 +1691,7 @@ addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c
 
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);S.onb=true;renderStatic();splash();render();autoLoc()};
+const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;S.onb=true;renderStatic();splash();render();autoLoc()};
 function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
