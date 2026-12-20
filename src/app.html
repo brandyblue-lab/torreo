@@ -169,7 +169,16 @@ main.fade{animation:fd .2s ease}
 
 /* search */
 .sbox{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;background:var(--sf);border:1px solid var(--ln);padding:0 12px;color:var(--mu)}
-.sbox input{flex:1;border:0;outline:0;background:transparent;height:44px}
+.sbox input{flex:1;border:0;outline:0;background:transparent;height:44px;font-size:16px;min-width:0}
+main.in-s{animation:sfade .3s ease-out}
+main.in-s .sbox{animation:sgrow .38s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+main.in-s .bar>.ibtn{animation:sback .3s .08s cubic-bezier(.2,.8,.2,1) both}
+main.in-s .bar~*{animation:sup .36s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sfade{from{opacity:.4}to{opacity:1}}
+@keyframes sgrow{from{transform:translate(-44px,96px) scaleX(1.08);box-shadow:0 0 0 0 transparent}60%{box-shadow:0 0 0 4px var(--brt)}to{transform:none;box-shadow:0 0 0 0 transparent}}
+@keyframes sback{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes sup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main.in-s,main.in-s *{animation:none!important}}
 .fbtn{position:relative}
 .fbtn .n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--ch);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;padding:0 4px}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 10px}
@@ -1672,7 +1681,7 @@ function render(anim){
  main.innerHTML=tidy(V[c.r](c));
  if(c.r==='radar'&&S.rv!=='radar')mountMap();else if(MAP)MAP.destroy();
  main.scrollTop=same?st:0;
- if(!same&&anim){main.classList.remove('in-r','in-l','fade');void main.offsetWidth;main.classList.add(anim)}
+ if(!same&&anim){main.classList.remove('in-r','in-l','fade','in-s');void main.offsetWidth;main.classList.add(anim)}
  lastKey=key;
  const unr=ALERTS.filter(a=>!S.read.includes(a.id)).length;
  const T=[['discover',t('Découvrir','Discover'),I.compass],['radar',t('Carte','Map'),I.pin],['follow',t('Suivis','Following'),I.heart],['profile',t('Profil','Profile'),I.user]];
@@ -1701,7 +1710,7 @@ const A={
  back:goBack,
  coffee:(e)=>{if(sheet)closeSheet();nav('coffee',e.dataset.id)},
  shop:(e)=>{if(sheet){sheet=null;renderSheet()}nav('shop',e.dataset.id)},
- search:()=>{nav('search');setTimeout(()=>$('#q')?.focus(),50)},
+ search:()=>{S.stack.push({r:'search'});render('in-s');const q=$('#q');if(q){q.focus({preventScroll:true});const n=q.value.length;try{q.setSelectionRange(n,n)}catch(e){}}},
  quick:(e)=>{const k=e.dataset.k,v=e.dataset.v;S.f=Object.assign(DEF().f,{radius:S.prefs.radius});S.q='';if(k==='m')S.f.method=v;if(k==='fam')S.f.fam=[v];if(k==='open')S.f.openNow=true;if(k==='dec')S.f.decaf=true;nav('search')},
  loc:()=>{openSheet('loc');loadStreets();setTimeout(()=>$('#locq')?.focus(),60)},
  setplace:(e)=>{const p=LRES[+e.dataset.i];if(!p)return;setPlace({n:p.label,lat:p.lat,lng:p.lng})},
