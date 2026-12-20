@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '23'
+VER = '24'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -122,7 +122,7 @@ function mountMapGL(){
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
   GLM.touchZoomRotate.disableRotation();GLM.keyboard.disableRotation();
-  GLM.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}),'bottom-right');
+  GLM.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   GLM.on('style.load',glRad);
   GLM.on('error',e=>{if(e&&e.error&&/webgl|context/i.test(String(e.error.message||''))){GLBAD=true}});
   GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100});
