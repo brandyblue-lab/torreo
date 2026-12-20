@@ -1633,9 +1633,9 @@ function splash(){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,P=1.6;
  el.className='ob spl';el.setAttribute('aria-hidden','true');
  el.innerHTML=`<div class="splc"><div class="spls">${beanSonar(P,true)}</div><div class="splb">${mark(34,'#F1D9A8','#fff','#173F33')}<b>torréo</b></div></div>`;
- el.hidden=false;
+ el.hidden=false;SPLASH_ON=true;
  let done=false;
- const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob'};
+ const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob';SPLASH_ON=false;TQ.forEach((m,i)=>setTimeout(()=>toast(m),250+i*2700));TQ=[]};
  const go=()=>{if(done)return;done=true;
   if(rm){el.classList.add('out');setTimeout(end,320);return}
   const s=el.querySelector('.spls').getBoundingClientRect(),r=el.getBoundingClientRect();
@@ -1682,7 +1682,8 @@ function nav(r,id){S.stack.push({r,id});render('in-r');$('#main').focus({prevent
 function goBack(){S.stack.pop();render('in-l')}
 function setTab(x){S.tab=x;S.stack=[];render('fade')}
 let tt;
-function toast(m){const el=$('#toast');el.innerHTML=ic(I.check,18,2.4)+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
+let SPLASH_ON=false,TQ=[];
+function toast(m){if(SPLASH_ON){TQ=TQ.filter(x=>x!==m).concat([m]);return}const el=$('#toast');el.innerHTML=ic(I.check,18,2.4)+'<span>'+esc(m)+'</span>';el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2400)}
 const tgl=(a,v)=>a.includes(v)?a.filter(x=>x!==v):a.concat([v]);
 function refreshSearch(){const r=$('#res');if(r)r.innerHTML=resHTML();const fb=$('.fbtn');if(fb){const n=fCount();fb.innerHTML=ic(I.sliders)+(n?`<span class="n">${n}</span>`:'')}}
 
