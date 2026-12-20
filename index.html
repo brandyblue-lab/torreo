@@ -944,7 +944,7 @@ const METH=['Filtre','Espresso'],FAMS=['Fruité','Floral','Chocolaté','Caramel'
 const KEY='torreo.v1';
 const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
 const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:3,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
- prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:90,radius:3,decaf:false},notif:{arr:true,back:true,low:false},
+ prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:3,decaf:false},notif:{arr:true,back:true,low:false},
  favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
@@ -970,6 +970,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 const NB='\u00a0';
 const eur=n=>{const v=(Math.round(n*100)/100).toFixed(2);return en()?'€'+v.replace('.00',''):v.replace('.',',').replace(',00','')+NB+'€'};
 const kgP=c=>c.price*1000/c.g;
+const budT=b=>b>=150?t('Sans limite','No limit'):(en()?'€'+Math.round(b/4)+' / 250 g':Math.round(b/4)+NB+'€ / 250'+NB+'g');
 const gT=c=>c.gu?'':c.g+NB+'g';
 const kgT=c=>c.gu?'':en()?'€'+Math.round(kgP(c))+'/kg':Math.round(kgP(c))+NB+'€/kg';
 const km=d=>d<1?Math.round(d*20)*50+NB+'m':(en()?String(d):String(d).replace('.',','))+NB+'km';
@@ -1039,8 +1040,8 @@ const byId=id=>{const m=memo();if(!m.by)m.by=new Map(all().map(c=>[c.id,c]));ret
 const stockOf=c=>S.pro.stock[c.id]||c.stock;
 const inRayon=c=>stockOf(c)!=='out';
 /* prix à plus de 40 % sous le prix moyen du quartier : moyenne des prix au kilo médians des shops à moins de 1,5 km (au moins 3 shops ; sinon même arrondissement, sinon tout Paris) */
-function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3)n=D.med;r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.6*r}
-const pE=c=>dealOf(c)?`<span class="deal" title="${t('Plus de 40 % sous le prix moyen du quartier','Over 40% below the local average price')}">${eur(c.price)}</span>`:eur(c.price);
+function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3)n=D.med;r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.5*r}
+const pE=c=>dealOf(c)?`<span class="deal" title="${t('Moitié prix ou moins par rapport à la moyenne du quartier','Half the local average price or less')}">${eur(c.price)}</span>`:eur(c.price);
 function score(c){
  const p=S.prefs;let s=50;
  if(p.method){if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
@@ -1464,7 +1465,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=12',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=13',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1639,16 +1640,16 @@ V.follow=()=>{
 };
 
 function tasteHTML(){
- const p=S.prefs,bud=p.budget>=150?t('Sans limite','No limit'):(en()?'€'+p.budget+'/kg':p.budget+NB+'€/kg');
+ const p=S.prefs,bud=budT(p.budget);
  return `<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
 <div class="fld"><span class="lb">${t('Arômes que tu aimes','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
 <div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
-<div class="fld"><label for="budget">${t('Budget max au kilo','Max budget per kilo')}</label><input id="budget" type="range" min="30" max="150" step="5" value="${p.budget}"><div class="rg-v"><span>${eur(30).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(150)}+</span></div></div>
+<div class="fld"><label for="budget">${t('Budget max pour un paquet de 250 g','Max budget for a 250 g bag')}</label><input id="budget" type="range" min="8" max="38" step="1" value="${Math.round(p.budget/4)}"><div class="rg-v"><span>${eur(8).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(38).replace(',00','')}+</span></div></div>
 <div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
 ${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}`;
 }
 V.profile=()=>{
- const p=S.prefs,n=S.notif,bud=p.budget>=150?t('Sans limite','No limit'):(en()?'€'+p.budget+'/kg':p.budget+NB+'€/kg');
+ const p=S.prefs,n=S.notif,bud=budT(p.budget);
  return `<header class="ptitle"><h1>${t('Profil','Profile')}</h1></header>
 <div class="card grp"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;align-items:center;gap:10px">${ic(I.globe,20)}<div style="display:grid"><b style="font-size:15px">${t('Langue','Language')}</b><small class="sub" style="font-size:12px">${t('Français ou anglais','French or English')}</small></div></div>${langSw()}</div></div>
 <div class="card grp"><h3>${t('Ton profil de goût','Your taste profile')}</h3>
@@ -1860,7 +1861,7 @@ document.addEventListener('input',e=>{
  if(el.id==='q'){S.q=el.value;LIM=60;clearTimeout(QT);QT=setTimeout(()=>{const r=$('#res');if(r)r.innerHTML=resHTML()},120)}
  if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value);banQ(el.value)}
  if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
- if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value;$('#budv').textContent=S.prefs.budget>=150?t('Sans limite','No limit'):(en()?'€'+S.prefs.budget+'/kg':S.prefs.budget+NB+'€/kg');save()}
+ if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value*4;$('#budv').textContent=budT(S.prefs.budget);save()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(cur().r==='search')refreshSearch();save()}});
 document.addEventListener('submit',e=>{
