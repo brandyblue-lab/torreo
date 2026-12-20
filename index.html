@@ -988,7 +988,10 @@ const ago=h=>h>=9000?'':h<0.02?t('à l’instant','just now'):h<1?t('il y a ',''
 const fr=h=>h<6?{t:t('À jour','Up to date'),c:'f-ok'}:h<24?{t:t('Récent','Recent'),c:'f-mid'}:{t:t('À vérifier','To check'),c:'f-old'};
 const pl=(n,f,e)=>n+' '+(en()?e:f)+(n>1?'s':'');
 const ini=n=>String(n).replace(/\(.*?\)/g,' ').replace(/^(Le|La|Les|L[’'])\s*/i,'').split(/[\s\-]+/).filter(w=>/^[\p{L}\d]/u.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'·';
-const tint=(c,p=16)=>`color-mix(in srgb,${COL[c.co]||'#888'} ${p}%,var(--sf))`;
+const hsh=s=>{let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
+const BAGC=['#CDAA7D','#B8916A','#D8C2A0','#A2825F','#C7B597','#93806B'],LABC=['#6B3F24','#8A5A3A','#5F6B56','#506070','#7B5862','#9A7A4C','#45504B','#A0664B'];
+const bagPal=c=>{const k=hsh(c.id||c.n||'');return {b:BAGC[k%6],l:LABC[(k>>>4)%8]}};
+const tint=(c,p=16)=>`color-mix(in srgb,${bagSrc(c)?(COL[c.co]||'#888'):bagPal(c).l} ${p}%,var(--sf))`;
 const DAYS=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
 const hhF=x=>{const [h,m]=x.split(':');return [h.replace(/^0(?=\d)/,'')+NB+'h'+(m!=='00'?NB+m:''),(+h%12||12)+(m!=='00'?':'+m:'')+(+h<12?NB+'am':NB+'pm')]};
 const spanF=d=>d&&d.length?[d.map(r=>hhF(r[0])[0]+' – '+hhF(r[1])[0]).join(', '),d.map(r=>hhF(r[0])[1]+' – '+hhF(r[1])[1]).join(', ')]:['Fermé','Closed'];
@@ -1018,22 +1021,25 @@ const mark=(s=28,ring='currentColor',bean='currentColor',slit='var(--bg)')=>`<sv
 const langSw=(dark)=>`<div class="lsw${dark?' dk':''}" role="group" aria-label="${t('Langue','Language')}"><button data-a="lang" data-v="fr" aria-pressed="${!en()}" lang="fr">FR</button><button data-a="lang" data-v="en" aria-pressed="${en()}" lang="en">EN</button></div>`;
 
 const REMOTE_IMG=!window.claude;
+function bagSrc(c){return c.img&&/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(c.img)?c.img:REMOTE_IMG&&c.iu&&/^https:\/\/[^\s"'<>]+$/.test(c.iu)?c.iu:''}
 function bag(c,w=90){
- const src=c.img&&/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(c.img)?c.img:REMOTE_IMG&&c.iu&&/^https:\/\/[^\s"'<>]+$/.test(c.iu)?c.iu:'';
- if(src)return `<span class="ph" style="width:${w}px;height:${Math.round(w*1.25)}px"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ko')"></span>`;
- const col=COL[c.co]||'#777',tx=coN(c.co),fs=Math.min(10.5,58/(tx.length*0.72)),h=Math.round(w*1.25);
+ const src=bagSrc(c);
+ if(src)return `<span class="ph" style="width:${w}px;height:${Math.round(w*1.25)}px"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-c="${esc(c.id)}" data-w="${w}" onerror="bagKo(this)"></span>`;
+ return bagSvg(c,w);
+}
+function bagKo(el){try{const c=all().find(x=>x.id===el.dataset.c);if(c){el.parentNode.outerHTML=bagSvg(c,+el.dataset.w||90);return}}catch(e){}el.parentNode.classList.add('ko')}
+window.bagKo=bagKo;
+function bagSvg(c,w){
+ const P=bagPal(c),col=P.l,h=Math.round(w*1.25);
  return `<svg class="bag" width="${w}" height="${h}" viewBox="0 0 120 150" aria-hidden="true">
 <ellipse cx="60" cy="144" rx="40" ry="4.5" fill="#000" opacity=".12"/>
-<path d="M22 16Q22 9 29 9H91Q98 9 98 16L103 134Q103 141 96 141H24Q17 141 17 134Z" fill="var(--kraft)"/>
+<path d="M22 16Q22 9 29 9H91Q98 9 98 16L103 134Q103 141 96 141H24Q17 141 17 134Z" fill="${P.b}"/>
 <path d="M78 9H91Q98 9 98 16L103 134Q103 141 96 141H82Z" fill="#000" opacity=".09"/>
 <path d="M22 16Q22 9 29 9H91Q98 9 98 16L98.4 22H21.6Z" fill="#000" opacity=".14"/>
 <path d="M27 26L25 130" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
 <circle cx="60" cy="36" r="5" fill="#000" opacity=".16"/><circle cx="60" cy="36" r="2" fill="#000" opacity=".22"/>
 <rect x="30" y="52" width="60" height="66" rx="5" fill="${col}"/>
-<g transform="translate(60 72) rotate(30) scale(.55)"><ellipse rx="9" ry="13" fill="#fff" opacity=".92"/><path d="M0-12.4c-4.4 6.4 4.4 18.4 0 24.8" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>
-<text x="60" y="98" text-anchor="middle" font-family="Unbounded,Inter,sans-serif" font-weight="600" font-size="${fs.toFixed(1)}" fill="#fff">${esc(tx)}</text>
-<text x="60" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="7" fill="#fff" opacity=".85">${esc(procN(c.proc))} · ${gT(c)}</text>
-${c.dec?`<rect x="38" y="122" width="44" height="12" rx="6" fill="#2A1C14"/><text x="60" y="130.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" fill="#fff">${t('DÉCA','DECAF')}</text>`:''}
+<g transform="translate(60 85) rotate(30) scale(1.15)"><ellipse rx="9" ry="13" fill="#FBF5EA" opacity=".92"/><path d="M0-12.4c-4.4 6.4 4.4 18.4 0 24.8" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></g>
 </svg>`;
 }
 
@@ -1474,7 +1480,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=20',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=21',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
