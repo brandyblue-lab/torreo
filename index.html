@@ -233,7 +233,7 @@ main.fade{animation:fd .2s ease}
 .tl .mk{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:20px;background:var(--sf);border:3px solid var(--ink)}
 .tl-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
 .pill:empty,.o:empty,.m:empty,.row-m:empty,.row-p small:empty{display:none}
-.lks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lks .btn{flex:1;min-width:140px;height:44px;text-decoration:none}
+.lks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lks .btn{flex:1 1 100%;height:44px;text-decoration:none;min-width:0;white-space:nowrap}.lks .btn.hm{flex:1 1 0}
 .fi{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);padding:0 12px;font:inherit;font-size:16px;color:var(--ink)}
 .fi:focus{outline:none;border-color:var(--br)}textarea.fi{min-height:96px;padding:10px 12px;resize:vertical}select.fi{appearance:auto}
 .fi2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shb .fld{margin-bottom:12px}.fld label{font-size:13px;font-weight:600;color:var(--mu)}
@@ -1082,7 +1082,8 @@ const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span c
 const hasD=id=>!LIVE||C.some(c=>c.s===id);
 const NOD=()=>'';
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+(s.addr||'Paris'));
-const links=s=>`<div class="lks">${s.site&&/^https:\/\//.test(s.site)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:''}<a class="btn sec2" href="${esc(gmap(s))}" target="_blank" rel="noopener">${ic(I.pin,18)} Google Maps</a></div>`;
+const amap=s=>'https://maps.apple.com/?q='+encodeURIComponent(s.name)+(isFinite(s.lat)&&isFinite(s.lng)&&s.lat?'&ll='+s.lat+','+s.lng:'&address='+encodeURIComponent(s.addr||'Paris'));
+const links=s=>`<div class="lks">${s.site&&/^https:\/\//.test(s.site)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:''}<a class="btn sec2 hm" href="${esc(gmap(s))}" target="_blank" rel="noopener">${ic(I.pin,18)} Google Maps</a><a class="btn sec2 hm" href="${esc(amap(s))}" target="_blank" rel="noopener">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div>`;
 const tidy=x=>x.replace(/\s·\s(?=\s*<\/)/g,'').replace(/(<(?!\/)[^>]*>)\s*·\s/g,'$1').replace(/(\s·\s){2,}/g,' · ');
 function miniMap(){
  const h=here(),[x,y]=wpx(h[0],h[1],13),tx=Math.floor(x/512),ty=Math.floor(y/512),W=132,Hh=168;
@@ -1459,7 +1460,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=10',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=11',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
