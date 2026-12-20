@@ -407,6 +407,7 @@ details.how summary::-webkit-details-marker{display:none}
 /* photos */
 .ph{display:block;border-radius:12px;overflow:hidden;background:#fff;flex:none;box-shadow:0 1px 3px rgb(0 0 0/.08)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.ko{background:var(--sf2)}.ph.ko img{display:none}
 .dh .ph{border-radius:20px;box-shadow:0 18px 30px -12px rgb(0 0 0/.35)}
 
 /* toast */
@@ -945,7 +946,7 @@ const DAYS=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Je
 const hhF=x=>{const [h,m]=x.split(':');return [h.replace(/^0(?=\d)/,'')+NB+'h'+(m!=='00'?NB+m:''),(+h%12||12)+(m!=='00'?':'+m:'')+(+h<12?NB+'am':NB+'pm')]};
 const spanF=d=>d&&d.length?[d.map(r=>hhF(r[0])[0]+' – '+hhF(r[1])[0]).join(', '),d.map(r=>hhF(r[0])[1]+' – '+hhF(r[1])[1]).join(', ')]:['Fermé','Closed'];
 function weekState(w){
- if(!Array.isArray(w)||w.length!==7)return {open:null,hours:[]};
+ if(!Array.isArray(w)||w.length!==7||w.every(d=>d==null))return {open:null,hours:[]};
  let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;now={d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))}}catch(e){const x=new Date();now={d:(x.getDay()+6)%7,m:x.getHours()*60+x.getMinutes()}}
  const mn=x=>{const [h,m]=x.split(':');return +h*60+(+m)};
  const today=w[now.d]||[],cur=today.find(r=>mn(r[0])<=now.m&&now.m<mn(r[1]));
@@ -969,8 +970,10 @@ const heartF=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="curre
 const mark=(s=28,ring='currentColor',bean='currentColor',slit='var(--bg)')=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="${ring}" stroke-width="2.8" stroke-dasharray="103.7 22" transform="rotate(-13.5 24 24)" stroke-linecap="round"/><circle cx="38.1" cy="9.9" r="2.8" fill="${ring}"/><g transform="rotate(30 24 24)"><ellipse cx="24" cy="24" rx="9" ry="13" fill="${bean}"/><path d="M24 11.6c-4.4 6.4 4.4 18.4 0 24.8" fill="none" stroke="${slit}" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;
 const langSw=(dark)=>`<div class="lsw${dark?' dk':''}" role="group" aria-label="${t('Langue','Language')}"><button data-a="lang" data-v="fr" aria-pressed="${!en()}" lang="fr">FR</button><button data-a="lang" data-v="en" aria-pressed="${en()}" lang="en">EN</button></div>`;
 
+const REMOTE_IMG=!window.claude;
 function bag(c,w=90){
- if(c.img&&/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(c.img))return `<span class="ph" style="width:${w}px;height:${Math.round(w*1.25)}px"><img src="${c.img}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.style.visibility='hidden'"></span>`;
+ const src=c.img&&/^img\/[\w.-]+\.(jpe?g|png|webp)$/.test(c.img)?c.img:REMOTE_IMG&&c.iu&&/^https:\/\/[^\s"'<>]+$/.test(c.iu)?c.iu:'';
+ if(src)return `<span class="ph" style="width:${w}px;height:${Math.round(w*1.25)}px"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ko')"></span>`;
  const col=COL[c.co]||'#777',tx=coN(c.co),fs=Math.min(10.5,58/(tx.length*0.72)),h=Math.round(w*1.25);
  return `<svg class="bag" width="${w}" height="${h}" viewBox="0 0 120 150" aria-hidden="true">
 <ellipse cx="60" cy="144" rx="40" ry="4.5" fill="#000" opacity=".12"/>
@@ -1682,7 +1685,7 @@ function applyLive(shops,coffees,meta){
  const now=Date.now();
  SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/750(\d\d)/)||[])[1];return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):'Paris',addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
- C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||'Assemblage'),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:''}}).filter(c=>ids.has(c.s)&&c.price>0);
+ C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||'Assemblage'),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s)&&c.price>0);
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
  C.forEach(c=>{c.nw=!!c.first&&c.first-f0[c.s]>36*36e5&&now-c.first<7*864e5});
  SHOPS.forEach(s=>{const src=s.catalogFrom;if(src&&src!==s.id&&byShop[src]&&!byShop[s.id])byShop[src].forEach(c=>{c.lot=c.lot||c.id;C.push(Object.assign({},c,{id:c.id+'@'+s.id,s:s.id}))})});
