@@ -1573,8 +1573,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Tu tiens un coffee shop 
 <div class="card grp" style="gap:0;padding-block:6px">
 <details class="how"><summary style="border-top:0">${t('Comment Torréo trouve les stocks','How Torréo finds the stock')} ${ic(I.down,18)}</summary><div class="srcs">
 <div><i style="background:var(--brt);color:var(--br);display:grid;place-items:center">${ic('<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',20,2)}</i><span><b>${t('Stock vérifié','Verified stock')}</b>${t('Le coffee shop déclare lui-même son stock. C’est la source la plus fiable, elle passe devant les autres.','The shop declares its own stock. It’s the most reliable source and ranks first.')}</span></div>
-<div><i style="background:var(--sf2);color:var(--ink);display:grid;place-items:center">${ic('<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',20,2)}</i><span><b>${t('Synchro e-shop','E-shop sync')}</b>${t('Lecture automatique de son e-shop, toutes les 2 à 6 h.','Automatic read of its online shop, every 2 to 6 hours.')}</span></div>
-<div><i style="background:var(--sf2);color:var(--ink);display:grid;place-items:center">${ic('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',20,2)}</i><span><b>${t('Compte relié','Linked account')}</b>${t('Posts du compte Instagram pro, relié avec l’accord du shop via l’accès officiel de Meta.','Posts from the shop’s Instagram business account, linked with its consent through Meta’s official access.')}</span></div>
+<div><i style="background:var(--sf2);color:var(--ink);display:grid;place-items:center">${ic('<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',20,2)}</i><span><b>${t('Synchro e-shop','E-shop sync')}</b>${t('Lecture automatique de son e-shop, chaque matin.','Automatic read of its online shop, every morning.')}</span></div>
 <div><i style="background:var(--cht);color:var(--ch);display:grid;place-items:center">${ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/>',20,2)}</i><span><b>${t('Tes retours','Your feedback')}</b>${t('Confirmations et signalements des clients. Au 2e « plus en stock », le café sort des résultats.','Customer confirmations and reports. After a second “sold out”, the coffee leaves the results.')}</span></div>
 </div></details>
 <div class="lst"><button data-a="reset">${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')} ${ic(I.chev,18)}</button></div></div>
@@ -1593,8 +1592,7 @@ ${dirty?`<div class="stg" style="margin-bottom:10px">${ic(I.clock,16)} ${pl(dirt
 <div class="rows">${cs.map(c=>{const v=cur(c),isNew=d.added.includes(c);return `<div class="pst"><div class="h"><div style="display:grid"><b>${esc(cName(c))}</b><small>${esc(procN(c.proc))} · ${pE(c)} · ${gT(c)}${isNew?' · '+t('nouveau','new'):''}</small></div></div><div class="seg st" role="group" aria-label="${esc(cName(c))}">${[['in',t('En stock','In stock')],['low',t('Derniers','Low')],['out',t('Épuisé','Sold out')]].map(o=>`<button class="s-${o[0]}" data-a="pstock" data-id="${c.id}" data-v="${o[0]}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join('')}</div></div>`}).join('')}</div>
 <button class="btn sec2" data-a="addc" style="width:100%;margin-top:12px">${ic(I.plus,18)} ${t('Ajouter un café','Add a coffee')}</button></section>
 <div class="card grp"><h3>${t('Sources connectées','Connected sources')}</h3>
-${tog('src','eshop',S.pro.eshop,'E-shop',t('Synchro automatique toutes les 2 à 6 h','Automatic sync every 2 to 6 hours'))}
-${tog('src','insta',S.pro.insta,t('Compte Instagram','Instagram account'),t('Relié via l’accès officiel de Meta','Linked through Meta’s official access'))}
+${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique chaque matin','Automatic check every morning'))}
 <div class="sub" style="font-size:13px">${t('La saisie ici passe toujours devant les autres sources.','What you enter here always ranks above other sources.')}</div></div>
 <div class="act"><button class="btn pri" data-a="publish">${ic(I.up,18)} ${t('Publier mon stock','Publish my stock')}</button></div>`;
 };
@@ -1793,8 +1791,8 @@ function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
-  if(la>48.79&&la<48.93&&lo>2.2&&lo<2.48){S.loc={n:t('Autour de toi','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
-  else toast(t('Torréo couvre Paris pour l’instant : choisis un quartier','Torréo covers Paris for now: pick a neighbourhood'));
+  if(la>48.73&&la<48.98&&lo>2.12&&lo<2.58){S.loc={n:t('Autour de toi','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  else toast(t('Torréo couvre Paris et la proche banlieue pour l’instant : choisis un quartier','Torréo covers Paris and its inner suburbs for now: pick a neighbourhood'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
 H?.ready?H.ready(start):start(H?.data);
