@@ -1110,7 +1110,7 @@ const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 const amap=s=>'https://maps.apple.com/?q='+encodeURIComponent(s.name)+(isFinite(s.lat)&&isFinite(s.lng)&&s.lat?'&ll='+s.lat+','+s.lng:'&address='+encodeURIComponent(s.addr||'Paris'));
 const siteOk=s=>!!(s.site&&/^https:\/\//.test(s.site));
 const siteBtn=s=>siteOk(s)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:'';
-const gdir=s=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+(isFinite(s.lat)&&s.lat?s.lat+','+s.lng:encodeURIComponent(s.name+' '+(s.addr||'Paris')));
+const gdir=s=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(s.addr?s.name+', '+s.addr:(isFinite(s.lat)&&s.lat?s.lat+','+s.lng:s.name+', Paris'));
 const adir=s=>'https://maps.apple.com/?dirflg=w&daddr='+(isFinite(s.lat)&&s.lat?s.lat+','+s.lng:encodeURIComponent(s.addr||s.name))+'&q='+encodeURIComponent(s.name);
 const links=s=>`<div class="lks">${s.site&&/^https:\/\//.test(s.site)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:''}<a class="btn sec2 hm" href="${esc(gmap(s))}" target="_blank" rel="noopener">${ic(I.pin,18)} Google Maps</a><a class="btn sec2 hm" href="${esc(amap(s))}" target="_blank" rel="noopener">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div>`;
 const tidy=x=>x.replace(/\s·\s(?=\s*<\/)/g,'').replace(/(<(?!\/)[^>]*>)\s*·\s/g,'$1').replace(/(\s·\s){2,}/g,' · ');

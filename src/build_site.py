@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '31'
+VER = '32'
 
 h = open(SRC, encoding='utf-8').read()
 
