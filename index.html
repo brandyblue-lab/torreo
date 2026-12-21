@@ -258,6 +258,7 @@ main.in-s .bar~*{animation:sup .36s .1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes cfmspin{from{transform:rotate(-200deg)}to{transform:none}}
 .cfmd h3{font-size:19px;margin:0 0 8px}.cfmd p{margin:0 0 18px;color:var(--mu);font-size:14.5px;line-height:1.45}
 .cfmr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cfmr .btn{height:46px}
+.cfmr2{background:color-mix(in srgb,var(--br) 14%,var(--sf))!important;color:var(--br)!important}.cfmx{margin-top:10px;width:100%;height:42px;color:var(--mu);font-weight:600;font-size:15px}.cfmr a.btn svg{width:18px;height:18px;flex:none}.cfmr a.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:14.5px}
 .btn.rstb2{background:#9A4535;color:#FBEFE8;border:0}
 @media (prefers-reduced-motion:reduce){.cfm .cfmd,.cfm .cfmi svg{animation:none!important;opacity:1;transform:none}}
 .lks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lks .btn{flex:1 1 100%;height:44px;text-decoration:none;min-width:0;white-space:nowrap}.lks .btn.hm{flex:1 1 0}
@@ -1122,6 +1123,10 @@ const hasD=id=>!LIVE||C.some(c=>c.s===id);
 const NOD=()=>'';
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+(s.addr||'Paris'));
 const amap=s=>'https://maps.apple.com/?q='+encodeURIComponent(s.name)+(isFinite(s.lat)&&isFinite(s.lng)&&s.lat?'&ll='+s.lat+','+s.lng:'&address='+encodeURIComponent(s.addr||'Paris'));
+const siteOk=s=>!!(s.site&&/^https:\/\//.test(s.site));
+const siteBtn=s=>siteOk(s)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:'';
+const gdir=s=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+(isFinite(s.lat)&&s.lat?s.lat+','+s.lng:encodeURIComponent(s.name+' '+(s.addr||'Paris')));
+const adir=s=>'https://maps.apple.com/?dirflg=w&daddr='+(isFinite(s.lat)&&s.lat?s.lat+','+s.lng:encodeURIComponent(s.addr||s.name))+'&q='+encodeURIComponent(s.name);
 const links=s=>`<div class="lks">${s.site&&/^https:\/\//.test(s.site)?`<a class="btn sec2" href="${esc(s.site)}" target="_blank" rel="noopener">${ic(I.globe,18)} ${t('Site du café','Café website')}</a>`:''}<a class="btn sec2 hm" href="${esc(gmap(s))}" target="_blank" rel="noopener">${ic(I.pin,18)} Google Maps</a><a class="btn sec2 hm" href="${esc(amap(s))}" target="_blank" rel="noopener">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div>`;
 const tidy=x=>x.replace(/\s·\s(?=\s*<\/)/g,'').replace(/(<(?!\/)[^>]*>)\s*·\s/g,'$1').replace(/(\s·\s){2,}/g,' · ');
 function miniMap(){
@@ -1499,7 +1504,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=30',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=31',h=here(),c0=S.mc||h;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1638,7 +1643,7 @@ ${hasD(id)?`<div class="card blk" style="grid-template-columns:auto minmax(0,1fr
 ${hasD(id)?`<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')}${hasD(id)?` (${inr.length})`:''}</h2></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.map(row).join('')||`<div class="card empty"><h3>${!hasD(id)?NOD():t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3>${!hasD(id)&&s.live&&s.catalog!=='none'?`<span>${s.catalog==='pending'?t('Ce shop n’a pas encore été relevé. Il le sera lors d’un prochain passage.','This shop hasn’t been checked yet. It will be on an upcoming run.'):t('Son e-shop n’a pas pu être lu lors du dernier relevé.','Its online shop couldn’t be read on the last run.')}</span>`:''}${s.live&&s.catalog==='none'?`<span>${t('Ce shop ne publie pas son stock en ligne. Il pourra le déclarer lui-même dans Torréo.','This shop doesn’t publish its stock online. It will be able to declare it in Torréo.')}</span>`:''}</div>`}</div></section>`:`<div class="card blk"><h3>${t('Découvrir ses cafés','Discover its coffees')}</h3><div class="sub">${(s.site?t('Passez les goûter sur place, ou jetez un œil à son site. Horaires et accès sur Google Maps.','Drop by to taste them, or have a look at its website. Hours and directions on Google Maps.'):t('Passez les goûter sur place. Horaires et accès sur Google Maps.','Drop by to taste them. Hours and directions on Google Maps.'))}</div>${links(s)}</div>`}
 ${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemment','Recently sold out')}</h2></div><div class="rows out">${out.map(c=>`<div class="row"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-t">${esc(procN(c.proc))} · ${esc(c.notes.map(noteN).join(', '))}</span></span><span class="row-p"><small>${t('Épuisé','Sold out')}</small></span></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${t('Suivez ce shop pour être prévenu d’un retour en rayon.','Follow this shop to hear when it’s back.')}</p></section>`:''}
 ${s.snote?`<div class="card blk"><h3>${t('Message du shop','From the shop')}</h3><div style="font-size:15px">${esc(s.snote)}</div></div>`:''}
-${s.hours.length||hasD(id)?`<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3>${s.hours.length?`<dl class="hrs">${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl>`:links(s)}</div>`:''}
+${s.hours.length||(hasD(id)&&siteOk(s))?`<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3>${s.hours.length?`<dl class="hrs">${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl>`:`<div class="lks">${siteBtn(s)}</div>`}</div>`:''}
 ${s.live?`<div class="card blk"><h3>${t('Vous y êtes passé ?','Been there?')}</h3><div class="sub">${t('Signalez ce que vous avez vu : Torréo vérifie et met la fiche à jour pour tout le monde.','Tell us what you saw: Torréo checks it and updates the listing for everyone.')}</div><div class="vote"><button class="y" data-a="seen" data-id="${id}">${ic('<path d="M12 5v14M5 12h14"/>',18,2.4)} ${t('J’ai vu un café','I saw a coffee')}</button><button class="n2" data-a="hrsfix" data-id="${id}">${ic(I.clock,18)} ${t('Horaires faux ?','Wrong hours?')}</button></div></div>
 <button class="ownr" data-a="claim" data-id="${id}"><span><b>${t('Vous gérez ce coffee shop ?','Do you run this coffee shop?')}</b><small>${t('Mettez à jour vos horaires et vos cafés, gratuitement','Update your hours and coffees, for free')}</small></span>${ic(I.chev,18)}</button>`:''}
 ${s.live?`<p class="note">${t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale. Cafés : relevés sur l’e-shop du shop.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale. Coffees: read from the shop’s online shop.')}${s.site&&/^https:\/\//.test(s.site)?` <a href="${esc(s.site)}" target="_blank" rel="noopener">${t('Site du shop','Shop website')}</a>`:''}</p>`:dataNote()}`;
@@ -1864,7 +1869,9 @@ const A={
  cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
  compare:()=>nav('compare'),
  vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute({kind:v==='yes'?'in_stock':'out_of_stock',shop_id:c.s,coffee_id:String(id).slice(0,200)})},
- route:(e)=>{const s=shop(e.dataset.id);toast(t('Itinéraire vers ','Directions to ')+s.name+' : '+walk(s.dist))},
+ route:(e)=>{const s=shop(e.dataset.id);if(!s)return;let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
+  d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi cfmr2">${ic(I.route,24,2)}</span><h3 id="cfmt">${t('Itinéraire vers ','Directions to ')}${esc(s.name)}</h3><p>${esc(s.addr||'')}${isFinite(s.dist)&&s.dist>=.08?` · ${esc(walk(s.dist))}`:''}</p><div class="cfmr"><a class="btn sec2" href="${esc(gdir(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.pin,18)} Google Maps</a><a class="btn sec2" href="${esc(adir(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div><button class="cfmx" data-a="resetno">${t('Annuler','Cancel')}</button></div>`;
+  ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
  share:()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast(t('Lien de la fiche copié','Link copied')),()=>toast(t('Copie impossible ici','Can’t copy here')))}catch(x){toast(t('Copie impossible ici','Can’t copy here'))}},
  proc:(e)=>openSheet('proc',e.dataset.v),
  rshop:(e)=>openSheet('rshop',e.dataset.id),
@@ -1890,6 +1897,7 @@ const A={
 };
 
 Object.assign(A,CA);
+window.cfmClose=()=>A.resetno();
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const fn=A[el.dataset.a];if(fn){e.preventDefault();fn(el)}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.id==='locq'){e.preventDefault();const b=$('#locres [data-a=setplace]');if(b)b.click()}
