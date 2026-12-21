@@ -84,6 +84,7 @@ main.fade{animation:fd .2s ease}
 .chip[aria-pressed=true]{background:var(--brf);border-color:var(--brf);color:#fff}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--sf2);border-radius:12px;padding:3px;gap:3px}
 .seg button{height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mu);text-align:center;white-space:nowrap;padding:0 6px}
+.fyseg{max-width:420px}.fyin{animation:fyin .28s ease-out}@keyframes fyin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .btn{height:52px;border-radius:14px;padding:0 20px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .btn.pri{background:var(--brf);color:#fff}
@@ -1449,6 +1450,7 @@ V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c));
  const shopsN=new Set(near.map(c=>c.s)).size,news=near.filter(c=>c.nw),lows=near.filter(c=>stockOf(c)==='low');
  const fy=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist).slice(0,8);
+ const prox=all().filter(c=>inRayon(c)&&isFinite(c.shop.dist)).sort((a,b)=>a.shop.dist-b.shop.dist||(a.price||0)-(b.price||0)).slice(0,20),fyT=S.fyTab==='near'?'near':'fy';
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
  const newest=Math.min(99,...shops.filter(s=>s.dist<=p.radius).map(s=>s.h));
@@ -1458,8 +1460,10 @@ V.discover=()=>{
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Origine, arôme, coffee shop…','Origin, flavour, coffee shop…')}</span></button>
 <div class="qk"><div class="chips hs" role="group" aria-label="${t('Raccourcis','Shortcuts')}">${quick.map(x=>`<button class="chip" data-a="quick" data-k="${x[0]}" data-v="${x[1]}">${x[2]}</button>`).join('')}</div></div>
 <button class="tbtn${S.tasteSet?'':' new'}" data-a="taste"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small>${S.tasteSet?esc(prof):t('Méthode, arômes, process, budget : 20 secondes','Method, flavours, process, budget: 20 seconds')}</small></span><span class="tg2">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
-<section class="sec"><div class="sec-h"><div><h2>${t('Pour vous','For you')}</h2><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="taste">${t('Modifier','Edit')}</button></div>
-${fy.length?`<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div>`:`<div class="card empty"><h3>${t('Rien qui corresponde à votre profil ici','Nothing matches your taste here')}</h3><span>${t('Élargissez le rayon ou ajustez vos goûts dans le profil.','Widen the radius or adjust your taste in your profile.')}</span></div>`}</section>
+<section class="sec"><div class="pad" style="margin-bottom:12px"><div class="seg fyseg" role="tablist" aria-label="${t('Sélection de cafés','Coffee selection')}"><button role="tab" data-a="fytab" data-v="fy" aria-pressed="${fyT==='fy'}" aria-selected="${fyT==='fy'}">${t('Pour vous','For you')}</button><button role="tab" data-a="fytab" data-v="near" aria-pressed="${fyT==='near'}" aria-selected="${fyT==='near'}">${t('À proximité','Nearby')}</button></div></div>
+${fyT==='fy'?`<div class="sec-h"><div><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="taste">${t('Modifier','Edit')}</button></div>
+${fy.length?`<div class="hs fyin">${fy.map(x=>card(x[0],x[1])).join('')}</div>`:`<div class="card empty fyin"><h3>${t('Rien qui corresponde à votre profil ici','Nothing matches your taste here')}</h3><span>${t('Élargissez le rayon ou ajustez vos goûts dans le profil.','Widen the radius or adjust your taste in your profile.')}</span></div>`}`:`<div class="sec-h"><div><div class="sub">${t('Du plus proche au plus lointain','Closest first')}</div></div></div>
+${prox.length?`<div class="hs fyin">${prox.map(c=>card(c)).join('')}</div>`:`<div class="card empty fyin"><h3>${t('Aucun café en rayon pour l’instant','No coffee in stock yet')}</h3></div>`}`}</section>
 ${news.length?`<section class="sec"><div class="sec-h"><h2>${t('Arrivages','New arrivals')}</h2><button class="lnk" data-a="search">${t('Tout voir','See all')}</button></div><div class="rows">${news.slice(0,5).map(row).join('')}</div></section>`:''}
 ${lows.length?`<section class="sec"><div class="sec-h"><h2>${t('Derniers sachets','Last bags')}</h2></div><div class="hs">${lows.slice(0,10).map(c=>card(c)).join('')}</div></section>`:''}
 <section class="sec"><div class="sec-h"><h2>${t('Coffee shops autour','Coffee shops nearby')}</h2><button class="lnk" data-a="tab" data-v="radar">Radar</button></div><div class="hs">${shops.slice(0,12).map(shopCard).join('')}</div></section>
@@ -1767,6 +1771,7 @@ const A={
  readall:()=>{S.read=ALERTS.map(a=>a.id);render()},
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
  taste:()=>openSheet('taste'),
+ fytab:(e)=>{const v=e.dataset.v==='near'?'near':'fy';if(S.fyTab===v)return;S.fyTab=v;save();render()},
  pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
