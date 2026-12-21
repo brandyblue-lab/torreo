@@ -956,8 +956,8 @@ const METH=['Filtre','Espresso'],FAMS=['Fruité','Floral','Chocolaté','Caramel'
 /* ---------- state ---------- */
 const KEY='torreo.v1';
 const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
-const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:3,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
- prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:3,decaf:false},notif:{arr:true,back:true,low:false},
+const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:1,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
+ prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:1,decaf:false},notif:{arr:true,back:true,low:false},
  favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
@@ -1831,7 +1831,7 @@ addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c
 
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;S.onb=true;renderStatic();splash();render();autoLoc()};
+const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;if(!S.r1){if(S.prefs&&S.prefs.radius===3)S.prefs.radius=1;if(S.f&&S.f.radius===3)S.f.radius=1;S.r1=true;save()}S.onb=true;renderStatic();splash();render();autoLoc()};
 function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
