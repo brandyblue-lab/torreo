@@ -2,7 +2,7 @@
  "name": "Torréo",
  "short_name": "Torréo",
  "lang": "fr",
- "description": "Les cafés en grains en vente en ce moment dans les coffee shops des grandes villes de France.",
+ "description": "Où boire, acheter et préparer du café de spécialité, partout en France.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

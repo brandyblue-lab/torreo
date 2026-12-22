@@ -81,7 +81,7 @@ main.mapon{overflow:hidden;position:relative}
 .cyc{width:150px;padding:14px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);display:grid;gap:8px}
 .cyc b{font:600 15px/1.2 Unbounded,sans-serif}.cyc small{font-size:12px;color:var(--mu)}
 .sbar{display:flex;height:7px;border-radius:7px;overflow:hidden;background:var(--sf2);gap:2px}.sbar i{display:block;background:var(--tb)}
-.gd{width:158px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);overflow:hidden;text-align:left}
+.gd{display:flex;flex-direction:column;width:158px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);overflow:hidden;text-align:left}
 .gd .gi{height:92px;display:grid;place-items:center;background:var(--brt);color:var(--br)}
 .gd .gx{padding:10px 12px 13px;display:grid;gap:2px}.gd b{font-size:14.5px}.gd small{font-size:12px;color:var(--mu)}
 .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gg .gd{width:auto}

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, Lyon, Marseille et des grandes villes de France, près de chez vous.">
+<meta name="description" content="Torréo : tout le café de spécialité en France sur une carte. Coffee shops où déguster, brûleries, boutiques, cafés en grains en vente, balades et recettes.">
 <meta name="theme-color" content="#3B2418">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Torréo">
 <meta property="og:title" content="Torréo">
-<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops des grandes villes de France.">
+<meta property="og:description" content="Où boire, acheter et préparer du café de spécialité, partout en France.">
 <meta property="og:image" content="https://torreo.fr/icons/og.png">
 <meta property="og:url" content="https://torreo.fr/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -566,6 +566,131 @@ details.how summary::-webkit-details-marker{display:none}
 .lsw button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .lsw.dk{background:rgb(255 255 255/.12)}.lsw.dk button{color:#E8D5B8}.lsw.dk button[aria-pressed=true]{background:var(--crema);color:#2A1C14}
 .top .locp{max-width:118px}
+
+/* ---------- v2 : lieux, carte plein écran, carnet, guides ---------- */
+:root{--t-cafe:#6B3F24;--t-roast:#A63D22;--t-store:#A87412;--t-bean:#5C5A3A}
+.ty{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--tc)}
+.ty i{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--tb);color:#fff;flex:none}
+.t-cafe{--tb:var(--t-cafe);--tc:light-dark(#6B3F24,#E0B27E)}.t-roast{--tb:var(--t-roast);--tc:light-dark(#A63D22,#F09A80)}.t-store{--tb:var(--t-store);--tc:light-dark(#8A5D08,#E5B95A)}.t-bean{--tb:var(--t-bean);--tc:light-dark(#5C5A3A,#CFCB9C)}.t-both{--tb:var(--t-cafe);--tc:light-dark(#6B3F24,#E0B27E)}
+.t-cafe i{border-radius:50%}.t-both i{border-radius:50%}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* marqueurs */
+.mk2{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:auto;cursor:pointer;display:block}
+.mk2 i{position:absolute;inset:0;display:grid;place-items:center;background:var(--tb);color:#fff;border:2.5px solid #fff;box-shadow:0 3px 8px rgb(40 20 8/.32);transition:transform .15s}
+.mk2.t-cafe i,.mk2.t-both i{border-radius:50%}
+.mk2.t-roast i{border-radius:10px;transform:rotate(45deg) scale(.88)}.mk2.t-roast i svg{transform:rotate(-45deg)}
+.mk2.t-store i{border-radius:10px}
+.mk2 u{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:var(--t-roast);color:#fff;border:2px solid #fff;text-decoration:none;transform:rotate(45deg)}.mk2 u svg{transform:rotate(-45deg)}
+.mk2 em{position:absolute;left:calc(50% + 7px);top:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#F1D9A8;color:#3B2418;font:700 10.5px/18px Inter,sans-serif;text-align:center;box-shadow:0 1px 3px rgb(0 0 0/.3)}
+.mk2 span{display:none;position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font:600 12px/1.2 Inter,sans-serif;color:#2A1C14;background:rgb(255 252 246/.94);padding:3px 7px;border-radius:7px;box-shadow:0 1px 4px rgb(0 0 0/.15);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.mk2.cl i{opacity:.62}.mk2:hover i,.mk2:focus-visible i{transform:scale(1.12)}.mk2.t-roast:hover i,.mk2.t-roast:focus-visible i{transform:rotate(45deg) scale(1)}
+.mk2:focus-visible{outline:none}.mk2:focus-visible i{outline:3px solid #6B3F24;outline-offset:2px}
+.zl .mk2 span{display:block}
+.zs .mk2{width:20px;height:20px;margin:-10px 0 0 -10px}.zs .mk2 svg,.zs .mk2 u,.zs .mk2 em{display:none}.zs .mk2 i{border-width:2px;border-radius:50%}.zs .mk2.t-roast i{border-radius:5px}.zs .mk2.t-store i{border-radius:5px}
+.mk2.st{width:38px;height:38px;margin:-19px 0 0 -19px;z-index:4!important}.mk2.st i{background:#3B2418;color:#F1D9A8;border-radius:50%;transform:none;font:700 16px/1 Unbounded,sans-serif;font-style:normal}
+.cty{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;width:max-content;transform-origin:center;cursor:pointer}
+.cty b{display:grid;place-items:center;border-radius:50%;background:#6B3F24;color:#FFF6EA;border:3px solid rgb(255 255 255/.92);box-shadow:0 3px 10px rgb(40 20 8/.3);font:700 13px/1 Unbounded,sans-serif}
+.cty span{font:600 11.5px/1.1 Inter,sans-serif;color:#2A1C14;background:rgb(255 252 246/.88);border-radius:6px;padding:2px 6px}
+.cty.sm span{display:none}.zm .cty.sm span{display:block}
+
+/* carte plein écran */
+main.mapon{overflow:hidden;position:relative}
+.mv{position:absolute;inset:0;overflow:hidden}
+.mv .mapw{position:absolute;inset:0;margin:0;border-radius:0;height:auto;min-height:0;box-shadow:none}
+.mvt{position:absolute;left:0;right:0;top:0;z-index:20;padding:10px 0 0;pointer-events:none}
+.mvt>*{pointer-events:auto}
+.mvr{display:flex;gap:8px;padding:0 12px}.mvr .ccq{flex:1;margin:0;padding:0}
+.mvr .ddb,.mvr .ibtn{box-shadow:0 2px 10px rgb(40 20 8/.14);border-color:transparent}
+.mvr .ibtn{width:46px;height:46px;border-radius:14px;background:var(--sf)}
+.mvr .ddb{padding:0 10px 0 12px;gap:5px}.mvr .ddb small{display:none}.mvr .ddb b{font-size:14px}
+.mvl{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px 12px 12px}.mvl::-webkit-scrollbar{display:none}
+.lc{flex:none;height:38px;padding:0 13px 0 7px;border-radius:999px;background:var(--sf);display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;box-shadow:0 2px 8px rgb(40 20 8/.14);white-space:nowrap}
+.lc i{width:25px;height:25px;display:grid;place-items:center;background:var(--tb);color:#fff;border-radius:50%}
+.lc.t-roast i{border-radius:7px;transform:rotate(45deg) scale(.84)}.lc.t-roast i svg{transform:rotate(-45deg)}.lc.t-store i{border-radius:8px}
+.lc.pl{padding-left:13px}
+.lc[aria-pressed=true]{background:var(--tb,#3B2418);color:#fff}.lc[aria-pressed=true] i{background:rgb(255 255 255/.2)}
+.mv .mapc{top:auto;bottom:calc(var(--pk,188px) + 12px);right:12px;z-index:6}
+.mv .mapc button{background:var(--sf);color:var(--ink)}.mv .mapc button[aria-pressed=true]{background:#6B3F24;color:#fff}
+@media (pointer:coarse){.mv .mapc .zz{display:none}}
+.mv .maph{left:12px;right:12px;top:112px}
+.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,188px)}
+.mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:188px;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.mvs.up{height:calc(100% - 64px)}
+.mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 9px;position:relative;touch-action:none;width:100%;text-align:left}
+.mvh::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--ln)}
+.mvh b{font-size:15px}.mvh small{display:block;font-size:12px;color:var(--mu)}
+.mvh .go{font-size:13px;font-weight:700;color:var(--br);display:inline-flex;align-items:center;gap:4px;flex:none}
+.mvb{flex:1;overflow:auto;padding:0 12px 14px;overscroll-behavior:contain;scrollbar-width:none}
+.mvs:not(.up) .mvb{display:flex;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
+.mvs.up .mvb{display:grid;gap:10px;align-content:start}
+.mvs:not(.up) .pc{width:272px;flex:none;scroll-snap-align:start}
+.mvs .nil{width:100%;font-size:14px;color:var(--mu);padding:6px 4px}
+
+/* carte de lieu */
+.pc{display:flex;gap:12px;align-items:center;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;text-align:left;min-height:104px}
+.hs .pc{width:272px}
+.pc .av{width:52px;height:52px;border-radius:15px}
+.pc .x{flex:1;display:grid;gap:3px}
+.pc .x b{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .x small{font-size:12px;color:var(--mu)}
+.pc .x small.op{color:var(--ok);font-weight:600}
+.pc .x .n{font-size:12px;font-weight:600;color:var(--br)}
+
+/* accueil */
+.int{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px 0}
+.int button{display:grid;gap:9px;align-content:space-between;min-height:122px;padding:14px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);text-align:left}
+.int button>i{width:40px;height:40px;display:grid;place-items:center;background:var(--tb);color:#fff;border-radius:50%}
+.int .t-roast>i{border-radius:12px;transform:rotate(45deg) scale(.86)}.int .t-roast>i svg{transform:rotate(-45deg)}.int .t-store>i,.int .t-bean>i{border-radius:13px}
+.int b{display:block;font-size:15.5px;line-height:1.2}.int small{font-size:12.5px;color:var(--mu)}
+.int button:active,.pc:active{transform:scale(.985)}
+.ban{display:flex;gap:14px;align-items:center;width:calc(100% - 36px);margin:18px 18px 0;padding:16px;border-radius:22px;background:var(--deep);color:#fff;text-align:left}
+.ban .bi{flex:none;width:74px}.ban b{font:600 16px/1.2 Unbounded,sans-serif;display:block}.ban small{display:block;margin-top:5px;color:#E3CFB3;font-size:13px;line-height:1.35}
+.cyc{width:150px;padding:14px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);display:grid;gap:8px}
+.cyc b{font:600 15px/1.2 Unbounded,sans-serif}.cyc small{font-size:12px;color:var(--mu)}
+.sbar{display:flex;height:7px;border-radius:7px;overflow:hidden;background:var(--sf2);gap:2px}.sbar i{display:block;background:var(--tb)}
+.gd{display:flex;flex-direction:column;width:158px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);overflow:hidden;text-align:left}
+.gd .gi{height:92px;display:grid;place-items:center;background:var(--brt);color:var(--br)}
+.gd .gx{padding:10px 12px 13px;display:grid;gap:2px}.gd b{font-size:14.5px}.gd small{font-size:12px;color:var(--mu)}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gg .gd{width:auto}
+
+/* fiche lieu */
+.cap{display:flex;gap:8px;margin:16px 18px 0}
+.cap span{flex:1;display:grid;justify-items:center;text-align:center;gap:7px;padding:13px 6px 11px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);font-size:12.5px;font-weight:600;line-height:1.2}
+.cap i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--tb);color:#fff}.cap .t-roast i{border-radius:9px;transform:rotate(45deg) scale(.86)}.cap .t-roast i svg{transform:rotate(-45deg)}.cap .t-bean i,.cap .t-store i{border-radius:10px}
+.svc{display:flex;flex-wrap:wrap;gap:8px}.svc span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:var(--sf2);font-size:13px;font-weight:500}.svc svg{color:var(--br)}
+.hrs .td{font-weight:700;color:var(--br)}
+.star{display:flex;gap:4px}.star button{width:44px;height:44px;display:grid;place-items:center;color:var(--ln)}.star button.on{color:#C28A1E}
+.str{color:#C28A1E;letter-spacing:1px;font-size:13px}
+
+/* ville, atlas */
+.cth{background:var(--deep);color:#fff;padding:0 18px 22px}.cth .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}.cth .bar .ibtn{border-color:rgb(255 255 255/.25);background:color-mix(in srgb,var(--deep) 90%,#fff);color:#fff}
+.cth h1{font-size:30px;line-height:1.05}.cth p{margin:8px 0 0;color:#E3CFB3;font-size:14px}
+.nb3{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:16px}.nb3 button,.nb3 div{padding:11px 12px;border-radius:15px;background:rgb(255 255 255/.09);display:grid;gap:1px;text-align:left}.nb3 b{font:600 21px/1.1 Unbounded,sans-serif}.nb3 span{font-size:12px;color:#E3CFB3}
+.cth .btns{display:flex;gap:10px;margin-top:16px}.cth .btns .btn{flex:1;height:46px;padding:0 10px;font-size:14px}.cth .btn.lt{background:#F1D9A8;color:#3B2418}.cth .btn.gh{border:1.5px solid rgb(255 255 255/.45);color:#fff}
+.atl{display:grid;gap:9px}.atl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:13px 15px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);align-items:baseline}.atl b{font-size:16px}.atl em{font:600 15px/1 Unbounded,sans-serif;color:var(--br)}.atl .sbar{grid-column:1/-1}
+
+/* balade */
+.wk{display:grid;gap:0}.wks{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+.wkn{display:grid;justify-items:center;grid-template-rows:34px 1fr}.wkn b{width:34px;height:34px;border-radius:50%;background:var(--deep);color:#F1D9A8;display:grid;place-items:center;font:700 14px/1 Unbounded,sans-serif}.wkn::after{content:"";width:0;border-left:2.5px dotted var(--ln);height:100%}
+.wks:last-child .wkn::after{display:none}.wks .d{font-size:12.5px;color:var(--mu);padding:7px 0 12px}
+.wks .pc{min-height:84px;width:100%}
+
+/* préparation */
+.brw{display:grid;gap:14px;padding:16px 18px 0}
+.dos{display:flex;align-items:center;justify-content:space-between;gap:10px}.dos .st{display:flex;align-items:center;gap:6px}.dos .st button{width:46px;height:46px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center}.dos .st b{min-width:74px;text-align:center;font:600 22px/1 Unbounded,sans-serif}
+.kv4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv4 div{padding:11px 13px;border-radius:14px;background:var(--sf2);display:grid}.kv4 small{font-size:12px;color:var(--mu)}.kv4 b{font-size:16px}
+.tmr{border-radius:24px;background:var(--deep);color:#fff;padding:20px 18px;display:grid;justify-items:center;gap:12px;text-align:center}
+.tmr output{font:600 54px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.tmr p{margin:0;min-height:44px;color:#F1D9A8;font-size:15px;font-weight:600;line-height:1.4}
+.tmr .br{width:100%;height:6px;border-radius:6px;background:rgb(255 255 255/.14);overflow:hidden}.tmr .br i{display:block;height:100%;width:0;background:#F1D9A8}
+.tmr .rw{display:flex;gap:10px}.tmr .btn{height:48px;background:#F1D9A8;color:#3B2418}.tmr .btn.gh{background:none;border:1.5px solid rgb(255 255 255/.4);color:#fff}
+.stp{display:grid;gap:0}.stp li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:14.5px;list-style:none}.stp{margin:0;padding:0}.stp li:last-child{border:0}.stp b{font-variant-numeric:tabular-nums;color:var(--br)}.stp li.on{background:var(--brt);margin-inline:-10px;padding-inline:10px;border-radius:12px;border-color:transparent}
+.lex{display:grid}.lex p{margin:0 0 14px;font-size:14.5px;color:var(--mu);line-height:1.55}
+
+/* carnet */
+.pass{margin:12px 18px 0;padding:18px;border-radius:22px;background:var(--deep);color:#fff}.pass h2{font-size:16px}.pass .nb3{margin-top:12px}
+.pass .tp{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.pass .tp span{border:1.5px dashed #C9A97F;color:#F1D9A8;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;transform:rotate(-1.5deg)}.pass .tp span:nth-child(even){transform:rotate(1.2deg)}
+
 </style>
 </head>
 <body>
@@ -1327,7 +1452,7 @@ P|Épars · Médiathèque|48.4452|1.4835`;
 const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.15,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6},marseille:{n:'Marseille',c:[43.2955,5.379],bb:[43.2,5.27,43.39,5.53],z:13.2},toulouse:{n:'Toulouse',c:[43.603,1.444],bb:[43.52,1.33,43.68,1.54],z:13.6},nice:{n:'Nice',c:[43.6985,7.269],bb:[43.64,7.16,43.77,7.34],z:13.6},nantes:{n:'Nantes',c:[47.2155,-1.5565],bb:[47.16,-1.66,47.3,-1.46],z:13.6},montpellier:{n:'Montpellier',c:[43.6095,3.877],bb:[43.55,3.78,43.67,3.97],z:14},strasbourg:{n:'Strasbourg',c:[48.5805,7.75],bb:[48.5,7.67,48.65,7.83],z:13.6},bordeaux:{n:'Bordeaux',c:[44.839,-0.576],bb:[44.77,-0.7,44.92,-0.5],z:13.6},lille:{n:'Lille',c:[50.6355,3.062],bb:[50.57,2.97,50.71,3.18],z:13.6},rennes:{n:'Rennes',c:[48.11,-1.679],bb:[48.06,-1.76,48.17,-1.59],z:14},toulon:{n:'Toulon',c:[43.1235,5.932],bb:[43.08,5.86,43.17,6.02],z:14},reims:{n:'Reims',c:[49.256,4.032],bb:[49.2,3.96,49.31,4.12],z:14},"saint-etienne":{n:'Saint-Étienne',c:[45.435,4.3885],bb:[45.38,4.33,45.49,4.46],z:13.6},"le-havre":{n:'Le Havre',c:[49.4945,0.108],bb:[49.46,0.04,49.55,0.22],z:13.2},'tours':{n:'Tours',c:[47.3936,0.6856],bb:[47.33,0.62,47.45,0.76],z:13.8},'grenoble':{n:'Grenoble',c:[45.189,5.7245],bb:[45.13,5.66,45.24,5.79],z:13.8},'rouen':{n:'Rouen',c:[49.4425,1.095],bb:[49.38,1.01,49.49,1.17],z:13.8},'angers':{n:'Angers',c:[47.472,-0.552],bb:[47.42,-0.63,47.53,-0.48],z:13.8},'metz':{n:'Metz',c:[49.116,6.1735],bb:[49.06,6.1,49.17,6.25],z:13.8},'nancy':{n:'Nancy',c:[48.6935,6.1815],bb:[48.64,6.11,48.74,6.25],z:13.8},'clermont':{n:'Clermont-Ferrand',c:[45.7785,3.0845],bb:[45.72,3.02,45.83,3.17],z:13.8},'caen':{n:'Caen',c:[49.1835,-0.3635],bb:[49.14,-0.43,49.23,-0.3],z:13.8},'brest':{n:'Brest',c:[48.3915,-4.4855],bb:[48.35,-4.56,48.44,-4.41],z:13.6},'dijon':{n:'Dijon',c:[47.3227,5.041],bb:[47.27,4.97,47.37,5.11],z:13.8},'annecy':{n:'Annecy',c:[45.901,6.125],bb:[45.85,6.05,45.96,6.2],z:13.8},'bayonne':{n:'Pays basque',c:[43.4838,-1.553],bb:[43.42,-1.62,43.56,-1.41],z:13.6},'pau':{n:'Pau',c:[43.297,-0.37],bb:[43.25,-0.44,43.36,-0.3],z:13.8},'aix':{n:'Aix-en-Provence',c:[43.5283,5.4465],bb:[43.47,5.35,43.6,5.53],z:14},'la-rochelle':{n:'La Rochelle',c:[46.16,-1.151],bb:[46.12,-1.25,46.21,-1.08],z:13.8},'nimes':{n:'Nîmes',c:[43.8375,4.359],bb:[43.788,4.289,43.887,4.429],z:13.8},'avignon':{n:'Avignon',c:[43.948,4.8065],bb:[43.898,4.736,43.998,4.877],z:13.8},'orleans':{n:'Orléans',c:[47.901,1.9055],bb:[47.851,1.835,47.951,1.976],z:13.8},'le-mans':{n:'Le Mans',c:[48.003,0.1975],bb:[47.953,0.128,48.053,0.268],z:13.8},'limoges':{n:'Limoges',c:[45.83,1.2565],bb:[45.78,1.186,45.88,1.327],z:13.8},'amiens':{n:'Amiens',c:[49.891,2.2975],bb:[49.841,2.228,49.941,2.367],z:13.8},'perpignan':{n:'Perpignan',c:[42.6985,2.8945],bb:[42.649,2.825,42.748,2.964],z:13.8},'besancon':{n:'Besançon',c:[47.2368,6.026],bb:[47.187,5.956,47.287,6.096],z:13.8},'mulhouse':{n:'Mulhouse',c:[47.747,7.338],bb:[47.697,7.268,47.797,7.408],z:13.8},'colmar':{n:'Colmar',c:[48.0768,7.3588],bb:[48.027,7.289,48.127,7.429],z:13.8},'troyes':{n:'Troyes',c:[48.2965,4.074],bb:[48.247,4.004,48.346,4.144],z:13.8},'versailles':{n:'Versailles',c:[48.8045,2.13],bb:[48.76,2.06,48.84,2.15],z:13.8},'valence':{n:'Valence',c:[44.9327,4.892],bb:[44.883,4.822,44.983,4.962],z:13.8},'chambery':{n:'Chambéry',c:[45.566,5.9205],bb:[45.516,5.85,45.616,5.99],z:13.8},'vannes':{n:'Vannes',c:[47.6577,-2.7568],bb:[47.608,-2.827,47.708,-2.687],z:13.8},'lorient':{n:'Lorient',c:[47.7475,-3.3635],bb:[47.698,-3.433,47.797,-3.294],z:13.8},'quimper':{n:'Quimper',c:[47.9958,-4.1035],bb:[47.946,-4.174,48.046,-4.034],z:13.8},'saint-malo':{n:'Saint-Malo',c:[48.6495,-2.0235],bb:[48.6,-2.093,48.7,-1.953],z:13.8},'saint-nazaire':{n:'Saint-Nazaire',c:[47.2755,-2.2115],bb:[47.226,-2.281,47.325,-2.142],z:13.8},'poitiers':{n:'Poitiers',c:[46.5825,0.3425],bb:[46.533,0.273,46.633,0.413],z:13.8},'cannes':{n:'Cannes',c:[43.5525,7.017],bb:[43.5,6.93,43.6,7.07],z:13.8},'antibes':{n:'Antibes',c:[43.581,7.1255],bb:[43.53,7.07,43.64,7.16],z:13.8},'arles':{n:'Arles',c:[43.678,4.628],bb:[43.628,4.558,43.728,4.698],z:13.8},'angouleme':{n:'Angoulême',c:[45.6492,0.1562],bb:[45.599,0.086,45.699,0.226],z:13.8},'perigueux':{n:'Périgueux',c:[45.1845,0.7215],bb:[45.135,0.651,45.234,0.792],z:13.8},'albi':{n:'Albi',c:[43.9285,2.1445],bb:[43.879,2.075,43.978,2.214],z:13.8},'laval':{n:'Laval',c:[48.0705,-0.7725],bb:[48.021,-0.843,48.12,-0.702],z:13.8},'la-roche-sur-yon':{n:'La Roche-sur-Yon',c:[46.67,-1.4265],bb:[46.62,-1.497,46.72,-1.357],z:13.8},'bastia':{n:'Bastia',c:[42.697,9.45],bb:[42.647,9.38,42.747,9.52],z:13.8},'ajaccio':{n:'Ajaccio',c:[41.919,8.7385],bb:[41.869,8.668,41.969,8.809],z:13.8},'chartres':{n:'Chartres',c:[48.446,1.487],bb:[48.396,1.417,48.496,1.557],z:13.8}};
 const NCITY=Object.keys(CITIES).length;
 const cityAt=(la,lo)=>{for(const k in CITIES){const b=CITIES[k].bb;if(la>b[0]&&la<b[2]&&lo>b[1]&&lo<b[3])return k}return ''};
-const curCity=()=>{const h=here();return cityAt(h[0],h[1])||'paris'};
+const curCity=()=>{const h=here(),k=cityAt(h[0],h[1]);if(k)return k;let b='paris',bd=1e9;for(const c in CITIES){const d=(CITIES[c].c[0]-h[0])**2+((CITIES[c].c[1]-h[1])*.7)**2;if(d<bd){bd=d;b=c}}return b};
 const QN={paris:['Montmartre · Sacré-Cœur','Pigalle · SoPi','Batignolles','Opéra','Canal Saint-Martin','Belleville','Oberkampf','Le Marais','Saint-Germain-des-Prés','Quartier latin','Montparnasse','Butte-aux-Cailles','Bercy Village','La Villette'],lyon:null};
 function quarts(k){places();const inC=p=>cityAt(p.lat,p.lng)===k;return {A:PLACES.filter(p=>p.k==='A'&&inC(p)),P:PLACES.filter(p=>p.k==='P'&&inC(p)&&(!QN[k]||QN[k].includes(p.n))).sort((a,b)=>a.n.localeCompare(b.n,'fr'))}}
 function curQuart(k){
@@ -1356,7 +1481,7 @@ const KEY='torreo.v1';
 const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
 const DEF=()=>({lang:'fr',tab:'discover',stack:[],f:{radius:1,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
  prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:1,decaf:false},notif:{arr:true,back:true,low:false},
- favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
+ ml:'all',mf:{},mup:false,vis:{},walk:null,favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
 /* Mode test : sur torreo.fr, chaque ouverture repart comme une première visite (rien n'est mémorisé). Mettre FRESH à false pour réactiver la mémoire. */
@@ -1449,9 +1574,9 @@ function bagSvg(c,w){
 }
 
 /* ---------- model ---------- */
-const shopRaw=id=>SHOPS.find(s=>s.id===id)||DEMO_SHOPS.find(s=>s.id===id);
+let SR={a:null,m:null};const shopRaw=id=>{if(SR.a!==SHOPS)SR={a:SHOPS,m:new Map(SHOPS.map(s=>[s.id,s]))};return SR.m.get(id)||DEMO_SHOPS.find(s=>s.id===id)};
 function liveShop(s){const g=geoD(here(),[s.lat,s.lng]),ws=weekState(s.week);return Object.assign({},s,g,ws,{h:s.at?Math.max(0,(Date.now()-s.at)/3.6e6):9999})}
-function shopCalc(id){const s0=shopRaw(id);if(!s0)return s0;const s=s0.live?liveShop(s0):s0;if(id==='gn'&&S.pro.pubAt)return Object.assign({},s,{src:'partner',h:(Date.now()-S.pro.pubAt)/3.6e6});return s}
+function shopCalc(id){const s0=shopRaw(id);if(!s0)return s0;const s=s0.live?liveShop(s0):Object.assign({svc:'',k:'coffeeshop',ck:'paris'},s0);if(id==='gn'&&S.pro.pubAt)return Object.assign({},s,{src:'partner',h:(Date.now()-S.pro.pubAt)/3.6e6});return s}
 let MEMO={k:null};
 function memo(){const k=[JSON.stringify(S.loc),GEO?GEO.join():'',S.pro.added.length,S.pro.pubAt,C.length,CREV,SHOPS.length,LIVE?1:0,Math.floor(Date.now()/6e4)].join('|');if(MEMO.k!==k)MEMO={k,sh:{},a:null,by:null};return MEMO}
 function shop(id){const m=memo();return m.sh[id]||(m.sh[id]=shopCalc(id))}
@@ -1492,7 +1617,7 @@ function shopHits(){
  const o=[];SHOPS.forEach(s0=>{const n=nrm(s0.name),a=n+' '+nrm((String(s0.addr||'').match(/\d{5}\s.*$/)||[''])[0]+' '+(s0.area||''));if(w.every(x=>a.includes(x))){const s=shop(s0.id);o.push([w.every(x=>(' '+n).includes(' '+x))?0:w.every(x=>n.includes(x))?1:2,s])}});
  return o.sort((a,b)=>a[0]-b[0]||a[1].dist-b[1].dist).map(x=>x[1]);
 }
-const shopHit=s=>{const n=C.filter(c=>c.s===s.id&&inRayon(c)).length,ci=cityOf(s);return `<button class="row" data-a="shop" data-id="${s.id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${ci?esc(ci)+' · ':''}${km(s.dist)}</span></span>${n?`<span class="row-p"><b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small></span>`:''}</button>`};
+const shopHit=s=>{const n=C.filter(c=>c.s===s.id&&inRayon(c)).length,ci=cityOf(s);return `<button class="row" data-a="shop" data-id="${s.id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${tyTag(s)} ${ci?esc(ci)+' · ':''}${km(s.dist)}</span></span>${n?`<span class="row-p"><b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small></span>`:''}</button>`};
 function results(){
  const r=all().filter(c=>match(c));
  const so={dist:(a,b)=>a.shop.dist-b.shop.dist||kgP(a)-kgP(b),kg:(a,b)=>!kgT(a)-!kgT(b)||kgP(a)-kgP(b),fresh:(a,b)=>a.shop.h-b.shop.h,score:(a,b)=>score(b)-score(a)}[S.sort];
@@ -1514,7 +1639,7 @@ function badges(c){
 const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(c.shop.name)} · ${km(c.shop.dist)} ${freshP(c.shop)}</span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m">${esc(c.shop.name)} · ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
 const shopTile=(s,cs)=>{cs=cs.slice().sort((a,b)=>(b.nw?1:0)-(a.nw?1:0)||(bagSrc(b)?1:0)-(bagSrc(a)?1:0));return `<div class="cc stile"><button class="st-a" data-a="shop" data-id="${s.id}" style="background:color-mix(in srgb,${s.col} 16%,var(--sf))" aria-label="${esc(s.name)}">${avi(s)}</button><button class="cc-b st-b" data-a="shop" data-id="${s.id}"><span class="cc-n">${esc(s.name)}</span><span class="cc-m">${esc(L(s.kind))} · ${km(s.dist)}</span></button><div class="st-m">${cs.slice(0,3).map(c=>`<button class="stc" data-a="coffee" data-id="${c.id}" style="background:${tint(c,22)}" aria-label="${esc(cName(c))}">${bag(c,30)}</button>`).join('')}${cs.length>3?`<button class="stc stx" data-a="shop" data-id="${s.id}">+${cs.length-3}</button>`:''}</div></div>`};
-const hasD=id=>!LIVE||C.some(c=>c.s===id);
+let HD={c:null,s:null};const hasD=id=>{if(!LIVE)return true;if(HD.c!==C||HD.n!==C.length)HD={c:C,n:C.length,s:new Set(C.map(c=>c.s))};return HD.s.has(id)};
 const NOD=()=>'';
 const mapN=s=>s.name.replace(/\s*\([^)]*\)/g,'').replace(/\s+[–—-]\s+.*$/,'').trim()||s.name;
 const gmap=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapN(s)+', '+(s.addr||'Paris'));
@@ -1593,7 +1718,7 @@ function banQ(q){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
   }
   BANP=0;
-  const out=((j&&j.features)||[]).filter(f=>f.properties&&f.geometry&&cityAt(f.geometry.coordinates[1],f.geometry.coordinates[0])).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
+  const out=((j&&j.features)||[]).filter(f=>f.properties&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
    return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||''))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
   BAN={q,r:out};
   const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
@@ -1652,14 +1777,11 @@ function mountRaster(){
  const tl=el.querySelector('.mt'),ov=el.querySelector('.mo'),rad=el.querySelector('.mrad'),tiles=new Map();
  // markers
  const mks=[];
- SHOPS.forEach(s0=>{
+ mapPl().filter(s=>!isFinite(s.lat)||geoD(h,[s.lat,s.lng]).dist<30).forEach(s0=>{
   const s=shop(s0.id);let la=s.lat,lo=s.lng;
   if(!isFinite(la)&&!s.live){const r=s.dist/111,a=s.brg*Math.PI/180;la=h[0]+r*Math.cos(a);lo=h[1]+r*Math.sin(a)/Math.cos(h[0]*Math.PI/180)}
   if(!isFinite(la))return;
-  const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
-  const b=document.createElement('button');b.className='mk '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
-  b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
-  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;b.style.zIndex=n?2:1;
+  const b=mkEl(s);
   ov.appendChild(b);mks.push([b,la,lo]);
  });
  const me=document.createElement('div');me.className='me';me.setAttribute('role','img');me.setAttribute('aria-label',t('Votre repère','Your pin'));ov.appendChild(me);
@@ -1694,7 +1816,7 @@ function mountRaster(){
  // gestures
  const P=new Map();let g=null,moved=false;
  el.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.mk,.matt'))return;
+  if(e.target.closest('.mk2,.matt'))return;
   const onPin=!!e.target.closest('.me');
   el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX??0,e.clientX,e.clientY]);moved=false;
   const r=el.getBoundingClientRect();
@@ -1718,7 +1840,7 @@ function mountRaster(){
  };
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el.addEventListener('wheel',e=>{e.preventDefault();const r=el.getBoundingClientRect();zoomAt(st.z+(e.deltaY<0?.5:-.5),e.clientX-r.left,e.clientY-r.top)},{passive:false});
- el.addEventListener('dblclick',e=>{if(e.target.closest('.mk'))return;const r=el.getBoundingClientRect();zoomAt(st.z+1,e.clientX-r.left,e.clientY-r.top)});
+ el.addEventListener('dblclick',e=>{if(e.target.closest('.mk2'))return;const r=el.getBoundingClientRect();zoomAt(st.z+1,e.clientX-r.left,e.clientY-r.top)});
  el.addEventListener('keydown',e=>{if(e.target!==el)return;const k={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];
   if(k){e.preventDefault();const [cx,cy]=wpx(st.c[0],st.c[1],st.z);st.c=wll(cx+k[0],cy+k[1],st.z);clampC();req();save2()}
   if(e.key==='+'||e.key==='='){zoomAt(st.z+1,W/2,Hh/2)}if(e.key==='-'){zoomAt(st.z-1,W/2,Hh/2)}});
@@ -1892,53 +2014,72 @@ const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='d
 function circ(c,km){const pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([c[1]+km/111.32*Math.sin(a)/Math.cos(c[0]*Math.PI/180),c[0]+km/110.57*Math.cos(a)])}return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[pts]}}}
 function glRad(){
  if(!GLM||!GLM.isStyleLoaded())return;
- const d=circ(here(),S.f.radius),src=GLM.getSource('rad');
+ const d=S.ml==='beans'&&!WK().length?circ(here(),S.f.radius):{type:'FeatureCollection',features:[]},src=GLM.getSource('rad');
  if(src){src.setData(d);return}
  GLM.addSource('rad',{type:'geojson',data:d});
  GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#D9A877':'#6B3F24','fill-opacity':.05}});
  GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#D9A877':'#3B2418','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
 }
-const glB=()=>{const b=CITIES[curCity()].bb;return [[b[1]-.2,b[0]-.08],[b[3]+.2,b[2]+.08]]};
+const glB=()=>[[-12,38.5],[16,54]];
+function glWalk(){
+ if(!GLM||!GLM.isStyleLoaded())return;
+ const w=WK(),h=here(),d={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:w.length?[[h[1],h[0]]].concat(w.map(i=>{const s=shopRaw(i);return s?[s.lng,s.lat]:null}).filter(Boolean)):[]}},src=GLM.getSource('walk');
+ if(src){src.setData(d);return}
+ GLM.addSource('walk',{type:'geojson',data:d});
+ GLM.addLayer({id:'walk-l',type:'line',source:'walk',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':isDark()?'#F1D9A8':'#6B3F24','line-width':3.5,'line-dasharray':[.1,1.9]}});
+}
+/* marqueurs : seulement ceux de la zone affichée ; de loin, un point par ville */
+let GLK=new Map();
+function glMarks(){
+ if(!GLM)return;
+ const z=GLM.getZoom(),b=GLM.getBounds(),px=(b.getEast()-b.getWest())*.15,py=(b.getNorth()-b.getSouth())*.15,want=new Map(),P=mapPl();
+ if(z<9.3&&!WK().length){
+  /* regroupement en pixels : les grandes villes d'abord, puis tout ce qui tombe trop près rejoint le groupe */
+  const g={},r0=z<6?40:46,wp=(la,lo)=>wpx(la,lo,z+1),G=[],by={};P.forEach(s=>{const k=s.ck||'z'+s.id;(by[k]=by[k]||{k,c:s.ck,p:[]}).p.push(s)});
+  Object.values(by).sort((a,b)=>b.p.length-a.p.length||(a.k<b.k?-1:1)).forEach(o=>{const c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],q=wp(c[0],c[1]),h=G.find(x=>Math.hypot(x.q[0]-q[0],x.q[1]-q[1])<r0+(x.o.p.length>40?10:0));if(h){h.o.p=h.o.p.concat(o.p);if(h.o.c!==o.c)h.o.m=1}else{G.push({q,o});g[o.k]=o}});
+  Object.values(g).forEach(o=>{const n=o.p.length,c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],nm=o.c?CITIES[o.c].n:n===1?mapN(o.p[0]):'';want.set('c'+o.k+n,{ll:c,z:n,mk(){const e=document.createElement('button'),d=Math.round(Math.min(56,20+Math.sqrt(n)*4.4));e.className='cty'+(n<9||!o.c?' sm':'');e.innerHTML=`<b style="width:${d}px;height:${d}px;font-size:${d<28?11:13}px">${n}</b>${nm?`<span>${esc(nm)}</span>`:''}`;e.setAttribute('aria-label',(nm||'')+' '+pl(n,'adresse','place'));e.style.marginTop=nm&&n>=9?'8px':'0';e.onclick=ev=>{ev.stopPropagation();const la=o.p.map(s=>s.lat),lo=o.p.map(s=>s.lng);if(o.c&&!o.m)GLM.flyTo({center:[c[1],c[0]],zoom:CITIES[o.c].z-1.2,duration:900});else if(n===1)GLM.flyTo({center:[c[1],c[0]],zoom:14,duration:900});else GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:90,maxZoom:13,duration:800})};return e},an:'center'})});
+ }else{
+  let Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
+  if(Q.length>320){const c=GLM.getCenter();Q=Q.sort((a,d)=>((a.lat-c.lat)**2+(a.lng-c.lng)**2)-((d.lat-c.lat)**2+(d.lng-c.lng)**2)).slice(0,320)}
+  Q.forEach(s=>want.set('s'+s.id+GLSIG,{ll:[s.lat,s.lng],mk:()=>mkEl(s,true),an:'top-left'}));
+ }
+ GLK.forEach((m,k)=>{if(!want.has(k)){m.remove();GLK.delete(k)}});
+ want.forEach((o,k)=>{if(GLK.has(k))return;const e=o.mk(),zi=e.style.zIndex,m=new maplibregl.Marker({element:e,anchor:o.an}).setLngLat([o.ll[1],o.ll[0]]).addTo(GLM);if(zi)m.getElement().style.zIndex=zi;else if(o.z)m.getElement().style.zIndex=o.z;GLK.set(k,m)});
+}
+let GLSIG='';
+/* zoom d'ouverture : assez large pour voir au moins 6 adresses, assez près pour lire les symboles */
+function glZ(){const d=places2(S.ml||'all',{}).map(s=>s.dist).sort((a,b)=>a-b)[5]||20,w=Math.min(GLEL&&GLEL.clientWidth||380,520);return Math.max(8,Math.min(13.4,Math.log2(40075*Math.cos(here()[0]*Math.PI/180)*w/(512*2.3*Math.max(.3,d)))))}
 function mountMap(){if(glOK()&&mountMapGL())return;mountRaster()}
 window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=58',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=59',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
-   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||fitZ()-1,minZoom:10,maxZoom:18.5,
+   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||glZ(),minZoom:4.3,maxZoom:18.5,
     maxBounds:glB(),attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
   GLM.touchZoomRotate.disableRotation();GLM.keyboard.disableRotation();
   GLM.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
-  GLM.on('style.load',glRad);
+  GLM.on('style.load',()=>{glRad();glWalk()});
   GLM.on('error',e=>{if(e&&e.error&&/webgl|context/i.test(String(e.error.message||''))){GLBAD=true}});
-  GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100});
-  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6)};
+  GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100;if(cur().r==='radar'){glMarks();mvSync()}});
+  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6);GLEL.classList.toggle('zs',z<12.2);GLEL.classList.toggle('zm',z>=6.4)};
   GLM.on('zoom',zc);zc();
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{
   el.appendChild(GLEL);
-  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||fitZ()-1})}
+  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||glZ()})}
   GLM.setMaxBounds(glB());GLM.resize();
   if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
   if(recenter){const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100}
  }
  GLM.getCanvas().style.cursor=S.pick?'crosshair':'';
- GLMK.forEach(m=>m.remove());GLMK=[];
- SHOPS.forEach(s0=>{
-  const s=shop(s0.id);if(!isFinite(s.lat)||!isFinite(s.lng))return;
-  const n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length,f=fr(s.h);
-  const b=document.createElement('button');b.className='mk gm '+(n?f.c:'z')+(hasD(s.id)?'':' nd');b.dataset.a='rshop';b.dataset.id=s.id;
-  b.setAttribute('aria-label',s.name+', '+km(s.dist)+', '+(hasD(s.id)?pl(n,'café','coffee'):NOD()));
-  b.innerHTML=`<b>${n||''}</b><span>${esc(s.name)}</span>`;
-  const m=new maplibregl.Marker({element:b,anchor:'top-left'}).setLngLat([s.lng,s.lat]).addTo(GLM);
-  m.getElement().style.zIndex=n?2:1;GLMK.push(m);
- });
+ GLSIG='|'+[S.ml,S.lang,WK().join(),S.ml==='beans'?JSON.stringify(S.f):'',C.length].join('|');glMarks();
  if(!GLME){
   const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Votre repère','Your pin'));
   GLME=new maplibregl.Marker({element:d,anchor:'top-left',draggable:true});
@@ -1946,8 +2087,9 @@ function mountMapGL(){
   GLME.on('dragend',()=>{d.classList.remove('drag');const p=GLME.getLngLat(),c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:p.lat,lng:p.lng};S.pick=false;render();toast(t('Repère déplacé','Pin moved'))});
  }
  GLME.setLngLat([h[1],h[0]]).addTo(GLM);GLME.getElement().style.zIndex=3;
- glRad();
- MAP={gl:true,destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(15,GLM.getZoom())})}};
+ glRad();glWalk();
+ if(S.fitW&&WK().length){S.fitW=false;const w=WK().map(shopRaw).filter(Boolean),la=w.map(s=>s.lat).concat(h[0]),lo=w.map(s=>s.lng).concat(h[1]);GLM.resize();GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:150,bottom:220,left:50,right:70},maxZoom:16,duration:0})}
+ MAP={gl:true,france(){GLM.fitBounds([[-4.9,42.2],[8.3,51.1]],{padding:{top:110,bottom:190,left:14,right:14},duration:900})},fly(c,z){GLM.flyTo({center:[c[1],c[0]],zoom:Math.max(z||14,12),duration:900})},destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(14.2,GLM.getZoom())})}};
  return true;
 }
 
@@ -1981,14 +2123,14 @@ ${dataNote()}`;
 
 V.search=()=>{
  const n=fCount();
- return `<div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Café, shop, ville…','Coffee, shop, city…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café, un shop, une ville','Search coffees, shops, cities')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic('<path d="M6 6l12 12M18 6L6 18"/>',16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
+ return `<div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Lieu, ville, café, arôme…','Place, city, coffee, flavour…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café, un shop, une ville','Search coffees, shops, cities')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic('<path d="M6 6l12 12M18 6L6 18"/>',16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
 <div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,S.f.method===m,useN(m))).join('')}${chip('f','openNow','1',S.f.openNow,t('Ouvert','Open'))}${chip('f','fresh','1',S.f.fresh,t('Infos < 24 h','Info < 24 h'))}${chip('f','decaf','1',S.f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,S.f.fam.includes(x),famN(x))).join('')}</div></div>
 <div id="res">${resHTML()}</div>`;
 };
 let LIM=60,SLIM=5,FLIM=20,QT;
 function resHTML(){
- const r=results(),ns=new Set(r.map(c=>c.s)).size,Q=nrm(S.q),sh=Q?shopHits():[],far=Q?all().filter(c=>c.shop.dist>S.f.radius&&match(c,Object.assign({},S.f,{radius:1e5}))).sort((a,b)=>a.shop.dist-b.shop.dist).filter((seen=>c=>{const k=nrm(c.name)+'|'+c.price+'|'+nrm(mapN(c.shop));if(seen.has(k))return false;seen.add(k);return true})(new Set(r.map(c=>nrm(c.name)+'|'+c.price+'|'+nrm(mapN(c.shop)))))):[];
- const shH=sh.length?`<section class="pad" style="margin:16px 0 20px"><div class="sec-h"><h2>${t('Coffee shops','Coffee shops')} (${sh.length})</h2></div><div class="rows">${sh.slice(0,SLIM).map(shopHit).join('')}${sh.length>SLIM?`<button class="btn sec2" data-a="smore" style="width:100%">${t('Voir tous les shops','See all shops')} (${sh.length})</button>`:''}</div></section>`:'';
+ const r=results(),ns=new Set(r.map(c=>c.s)).size,Q=nrm(S.q),sh=Q?shopHits():[],xt=xtraHits(Q),far=Q?all().filter(c=>c.shop.dist>S.f.radius&&match(c,Object.assign({},S.f,{radius:1e5}))).sort((a,b)=>a.shop.dist-b.shop.dist).filter((seen=>c=>{const k=nrm(c.name)+'|'+c.price+'|'+nrm(mapN(c.shop));if(seen.has(k))return false;seen.add(k);return true})(new Set(r.map(c=>nrm(c.name)+'|'+c.price+'|'+nrm(mapN(c.shop)))))):[];
+ const shH=xt+(sh.length?`<section class="pad" style="margin:16px 0 20px"><div class="sec-h"><h2>${t('Adresses','Places')} (${sh.length})</h2></div><div class="rows">${sh.slice(0,SLIM).map(shopHit).join('')}${sh.length>SLIM?`<button class="btn sec2" data-a="smore" style="width:100%">${t('Voir toutes les adresses','See all places')} (${sh.length})</button>`:''}</div></section>`:'');
  const faH=far.length?`<section class="pad" style="margin:24px 0 0"><div class="sec-h"><h2>${t('Cafés plus loin','Coffees further away')} (${far.length})</h2></div><div class="rows">${far.slice(0,FLIM).map(row).join('')}${far.length>FLIM?`<button class="btn sec2" data-a="farmore" style="width:100%">${t('Afficher plus','Show more')} (${far.length-FLIM})</button>`:''}</div></section>`:'';
  const END='<div style="height:90px"></div>';
  if(Q&&!r.length){if(shH||faH)return shH+(faH&&!shH?faH.replace('margin:24px 0 0','margin:16px 0 0'):faH)+END;return `<div class="pad" style="margin-top:14px"><div class="card empty"><h3>${t('Aucun résultat','No results')}</h3><span>${t('Essayez un nom de shop, une ville, une origine ou un arôme.','Try a shop name, a city, an origin or a flavour.')}</span><button class="btn sec2" data-a="fclear" style="height:44px">${t('Effacer la recherche','Clear search')}</button></div></div>`+END}
@@ -2035,6 +2177,7 @@ ${same.length?`<section class="sec"><div class="sec-h"><h2>${t('Même lot ailleu
 <div class="vote"><button class="y" data-a="vote" data-id="${c.id}" data-v="yes" aria-pressed="${v==='yes'}">${ic(I.check,18,2.4)} ${t('Il y est','It’s there')}</button><button class="n2" data-a="vote" data-id="${c.id}" data-v="no" aria-pressed="${v==='no'}">${ic(I.close,18,2.4)} ${t('Plus en stock','Sold out')}</button></div>
 ${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Le café passe en « à confirmer » et le shop est prévenu. Au 2e signalement, il sort des résultats.','Thanks! The coffee is now marked “unconfirmed” and the shop is notified. After a second report it leaves the results.'):t('Merci ! Votre confirmation remet l’info à jour.','Thanks! Your confirmation refreshes the info.')}</div>`:''}</div>
 ${sim.length?`<section class="sec"><div class="sec-h"><h2>${t('Dans le même esprit','In the same spirit')}</h2></div><div class="hs">${sim.map(x=>card(x)).join('')}</div></section>`:''}
+<section class="sec">${secH(t('Comment le préparer','How to brew it'),'data-a="go" data-v="guide"')}<div class="hs">${BREW.filter(b=>c.use==='Omni'||(c.use==='Espresso')===(b.id==='espresso'||b.id==='moka')).slice(0,5).map(gdc).join('')}</div></section>
 <div class="card blk"><h3>${t('D’où viennent ces infos','Where this info comes from')}</h3><div class="src">${t('Stock','Stock')} ${L(SRC[s.src].l)}, ${ago(s.h)}. ${c.live?t('Fiche relevée sur l’e-shop du torréfacteur.','Details read from the roaster’s online shop.'):t('Fiche technique extraite de la page du torréfacteur, complétée par celle de l’importateur.','Details taken from the roaster’s page, completed with the importer’s.')}${c.url&&/^https:\/\//.test(c.url)?` <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:600">${t('Voir la fiche','See the page')}</a>`:''}</div></div>
 <div class="act"><button class="btn sec2" data-a="cmp" data-id="${c.id}" aria-pressed="${inC}">${ic(inC?I.check:I.cmp,18)} ${inC?t('Comparé','Added'):t('Comparer','Compare')}</button><button class="btn pri" data-a="route" data-id="${s.id}">${ic(I.pin,18)} ${t('Voir sur Maps','View in Maps')}</button></div>`;
 };
@@ -2042,20 +2185,23 @@ ${sim.length?`<section class="sec"><div class="sec-h"><h2>${t('Dans le même esp
 V.shop=({id})=>{
  const s=shop(id),f=fr(s.h),fol=S.follows.includes(id);
  const cs=all().filter(c=>c.s===id),inr=cs.filter(inRayon).sort((a,b)=>score(b)-score(a)),out=cs.filter(c=>!inRayon(c));
- return `<div class="shh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span></div>
+ return `<div class="shh"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span><button class="ibtn o" data-a="share" aria-label="${t('Partager','Share')}">${ic(I.share)}</button></div>
 ${avi(s,';width:56px;height:56px;border-radius:18px;font-size:18px;box-shadow:0 0 0 3px rgb(255 255 255/.15)')}
 <h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
 <div class="fr">${s.verified?`<span class="pill">${ic(I.check,14,2.6)} ${t('Fiche gérée par le shop','Managed by the shop')}</span>`:''}<span class="pill">${openT(s)}</span><span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="btns"><button class="btn gh" data-a="follow" data-id="${id}" aria-pressed="${fol}">${fol?ic(I.check,18):ic(I.bell,18)} ${fol?t('Suivi','Following'):t('Suivre','Follow')}</button><button class="btn lt" data-a="route" data-id="${id}">${ic(I.pin,18)} ${t('Voir sur Maps','View in Maps')}</button></div></div>
 ${REMOTE_IMG&&s.photo?`<figure class="shph"><img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>${t('Photo : site du shop','Photo: shop’s website')}</figcaption></figure>`:''}
+${shopTop(s)}
 ${hasD(id)?`<div class="card blk" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px"><span class="av" style="background:var(--sf2);color:var(--br);font-size:13px">${ic(SRCI[s.src]||SRCI.eshop,20,2)}</span><div><div style="font-weight:600;font-size:14px">${L(SRC[s.src].t)} · <span class="${f.c}">${f.t.toLowerCase()}</span></div><div class="sub" style="font-size:13px">${t('Stock','Stock')} ${L(SRC[s.src].l)}${s.src==='pending'?'':', '+ago(s.h)}.</div></div></div>`:''}
-${hasD(id)?`<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')}${hasD(id)?` (${inr.length})`:''}</h2></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.map(row).join('')||`<div class="card empty"><h3>${!hasD(id)?NOD():t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3>${!hasD(id)&&s.live&&s.catalog!=='none'?`<span>${s.catalog==='pending'?t('Ce shop n’a pas encore été relevé. Il le sera lors d’un prochain passage.','This shop hasn’t been checked yet. It will be on an upcoming run.'):t('Son e-shop n’a pas pu être lu lors du dernier relevé.','Its online shop couldn’t be read on the last run.')}</span>`:''}${s.live&&s.catalog==='none'?`<span>${t('Ce shop ne publie pas son stock en ligne. Il pourra le déclarer lui-même dans Torréo.','This shop doesn’t publish its stock online. It will be able to declare it in Torréo.')}</span>`:''}</div>`}</div></section>`:`<div class="card blk"><h3>${t('Découvrir ses cafés','Discover its coffees')}</h3><div class="sub">${(s.site?t('Passez les goûter sur place, ou jetez un œil à son site.','Drop by to taste them, or have a look at its website.'):t('Passez les goûter sur place.','Drop by to taste them.'))}</div>${siteOk(s)||s.social?`<div class="lks">${siteBtn(s,!!s.social)}${socBtn(s,siteOk(s))}</div>`:''}</div>`}
+${hasD(id)?`<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')}${hasD(id)?` (${inr.length})`:''}</h2></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.map(row).join('')||`<div class="card empty"><h3>${!hasD(id)?NOD():t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3>${!hasD(id)&&s.live&&s.catalog!=='none'?`<span>${s.catalog==='pending'?t('Ce shop n’a pas encore été relevé. Il le sera lors d’un prochain passage.','This shop hasn’t been checked yet. It will be on an upcoming run.'):t('Son e-shop n’a pas pu être lu lors du dernier relevé.','Its online shop couldn’t be read on the last run.')}</span>`:''}${s.live&&s.catalog==='none'?`<span>${t('Ce shop ne publie pas son stock en ligne. Il pourra le déclarer lui-même dans Torréo.','This shop doesn’t publish its stock online. It will be able to declare it in Torréo.')}</span>`:''}</div>`}</div></section>`:`<div class="card blk"><h3>${LENS.drink.f(s)?t('Découvrir ses cafés','Discover its coffees'):t('Ses cafés','Its coffees')}</h3><div class="sub">${LENS.drink.f(s)?(s.site?t('Passez les goûter sur place, ou jetez un œil à son site.','Drop by to taste them, or have a look at its website.'):t('Passez les goûter sur place.','Drop by to taste them.')):(s.site?t('Passez en boutique, ou jetez un œil à son site.','Drop by the store, or have a look at its website.'):t('Passez en boutique : on vous conseillera selon vos goûts.','Drop by the store: they’ll advise you to your taste.'))}</div>${siteOk(s)||s.social?`<div class="lks">${siteBtn(s,!!s.social)}${socBtn(s,siteOk(s))}</div>`:''}</div>`}
 ${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemment','Recently sold out')}</h2></div><div class="rows out">${out.map(c=>`<div class="row"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-t">${dj(esc(procN(c.proc)),esc(c.notes.map(noteN).join(', ')))}</span></span><span class="row-p"><small>${t('Épuisé','Sold out')}</small></span></div>`).join('')}</div><p class="sub" style="margin:8px 0 0">${t('Suivez ce shop pour être prévenu d’un retour en rayon.','Follow this shop to hear when it’s back.')}</p></section>`:''}
 ${s.snote?`<div class="card blk"><h3>${t('Message du shop','From the shop')}</h3><div style="font-size:15px">${esc(s.snote)}</div></div>`:''}
 ${hasD(id)&&(siteOk(s)||s.social)?`<div class="lks pad" style="margin-top:16px">${siteBtn(s,!!s.social)}${socBtn(s,siteOk(s))}</div>`:''}
 ${s.hours.length?`<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3>${`<dl class="hrs">${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl>`}</div>`:''}
+${shopInfo(s)}
 ${s.live?`<div class="card blk"><h3>${t('Vous y êtes passé ?','Been there?')}</h3><div class="sub">${t('Signalez ce que vous avez vu : Torréo vérifie et met la fiche à jour pour tout le monde.','Tell us what you saw: Torréo checks it and updates the listing for everyone.')}</div><div class="vote"><button class="y" data-a="seen" data-id="${id}">${ic('<path d="M12 5v14M5 12h14"/>',18,2.4)} ${t('J’ai vu un café','I saw a coffee')}</button><button class="n2" data-a="hrsfix" data-id="${id}">${ic(I.clock,18)} ${t('Horaires faux ?','Wrong hours?')}</button></div></div>
 <button class="ownr" data-a="claim" data-id="${id}"><span><b>${t('Vous gérez ce coffee shop ?','Do you run this coffee shop?')}</b><small>${t('Mettez à jour vos horaires et vos cafés, gratuitement','Update your hours and coffees, for free')}</small></span>${ic(I.chev,18)}</button>`:''}
+${shopMore(s)}
 ${s.live?`<p class="note">${t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale. Cafés : relevés sur l’e-shop du shop.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale. Coffees: read from the shop’s online shop.')}${s.site&&/^https:\/\//.test(s.site)?` <a href="${esc(s.site)}" target="_blank" rel="noopener">${t('Site du shop','Shop website')}</a>`:''}</p>`:dataNote()}`;
 };
 
@@ -2121,7 +2267,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Vous tenez un coffee sho
 </div></details>
 </div>
 <button class="rstb" data-a="reset">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',18,2.2)} ${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')}</button>
-<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops dans ${NCITY} villes de France.`,`${n} coffees tracked across ${SHOPS.length} shops in ${NCITY} French cities.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
+<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} adresses partout en France.`,`${n} coffees tracked across ${SHOPS.length} places all over France.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
 };
 
 V.pro=()=>{
@@ -2143,7 +2289,7 @@ ${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique chaque matin','A
 
 /* ---------- sheets ---------- */
 function sheetHTML(k,id){
- const cs=contribSheet(k,id);if(cs)return cs;
+ const px=plusSheet(k,id);if(px)return px;const cs=contribSheet(k,id);if(cs)return cs;
  if(k==='taste')return {t:t('Mes goûts','My taste'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t('Torréo classe les cafés selon ce que vous aimez : le score « pour vous » et la section Pour vous de l’accueil en dépendent.','Torréo ranks coffees by what you like: the “for you” score and the For you section on the home screen depend on it.')}</p>${tasteHTML()}`,f:`<button class="btn pri" data-a="close" style="flex:1">${t('Enregistrer','Save')}</button>`};
  if(k==='filters'){
   const f=S.f,n=all().filter(c=>match(c)).length;
@@ -2207,12 +2353,12 @@ function splash(){
 function introHex(){return `<svg viewBox="0 0 240 240" width="100%" height="100%" aria-hidden="true"><path d="M7.0 72.8L5.4 74.7L7.8 75.6L9.0 77.2L9.5 80.2L11.4 80.5L13.4 79.5L15.9 79.7L17.3 81.1L21.6 82.1L23.0 83.7L25.9 84.6L27.5 86.3L28.1 88.1L30.3 87.6L32.6 89.3L36.0 89.2L37.0 89.7L37.4 90.9L36.6 92.4L36.8 94.3L40.7 95.9L41.4 98.4L43.5 99.1L44.5 100.1L44.0 102.2L42.4 104.1L42.5 105.7L46.3 110.3L47.1 113.6L51.5 115.7L52.5 117.3L54.1 117.6L56.1 119.4L56.1 121.6L57.8 124.1L57.6 127.2L56.6 129.3L59.4 129.7L65.6 142.2L66.6 149.2L65.2 150.7L64.6 149.3L63.4 148.8L57.3 137.9L56.3 138.0L53.3 157.0L53.1 161.5L49.0 179.1L48.3 181.2L46.2 184.2L42.7 185.9L43.4 187.4L45.4 188.7L47.3 188.3L48.8 189.1L48.9 190.8L47.6 192.8L48.3 193.8L50.9 193.6L56.4 196.3L58.9 196.6L62.7 200.5L67.5 199.7L71.6 203.0L75.3 202.3L77.1 203.5L83.2 203.4L83.8 200.6L86.1 200.1L88.0 201.2L90.7 201.7L91.9 203.1L94.6 203.2L96.6 205.5L98.4 204.9L100.6 205.6L101.4 206.5L101.5 208.3L104.8 209.7L106.2 211.7L110.8 210.0L115.1 212.3L117.3 212.0L118.4 210.6L122.2 209.2L126.2 209.8L125.8 207.9L124.5 207.0L124.1 205.3L124.2 197.6L125.3 194.4L128.6 190.7L131.9 190.2L133.7 188.2L139.6 184.0L141.4 184.0L143.6 185.9L148.7 186.1L150.3 188.2L154.5 188.4L156.3 187.7L158.1 188.7L162.0 188.6L163.0 189.4L163.3 191.1L168.6 192.4L171.1 194.6L174.1 193.9L176.8 194.9L178.2 193.3L180.1 193.3L181.3 192.1L185.2 190.8L185.5 187.9L186.4 186.1L188.7 185.2L190.1 183.0L192.4 182.1L193.2 180.3L198.2 176.8L198.2 174.2L201.3 169.6L200.5 167.7L199.9 167.4L195.6 168.6L189.5 166.1L188.3 164.9L187.5 163.4L187.8 161.8L186.8 160.0L189.7 155.8L189.1 152.9L188.5 152.3L186.3 152.1L184.9 151.3L184.2 148.9L183.2 147.6L183.9 145.8L186.3 145.8L188.0 144.0L189.5 143.6L190.8 139.5L187.9 136.8L187.3 134.1L184.6 132.1L184.7 130.5L187.0 129.0L187.9 127.3L187.4 125.9L184.0 122.1L184.4 119.6L183.6 118.1L183.7 116.3L179.8 115.5L174.4 118.0L172.7 117.0L172.2 115.9L173.6 112.2L177.6 108.6L178.0 104.4L181.1 102.4L181.8 100.9L185.3 97.1L186.5 94.9L186.7 92.8L187.8 92.2L189.7 92.7L192.1 92.3L194.8 88.5L193.8 86.1L193.7 83.7L194.8 79.6L194.1 76.4L196.3 71.0L196.1 69.4L197.0 66.8L197.0 64.5L200.9 59.8L202.0 56.4L198.1 54.8L193.7 54.8L191.9 54.1L191.0 52.6L190.0 52.2L187.9 53.5L186.4 53.7L182.7 51.7L179.8 52.0L177.6 49.8L176.2 47.0L174.6 46.1L171.4 45.4L168.6 46.7L164.8 44.6L160.6 45.1L157.4 41.6L155.7 41.4L154.5 40.2L151.3 38.5L151.1 36.5L150.2 35.0L151.1 31.7L150.5 30.9L148.4 32.6L148.2 34.1L147.5 34.9L144.9 36.1L142.0 35.4L141.3 34.6L140.4 30.8L140.9 28.5L138.3 26.8L136.8 27.1L133.8 26.5L132.4 23.8L130.6 22.9L127.9 23.1L126.8 18.7L125.2 16.8L121.5 18.2L120.2 17.9L117.6 15.1L117.7 12.6L116.3 10.0L107.6 11.6L102.8 14.4L101.8 28.8L100.4 31.7L96.1 35.4L87.6 37.6L81.3 40.9L79.4 44.9L80.3 47.5L78.1 49.5L74.6 50.2L70.1 48.5L61.3 47.1L59.1 44.0L59.9 41.7L59.4 40.1L57.4 39.6L54.5 40.6L49.7 39.1L49.5 39.9L50.8 41.4L50.1 43.4L50.9 46.8L52.3 48.2L53.7 51.5L54.1 57.3L53.5 59.5L54.2 62.8L53.4 64.1L50.5 64.6L49.0 62.4L44.1 63.9L42.3 62.5L39.8 63.1L37.7 65.0L36.4 65.2L34.9 64.2L32.9 60.0L30.4 57.3L28.7 57.3L26.3 58.2L24.3 57.7L21.8 60.3L19.6 59.8L18.2 60.1L16.9 59.5L13.0 60.6L11.3 60.2L7.9 61.1L5.4 62.2L4.6 63.3L4.1 67.0L5.8 68.0L7.1 70.6ZM218.4 207.7L219.6 209.8L218.7 211.2L219.0 213.0L221.6 214.8L220.0 217.3L220.1 218.2L222.7 218.9L221.7 222.2L224.0 223.4L223.9 226.4L228.9 228.5L229.7 229.8L231.5 230.2L234.1 222.2L233.7 216.5L236.0 212.4L234.7 202.3L233.2 200.4L233.4 196.2L232.5 192.4L231.8 192.0L230.7 192.5L230.8 198.9L227.4 198.9L225.9 200.9L221.0 203.2L220.1 204.7L220.0 206.3Z" fill="var(--sf2)" stroke="var(--br)" stroke-width="2.1" stroke-linejoin="round"/></svg>`}
 function intro(done){
  const host=$('#ob').parentNode,old=$('#intro');if(old)old.remove();
- const F=[[I.sliders,t('Pour vous','For you'),t('Indiquez vos goûts en 20 secondes : Torréo met en avant les cafés qui vous ressemblent.','Tell us your taste in 20 seconds: Torréo puts forward the coffees that suit you.')],
-  [I.radar,t('La carte','The map'),t('Les shops autour de vous, leurs cafés en rayon et la distance à pied.','The shops around you, the coffees on their shelves and the walking distance.')],
-  [I.spark,t('Les bons prix','Good prices'),t('Un prix en couleur coûte moitié moins que la moyenne du quartier.','A price in colour costs half the local average or less.')],
-  [I.heart,t('Vos suivis','Your saved coffees'),t('Gardez vos cafés préférés et comparez-les côte à côte.','Keep your favourite coffees and compare them side by side.')]];
+ const F=[[I.cup,t('Où aller','Where to go'),t('Coffee shops, brûleries et boutiques, avec horaires et distance à pied.','Coffee shops, roasteries and stores, with hours and walking distance.')],
+  [I.bean,t('Quoi acheter','What to buy'),t('Les cafés en grains en vente, relevés chaque jour et classés selon vos goûts.','Whole beans on sale, checked daily and ranked by your taste.')],
+  [I.walk,t('Se balader','Take a walk'),t('Un parcours à pied entre plusieurs bonnes adresses, prêt en un geste.','A walking route between several good spots, ready in one tap.')],
+  [I.timer,t('Préparer','Brew'),t('Des recettes avec minuteur, du V60 à la cafetière italienne.','Recipes with a timer, from V60 to moka pot.')]];
  const SL=[
-  {v:`<div class="itr-v itr-v1" style="margin-block:calc((min(196px,25vh) - 146px)/2)"><span class="itr-ring"></span><span class="itr-ring r2"></span>${mark(58,'var(--br)','var(--br)','var(--sf)')}</div>`,h:t('Découvrez les cafés de spécialité autour de vous','Discover the speciality coffees around you'),p:t('Torréo repère chaque jour les sacs de café en vente dans les coffee shops et chez les torréfacteurs près de chez vous : origine, notes, prix au kilo et disponibilité.','Every day, Torréo finds the bags of coffee on sale in the coffee shops and roasters near you: origin, tasting notes, price per kilo and stock.')},
+  {v:`<div class="itr-v itr-v1" style="margin-block:calc((min(196px,25vh) - 146px)/2)"><span class="itr-ring"></span><span class="itr-ring r2"></span>${mark(58,'var(--br)','var(--br)','var(--sf)')}</div>`,h:t('Découvrez les cafés de spécialité autour de vous','Discover the speciality coffees around you'),p:t('Un coffee shop où s’asseoir, une brûlerie où discuter, une boutique où rapporter un sachet : tout est sur la même carte.','A coffee shop to sit in, a roastery to chat at, a store to bring a bag home from: it’s all on one map.')},
   {v:`<div class="itr-v" style="width:min(196px,25vh);height:min(196px,25vh);margin-top:-14px">${introHex()}</div>`,h:t('Pensé pour la France','Made for France'),p:t(`Une appli de localisation de café conçue entièrement pour la France. Des boutiques indépendantes relevées une à une, des prix en euros, de Paris à Marseille : ${NCITY} villes, et d’autres bientôt.`,`A coffee-finding app designed entirely for France. Independent shops tracked one by one, prices in euros, from Paris to Marseille: ${NCITY} cities, with more to come.`)},
   {v:'',h:t('Tout pour bien choisir','Everything to choose well'),p:'',l:F}];
  const n=SL.length;
@@ -2241,8 +2387,8 @@ function renderStatic(){
  document.title='Torréo';
  const P=$('#pitch');if(!P)return;
  P.innerHTML=`<div class="lock">${mark(54,'#F1D9A8','#fff','#3B2418')}<b>torréo</b></div>
-<p>${t('Les cafés en grains vraiment en vente, dans les coffee shops autour de vous. Filtrez selon vos goûts, comparez, et ne vous déplacez plus pour rien.','The whole-bean coffees actually on sale in the coffee shops around you. Filter by taste, compare, and never make a wasted trip again.')}</p>
-<ul><li><i></i>${t('Stock déclaré par les shops ou synchro e-shop','Stock declared by shops, synced from e-shops or linked accounts')}</li><li><i></i>${t('Chaque info affiche son âge, les clients la confirment','Every piece of info shows its age, and customers confirm it')}</li><li><i></i>${t('Fiche producteur, process, altitude et prix au kilo','Producer, process, altitude and price per kilo')}</li></ul>
+<p>${t('Tout le café de spécialité en France : où le boire, qui le torréfie, où acheter ses grains et comment le préparer.','All of France’s speciality coffee: where to drink it, who roasts it, where to buy beans and how to brew them.')}</p>
+<ul><li><i></i>${t('Coffee shops, brûleries et boutiques sur une seule carte','Coffee shops, roasteries and stores on one map')}</li><li><i></i>${t('Cafés en grains en vente, relevés chaque jour','Whole beans on sale, checked daily')}</li><li><i></i>${t('Balades à pied, recettes et carnet de dégustation','Coffee walks, recipes and a tasting journal')}</li></ul>
 <div style="margin-top:26px">${langSw(true)}</div>
 <small>${LIVE?t('Données réelles, relevées chaque jour sur les e-shops des torréfacteurs','Real data, checked daily on roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
  $('#tabs').setAttribute('aria-label',t('Navigation principale','Main navigation'));
@@ -2262,13 +2408,13 @@ function fitRadius(){
 function render(anim){
  fitRadius();
  const c=cur(),key=c.r+(c.id||''),main=$('#main'),same=key===lastKey,st=main.scrollTop;
- main.innerHTML=tidy(V[c.r](c));
- if(c.r==='radar'&&S.rv!=='radar')mountMap();else if(MAP)MAP.destroy();
+ main.classList.toggle('mapon',c.r==='radar');main.innerHTML=tidy(V[c.r](c));
+ if(c.r==='radar'){mountMap();mvSync()}else if(MAP)MAP.destroy();
  main.scrollTop=same?st:0;
  if(!same&&anim){main.classList.remove('in-r','in-l','fade','in-s');void main.offsetWidth;main.classList.add(anim)}
- lastKey=key;
+ lastKey=key;setHash();
  const unr=ALERTS.filter(a=>!S.read.includes(a.id)).length;
- const T=[['discover',t('Découvrir','Discover'),I.compass],['radar',t('Carte','Map'),I.pin],['follow',t('Suivis','Following'),I.heart],['profile',t('Profil','Profile'),I.user]];
+ const T=[['discover',t('Accueil','Home'),I.compass],['radar',t('Carte','Map'),I.pin],['beans',t('Grains','Beans'),I.bean],['follow',t('Carnet','Journal'),I.book],['profile',t('Profil','Profile'),I.user]];
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
  tabs.innerHTML=T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join('');
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
@@ -2277,8 +2423,8 @@ function render(anim){
  main.classList.toggle('cbp',!!show&&c.r!=='coffee');
  save();
 }
-function nav(r,id){S.stack.push({r,id});render('in-r');$('#main').focus({preventScroll:true})}
-function goBack(){S.stack.pop();render('in-l')}
+function nav(r,id){S.stack.push({r,id});setHash(true);render('in-r');$('#main').focus({preventScroll:true})}
+function goBack(){S.stack.pop();render('in-l');if(HON&&ONLINE&&history.state&&history.state.d){IGN++;history.back()}}
 function setTab(x){S.tab=x;S.stack=[];render('fade')}
 let tt;
 let SPLASH_ON=false,TQ=[];
@@ -2294,7 +2440,7 @@ const A={
  back:goBack,
  coffee:(e)=>{if(sheet)closeSheet();nav('coffee',e.dataset.id)},
  shop:(e)=>{if(sheet){sheet=null;renderSheet()}nav('shop',e.dataset.id)},
- search:()=>{S.stack.push({r:'search'});render('in-s');const q=$('#q');if(q){q.focus({preventScroll:true});const n=q.value.length;try{q.setSelectionRange(n,n)}catch(e){}}},
+ search:()=>{S.stack.push({r:'search'});setHash(true);render('in-s');const q=$('#q');if(q){q.focus({preventScroll:true});const n=q.value.length;try{q.setSelectionRange(n,n)}catch(e){}}},
  quick:(e)=>{const k=e.dataset.k,v=e.dataset.v;S.f=Object.assign(DEF().f,{radius:S.prefs.radius});S.q='';if(k==='m')S.f.method=v;if(k==='fam')S.f.fam=[v];if(k==='open')S.f.openNow=true;if(k==='dec')S.f.decaf=true;nav('search')},
  loc:()=>{openSheet('loc');loadStreets();setTimeout(()=>$('#locq')?.focus(),60)},
  setplace:(e)=>{const p=LRES[+e.dataset.i];if(!p)return;setPlace({n:p.label,lat:p.lat,lng:p.lng})},
@@ -2350,7 +2496,7 @@ const A={
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
  resetno:()=>{const d=$('#cfm');if(!d)return;d.classList.remove('on');d.classList.add('off');setTimeout(()=>d.remove(),220)},
  resetgo:()=>{const d=$('#cfm');if(d)d.remove();const lg=S.lang;try{localStorage.removeItem(KEY)}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(LIVE?t('Réglages réinitialisés','Settings reset'):t('Démo réinitialisée','Demo reset'))},
- close:()=>{closeSheet();if(cur().r==='search')refreshSearch()}
+ close:()=>{closeSheet();if(/^(search|beans)$/.test(cur().r))refreshSearch()}
 };
 
 Object.assign(A,CA);
@@ -2361,7 +2507,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.id==='locq'){e.preventDefault();const b=$('#locres [data-a=setplace]');if(b)b.click()}
  if((e.key==='ArrowDown')&&e.target.id==='locq'){e.preventDefault();$('#locres button')?.focus()}
  if(e.key==='Escape'&&$('#cfm')){A.resetno();return}
- if(e.key==='Escape'&&sheet){closeSheet();if(cur().r==='search')refreshSearch()}
+ if(e.key==='Escape'&&sheet){closeSheet();if(/^(search|beans)$/.test(cur().r))refreshSearch()}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.rdot')){e.preventDefault();A.rshop(e.target)}
 });
 document.addEventListener('input',e=>{
@@ -2371,7 +2517,7 @@ document.addEventListener('input',e=>{
  if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
  if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value*4;$('#budv').textContent=budT(S.prefs.budget);save()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(cur().r==='search')refreshSearch();save()}});
+document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(/^(search|beans)$/.test(cur().r))refreshSearch();save()}});
 document.addEventListener('submit',e=>{
  const f=e.target;e.preventDefault();
  if(f.id==='locf'){const v=$('#loci').value.trim();if(!v)return;S.loc=v.slice(0,60);closeSheet();render();toast(t('Position : ','Location: ')+S.loc)}
@@ -2385,6 +2531,349 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c=>({[t('Café','Coffee')]:cName(c),Shop:c.shop.name,Distance:km(c.shop.dist),Process:procN(c.proc),[t('Prix','Price')]:c.price>0?dj(eur(c.price),gT(c)):'',[t('Prix au kilo','Price per kilo')]:kgT(c),Notes:c.notes.map(noteN).join(', ')})))});
 
+/* ================= v2 : l'appli tout-en-un du café de spécialité =================
+   Types de lieux, carte de France, accueil par intention, villes, balades, guides, carnet. */
+Object.assign(I,{
+ cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/>',
+ flame:'<path d="M12 3c.6 3.600 5.500 5.600 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2.200 1-3.700 2.200-4.800.2 1.700.8 2.500 1.700 3C10.200 8.700 10.600 5.300 12 3z"/>',
+ bag:'<path d="M6 8.500h12l1 11.500H5z"/><path d="M9 8.500V7a3 3 0 0 1 6 0v1.500"/>',
+ bean:'<g transform="rotate(32 12 12)"><ellipse cx="12" cy="12" rx="6" ry="8.500"/><path d="M12 3.500c-3 4.200 3 12.800 0 17"/></g>',
+ book:'<path d="M5 4.500h10.500a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.500"/>',
+ star:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+ phone:'<path d="M6 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4 5.700 2 2 0 0 1 6 3.500z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/>',
+ wifi:'<path d="M3 9.500a13 13 0 0 1 18 0M6.200 13a8.500 8.500 0 0 1 11.600 0M9.300 16.300a4 4 0 0 1 5.400 0"/><path d="M12 19.500v.1"/>',
+ acc:'<circle cx="11" cy="4.500" r="1.700"/><path d="M11 8v6h5l2.500 5M11 10.500h4.500M8.500 11.500a5 5 0 1 0 6.300 6.500"/>',
+ leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 21c1-5 4-8 9-10"/>',
+ takeaway:'<path d="M7 8h10l-1.200 12.500H8.200zM6 8h12M8 8l.7-3.500h6.600L16 8M7.600 13h8.800"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/>',
+ walk:'<circle cx="13" cy="4.500" r="1.700"/><path d="M12.500 8.500L9 11v3M12.500 8.500l-1 6 3.500 2.500 1 4M11.500 14.500L10 18l-2.500 3M12.500 8.500l2.500 3 3 1"/>',
+ timer:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/>'
+});
+Object.assign(TYP,{});
+
+/* ---------- types de lieux ---------- */
+const TYN={cafe:['Coffee shop','Coffee shop'],both:['Coffee shop & brûlerie','Coffee shop & roastery'],roast:['Brûlerie','Roastery'],store:['Boutique de café','Coffee store']};
+const TYI={cafe:'cup',both:'cup',roast:'flame',store:'bag',bean:'bean'};
+const tyOf=s=>s.k==='both'?'both':s.k==='roaster'?'roast':s.k==='shop'?'store':'cafe';
+const tyTag=s=>{const y=tyOf(s);return `<span class="ty t-${y}"><i>${ic(I[TYI[y]],13,2.2)}</i>${L(TYN[y])}</span>`};
+/* k : filtres de la carte et de l'accueil */
+const LENS={
+ all:{n:['Tout','All'],f:()=>true},
+ drink:{n:['Boire un café','Drink a coffee'],s:['Coffee shops','Coffee shops'],i:'cup',c:'cafe',f:s=>/^(cafe|both)$/.test(tyOf(s))},
+ roast:{n:['Brûleries','Roasteries'],s:['Brûleries','Roasteries'],i:'flame',c:'roast',f:s=>/^(roast|both)$/.test(tyOf(s))},
+ store:{n:['Boutiques','Coffee stores'],s:['Boutiques','Coffee stores'],i:'bag',c:'store',f:s=>tyOf(s)==='store'},
+ beans:{n:['Café en grains','Whole beans'],s:['Grains en rayon','Beans in stock'],i:'bean',c:'bean',f:s=>cnt(s.id)>0}
+};
+let CNT={k:null,m:null};
+function cntMap(){const k=C.length+'|'+CREV+'|'+SHOPS.length+'|'+Object.keys(S.pro.stock).length;if(CNT.k!==k||CNT.c!==C){const m={};C.forEach(c=>{if(inRayon(c))m[c.s]=(m[c.s]||0)+1});CNT={k,m,c:C}}return CNT.m}
+const cnt=id=>cntMap()[id]||0;
+const sunOpen=s=>!!(s.week&&s.week[6]&&s.week[6].length);
+const places2=(l='all',mf=S.mf||{})=>SHOPS.map(s=>shop(s.id)).filter(s=>LENS[l].f(s)&&(!mf.open||s.open)&&(!mf.sun||sunOpen(s))&&(!mf.terr||s.svc.includes('T'))&&(!mf.wifi||s.svc.includes('W')));
+const byDist=(a,b)=>a.dist-b.dist;
+function nearN(l){const p=places2(l,{});for(const r of [1,2,5,10,25,60]){const n=p.filter(s=>s.dist<=r).length;if(n>=(r<5?3:1))return [n,r]}return [p.length,0]}
+const nearT=l=>{const [n,r]=nearN(l);return !r?t(`${n} en France`,`${n} in France`):t(`${n} à moins de ${r}${NB}km`,`${n} within ${r}${NB}km`)};
+
+/* ---------- marqueurs (communs aux deux cartes) ---------- */
+const WK=()=>S.walk&&S.walk.on?S.walk.ids:[];
+function mkEl(s,gm){
+ const y=tyOf(s),n=S.ml==='beans'?all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:1e5}),'')).length:0,w=WK().indexOf(s.id);
+ const b=document.createElement('button');b.className=`mk2 t-${y}${s.open===false?' cl':''}${gm?' gm':''}${w>=0?' st':''}`;b.dataset.a='rshop';b.dataset.id=s.id;
+ b.setAttribute('aria-label',`${s.name}, ${L(TYN[y])}, ${km(s.dist)}`);
+ b.innerHTML=w>=0?`<i>${w+1}</i><span>${esc(s.name)}</span>`:`<i>${ic(I[TYI[y]],17,2.1)}</i>${y==='both'&&!n?`<u>${ic(I.flame,10,2.6)}</u>`:''}${n?`<em>${n}</em>`:''}<span>${esc(mapN(s))}</span>`;
+ b.style.zIndex=w>=0?4:y==='cafe'?1:2;return b;
+}
+const mapPl=()=>{const p=places2(S.ml||'all'),w=WK();return w.length?SHOPS.filter(s=>w.includes(s.id)).map(s=>shop(s.id)):p};
+
+/* ---------- carte de lieu ---------- */
+const openS=s=>s.open==null?'':`<small class="${s.open?'op':''}">${openT(s)}</small>`;
+const pc=s=>{const n=cnt(s.id);return `<button class="pc" data-a="shop" data-id="${s.id}">${avi(s)}<span class="x"><b>${esc(s.name)}</b>${tyTag(s)}<small>${esc(dj(cityOf(s)||s.area,km(s.dist),n&&pl(n,'café','coffee')))}</small>${openS(s)}</span></button>`};
+const secH=(h,a,lab)=>`<div class="sec-h"><h2>${h}</h2>${a?`<button class="lnk" ${a}>${lab||t('Tout voir','See all')}</button>`:''}</div>`;
+const sbar=o=>{const n=o.cafe+o.both+o.roast+o.store||1;return `<span class="sbar" aria-hidden="true">${[['cafe',o.cafe+o.both],['roast',o.roast],['store',o.store]].filter(x=>x[1]).map(x=>`<i class="t-${x[0]}" style="flex:${x[1]/n}"></i>`).join('')}</span>`};
+
+/* ---------- villes ---------- */
+function cityStats(){
+ const k=SHOPS.length+'|'+C.length;if(cityStats.k===k)return cityStats.v;
+ const o={};SHOPS.forEach(s=>{const c=s.ck;if(!c)return;const x=o[c]=o[c]||{k:c,n:0,cafe:0,both:0,roast:0,store:0,beans:0};x.n++;x[tyOf(s)]++;x.beans+=cnt(s.id)});
+ cityStats.k=k;return cityStats.v=Object.values(o).sort((a,b)=>b.n-a.n);
+}
+const tyCount=o=>dj((o.cafe+o.both)&&pl(o.cafe+o.both,'coffee shop','coffee shop'),(o.roast+o.both)&&pl(o.roast+o.both,t('brûlerie',''),en()?(o.roast+o.both>1?'roasterie':'roastery'):''),o.store&&pl(o.store,'boutique','store'));
+
+/* ---------- ACCUEIL ---------- */
+V.discover=()=>{
+ const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c)),news=near.filter(c=>c.nw);
+ const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
+ fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8);
+ const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
+ const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)),opn=dr.filter(s=>s.open&&s.dist<=30),drS=(opn.length>=3?opn:dr).slice(0,10),ro=P.filter(s=>LENS.roast.f(s)).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
+ const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
+ const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
+ const tile=(l,sub)=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><i>${ic(I[LENS[l].i],20,2.1)}</i><span><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Trouver une brûlerie','Find a roastery'),store:t('Boutiques de café','Coffee stores')})[l]}</b><small>${LOADING?'':sub}</small></span></button>`;
+ return `<header class="top"><div class="brand">${mark(30)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
+<section class="hero"><div class="tx"><h1>${LOADING?t('Le café de spécialité, partout en France','Speciality coffee, all over France'):nb.length>=3?t(`${nb.length} adresses café à moins de ${R}${NB}km`,`${nb.length} coffee spots within ${R}${NB}km`):t('Le café de spécialité, partout en France','Speciality coffee, all over France')}</h1><p>${t('Coffee shops, brûleries, boutiques et cafés en grains, réunis sur une seule carte.','Coffee shops, roasteries, stores and whole beans, all on one map.')}</p><button class="go" data-a="intent" data-v="all">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
+<button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Lieu, ville, café, arôme…','Place, city, coffee, flavour…')}</span></button>
+<div class="int">${tile('drink',nearT('drink'))}${tile('beans',beansN?t(`${beansN[0]} cafés à moins de ${beansN[1]}${NB}km`,`${beansN[0]} coffees within ${beansN[1]}${NB}km`):t('Partout en France','All over France'))}${tile('roast',nearT('roast'))}${places2('store',{}).length?tile('store',nearT('store')):''}</div>
+${drS.length?`<section class="sec">${secH(opn.length>=3?t('Ouverts en ce moment','Open right now'):t('Où boire un bon café','Where to drink good coffee'),`data-a="intent" data-v="drink"${opn.length>=3?' data-o="1"':''}`,t('Sur la carte','On the map'))}<div class="hs">${drS.map(pc).join('')}</div></section>`:''}
+${dr.filter(s=>s.dist<=3).length>=3?`<button class="ban" data-a="walk"><span class="bi">${walkArt()}</span><span><b>${t('Partir en balade café','Go on a coffee walk')}</b><small>${t('Torréo trace un parcours à pied entre plusieurs bonnes adresses autour de vous.','Torréo draws a walking route between several good spots around you.')}</small></span></button>`:''}
+<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Méthode, arômes, budget : 20 secondes','Method, flavours, budget: 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
+${fy.length?`<section class="sec">${secH(t('Grains pour vous','Beans for you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
+${ro.length?`<section class="sec">${secH(t('Brûleries autour de vous','Roasteries near you'),'data-a="intent" data-v="roast"',t('Sur la carte','On the map'))}<div class="hs">${ro.map(pc).join('')}</div></section>`:''}
+${news.length?`<section class="sec">${secH(t('Arrivages','New arrivals'),'data-a="tab" data-v="beans"')}<div class="rows">${news.slice(0,4).map(row).join('')}</div></section>`:''}
+${st.length?`<section class="sec">${secH(t('Boutiques de café','Coffee stores'),'data-a="intent" data-v="store"',t('Sur la carte','On the map'))}<div class="hs">${st.map(pc).join('')}</div></section>`:''}
+${LIVE?`<section class="sec">${secH(t('Explorer la France','Explore France'),'data-a="go" data-v="atlas"',t('Toutes les villes','All cities'))}<div class="hs">${cityStats().slice(0,12).map(o=>`<button class="cyc" data-a="city" data-id="${o.k}"><b>${esc(CITIES[o.k].n)}</b>${sbar(o)}<small>${pl(o.n,'adresse','place')}</small></button>`).join('')}</div></section>`:''}
+<section class="sec">${secH(t('Le préparer chez vous','Brew it at home'),'data-a="go" data-v="guide"')}<div class="hs">${BREW.map(gdc).join('')}</div></section>
+<button class="ownr" data-a="addplace"><span><b>${t('Il manque une adresse ?','Is a place missing?')}</b><small>${t('Proposez un coffee shop, une brûlerie ou une boutique','Suggest a coffee shop, a roastery or a store')}</small></span>${ic(I.plus,18)}</button>
+${dataNote()}`;
+};
+const walkArt=()=>`<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><path d="M10 52C24 58 26 34 38 34S50 14 64 12" fill="none" stroke="#C9A97F" stroke-width="2.500" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="10" cy="52" r="6" fill="#B83C26" stroke="#fff" stroke-width="2"/><circle cx="37" cy="34" r="9" fill="#F1D9A8"/><circle cx="63" cy="12" r="9" fill="#F1D9A8"/><g fill="none" stroke="#3B2418" stroke-width="1.800" stroke-linecap="round"><path d="M33.500 32h6v2.500a3 3 0 0 1-6 0zM39.500 33h1a1.300 1.300 0 0 1 0 2.600"/><path d="M59.500 10h6v2.500a3 3 0 0 1-6 0zM65.500 11h1a1.300 1.300 0 0 1 0 2.600"/></g></svg>`;
+
+/* ---------- CARTE ---------- */
+const lensBtn=l=>{const x=LENS[l],on=(S.ml||'all')===l;return `<button class="lc ${x.c?'t-'+x.c:'pl'}" data-a="lens" data-v="${l}" aria-pressed="${on}">${x.i?`<i>${ic(I[x.i],14,2.3)}</i>`:''}${L(x.n)}</button>`};
+const mfBtn=(k,lab,i)=>`<button class="lc pl" data-a="mf" data-k="${k}" aria-pressed="${!!(S.mf&&S.mf[k])}">${ic(I[i],15,2.1)}${lab}</button>`;
+V.radar=()=>{
+ const has=k=>SHOPS.filter(s=>s.svc&&s.svc.includes(k)).length>=15;
+ return `<div class="mv" id="mv"><div class="mapw"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des adresses café','Map of coffee places')}"></div></div>
+<div class="mvt"><div class="mvr">${cityBar()}<button class="ibtn" data-a="search" aria-label="${t('Rechercher','Search')}">${ic(I.search)}</button></div>
+<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
+${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}
+<div class="mapc"><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
+<section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
+};
+let MVP=null,MVL=40;
+function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return null}
+const GLMAP=()=>typeof GLM!=='undefined'?GLM:null;
+function mvsHTML(){
+ const w=WK(),bb=mapBB(),h=here();let P=mapPl();
+ if(w.length)P.sort((a,b)=>w.indexOf(a.id)-w.indexOf(b.id));
+ else{
+  if(bb)P=P.filter(s=>s.lat>bb[0]&&s.lat<bb[2]&&s.lng>bb[1]&&s.lng<bb[3]);
+  const inB=!bb||(h[0]>bb[0]&&h[0]<bb[2]&&h[1]>bb[1]&&h[1]<bb[3]),c=bb?[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]:h;
+  P.sort(inB?byDist:(a,b)=>((a.lat-c[0])**2+(a.lng-c[1])**2*.5)-((b.lat-c[0])**2+(b.lng-c[1])**2*.5));
+ }
+ MVP=P;const lim=S.mup?MVL:16;
+ const l=S.ml||'all',lab=w.length?t('Votre balade café','Your coffee walk'):P.length?`${P.length} ${l==='all'||l==='beans'?t('adresse','place')+(P.length>1?'s':''):l==='drink'?'coffee shop'+(P.length>1?'s':''):l==='roast'?t('brûlerie'+(P.length>1?'s':''),P.length>1?'roasteries':'roastery'):t('boutique','store')+(P.length>1?'s':'')}`:t('Aucune adresse ici','No place here');
+ return `<button class="mvh" data-a="mup" aria-expanded="${!!S.mup}"><span><b>${lab}</b><small>${w.length?t('Étape par étape','Stop by stop'):t('dans la zone affichée','in the visible area')}</small></span><span class="go">${w.length&&!S.mup?'':S.mup?ic(I.pin,15)+t('Carte','Map'):ic(I.list,15)+t('Liste','List')}</span></button>
+<div class="mvb">${P.slice(0,lim).map(pc).join('')||`<div class="nil">${t('Déplacez ou dézoomez la carte, ou changez de filtre.','Move or zoom out the map, or change the filter.')} <button class="lnk" data-a="mnear" style="min-height:0">${t('Aller à l’adresse la plus proche','Go to the nearest place')}</button></div>`}${S.mup&&P.length>lim?`<button class="btn sec2" data-a="mvmore">${t('Afficher plus','Show more')} (${P.length-lim})</button>`:''}</div>`;
+}
+let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{const e=$('#mvs');if(!e||cur().r!=='radar')return;const b=e.querySelector('.mvb'),up=S.mup;e.innerHTML=mvsHTML();if(up&&b)e.querySelector('.mvb').scrollTop=0},130)}
+/* glisser le panneau vers le haut ou le bas */
+let mvD=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.mvh');if(h)mvD={y:e.clientY}},true);
+document.addEventListener('pointerup',e=>{if(!mvD)return;const d=e.clientY-mvD.y;mvD=null;if(Math.abs(d)<24)return;const up=d<0;if(!!S.mup!==up)A.mup()},true);
+
+/* ---------- GRAINS ---------- */
+V.beans=()=>{
+ const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={};near.forEach(c=>{if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
+ const O=Object.entries(og).sort((a,b)=>b[1]-a[1]).slice(0,14);
+ return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé chaque jour','On sale right now, checked daily')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
+<div class="bar" style="padding-top:8px"><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, torréfacteur…','Origin, flavour, roaster…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café','Search a coffee')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic(I.close,16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
+<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
+${O.length>3?`<div class="pad" style="margin-top:2px"><div class="chips hs" role="group" aria-label="${t('Origines','Origins')}">${O.map(x=>`<button class="chip" data-a="orig" data-v="${esc(x[0])}" aria-pressed="${nrm(S.q)===nrm(coN(x[0]))}" style="height:36px;padding:0 12px;font-size:13px">${esc(coN(x[0]))} <small style="opacity:.65">${x[1]}</small></button>`).join('')}</div></div>`:''}
+<div id="res">${resHTML()}</div>`;
+};
+/* résultats en plus dans la recherche : villes et guides */
+function xtraHits(Q){
+ if(!Q||Q.length<2||!LIVE)return'';
+ const st={};cityStats().forEach(o=>st[o.k]=o);
+ const ci=Object.keys(CITIES).filter(k=>st[k]&&nrm(CITIES[k].n).startsWith(Q)).slice(0,3),g=BREW.filter(b=>nrm(L(b.n)).includes(Q)).slice(0,2);
+ if(!ci.length&&!g.length)return'';
+ return `<section class="pad" style="margin:16px 0 0"><div class="rows">${ci.map(k=>`<button class="row" data-a="city" data-id="${k}"><span class="row-a" style="background:var(--deep);color:#F1D9A8;margin-left:4px;width:44px;height:44px">${ic(I.pin,20)}</span><span class="row-b"><span class="row-n">${esc(CITIES[k].n)}</span><span class="row-m">${tyCount(st[k])}</span></span>${ic(I.chev,18)}</button>`).join('')}${g.map(b=>`<button class="row" data-a="brew" data-id="${b.id}"><span class="row-a" style="background:var(--brt);color:var(--br);margin-left:4px;width:44px;height:44px">${ic(I.timer,20)}</span><span class="row-b"><span class="row-n">${t('Préparer','Brew')} : ${L(b.n)}</span><span class="row-m">${t('Recette et minuteur','Recipe and timer')}</span></span>${ic(I.chev,18)}</button>`).join('')}</div></section>`;
+}
+
+/* ---------- VILLE & FRANCE ---------- */
+V.city=({id})=>{
+ const c=CITIES[id];if(!c)return back(t('Ville','City'));
+ const P=SHOPS.filter(s=>s.ck===id).map(s=>shop(s.id)),D=(a,b)=>geoD(c.c,[a.lat,a.lng]).dist-geoD(c.c,[b.lat,b.lng]).dist;P.sort(D);
+ const o=cityStats().find(x=>x.k===id)||{cafe:0,both:0,roast:0,store:0,beans:0},ids=new Set(P.map(s=>s.id)),seen=new Set();
+ const co=all().filter(x=>ids.has(x.s)&&inRayon(x)).map(x=>[x,score(x)]).sort((a,b)=>b[1]-a[1]).filter(x=>{const k=x[0].shop.catalogFrom||x[0].s;if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
+ const sec=(l,h)=>{const q=P.filter(LENS[l].f);return q.length?`<section class="sec">${secH(`${h} (${q.length})`,q.length>6?`data-a="citymap" data-id="${id}" data-v="${l}"`:'',t('Sur la carte','On the map'))}<div class="hs">${q.slice(0,12).map(pc).join('')}</div></section>`:''};
+ const tile=(l,n,lab)=>n?`<button data-a="citymap" data-id="${id}" data-v="${l}"><b>${n}</b><span>${lab}</span></button>`:'';
+ return `<div class="cth"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span><button class="ibtn o" data-a="share" aria-label="${t('Partager','Share')}">${ic(I.share)}</button></div>
+<h1>${esc(c.n)}</h1><p>${t('Le café de spécialité, adresse par adresse','Speciality coffee, place by place')}</p>
+<div class="nb3">${tile('drink',o.cafe+o.both,'coffee shops')}${tile('roast',o.roast+o.both,t('brûleries','roasteries'))}${tile('store',o.store,t('boutiques','stores'))}${tile('beans',o.beans,t('cafés en grains','bean coffees'))}</div>
+<div class="btns"><button class="btn lt" data-a="citymap" data-id="${id}" data-v="all">${ic(I.pin,18)} ${t('Voir la carte','Open the map')}</button>${o.cafe+o.both>=3?`<button class="btn gh" data-a="walk" data-id="${id}">${ic(I.walk,18)} ${t('Balade café','Coffee walk')}</button>`:''}</div></div>
+${sec('drink',t('Boire un café','Drink a coffee'))}${sec('roast',t('Brûleries','Roasteries'))}${sec('store',t('Boutiques','Stores'))}
+${co.length?`<section class="sec">${secH(t('Grains à rapporter','Beans to take home'))}<div class="hs">${co.map(x=>card(x[0])).join('')}</div></section>`:''}${dataNote()}`;
+};
+V.atlas=()=>{
+ const A0=cityStats(),T=SHOPS.reduce((o,s)=>{o[tyOf(s)]++;return o},{cafe:0,both:0,roast:0,store:0}),oth=SHOPS.filter(s=>!s.ck).length;
+ return `<div class="cth"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button></div><h1>${t('La France du café','France, coffee by coffee')}</h1><p>${t(`${SHOPS.length} adresses, et la liste s’allonge.`,`${SHOPS.length} places, and counting.`)}</p>
+<div class="nb3"><div><b>${T.cafe+T.both}</b><span>coffee shops</span></div><div><b>${T.roast+T.both}</b><span>${t('brûleries','roasteries')}</span></div>${T.store?`<div><b>${T.store}</b><span>${t('boutiques','stores')}</span></div>`:''}</div>
+<div class="btns"><button class="btn lt" data-a="mfrgo">${ic(I.globe,18)} ${t('Carte de France','Map of France')}</button></div></div>
+<div class="pad" style="padding-top:18px"><div class="atl">${A0.map(o=>`<button data-a="city" data-id="${o.k}"><b>${esc(CITIES[o.k].n)}</b><em>${o.n}</em>${sbar(o)}<small class="sub" style="grid-column:1/-1;font-size:12.5px">${tyCount(o)}</small></button>`).join('')}</div>${oth?`<p class="sub" style="margin:16px 0 0;text-align:center">${t(`Et ${oth} adresses dans d’autres communes, à retrouver sur la carte.`,`Plus ${oth} places in other towns, on the map.`)}</p>`:''}</div><div style="height:40px"></div>`;
+};
+
+/* ---------- BALADE CAFÉ ---------- */
+function mkWalk(o){
+ const h=o.from||here(),sd=o.sd||0,pool=places2('drink',{}).map(s=>Object.assign({},s,{d0:geoD(h,[s.lat,s.lng]).dist})).filter(s=>s.d0<=3);
+ let P=o.open?pool.filter(s=>s.open):pool;if(P.length<3)P=pool;
+ const out=[];let at=h,tot=0;const used=new Set();
+ for(let i=0;i<o.n&&P.length;i++){
+  const c=P.filter(s=>!used.has(nrm(mapN(s)))).map(s=>[s,geoD(at,[s.lat,s.lng]).dist]).filter(x=>i===0||x[1]>=.12).sort((a,b)=>a[1]-b[1]);
+  if(!c.length)break;const j=Math.min(c.length-1,(sd*(i+3)+i*sd)%Math.min(4,c.length)),x=sd?c[j]:c[0];
+  used.add(nrm(mapN(x[0])));out.push([x[0],x[1]]);tot+=x[1];at=[x[0].lat,x[0].lng];
+ }
+ return {st:out,tot:tot*1.25,h};
+}
+V.walk=()=>{
+ const o=S.walk=S.walk||{n:4,open:true,sd:0,ids:[],on:false},w=mkWalk(o);o.ids=w.st.map(x=>x[0].id);
+ const m=Math.max(1,Math.round(w.tot*13)),pt=s=>s.lat+','+s.lng,last=w.st[w.st.length-1];
+ const g=last?`https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${w.h.map(x=>x.toFixed(5)).join(',')}&destination=${pt(last[0])}${w.st.length>1?'&waypoints='+encodeURIComponent(w.st.slice(0,-1).map(x=>pt(x[0])).join('|')):''}`:'';
+ return `<div class="cth"><div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button></div><h1>${t('Balade café','Coffee walk')}</h1><p>${w.st.length?`${pl(w.st.length,t('étape','stop'),'stop')} · ${km(Math.round(w.tot*10)/10)} · ${t('environ','about')} ${m}${NB}min ${t('de marche','on foot')}`:t('Pas assez d’adresses à pied ici : changez de point de départ.','Not enough places on foot here: change your starting point.')}</p>
+<div class="btns"><button class="btn lt" data-a="walkmap">${ic(I.pin,18)} ${t('Sur la carte','On the map')}</button><button class="btn gh" data-a="walkmix">${ic(I.spark,18)} ${t('Autre parcours','Another route')}</button></div></div>
+<div class="brw"><div class="seg" role="group" aria-label="${t('Nombre d’étapes','Number of stops')}">${[3,4,5,6].map(n=>`<button data-a="walkn" data-v="${n}" aria-pressed="${o.n===n}">${n} ${t('étapes','stops')}</button>`).join('')}</div>${tog('walko','open',o.open,t('Ouverts en ce moment','Open right now'),t('Écarte les adresses fermées quand il y a le choix','Skips closed places when there’s a choice'))}</div>
+<div class="wk pad" style="padding-top:6px">${w.st.map((x,i)=>`<div class="wks"><div class="wkn"><b>${i+1}</b></div><div>${pc(Object.assign({},x[0]))}<div class="d">${i<w.st.length-1?`${km(w.st[i+1][1]*1.25<1?Math.round(w.st[i+1][1]*125)/100:Math.round(w.st[i+1][1]*12.5)/10)} ${t('jusqu’à la suivante','to the next one')}`:''}</div></div></div>`).join('')}</div>
+${g&&w.st.length?`<div class="pad"><a class="btn pri" style="width:100%;text-decoration:none" href="${esc(g)}" target="_blank" rel="noopener">${ic(I.route,18)} ${t('Ouvrir le parcours dans Google Maps','Open the route in Google Maps')}</a><p class="sub" style="margin:10px 0 0;text-align:center;font-size:12.5px">${t('Distances estimées à pied.','Estimated walking distances.')}</p></div>`:''}<div style="height:40px"></div>`;
+};
+
+/* ---------- GUIDES ---------- */
+/* w : part de l'eau totale versée à la fin de l'étape ; b : multiple de la dose (blooming) */
+const BREW=[
+ {id:'v60',n:['V60','V60'],d:15,mn:10,mx:40,r:16.5,g:['Moyenne-fine','Medium-fine'],c:'93–96 °C',s:['Filtre net et aromatique','Clean, aromatic filter'],end:180,st:[[0,{b:3},['Mouillez tout le café puis laissez gonfler','Wet all the grounds and let them bloom']],[45,{w:.6},['Versez en cercles lents','Pour in slow circles']],[90,{w:1},['Terminez de verser, puis laissez couler','Finish pouring, then let it drain']]]},
+ {id:'aeropress',n:['AeroPress','AeroPress'],d:15,mn:10,mx:20,r:14,g:['Moyenne-fine','Medium-fine'],c:'88–94 °C',s:['Rapide, rond, idéal en voyage','Quick, round, great for travel'],end:120,st:[[0,{w:1},['Versez toute l’eau','Pour all the water']],[15,null,['Remuez doucement, posez le piston','Stir gently, insert the plunger']],[90,null,['Pressez lentement pendant 30 secondes','Press slowly for 30 seconds']]]},
+ {id:'chemex',n:['Chemex','Chemex'],d:30,mn:20,mx:50,r:16.7,g:['Moyenne-grossière','Medium-coarse'],c:'94–96 °C',s:['À partager, tasse très claire','For sharing, very clean cup'],end:270,st:[[0,{b:2},['Mouillez et laissez gonfler','Wet and let it bloom']],[45,{w:.6},['Versez en cercles lents','Pour in slow circles']],[105,{w:1},['Terminez de verser, puis laissez couler','Finish pouring, then let it drain']]]},
+ {id:'piston',n:['Cafetière à piston','French press'],d:30,mn:15,mx:70,r:16.7,g:['Grossière','Coarse'],c:'94–96 °C',s:['Du corps, zéro stress','Full body, zero stress'],end:480,st:[[0,{w:1},['Versez toute l’eau et n’y touchez plus','Pour all the water, then leave it']],[240,null,['Cassez la croûte, retirez la mousse','Break the crust, skim the foam']],[300,null,['Laissez les particules se déposer','Let the grounds settle']],[480,null,['Posez le filtre sans presser, servez','Rest the plunger on top, pour']]]},
+ {id:'espresso',n:['Espresso','Espresso'],d:18,mn:14,mx:22,r:2,g:['Fine','Fine'],c:'92–94 °C',s:['Court, dense, 25 à 30 secondes','Short, dense, 25 to 30 seconds'],end:30,out:1,st:[[0,null,['Lancez l’extraction, balance sous la tasse','Start the shot, scale under the cup']],[25,{w:1},['Coupez quand le poids en tasse est atteint','Stop when you reach the weight in cup']]]},
+ {id:'moka',n:['Cafetière moka','Moka pot'],d:16,mn:8,mx:30,r:10,g:['Moyenne-fine','Medium-fine'],c:['Eau déjà chaude','Pre-heated water'],s:['L’italienne, sans amertume','The Italian classic, no bitterness'],end:0,st:[[0,{w:1},['Remplissez la base d’eau chaude, sous la soupape','Fill the base with hot water, below the valve']],[0,null,['Remplissez le filtre sans tasser, feu doux, couvercle ouvert','Fill the basket without tamping, low heat, lid open']],[0,null,['Retirez du feu dès que le café blondit','Take it off the heat as soon as the coffee turns blond']]]},
+ {id:'coldbrew',n:['Cold brew','Cold brew'],d:60,mn:30,mx:120,r:12.5,g:['Grossière','Coarse'],c:['Eau froide','Cold water'],s:['Une nuit au frais, très doux','A night in the fridge, very smooth'],end:0,st:[[0,{w:1},['Mélangez café et eau froide dans un bocal','Mix coffee and cold water in a jar']],[0,null,['Laissez infuser 12 à 16 h au réfrigérateur','Steep for 12 to 16 h in the fridge']],[0,null,['Filtrez, servez avec des glaçons','Filter and serve over ice']]]}
+];
+const BART={v60:'<path d="M14 16h36l-13 22H27z"/><path d="M22 38h20M50 20h4a4 4 0 0 1 0 8h-6M24 42h16l3 14H21z"/>',aeropress:'<path d="M24 8h16v10H24zM22 18h20v24H22zM18 42h28M26 46h12l2 10H24z"/><path d="M27 26h6M27 32h6"/>',chemex:'<path d="M20 8l9 21-13 24a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L35 29l9-21"/><path d="M27 26h10v7H27zM21 46h22"/>',piston:'<path d="M19 18h24v38H19zM43 26h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6M31 6v24M19 31h24M27 6h8"/>',espresso:'<path d="M14 12h36v8H14zM24 20v5h16v-5M32 25v5M20 34h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9zM42 37h4a4 4 0 0 1 0 8h-4M16 57h32"/>',moka:'<path d="M22 12h20l3 18H19zM19 30h26M20 34h24l3 22H17zM45 14l7 3v12M29 12V8h6v4M22 14l-6-4"/>',coldbrew:'<path d="M22 8h20v6H22zM20 14h24a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4zM16 28h32"/><path d="M23 34h7v7h-7zM33 42h7v7h-7z"/>'};
+const bart=(id,s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BART[id]}</svg>`;
+const gdc=b=>`<button class="gd" data-a="brew" data-id="${b.id}"><span class="gi">${bart(b.id,58)}</span><span class="gx"><b>${L(b.n)}</b><small>${L(b.s)}</small></span></button>`;
+const mss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const LEX=[
+ [['Café de spécialité','Speciality coffee'],['Un café noté au moins 80 sur 100 par des dégustateurs formés, sans défaut majeur, et dont on connaît le parcours : pays, ferme ou coopérative, variété, récolte.','A coffee scoring at least 80 out of 100 with trained tasters, free of major defects, and traceable: country, farm or co-operative, variety, harvest.']],
+ [['Brûlerie, coffee shop, boutique : quelle différence ?','Roastery, coffee shop, store: what’s the difference?'],['La brûlerie torréfie elle-même son café vert. Le coffee shop le prépare et le sert. La boutique vend des cafés torréfiés par d’autres. Beaucoup d’adresses cumulent deux métiers : sur la carte, une petite flamme signale un coffee shop qui torréfie.','A roastery roasts its own green coffee. A coffee shop brews and serves it. A store sells coffees roasted by others. Many places do both: on the map, a small flame marks a coffee shop that roasts.']],
+ [['Lavé, nature, honey','Washed, natural, honey'],['Trois façons de passer de la cerise au grain vert. Lavé : pulpe retirée avant séchage, tasse nette et vive. Nature : séché avec le fruit, tasse ronde et fruitée. Honey : entre les deux, une partie du mucilage reste sur le grain.','Three ways to go from cherry to green bean. Washed: fruit removed before drying, clean and bright. Natural: dried with the fruit, round and fruity. Honey: in between, part of the mucilage stays on the bean.']],
+ [['Quand boire un café après torréfaction ?','When to drink a coffee after roasting?'],['Laissez-lui le temps de dégazer : environ une semaine pour un filtre, dix jours à deux semaines pour un espresso. Il reste agréable plusieurs semaines dans son sachet refermé, à l’abri de la lumière et de la chaleur.','Give it time to rest: about a week for filter, ten days to two weeks for espresso. It stays pleasant for several weeks in its resealed bag, away from light and heat.']],
+ [['Grains ou moulu ?','Whole beans or ground?'],['En grains, moulu juste avant de préparer : les arômes les plus fins s’échappent dans les minutes qui suivent la mouture. Un petit moulin manuel change plus la tasse qu’une machine chère.','Whole beans, ground right before brewing: the finest aromas escape within minutes of grinding. A small hand grinder changes the cup more than an expensive machine.']],
+ [['Trop amer ? Trop acide ?','Too bitter? Too sour?'],['Trop amer : moulez plus gros, baissez un peu la température ou raccourcissez. Trop acide ou creux : moulez plus fin, eau plus chaude ou temps plus long. Changez une seule chose à la fois.','Too bitter: grind coarser, lower the temperature a little or shorten the brew. Too sour or hollow: grind finer, hotter water or longer time. Change one thing at a time.']],
+ [['Filtre, espresso, flat white : que commander ?','Filter, espresso, flat white: what to order?'],['Le filtre, pour goûter l’origine. L’espresso, pour l’intensité. Le flat white, un double espresso et du lait finement texturé, pour la gourmandise. Demandez le café du moment : il est souvent là pour être raconté.','Filter to taste the origin. Espresso for intensity. A flat white, double espresso with silky milk, for comfort. Ask for the coffee of the moment: baristas love to talk about it.']]
+];
+V.guide=()=>`${back(t('Guides','Guides'))}<section class="sec" style="padding-top:8px">${secH(t('Préparer son café','Brew your coffee'))}<div class="gg">${BREW.map(gdc).join('')}</div></section>
+<section class="sec">${secH(t('Comprendre','Understand'))}<div class="card" style="padding:4px 16px"><div class="lex">${LEX.map((x,i)=>`<details class="how"${i?'':' open style="border:0"'}><summary>${L(x[0])} ${ic(I.down,18)}</summary><p>${L(x[1])}</p></details>`).join('')}</div></div></section><div style="height:40px"></div>`;
+let TM={on:false,t:0,at:0,id:null};
+const BD={};
+const brW=(b,d)=>Math.round(d*b.r/5)*5||Math.round(d*b.r);
+const stW=(b,d,x)=>!x?'':x.b?Math.round(d*x.b/5)*5:Math.round(brW(b,d)*x.w/(b.out?1:5))*(b.out?1:5);
+V.brew=({id})=>{
+ const b=BREW.find(x=>x.id===id)||BREW[0],d=BD[b.id]||b.d,w=b.out?Math.round(d*b.r):brW(b,d);
+ if(TM.id!==b.id){clearInterval(TM.iv);TM={on:false,t:0,id:b.id}}
+ const M={v60:'Filtre',chemex:'Filtre',aeropress:'Filtre',piston:'Filtre',coldbrew:'Filtre',espresso:'Espresso',moka:'Espresso'}[b.id];
+ const co=all().filter(c=>inRayon(c)&&(c.use===M||c.use==='Omni')).map(c=>[c,score(c)-Math.min(60,c.shop.dist*4)+(c.use===M?12:0)]).sort((a,z)=>z[1]-a[1]),sn={},sel=co.filter(x=>{const k=x[0].shop.catalogFrom||x[0].s;sn[k]=(sn[k]||0)+1;return sn[k]<=2}).slice(0,8);
+ return `${back(L(b.n))}<div class="brw" style="padding-top:4px"><div style="display:flex;gap:16px;align-items:center;color:var(--br)">${bart(b.id,84)}<div><p style="margin:0;color:var(--ink);font-size:16px;font-weight:600">${L(b.s)}</p><p class="sub" style="margin:4px 0 0">${t('Recette de départ : ajustez-la à votre goût.','A starting recipe: tweak it to your taste.')}</p></div></div>
+<div class="card" style="padding:14px 16px"><div class="dos"><div><b style="font-size:15px">${t('Café','Coffee')}</b><div class="sub" style="font-size:12.5px">${t('Ratio','Ratio')} 1:${String(b.r).replace('.',en()?'.':',')}</div></div><div class="st"><button data-a="dose" data-v="-1" aria-label="${t('Moins de café','Less coffee')}">${ic('<path d="M5 12h14"/>',20)}</button><b>${d}${NB}g</b><button data-a="dose" data-v="1" aria-label="${t('Plus de café','More coffee')}">${ic(I.plus,20)}</button></div></div></div>
+<div class="kv4"><div><small>${b.out?t('En tasse','In the cup'):t('Eau','Water')}</small><b>${w}${NB}g</b></div><div><small>${t('Mouture','Grind')}</small><b>${L(b.g)}</b></div><div><small>${t('Température','Temperature')}</small><b>${L(b.c)}</b></div><div><small>${t('Durée','Time')}</small><b>${b.end?mss(b.end):b.id==='moka'?t('4 à 5 min','4 to 5 min'):'12–16 h'}</b></div></div>
+${b.end?`<div class="tmr" id="tmr"><output id="tmo" aria-live="off">${mss(TM.t)}</output><p id="tmp">${tmMsg(b,d,TM.t)}</p><div class="br"><i id="tmb" style="width:${Math.min(100,TM.t/b.end*100)}%"></i></div><div class="rw"><button class="btn" data-a="tmgo" id="tmg">${TM.on?t('Pause','Pause'):TM.t?t('Reprendre','Resume'):t('Lancer le minuteur','Start the timer')}</button><button class="btn gh" data-a="tmrs">${t('Remettre à zéro','Reset')}</button></div></div>`:''}
+<div class="card" style="padding:6px 16px"><ol class="stp">${b.st.map((x,i)=>`<li data-i="${i}"><b>${b.end?mss(x[0]):i+1}</b><span>${L(x[2])}${x[1]?` <span class="sub">(${b.out?'':x[1].b||x[1].w===1&&i===0?'':t('jusqu’à ','up to ')}${stW(b,d,x[1])}${NB}g)</span>`:''}</span></li>`).join('')}${b.end&&b.st[b.st.length-1][0]!==b.end?`<li><b>${mss(b.end)}</b><span>${t('C’est prêt','Ready')}</span></li>`:''}</ol></div></div>
+${sel.length?`<section class="sec">${secH(t('Des grains pour cette méthode','Beans for this method'),'data-a="tab" data-v="beans"')}<div class="hs">${sel.map(x=>card(x[0])).join('')}</div></section>`:''}<div style="height:40px"></div>`;
+};
+function tmMsg(b,d,s){if(!s)return b.out?t('Lancez en même temps que l’extraction.','Start it along with the shot.'):t('Lancez au moment de verser l’eau.','Start it as you pour the water.');if(s>=b.end)return t('C’est prêt. Bonne dégustation !','Ready. Enjoy!');let x=b.st[0];b.st.forEach(y=>{if(s>=y[0])x=y});return L(x[2])+(x[1]?` : ${stW(b,d,x[1])}${NB}g`:'')}
+function tmTick(){
+ const b=BREW.find(x=>x.id===TM.id),o=$('#tmo');if(!b)return;
+ if(!o||cur().r!=='brew'){clearInterval(TM.iv);TM.on=false;return}
+ const s=TM.on?(Date.now()-TM.at)/1000:TM.t;TM.t=Math.min(s,b.end);o.textContent=mss(TM.t);$('#tmb').style.width=Math.min(100,TM.t/b.end*100)+'%';
+ const m=tmMsg(b,BD[b.id]||b.d,TM.t),p=$('#tmp');if(p.textContent!==m){p.textContent=m;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+ let k=-1;b.st.forEach((x,i)=>{if(TM.t>0&&TM.t>=x[0])k=i});document.querySelectorAll('.stp li').forEach(l=>l.classList.toggle('on',+l.dataset.i===k&&TM.t<b.end&&TM.t>0));
+ if(TM.t>=b.end){clearInterval(TM.iv);TM.on=false;$('#tmg').textContent=t('Terminé','Done')}
+}
+
+/* ---------- CARNET ---------- */
+const stars=n=>n?`<span class="str" aria-label="${n}/5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
+const follow0=V.follow;
+V.follow=()=>{
+ const v=Object.entries(S.vis||{}).filter(x=>shopRaw(x[0])).sort((a,b)=>b[1].at-a[1].at),ci=[...new Set(v.map(x=>shopRaw(x[0]).ck?CITIES[shopRaw(x[0]).ck].n:cityOf(shopRaw(x[0]))).filter(Boolean))];
+ const h=follow0().replace(/<header class="ptitle">[\s\S]*?<\/header>/,'');
+ return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
+<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
+${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
+<div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
+};
+
+/* ---------- FICHE LIEU : blocs ajoutés ---------- */
+const SVC={T:['sun','Terrasse','Terrace'],W:['wifi','Wi-Fi','Wi-Fi'],P:['acc','Accès fauteuil','Wheelchair access'],V:['leaf','Options véganes','Vegan options'],E:['takeaway','À emporter','Takeaway']};
+function shopTop(s){
+ const y=tyOf(s),n=cnt(s.id),c=[];
+ if(y==='cafe'||y==='both')c.push(['cafe','cup',t('Déguster sur place','Drink in')]);
+ if(y==='roast'||y==='both')c.push(['roast','flame',t('Torréfie son café','Roasts its coffee')]);
+ if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
+ if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
+ const v=(S.vis||{})[s.id];
+ return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>
+<button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
+}
+function shopInfo(s){
+ const sv=Object.keys(SVC).filter(k=>s.svc&&s.svc.includes(k)),dk=LENS.drink.f(s),mu=s.menu||'';
+ return `${sv.length||s.phone?`<div class="card blk"><h3>${t('Sur place','On site')}</h3>${sv.length?`<div class="svc">${sv.map(k=>`<span>${ic(I[SVC[k][0]],16)}${t(SVC[k][1],SVC[k][2])}</span>`).join('')}</div>`:''}${s.phone?`<a class="btn sec2" style="height:44px;text-decoration:none" href="tel:${esc(s.phone)}">${ic(I.phone,18)} ${esc(s.phone.replace(/^(0\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5'))}</a>`:''}</div>`:''}
+${dk&&s.live?`<div class="card blk"><h3>${t('La carte','The menu')}</h3>${mu?`<a class="btn pri" style="height:46px;text-decoration:none" href="${esc(mu)}" target="_blank" rel="noopener">${ic(I.list,18)} ${t('Voir le menu','See the menu')}</a>`:`<div class="sub">${t('Espresso, filtre, flat white : dites aux autres combien vous avez payé.','Espresso, filter, flat white: tell others what you paid.')}</div>`}<button class="btn sec2" style="height:44px" data-a="menuadd" data-id="${s.id}">${ic(I.plus,18)} ${t('Partager les prix vus sur place','Share the prices you saw')}</button></div>`:''}`;
+}
+function shopMore(s){
+ const nm=nrm(mapN(s)),sib=SHOPS.filter(x=>x.id!==s.id&&nrm(mapN(x))===nm).map(x=>shop(x.id)).sort((a,b)=>geoD([s.lat,s.lng],[a.lat,a.lng]).dist-geoD([s.lat,s.lng],[b.lat,b.lng]).dist).slice(0,10);
+ const nr=SHOPS.filter(x=>x.id!==s.id&&nrm(mapN(x))!==nm).map(x=>[shop(x.id),geoD([s.lat,s.lng],[x.lat,x.lng]).dist]).filter(x=>x[1]<=8).sort((a,b)=>a[1]-b[1]).slice(0,10);
+ return `${sib.length?`<section class="sec">${secH(t('Ses autres adresses','Its other locations'))}<div class="hs">${sib.map(pc).join('')}</div></section>`:''}${nr.length>1?`<section class="sec">${secH(t('Aussi dans le coin','Also nearby'),s.ck?`data-a="city" data-id="${s.ck}"`:'',s.ck?esc(CITIES[s.ck].n):'')}<div class="hs">${nr.map(x=>pc(x[0])).join('')}</div></section>`:''}`;
+}
+
+/* ---------- feuilles ---------- */
+let VR=0;
+function plusSheet(k,id){
+ if(k==='rshop'){const s=shop(id),n=cnt(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),sv=Object.keys(SVC).filter(x=>s.svc&&s.svc.includes(x));
+  return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(row).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
+ if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
+  return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
+ if(k==='menuadd'){const s=shop(id),F=[['espresso','Espresso'],['filtre',t('Filtre','Filter')],['flat_white','Flat white'],['latte','Latte']];
+  return {t:t('Prix vus sur place','Prices seen on site'),s:esc(s.name),b:`<div class="fi2">${F.map(f=>`<div class="fld"><label for="m-${f[0]}">${f[1]} (€)</label><input id="m-${f[0]}" class="fi" inputmode="decimal" placeholder="3,50"></div>`).join('')}</div><div class="fld"><label for="m-link">${t('Lien vers la carte (facultatif)','Link to the menu (optional)')}</label><input id="m-link" class="fi" maxlength="300" inputmode="url" placeholder="https://"></div>`,f:`<button class="btn pri" data-a="menusend" data-id="${id}" style="flex:1">${t('Envoyer','Send')}</button>`};}
+ if(k==='addplace')return {t:t('Proposer une adresse','Suggest a place'),b:`<div class="fld"><label for="pn">${t('Nom','Name')} *</label><input id="pn" class="fi" maxlength="80"></div><div class="fld"><label for="pa">${t('Adresse ou ville','Address or city')} *</label><input id="pa" class="fi" maxlength="160"></div><div class="fld"><label for="pt">Type</label><select id="pt" class="fi"><option value="coffeeshop">Coffee shop</option><option value="roaster">${t('Brûlerie','Roastery')}</option><option value="both">${t('Coffee shop & brûlerie','Coffee shop & roastery')}</option><option value="shop">${t('Boutique de café','Coffee store')}</option></select></div><div class="fld"><label for="pl">${t('Site ou Instagram (facultatif)','Website or Instagram (optional)')}</label><input id="pl" class="fi" maxlength="200"></div>`,f:`<button class="btn pri" data-a="placesend" style="flex:1">${t('Envoyer','Send')}</button>`};
+ return null;
+}
+
+/* ---------- actions ---------- */
+Object.assign(A,{
+ intent:e=>{const v=e.dataset.v;if(S.walk)S.walk.on=false;if(v==='beans'){S.q='';return setTab('beans')}S.ml=v;S.mf={open:!!e.dataset.o};S.mup=false;refit();setTab('radar')},
+ lens:e=>{S.ml=e.dataset.v;if(S.walk)S.walk.on=false;MVL=40;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
+ mf:e=>{const k=e.dataset.k;S.mf=Object.assign({},S.mf,{[k]:!(S.mf&&S.mf[k])});if(S.walk)S.walk.on=false;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
+ mup:()=>{S.mup=!S.mup;MVL=40;const e=$('#mvs');if(!e)return;e.classList.toggle('up',S.mup);e.innerHTML=mvsHTML()},
+ mvmore:()=>{MVL+=40;const e=$('#mvs'),y=e.querySelector('.mvb').scrollTop;e.innerHTML=mvsHTML();e.querySelector('.mvb').scrollTop=y},
+ mfr:()=>{if(MAP&&MAP.france)MAP.france();else toast(t('Choisissez une ville ci-dessus','Pick a city above'))},
+ mfrgo:()=>{S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
+ mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},
+ orig:e=>{const v=coN(e.dataset.v);S.q=nrm(S.q)===nrm(v)?'':v;LIM=60;FLIM=20;render()},
+ go:e=>nav(e.dataset.v),
+ city:e=>{if(sheet)closeSheet();nav('city',e.dataset.id)},
+ citymap:e=>{const c=CITIES[e.dataset.id];if(!c)return;S.ml=e.dataset.v||'all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;if(e.dataset.v==='beans'){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.radSet=true;S.f.radius=10;S.q='';return setTab('beans')}
+  S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=c.z-1;setTab('radar')},
+ brew:e=>nav('brew',e.dataset.id),
+ dose:e=>{const b=BREW.find(x=>x.id===cur().id),d=(BD[b.id]||b.d)+(+e.dataset.v)*(b.d>=60?5:1);BD[b.id]=Math.max(b.mn,Math.min(b.mx,d));render()},
+ tmgo:()=>{const b=BREW.find(x=>x.id===TM.id);if(TM.on){clearInterval(TM.iv);TM.on=false}else{if(TM.t>=b.end)TM.t=0;TM.at=Date.now()-TM.t*1000;TM.on=true;clearInterval(TM.iv);TM.iv=setInterval(tmTick,200);tmTick()}$('#tmg').textContent=TM.on?t('Pause','Pause'):t('Reprendre','Resume')},
+ tmrs:()=>{clearInterval(TM.iv);TM.on=false;TM.t=0;render()},
+ walk:e=>{const c=e.dataset.id&&CITIES[e.dataset.id];if(c){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=null}S.walk=Object.assign({n:4,open:true},S.walk,{sd:0,on:false,from:null});nav('walk')},
+ walkn:e=>{S.walk.n=+e.dataset.v;render()},walko:()=>{S.walk.open=!S.walk.open;render()},walkmix:()=>{S.walk.sd=(S.walk.sd||0)+1;render()},
+ walkmap:()=>{S.walk.on=true;S.mup=false;S.ml='all';S.mf={};S.mc=null;S.fitW=true;setTab('radar')},
+ visit:e=>{VR=((S.vis||{})[e.dataset.id]||{}).r||0;openSheet('visit',e.dataset.id)},
+ vrate:e=>{VR=+e.dataset.v;document.querySelectorAll('.star button').forEach((b,i)=>b.classList.toggle('on',i<VR))},
+ vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:VR,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
+ vdel:e=>{const o=Object.assign({},S.vis);delete o[e.dataset.id];S.vis=o;closeSheet();render()},
+ menuadd:e=>openSheet('menuadd',e.dataset.id),
+ menusend:async e=>{const p={type:'menu'};['espresso','filtre','flat_white','latte'].forEach(k=>{const v=parseFloat(String($('#m-'+k)?.value||'').replace(',','.'));if(v>0&&v<30)p[k]=v});const l=($('#m-link')?.value||'').trim();if(/^https:\/\/\S+$/.test(l))p.link=l.slice(0,300);if(Object.keys(p).length<2){toast(t('Indiquez au moins un prix','Enter at least one price'));return}if(await contribute({kind:'other',shop_id:e.dataset.id,payload:p})){closeSheet();toast(t('Merci ! Torréo vérifie avant de publier','Thanks! Torréo checks before publishing'))}},
+ addplace:()=>{if(!ONLINE)return offline();openSheet('addplace')},
+ placesend:async()=>{const g=i=>($('#'+i)?.value||'').trim(),n=g('pn'),a=g('pa');if(n.length<2||a.length<2){toast(t('Indiquez un nom et une ville','Enter a name and a city'));return}if(await contribute({kind:'other',shop_id:'nouvelle-adresse',payload:{type:'place',name:n.slice(0,80),addr:a.slice(0,160),kind:g('pt'),link:g('pl').slice(0,200)}})){closeSheet();toast(t('Merci ! L’adresse sera vérifiée puis ajoutée','Thanks! The place will be checked, then added'))}},
+ share:async()=>{const u=location.href,c=cur(),n=c.r==='shop'?shop(c.id).name:c.r==='coffee'?(byId(c.id)||{}).name:c.r==='city'?CITIES[c.id].n:'Torréo';try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n+' · Torréo',url:u});return}}catch(x){if(x&&x.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast(t('Lien copié','Link copied'))}catch(x){toast(t('Copie impossible ici','Can’t copy here'))}}
+});
+
+/* ---------- adresses partageables et bouton retour du navigateur ---------- */
+const HR={shop:'lieu',coffee:'cafe',city:'ville',brew:'recette',atlas:'france',guide:'guides',walk:'balade'},HT={radar:'carte',beans:'grains',follow:'carnet',profile:'profil'};
+let IGN=0,HON=false;
+const hashOf=()=>{const c=cur();return S.stack.length?(HR[c.r]?'#/'+HR[c.r]+(c.id?'/'+encodeURIComponent(c.id):''):''):HT[S.tab]?'#/'+HT[S.tab]:''};
+function setHash(push){if(!HON||!ONLINE)return;const u=location.pathname+location.search+hashOf();try{if(push)history.pushState({d:S.stack.length},'',u);else if(location.pathname+location.search+location.hash!==u)history.replaceState(history.state,'',u)}catch(e){}}
+function readHash(){
+ HON=!/access_token|error_description/.test(location.hash);
+ const m=location.hash.match(/^#\/([a-z]+)(?:\/(.+))?$/);if(!m)return;const id=m[2]?decodeURIComponent(m[2]):undefined;
+ const tb=Object.keys(HT).find(k=>HT[k]===m[1]);if(tb){S.tab=tb;S.stack=[];return}
+ const r=Object.keys(HR).find(k=>HR[k]===m[1]);if(!r)return;
+ if(r==='shop'&&!shopRaw(id)||r==='coffee'&&!byId(id)||r==='city'&&!CITIES[id]||r==='brew'&&!BREW.some(b=>b.id===id))return;
+ S.introSeen=true;S.stack=[{r,id}];
+}
+addEventListener('popstate',()=>{if(IGN){IGN--;return}if($('#cfm')){A.resetno();return}if(sheet)closeSheet();if(S.stack.length){S.stack.pop();render('in-l')}else if(S.tab!=='discover'){S.tab='discover';render('fade')}});
+
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;if(!S.r1){if(S.prefs&&S.prefs.radius===3)S.prefs.radius=1;if(S.f&&S.f.radius===3)S.f.radius=1;S.r1=true;save()}S.onb=true;renderStatic();splash();render();autoLoc()};
@@ -2392,8 +2881,8 @@ function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
-  if(cityAt(la,lo)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
-  else toast(t('Torréo n’est pas encore dans votre ville : choisissez-en une autre sur la carte','Torréo isn’t in your city yet: pick another one on the map'));
+  if(la>41&&la<51.3&&lo>-5.6&&lo<9.8){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  else toast(t('Torréo couvre la France : choisissez une ville sur la carte','Torréo covers France: pick a city on the map'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
 H?.ready?H.ready(start):start(H?.data);
@@ -2405,10 +2894,10 @@ const hcol=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return PA
 const FAMK=[['Fruité',/fruit|fraise|framboise|cerise|pomme|poire|p[eê]che|abricot|prune|raisin|cassis|m[uû]re|agrume|orange|citron|mandarine|pamplemousse|ananas|mangue|bergamote/],['Floral',/fleur|floral|jasmin|rose|hibiscus|lavande|bergamote|th[eé]/],['Chocolaté',/chocolat|cacao|noisette|amande|noix|praline|biscuit/],['Caramel',/caramel|toffee|sucre|miel|panela|vanille|m[eé]lasse|r[eé]glisse/]];
 const famOf=notes=>{const s=norm(notes.join(' '));return FAMK.filter(f=>f[1].test(s)).map(f=>f[0])};
 const procBase=p=>{const s=norm(p||'');return /^lav/.test(s)?'Lavé':/^nat/.test(s)?'Nature':/^hon/.test(s)?'Honey':/^semi/.test(s)?'Semi-lavé':(p||'')};
-const KIND={roaster:['Torréfacteur','Roaster'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & torréfaction','Coffee shop & roastery']};
+const KIND={roaster:['Brûlerie','Roastery'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & brûlerie','Coffee shop & roastery'],shop:['Boutique de café','Coffee store']};
 function applyLive(shops,coffees,meta){
  const now=Date.now();
- SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
  C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||(/blend|assembl|m[ée]lange/i.test(x.name||'')?'Assemblage':'')),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price||0,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s));
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
@@ -2417,7 +2906,7 @@ function applyLive(shops,coffees,meta){
  const cids=new Set(C.map(c=>c.id));
  S.favs=S.favs.filter(i=>cids.has(i));S.follows=S.follows.filter(i=>ids.has(i));S.cmp=S.cmp.filter(i=>cids.has(i));
  ALERTS=C.filter(c=>c.nw&&(S.follows.includes(c.s)||S.favs.includes(c.id))).slice(0,10).map(c=>({id:'n-'+c.id,k:'new',c:c.id,txt:[`${c.name} vient d’arriver chez ${shopRaw(c.s).name}`,`${c.name} just arrived at ${shopRaw(c.s).name}`],when:['cette semaine','this week']}));
- LIVE=true;META=meta;renderStatic();
+ LIVE=true;META=meta;readHash();renderStatic();
 }
 function demoMode(){LOADING=false;if(!LIVE){SHOPS=DEMO_SHOPS;C=DEMO_C}render()}
 function dataNote(){
