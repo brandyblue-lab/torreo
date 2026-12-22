@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER = '43'
+VER = '44'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -116,7 +116,7 @@ function mountMapGL(){
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
-   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||14.6,minZoom:11,maxZoom:18.5,
+   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||fitZ()-1,minZoom:10,maxZoom:18.5,
     maxBounds:glB(),attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
@@ -130,7 +130,7 @@ function mountMapGL(){
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{
   el.appendChild(GLEL);
-  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||Math.max(GLM.getZoom(),14.6)})}
+  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||fitZ()-1})}
   GLM.setMaxBounds(glB());GLM.resize();
   if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
   if(recenter){const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100}

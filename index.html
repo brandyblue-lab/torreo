@@ -1340,21 +1340,24 @@ function locRes(q){
   return `<button data-a="setplace" data-i="${i}" role="option"><span class="li${p.k==='S'?' m':p.k==='H'?' r':''}">${p.k==='R'||p.k==='Q'||p.k==='P'||p.k==='B'?ic(I.pin,16):p.k==='H'?mark(20,'#fff','#fff','#2E6E8E'):esc(ab)}</span><span><b>${p.k==='R'&&num?esc(num)+' ':''}${hiL(p.n,toks)}</b><small>${esc(sub||'')}</small></span><span></span></button>`}).join('')+(STREETS_ST===2||!window.claude?'':`<div class="lnone" style="padding-top:10px;font-size:12.5px">${t('Les rues se chargent…','Streets are loading…')}</div>`);
 }
 function setPlace(p){
- S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;S.pick=false;S.mc=null;
+ S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;S.pick=false;S.mc=null;S.mz=p.z||null;
  if(sheet)closeSheet();render();toast(t('Position : ','Location: ')+S.loc.n);
 }
 
 /* ---------- real map: a small slippy map over OpenStreetMap tiles stored with the app ---------- */
 let MAP=null;
 const TB=[[48.80686,2.24121],[48.90806,2.42798]];
-const MZ=[12,17.5];
+const MZ=[11,17.5];
+/* Zoom (tuiles 256) qui fait tenir tout le cercle du rayon dans la carte. */
+function fitZ(){const el=$('#map'),px=Math.min(el?.clientWidth||340,el?.clientHeight||340)-16;return Math.max(MZ[0],Math.min(16,Math.log2(156543.03*Math.cos(here()[0]*Math.PI/180)*px/(2000*S.f.radius))))}
+const refit=()=>{S.mc=null;S.mz=null};
 const wpx=(la,lo,z)=>{const n=256*2**z,s=Math.sin(la*Math.PI/180);return [(lo+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
 const wll=(x,y,z)=>{const n=256*2**z,lo=x/n*360-180,k=Math.PI-2*Math.PI*y/n;return [180/Math.PI*Math.atan(Math.sinh(k)),lo]};
 function mountRaster(){
  const el=$('#map');if(!el)return;
  if(MAP)MAP.destroy();
  const h=here();
- const st={z:S.mz||15,c:S.mc||h};
+ const st={z:S.mz||fitZ(),c:S.mc||h};
  el.innerHTML=`<div class="mt"></div><div class="mrad"></div><div class="mo"></div><div class="matt">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
  const tl=el.querySelector('.mt'),ov=el.querySelector('.mo'),rad=el.querySelector('.mrad'),tiles=new Map();
  // markers
@@ -1611,12 +1614,12 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=43',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=44',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
-   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||14.6,minZoom:11,maxZoom:18.5,
+   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||fitZ()-1,minZoom:10,maxZoom:18.5,
     maxBounds:glB(),attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
@@ -1630,7 +1633,7 @@ function mountMapGL(){
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{
   el.appendChild(GLEL);
-  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||Math.max(GLM.getZoom(),14.6)})}
+  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||fitZ()-1})}
   GLM.setMaxBounds(glB());GLM.resize();
   if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
   if(recenter){const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100}
@@ -1859,7 +1862,7 @@ function sheetHTML(k,id){
  if(k==='loc')return {t:t('Votre position','Your location'),b:`<div class="lsr">${ic(I.search,20)}<input id="locq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${t('Adresse, rue, métro, quartier…','Address, street, metro, area…')}" aria-label="${t('Chercher une adresse','Search an address')}" aria-controls="locres"></div><div id="locres" class="lres" role="listbox">${locRes('')}</div><p class="sub" style="margin:14px 0 0;font-size:12.5px">${t('Adresses : Base Adresse Nationale. Stations et quartiers : © contributeurs OpenStreetMap.','Addresses: Base Adresse Nationale. Stations and areas: © OpenStreetMap contributors.')}</p>`};
  if(k==='proc')return {t:'Process '+esc(procN(id)),b:`<p style="margin:0;font-size:16px;line-height:1.6">${L(PROC_INFO[id])}</p>`,f:`<button class="btn pri" data-a="close">${t('Compris','Got it')}</button>`};
  if(k==='rshop'){const s=shop(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),f=fr(s.h);
-  return {t:esc(s.name),b:`<div class="sub">${esc(L(s.kind))} · ${km(s.dist)} · ${walk(s.dist)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span>${s.h<9000?`<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.t} · ${ago(s.h)}</span>`:''}</div>${hasD(id)?`<div class="rows">${cs.slice(0,3).map(row).join('')}</div>`:links(s)}`,f:`<button class="btn pri" data-a="shop" data-id="${id}">${hasD(id)&&cs.length?t('Voir les','See all')+' '+pl(cs.length,'café','coffee'):t('Voir le shop','See the shop')}</button>`};}
+  return {t:esc(s.name),s:`${esc(L(s.kind))} · ${km(s.dist)} · ${walk(s.dist)}`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span>${s.h<9000?`<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.t} · ${ago(s.h)}</span>`:''}</div>${hasD(id)?`<div class="rows">${cs.slice(0,3).map(row).join('')}</div>`:links(s)}`,f:`<button class="btn pri" data-a="shop" data-id="${id}">${hasD(id)&&cs.length?t('Voir les','See all')+' '+pl(cs.length,'café','coffee'):t('Voir le shop','See the shop')}</button>`};}
  if(k==='addc')return {t:t('Ajouter un café','Add a coffee'),b:`<form class="frm" id="addf"><label>${t('Nom affiché','Display name')}<input id="an" required placeholder="${t('ex. Éthiopie Sidama','e.g. Ethiopia Sidama')}"></label>
 <div class="two"><label>${t('Pays','Country')}<select id="aco">${Object.keys(COL).map(c=>`<option value="${c}">${coN(c)}</option>`).join('')}</select></label><label>Process<select id="apr">${PROCS.map(p=>`<option value="${p}">${procN(p)}</option>`).join('')}</select></label></div>
 <div class="two"><label>${t('Méthode','Method')}<select id="ause"><option value="Filtre">${t('Filtre','Filter')}</option><option value="Espresso">Espresso</option><option value="Omni">${t('Les deux','Both')}</option></select></label><label>${t('Poids','Weight')}<select id="ag"><option>250</option><option>1000</option><option>100</option></select></label></div>
@@ -1876,7 +1879,7 @@ function renderSheet(first){
  const el=$('#sheet');
  if(!sheet){el.hidden=true;el.innerHTML='';return}
  const h=sheetHTML(sheet.k,sheet.id),sc=first?0:(el.querySelector('.shb')?.scrollTop||0);
- el.innerHTML=`<div class="scrim" data-a="close"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sht"${first?'':' style="animation:none"'}><div class="grab"></div><div class="shh2"><h2 id="sht" tabindex="-1">${h.t}</h2><button class="ibtn" data-a="close" aria-label="${t('Fermer','Close')}">${ic(I.close)}</button></div><div class="shb">${tidy(h.b)}</div>${h.f?`<div class="shf">${h.f}</div>`:''}</div>`;
+ el.innerHTML=`<div class="scrim" data-a="close"></div><div class="sh" role="dialog" aria-modal="true" aria-labelledby="sht"${first?'':' style="animation:none"'}><div class="grab"></div><div class="shh2"><div style="min-width:0"><h2 id="sht" tabindex="-1">${h.t}</h2>${h.s?`<div class="sub" style="margin-top:4px">${h.s}</div>`:''}</div><button class="ibtn" style="align-self:flex-start" data-a="close" aria-label="${t('Fermer','Close')}">${ic(I.close)}</button></div><div class="shb">${tidy(h.b)}</div>${h.f?`<div class="shf">${h.f}</div>`:''}</div>`;
  if(!first)el.querySelector('.scrim').style.animation='none';
  el.hidden=false;el.querySelector('.shb').scrollTop=sc;
  if(first)el.querySelector('#sht').focus();
@@ -1958,7 +1961,7 @@ function fitRadius(){
  const k=here().join()+'|'+C.length;if(S.radK===k)return;S.radK=k;
  const near={};all().forEach(c=>{if(!inRayon(c)||!isFinite(c.shop.dist))return;const id=c.shop.catalogFrom||c.s;near[id]=Math.min(near[id]??1e9,c.shop.dist)});
  const ds=Object.values(near),nb=r=>ds.filter(d=>d<=r).length,best=Math.min(3,nb(RADS[RADS.length-1])),r=best?RADS.find(x=>nb(x)>=best):RADS[0];
- S.prefs.radius=r;S.f.radius=r;
+ S.prefs.radius=r;S.f.radius=r;if(!S.fit0){S.fit0=true;refit()} /* carte ouverte avant l'arrivée des données */
 }
 function render(anim){
  fitRadius();
@@ -2007,13 +2010,13 @@ const A={
  mzout:()=>{if(MAP)MAP.zoom(-1)},
  usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1]})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
  dd:(e)=>{const m=$('#dd-'+e.dataset.v);if(!m)return;const open=!m.classList.contains('open');ddClose();if(open){m.classList.add('open');e.setAttribute('aria-expanded','true');const sel=m.querySelector('[aria-selected="true"]');if(sel){m.scrollTop=Math.max(0,sel.offsetTop-m.clientHeight/2);sel.focus({preventScroll:true})}}},
- ddpick:(e)=>{ddClose();const k=e.dataset.k,v=e.dataset.v;S.locSet=true;if(k==='city'){const c=CITIES[v];if(!c)return;S.mz=c.z;setPlace({n:c.n,lat:c.c[0],lng:c.c[1]})}else{places();const p=PLACES.find(x=>x.n===v&&(x.k==='A'||x.k==='P'));if(!p)return;S.mz=15;setPlace({n:p.n,lat:p.lat,lng:p.lng,q:1})}},
+ ddpick:(e)=>{ddClose();const k=e.dataset.k,v=e.dataset.v;S.locSet=true;if(k==='city'){const c=CITIES[v];if(!c)return;setPlace({z:c.z,n:c.n,lat:c.c[0],lng:c.c[1]})}else{places();const p=PLACES.find(x=>x.n===v&&(x.k==='A'||x.k==='P'));if(!p)return;setPlace({z:15,n:p.n,lat:p.lat,lng:p.lng,q:1})}},
  preset:(e)=>{S.locSet=true;const i=+e.dataset.v;setPlace({n:L(LOCS[i]),lat:LXY[i][0],lng:LXY[i][1]})},
  setloc:(e)=>{S.loc=+e.dataset.v;closeSheet();render();toast(t('Position : ','Location: ')+locN());if(S.loc===0&&!GEO){try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];render()},()=>toast(t('Position indisponible ici : centre de Paris utilisé','Location unavailable here: using central Paris')),{timeout:8000})}catch(x){}}},
  filters:()=>openSheet('filters'),
  more:()=>{LIM+=60;refreshSearch()},
  f:(e)=>{LIM=60;const k=e.dataset.k,v=e.dataset.v,f=S.f;
-  if(k==='radius'){S.radSet=true;f.radius=+v}else if(k==='method')f.method=f.method===v?null:v;else if(k==='fam'||k==='proc')f[k]=tgl(f[k],v);else f[k]=!f[k];
+  if(k==='radius'){S.radSet=true;f.radius=+v;refit()}else if(k==='method')f.method=f.method===v?null:v;else if(k==='fam'||k==='proc')f[k]=tgl(f[k],v);else f[k]=!f[k];
   if(sheet)renderSheet();
   const sl=$('#main .chips.hs')?.scrollLeft;render();const h=$('#main .chips.hs');if(h&&sl)h.scrollLeft=sl},
  fclear:()=>{S.f=Object.assign(DEF().f,{radius:S.f.radius});S.q='';if(sheet)renderSheet();render()},
@@ -2035,7 +2038,7 @@ const A={
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
  taste:()=>openSheet('taste'),
  fytab:(e)=>{const v=e.dataset.v==='near'?'near':'fy';if(S.fyTab===v)return;S.fyTab=v;save();render()},
- pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){S.radSet=true;p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
+ pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){S.radSet=true;p.radius=+v;S.f.radius=+v;refit()}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
  pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},
@@ -2089,7 +2092,7 @@ function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
-  if(cityAt(la,lo)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  if(cityAt(la,lo)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
   else toast(t('Torréo couvre Paris et Lyon pour l’instant : choisissez votre ville sur la carte','Torréo covers Paris and Lyon for now: pick your city on the map'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
