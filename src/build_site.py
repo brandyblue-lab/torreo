@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='69'
+VER='70'
 
 h = open(SRC, encoding='utf-8').read()
 h = h.replace('/*@PLUS*/', open(f'{OUT}/src/plus.js', encoding='utf-8').read()).replace('/*@PLUSCSS*/', open(f'{OUT}/src/plus.css', encoding='utf-8').read())
@@ -139,6 +139,16 @@ function glMarks(){
  }
  GLK.forEach((m,k)=>{if(!want.has(k)){m.remove();GLK.delete(k)}});
  want.forEach((o,k)=>{if(GLK.has(k))return;const e=o.mk(),zi=e.style.zIndex,m=new maplibregl.Marker({element:e,anchor:o.an}).setLngLat([o.ll[1],o.ll[0]]).addTo(GLM);if(zi)m.getElement().style.zIndex=zi;else if(o.z)m.getElement().style.zIndex=o.z;GLK.set(k,m)});
+ glLab();
+}
+/* noms sur la carte : seulement ceux qui tiennent sans se chevaucher (étapes de balade, spécialité, puis du centre vers les bords) */
+const GLC=document.createElement('canvas').getContext('2d');
+function glLab(){
+ if(!GLM||GLM.getZoom()<14.6)return;
+ const W=GLEL.clientWidth,H=GLEL.clientHeight,A=[];
+ GLK.forEach(m=>{const e=m.getElement();if(!e.classList.contains('mk2'))return;const p=GLM.project(m.getLngLat());A.push({e,x:p.x,y:p.y,r:(e.classList.contains('st')?0:e.classList.contains('mb')?2e4:1e4)+Math.hypot(p.x-W/2,p.y-H/2)})});
+ GLC.font='600 12px Inter,sans-serif';const h=here(),me=GLM.project([h[1],h[0]]),T=[],hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ A.sort((a,b)=>a.r-b.r).forEach(o=>{const s=o.e.querySelector('span'),w=Math.min(190,GLC.measureText(s?s.textContent:'').width+16),q=[o.x+20,o.y-12,o.x+24+w,o.y+12],ok=!T.some(z=>hit(q,z))&&!hit(q,[me.x-12,me.y-12,me.x+12,me.y+12])&&!A.some(z=>z!==o&&hit(q,[z.x-14,z.y-14,z.x+14,z.y+14]));o.e.classList.toggle('lb',ok);if(ok)T.push(q)});
 }
 let GLSIG='';
 /* zoom d'ouverture : assez large pour voir au moins 6 adresses, assez près pour lire les symboles */
@@ -184,6 +194,7 @@ function mountMapGL(){
  glRad();glWalk();
  if(S.fitW&&WK().length){S.fitW=false;const w=WK().map(shopRaw).filter(Boolean),la=w.map(s=>s.lat).concat(h[0]),lo=w.map(s=>s.lng).concat(h[1]);GLM.resize();GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:150,bottom:220,left:50,right:70},maxZoom:16,duration:0})}
  MAP={gl:true,france(){GLM.fitBounds([[-4.9,42.2],[8.3,51.1]],{padding:{top:110,bottom:190,left:14,right:14},duration:900})},fly(c,z){GLM.flyTo({center:[c[1],c[0]],zoom:Math.max(z||14,12),duration:900})},destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(14.2,GLM.getZoom())})}};
+ glLab();mvSync();
  return true;
 }
 

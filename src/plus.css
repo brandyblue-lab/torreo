@@ -22,7 +22,7 @@
 .mk2 span{display:none;position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font:600 12px/1.2 Inter,sans-serif;color:#2A1C14;background:rgb(255 252 246/.94);padding:3px 7px;border-radius:7px;box-shadow:0 1px 4px rgb(0 0 0/.15);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .mk2.cl i{opacity:.62}.mk2:hover i,.mk2:focus-visible i{transform:scale(1.12)}.mk2.t-roast:hover i,.mk2.t-roast:focus-visible i{transform:rotate(45deg) scale(1)}
 .mk2:focus-visible{outline:none}.mk2:focus-visible i{outline:3px solid #6B3F24;outline-offset:2px}
-.zl .mk2 span{display:block}
+.zl .mk2 span{display:block}.mk2.gm:not(.lb):not(:hover):not(:focus-visible) span{display:none}
 .zs .mk2{width:20px;height:20px;margin:-10px 0 0 -10px}.zs .mk2 svg,.zs .mk2 u,.zs .mk2 em{display:none}.zs .mk2 i{border-width:2px;border-radius:50%}.zs .mk2.t-roast i{border-radius:5px}.zs .mk2.t-store i{border-radius:5px}
 .mk2.st{width:38px;height:38px;margin:-19px 0 0 -19px;z-index:4!important}.mk2.st i{background:#3B2418;color:#F1D9A8;border-radius:50%;transform:none;font:700 16px/1 Unbounded,sans-serif;font-style:normal}
 .cty{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;width:max-content;transform-origin:center;cursor:pointer}
