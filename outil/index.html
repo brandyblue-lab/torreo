@@ -5,7 +5,7 @@ const E=(q.e?[q.e]:['https://overpass-api.de/api/interpreter','https://overpass.
 const BR=/nespresso|starbucks|columbus|malongo|cafes? richard|costa|mccaf|paul$|brioche|nestle|lavazza|illy|dolce gusto|coffea|l or espresso|french coffee shop|cojean|pret a|distributeur|selecta|tim hortons|dunkin|bubble|waffle|bagelstein|tea shop|kusmi|dammann|palais des thes|mariage freres/;
 (async()=>{try{
  const S=await (await fetch('/data/shops.json')).json();
- const sel={r:'nwr(area.f)[craft=coffee_roaster][name];',b:'nwr(area.f)[shop=coffee][name];',c:'nwr(area.f)[amenity=cafe][cuisine~"coffee_shop"][name];',s:'nwr(area.f)[~"specialty|speciality|microroast"~"."][~"^(amenity|shop|craft)$"~"cafe|coffee"][name];'};
+ const sel={r:'nwr(area.f)[craft=coffee_roaster][name];',b:'nwr(area.f)[shop=coffee][name];',c:'nwr(area.f)[cuisine=coffee_shop][name];',s:'nwr(area.f)[~"specialty|speciality|microroast"~"."][~"^(amenity|shop|craft)$"~"cafe|coffee"][name];'};
  const qs='[out:json][timeout:120];area["ISO3166-1"="FR"][admin_level=2]->.f;('+[...(q.k||'rb')].map(k=>sel[k]).join('')+');out center tags;';
  let j=null,er='';for(const e of E){try{const r=await fetch(e,{method:'POST',body:'data='+encodeURIComponent(qs),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok){const x=await r.text();try{j=JSON.parse(x);break}catch(z){er+=x.replace(/<[^>]+>/g,' ').slice(0,900);continue}}er+=e+' '+r.status+';'}catch(x){er+=e+' '+x+';'}}
  if(!j){o.textContent='ECHEC '+er;return}
