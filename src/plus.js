@@ -23,7 +23,9 @@ Object.assign(TYP,{});
 const TYN={cafe:['Coffee shop','Coffee shop'],both:['Coffee shop & brûlerie','Coffee shop & roastery'],roast:['Brûlerie','Roastery'],store:['Boutique de café','Coffee store']};
 const TYI={cafe:'cup',both:'cup',roast:'flame',store:'bag',bean:'bean'};
 const tyOf=s=>s.k==='both'?'both':s.k==='roaster'?'roast':s.k==='shop'?'store':'cafe';
-const tyTag=s=>{const y=tyOf(s);return `<span class="ty t-${y}"><i>${ic(I[TYI[y]],13,2.2)}</i>${L(TYN[y])}</span>`};
+const tyTag=s=>{const y=tyOf(s);return `<span class="ty t-${y}"><i>${ic(I[TYI[y]],13,2.2)}</i>${L(TYN[y])}</span>${speTag(s)}`};
+/* adresse susceptible de ne pas relever du café de spécialité (champ spe:'maybe') */
+const speTag=s=>s.spe?`<span class="mayb">${t('Peut-être hors spécialité','May not be specialty')}</span>`:'';
 /* k : filtres de la carte et de l'accueil */
 const LENS={
  all:{n:['Tout','All'],f:()=>true},
@@ -36,7 +38,7 @@ let CNT={k:null,m:null};
 function cntMap(){const k=C.length+'|'+CREV+'|'+SHOPS.length+'|'+Object.keys(S.pro.stock).length;if(CNT.k!==k||CNT.c!==C){const m={};C.forEach(c=>{if(inRayon(c))m[c.s]=(m[c.s]||0)+1});CNT={k,m,c:C}}return CNT.m}
 const cnt=id=>cntMap()[id]||0;
 const sunOpen=s=>!!(s.week&&s.week[6]&&s.week[6].length);
-const places2=(l='all',mf=S.mf||{})=>SHOPS.map(s=>shop(s.id)).filter(s=>LENS[l].f(s)&&(!mf.open||s.open)&&(!mf.sun||sunOpen(s))&&(!mf.terr||s.svc.includes('T'))&&(!mf.wifi||s.svc.includes('W')));
+const places2=(l='all',mf=S.mf||{})=>SHOPS.map(s=>shop(s.id)).filter(s=>LENS[l].f(s)&&(!mf.open||s.open)&&(!mf.sun||sunOpen(s))&&(!mf.terr||s.svc.includes('T'))&&(!mf.wifi||s.svc.includes('W'))&&(!mf.spe||!s.spe));
 const byDist=(a,b)=>a.dist-b.dist;
 function nearN(l){const p=places2(l,{});for(const r of [1,2,5,10,25,60]){const n=p.filter(s=>s.dist<=r).length;if(n>=(r<5?3:1))return [n,r]}return [p.length,0]}
 const nearT=l=>{const [n,r]=nearN(l);return !r?t(`${n} en France`,`${n} in France`):t(`${n} à moins de ${r}${NB}km`,`${n} within ${r}${NB}km`)};
@@ -45,8 +47,8 @@ const nearT=l=>{const [n,r]=nearN(l);return !r?t(`${n} en France`,`${n} in Franc
 const WK=()=>S.walk&&S.walk.on?S.walk.ids:[];
 function mkEl(s,gm){
  const y=tyOf(s),n=S.ml==='beans'?all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:1e5}),'')).length:0,w=WK().indexOf(s.id);
- const b=document.createElement('button');b.className=`mk2 t-${y}${s.open===false?' cl':''}${gm?' gm':''}${w>=0?' st':''}`;b.dataset.a='rshop';b.dataset.id=s.id;
- b.setAttribute('aria-label',`${s.name}, ${L(TYN[y])}, ${km(s.dist)}`);
+ const b=document.createElement('button');b.className=`mk2 t-${y}${s.open===false?' cl':''}${gm?' gm':''}${s.spe?' mb':''}${w>=0?' st':''}`;b.dataset.a='rshop';b.dataset.id=s.id;
+ b.setAttribute('aria-label',`${s.name}, ${L(TYN[y])}${s.spe?', '+t('peut-être hors spécialité','may not be specialty'):''}, ${km(s.dist)}`);
  b.innerHTML=w>=0?`<i>${w+1}</i><span>${esc(s.name)}</span>`:`<i>${ic(I[TYI[y]],17,2.1)}</i>${y==='both'&&!n?`<u>${ic(I.flame,10,2.6)}</u>`:''}${n?`<em>${n}</em>`:''}<span>${esc(mapN(s))}</span>`;
  b.style.zIndex=w>=0?4:y==='cafe'?1:2;return b;
 }
@@ -72,7 +74,7 @@ V.discover=()=>{
  const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
  fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8);
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
- const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)),opn=dr.filter(s=>s.open&&s.dist<=30),drS=(opn.length>=3?opn:dr).slice(0,10),ro=P.filter(s=>LENS.roast.f(s)).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
+ const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)&&!s.spe),opn=dr.filter(s=>s.open&&s.dist<=30),drS=(opn.length>=3?opn:dr).slice(0,10),ro=P.filter(s=>LENS.roast.f(s)&&!s.spe).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
  const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
  const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
  const tile=(l,sub)=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><i>${ic(I[LENS[l].i],20,2.1)}</i><span><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Trouver une brûlerie','Find a roastery'),store:t('Boutiques de café','Coffee stores')})[l]}</b><small>${LOADING?'':sub}</small></span></button>`;
@@ -101,7 +103,7 @@ V.radar=()=>{
  const has=k=>SHOPS.filter(s=>s.svc&&s.svc.includes(k)).length>=15;
  return `<div class="mv" id="mv"><div class="mapw"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des adresses café','Map of coffee places')}"></div></div>
 <div class="mvt"><div class="mvr">${cityBar()}<button class="ibtn" data-a="search" aria-label="${t('Rechercher','Search')}">${ic(I.search)}</button></div>
-<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
+<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
 ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}
 <div class="mapc"><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
@@ -173,7 +175,7 @@ V.atlas=()=>{
 
 /* ---------- BALADE CAFÉ ---------- */
 function mkWalk(o){
- const h=o.from||here(),sd=o.sd||0,pool=places2('drink',{}).map(s=>Object.assign({},s,{d0:geoD(h,[s.lat,s.lng]).dist})).filter(s=>s.d0<=3);
+ const h=o.from||here(),sd=o.sd||0,pool=places2('drink',{spe:1}).map(s=>Object.assign({},s,{d0:geoD(h,[s.lat,s.lng]).dist})).filter(s=>s.d0<=3);
  let P=o.open?pool.filter(s=>s.open):pool;if(P.length<3)P=pool;
  const out=[];let at=h,tot=0;const used=new Set();
  for(let i=0;i<o.n&&P.length;i++){
@@ -267,7 +269,7 @@ function shopTop(s){
  if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
  if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
  const v=(S.vis||{})[s.id];
- return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>
+ return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>${s.spe?`<p class="maybp">${t('Cette adresse est susceptible de ne pas proposer de café de spécialité.','This place may not serve or sell specialty coffee.')}</p>`:''}
 <button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
 }
 function shopInfo(s){
