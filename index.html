@@ -599,7 +599,7 @@ details.how summary::-webkit-details-marker{display:none}
 .mk2 span{display:none;position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font:600 12px/1.2 Inter,sans-serif;color:#2A1C14;background:rgb(255 252 246/.94);padding:3px 7px;border-radius:7px;box-shadow:0 1px 4px rgb(0 0 0/.15);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .mk2.cl i{opacity:.62}.mk2:hover i,.mk2:focus-visible i{transform:scale(1.12)}.mk2.t-roast:hover i,.mk2.t-roast:focus-visible i{transform:rotate(45deg) scale(1)}
 .mk2:focus-visible{outline:none}.mk2:focus-visible i{outline:3px solid #6B3F24;outline-offset:2px}
-.zl .mk2 span{display:block}.mk2.gm:not(.lb):not(:hover):not(:focus-visible) span{display:none}
+.zl .mk2 span{display:block}.mk2:not(.lb):not(:hover):not(:focus-visible) span{display:none}
 .zs .mk2{width:20px;height:20px;margin:-10px 0 0 -10px}.zs .mk2 svg,.zs .mk2 u,.zs .mk2 em{display:none}.zs .mk2 i{border-width:2px;border-radius:50%}.zs .mk2.t-roast i{border-radius:5px}.zs .mk2.t-store i{border-radius:5px}
 .mk2.st{width:38px;height:38px;margin:-19px 0 0 -19px;z-index:4!important}.mk2.st i{background:#3B2418;color:#F1D9A8;border-radius:50%;transform:none;font:700 16px/1 Unbounded,sans-serif;font-style:normal}
 .cty{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;width:max-content;transform-origin:center;cursor:pointer}
@@ -1872,7 +1872,9 @@ function mountRaster(){
   const mpp=156543.03*Math.cos(h[0]*Math.PI/180)/2**st.z,r=S.f.radius*1000/mpp;
   rad.style.transform=`translate(${(mx-r).toFixed(1)}px,${(my-r).toFixed(1)}px)`;rad.style.width=rad.style.height=(2*r).toFixed(1)+'px';
   el.classList.toggle('zl',st.z>=14.6);el.classList.toggle('zl2',st.z>=15.6);
+  clearTimeout(setT);setT=setTimeout(settle,160);
  }
+ let setT=0;const settle=()=>{if(!el.isConnected||!W||typeof labels!=='function')return;const p=toLL(0,Hh),q=toLL(W,0);RBB=[p[0],p[1],q[0],q[1]];if(st.z>=14.6)labels(mks.map(([e,la,lo])=>{const [x,y]=toScr(la,lo);return {e,x,y}}),W,Hh,toScr(h[0],h[1]));mvSync()};
  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
  const zoomAt=(nz,sx,sy)=>{nz=Math.max(MZ[0],Math.min(MZ[1],nz));const ll=toLL(sx,sy);st.z=nz;const [x,y]=wpx(ll[0],ll[1],nz);st.c=wll(x-sx+W/2,y-sy+Hh/2,nz);clampC();req();save2()};
  const save2=()=>{S.mc=st.c.slice();S.mz=Math.round(st.z*100)/100};
@@ -2110,14 +2112,10 @@ function glMarks(){
  want.forEach((o,k)=>{if(GLK.has(k))return;const e=o.mk(),zi=e.style.zIndex,m=new maplibregl.Marker({element:e,anchor:o.an}).setLngLat([o.ll[1],o.ll[0]]).addTo(GLM);if(zi)m.getElement().style.zIndex=zi;else if(o.z)m.getElement().style.zIndex=o.z;GLK.set(k,m)});
  glLab();
 }
-/* noms sur la carte : seulement ceux qui tiennent sans se chevaucher (étapes de balade, spécialité, puis du centre vers les bords) */
-const GLC=document.createElement('canvas').getContext('2d');
 function glLab(){
  if(!GLM||GLM.getZoom()<14.6)return;
- const W=GLEL.clientWidth,H=GLEL.clientHeight,A=[];
- GLK.forEach(m=>{const e=m.getElement();if(!e.classList.contains('mk2'))return;const p=GLM.project(m.getLngLat());A.push({e,x:p.x,y:p.y,r:(e.classList.contains('st')?0:e.classList.contains('mb')?2e4:1e4)+Math.hypot(p.x-W/2,p.y-H/2)})});
- GLC.font='600 12px Inter,sans-serif';const h=here(),me=GLM.project([h[1],h[0]]),T=[],hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
- A.sort((a,b)=>a.r-b.r).forEach(o=>{const s=o.e.querySelector('span'),w=Math.min(190,GLC.measureText(s?s.textContent:'').width+16),q=[o.x+20,o.y-12,o.x+24+w,o.y+12],ok=!T.some(z=>hit(q,z))&&!hit(q,[me.x-12,me.y-12,me.x+12,me.y+12])&&!A.some(z=>z!==o&&hit(q,[z.x-14,z.y-14,z.x+14,z.y+14]));o.e.classList.toggle('lb',ok);if(ok)T.push(q)});
+ const A=[],h=here();GLK.forEach(m=>{const e=m.getElement();if(e.classList.contains('mk2')){const q=GLM.project(m.getLngLat());A.push({e,x:q.x,y:q.y})}});
+ const q=GLM.project([h[1],h[0]]);labels(A,GLEL.clientWidth,GLEL.clientHeight,[q.x,q.y]);
 }
 let GLSIG='';
 /* zoom d'ouverture : assez large pour voir au moins 6 adresses, assez près pour lire les symboles */
@@ -2127,7 +2125,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=70',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=71',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2660,6 +2658,15 @@ function mkEl(s,gm){
  b.innerHTML=w>=0?`<i>${w+1}</i><span>${esc(s.name)}</span>`:`<i>${ic(I[TYI[y]],17,2.1)}</i>${y==='both'&&!n?`<u>${ic(I.flame,10,2.6)}</u>`:''}${n?`<em>${n}</em>`:''}<span>${esc(mapN(s))}</span>`;
  b.style.zIndex=w>=0?4:y==='cafe'?1:2;return b;
 }
+/* noms sur la carte : seulement ceux qui tiennent sans se chevaucher (étapes de balade, spécialité, puis du centre vers les bords) */
+const LCX=document.createElement('canvas').getContext('2d');
+function labels(A,W,H,me){
+ A=A.filter(o=>o.x>-220&&o.x<W+20&&o.y>-20&&o.y<H+20||(o.e.classList.remove('lb'),false));
+ LCX.font='600 12px Inter,sans-serif';const T=[],hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ A.forEach(o=>{const k=o.e.classList;o.r=(k.contains('st')?0:k.contains('mb')?2e4:1e4)+Math.hypot(o.x-W/2,o.y-H/2)});
+ A.sort((a,b)=>a.r-b.r).forEach(o=>{const s=o.e.querySelector('span'),w=Math.min(190,LCX.measureText(s?s.textContent:'').width+16),q=[o.x+20,o.y-12,o.x+24+w,o.y+12],ok=!T.some(z=>hit(q,z))&&!hit(q,[me[0]-12,me[1]-12,me[0]+12,me[1]+12])&&!A.some(z=>z!==o&&hit(q,[z.x-14,z.y-14,z.x+14,z.y+14]));o.e.classList.toggle('lb',ok);if(ok)T.push(q)});
+}
+let RBB=null;
 const mapPl=()=>{const p=places2(S.ml||'all'),w=WK();return w.length?SHOPS.filter(s=>w.includes(s.id)).map(s=>shop(s.id)):p};
 
 /* ---------- carte de lieu ---------- */
@@ -2717,7 +2724,7 @@ ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Ta
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
 };
 let MVP=null,MVL=40;const WIDE=()=>matchMedia('(min-width:1000px)').matches;
-function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return null}
+function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return MAP&&!MAP.gl?RBB:null}
 const GLMAP=()=>typeof GLM!=='undefined'?GLM:null;
 function mvsHTML(){
  const w=WK(),bb=mapBB(),h=here();let P=mapPl();

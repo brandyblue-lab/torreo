@@ -52,6 +52,15 @@ function mkEl(s,gm){
  b.innerHTML=w>=0?`<i>${w+1}</i><span>${esc(s.name)}</span>`:`<i>${ic(I[TYI[y]],17,2.1)}</i>${y==='both'&&!n?`<u>${ic(I.flame,10,2.6)}</u>`:''}${n?`<em>${n}</em>`:''}<span>${esc(mapN(s))}</span>`;
  b.style.zIndex=w>=0?4:y==='cafe'?1:2;return b;
 }
+/* noms sur la carte : seulement ceux qui tiennent sans se chevaucher (étapes de balade, spécialité, puis du centre vers les bords) */
+const LCX=document.createElement('canvas').getContext('2d');
+function labels(A,W,H,me){
+ A=A.filter(o=>o.x>-220&&o.x<W+20&&o.y>-20&&o.y<H+20||(o.e.classList.remove('lb'),false));
+ LCX.font='600 12px Inter,sans-serif';const T=[],hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ A.forEach(o=>{const k=o.e.classList;o.r=(k.contains('st')?0:k.contains('mb')?2e4:1e4)+Math.hypot(o.x-W/2,o.y-H/2)});
+ A.sort((a,b)=>a.r-b.r).forEach(o=>{const s=o.e.querySelector('span'),w=Math.min(190,LCX.measureText(s?s.textContent:'').width+16),q=[o.x+20,o.y-12,o.x+24+w,o.y+12],ok=!T.some(z=>hit(q,z))&&!hit(q,[me[0]-12,me[1]-12,me[0]+12,me[1]+12])&&!A.some(z=>z!==o&&hit(q,[z.x-14,z.y-14,z.x+14,z.y+14]));o.e.classList.toggle('lb',ok);if(ok)T.push(q)});
+}
+let RBB=null;
 const mapPl=()=>{const p=places2(S.ml||'all'),w=WK();return w.length?SHOPS.filter(s=>w.includes(s.id)).map(s=>shop(s.id)):p};
 
 /* ---------- carte de lieu ---------- */
@@ -109,7 +118,7 @@ ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Ta
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
 };
 let MVP=null,MVL=40;const WIDE=()=>matchMedia('(min-width:1000px)').matches;
-function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return null}
+function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return MAP&&!MAP.gl?RBB:null}
 const GLMAP=()=>typeof GLM!=='undefined'?GLM:null;
 function mvsHTML(){
  const w=WK(),bb=mapBB(),h=here();let P=mapPl();

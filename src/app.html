@@ -1671,7 +1671,9 @@ function mountMap(){
   const mpp=156543.03*Math.cos(h[0]*Math.PI/180)/2**st.z,r=S.f.radius*1000/mpp;
   rad.style.transform=`translate(${(mx-r).toFixed(1)}px,${(my-r).toFixed(1)}px)`;rad.style.width=rad.style.height=(2*r).toFixed(1)+'px';
   el.classList.toggle('zl',st.z>=14.6);el.classList.toggle('zl2',st.z>=15.6);
+  clearTimeout(setT);setT=setTimeout(settle,160);
  }
+ let setT=0;const settle=()=>{if(!el.isConnected||!W||typeof labels!=='function')return;const p=toLL(0,Hh),q=toLL(W,0);RBB=[p[0],p[1],q[0],q[1]];if(st.z>=14.6)labels(mks.map(([e,la,lo])=>{const [x,y]=toScr(la,lo);return {e,x,y}}),W,Hh,toScr(h[0],h[1]));mvSync()};
  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
  const zoomAt=(nz,sx,sy)=>{nz=Math.max(MZ[0],Math.min(MZ[1],nz));const ll=toLL(sx,sy);st.z=nz;const [x,y]=wpx(ll[0],ll[1],nz);st.c=wll(x-sx+W/2,y-sy+Hh/2,nz);clampC();req();save2()};
  const save2=()=>{S.mc=st.c.slice();S.mz=Math.round(st.z*100)/100};
