@@ -1,11 +1,10 @@
 <!doctype html><meta charset=utf-8><meta name=robots content="noindex,nofollow"><title>p</title>
-<h3 id=st>...</h3><div id=box contenteditable style="border:1px solid;height:20px;overflow:hidden"></div><pre id=o style="white-space:pre-wrap;font:12px monospace"></pre><div id=w style="height:600px;overflow:hidden"></div><script>
+<h3 id=st>...</h3><button onclick="go()">Suivant</button> <button onclick="const f=document.querySelector('iframe');f.focus()">Cadre</button> <button onclick="$('o').removeAttribute('aria-hidden')">Voir</button><div id=box role=textbox aria-label=Coller contenteditable style="border:1px solid;height:20px;overflow:hidden"></div><pre id=o aria-hidden=true style="white-space:pre-wrap;font:12px monospace"></pre><div id=w aria-hidden=true style="height:600px;overflow:hidden"></div><script>
 const L=decodeURIComponent(location.hash.slice(1)).split(' ').map(x=>x.split('='));let C,i=-1,cur;
 const N=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const $=x=>document.getElementById(x),W=t=>new Promise(r=>setTimeout(r,t));
-async function go(){i++;if(i>=L.length){st.textContent='FINI';return}const [s,u]=L[i];
- $('w').innerHTML='';const f=document.createElement('iframe');f.style='width:1300px;height:7000px;border:0';let ok=new Promise(r=>f.onload=r);f.src='https://'+u;$('w').append(f);
- await Promise.race([ok,W(20000)]);await W(7000);f.focus();f.contentWindow.focus();$('st').textContent='COPIER'+i+'.';await W(5000);$('box').focus();$('st').textContent='COLLER'+i+'.'}
+function go(){i++;if(i>=L.length){$('st').textContent='FINI';return}const [s,u]=L[i];
+ $('w').innerHTML='';const f=document.createElement('iframe');f.style='width:1300px;height:7000px;border:0';f.src='https://'+u;$('w').append(f);$('st').textContent='site '+i}
 const src=m=>{for(const a of ['data-src','data-lazy-src','data-original','data-full-size-image-url','data-image-large-src'])if(m.getAttribute(a))return m.getAttribute(a);const s=m.getAttribute('src')||'';if(s&&!s.startsWith('data:'))return s;const z=(m.getAttribute('data-srcset')||m.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];return z};
 $('box').addEventListener('paste',e=>{e.preventDefault();const h=e.clipboardData.getData('text/html'),[s,u]=L[i],d=new DOMParser().parseFromString(h,'text/html');
  const I=[...d.images].map(m=>({m,s:src(m).replace(/\\/g,'/'),a:m.alt})).filter(x=>x.s);const out=['## '+s+' '+h.length+' '+I.length+'img'];
@@ -13,6 +12,6 @@ $('box').addEventListener('paste',e=>{e.preventDefault();const h=e.clipboardData
  I.filter(x=>/boutique|vitrine|magasin|facade|devanture|atelier|torrefact/i.test(x.s)).slice(0,3).forEach(x=>out.push('P '+x.s));
  I.forEach(x=>{let e=x.m,t=x.a+' '+(x.m.title||'')+' ';for(let k=0;k<7&&e.parentElement;k++){e=e.parentElement;const q=e.textContent.trim();if(e.href)t+=' '+e.getAttribute('href').split('/').pop();if(e.querySelectorAll('img').length>3||q.length>400)break;x.t=t+' '+q;}x.t=N(x.t||t);x.l=(x.m.closest('a')||(e.querySelector&&e.querySelector('a'))||{getAttribute(){return''}}).getAttribute('href')||''});
  Object.entries(C).filter(([k,c])=>c.shop===s).forEach(([k,c])=>{const T=N(c.name).split(' ').filter(w=>w.length>1&&!/^(bio|cafe|de|la|le|du|des|by|a|l)$/.test(w));let b=null,bs=0;I.forEach(x=>{if(/logo|picto|icon/i.test(x.s))return;const n=T.filter(w=>x.t.includes(w)).length/T.length-x.t.length/20000;if(n>bs){bs=n;b=x}});out.push(k.split('--')[1]+'|'+bs.toFixed(1)+'|'+(b?b.s+'|'+b.t.slice(0,30)+(c.url.endsWith(u.split('/').pop())||/12-cafes/.test(c.url)?'|'+b.l:''):''))});
- $('o').textContent+=out.join('\n')+'\n';go()});
-fetch('/data/coffees.json').then(r=>r.json()).then(async j=>{C=j;await W(6000);go()});
+ $('o').textContent+=out.join('\n')+'\n';$('st').textContent='lu '+i+' '+h.length});
+fetch('/data/coffees.json').then(r=>r.json()).then(async j=>{C=j;$('st').textContent='pret'});
 </script>
