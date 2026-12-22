@@ -415,6 +415,34 @@ details.how summary::-webkit-details-marker{display:none}
 #map .mt img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
 :root[data-theme=dark] #map .mt,:root[data-theme=dark] .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #map .mt,:root:not([data-theme=light]) .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}}
+.intro{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:24px 18px calc(24px + var(--sab,0px))}
+.itr-scrim{position:absolute;inset:0;background:rgb(42 28 20/.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:itrfade .3s ease both}
+.itr{position:relative;width:min(380px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--sf);color:var(--ink);border-radius:26px;box-shadow:0 24px 60px rgb(42 28 20/.32);overflow:hidden;animation:cfmin .42s cubic-bezier(.2,.9,.3,1.15) both}
+.intro.out .itr{animation:cfmout .26s ease both}.intro.out .itr-scrim{animation:itrfade .26s ease reverse both}
+@keyframes itrfade{from{opacity:0}to{opacity:1}}
+.itr-skip{position:absolute;top:12px;right:14px;z-index:2;height:34px;padding:0 12px;border-radius:999px;color:var(--mu);font-size:14px;font-weight:600;background:none;border:0;cursor:pointer}
+.itr-skip:hover{background:var(--sf2)}
+.itr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;outline:none}
+.itr-track::-webkit-scrollbar{display:none}.itr-track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.itr-s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 26px 8px;min-height:420px;box-sizing:border-box}
+.itr-s h2{font-size:23px;line-height:1.2;margin:18px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.itr-s p{font-size:15.5px;line-height:1.5;color:var(--mu);margin:0;text-wrap:pretty}
+.itr-v{position:relative;width:132px;height:132px;display:grid;place-items:center;flex:none}
+.itr-v1{border-radius:50%;background:var(--sf2)}
+.itr-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--br);opacity:0;animation:itrping 2.4s ease-out infinite}
+.itr-ring.r2{animation-delay:1.2s}
+@keyframes itrping{0%{transform:scale(.72);opacity:.45}100%{transform:scale(1.28);opacity:0}}
+.itr-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px;text-align:left;width:100%}
+.itr-l li{display:flex;gap:12px;align-items:flex-start}
+.itr-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sf2);color:var(--br)}
+.itr-l b{display:block;font-size:15px;margin:1px 0 2px}.itr-l small{display:block;font-size:13.5px;line-height:1.4;color:var(--mu)}
+.itr-ft{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px 20px}
+.itr-dots{display:flex;gap:4px}
+.itr-dots button{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.itr-dots button::before{content:'';width:8px;height:8px;border-radius:99px;background:var(--ln);transition:width .25s,background .25s}
+.itr-dots button[aria-current="true"]::before{width:22px;background:var(--br)}
+.itr-next{min-width:132px}
+@media (prefers-reduced-motion:reduce){.itr,.itr-scrim,.intro.out .itr,.itr-ring{animation:none}.itr-ring{display:none}}
 .ccq{display:flex;gap:8px;margin-top:4px;position:relative;z-index:40}
 .ddw{position:relative;flex:1;min-width:0}
 .ddb{width:100%;display:flex;align-items:center;gap:7px;height:46px;padding:0 12px 0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
@@ -1045,8 +1073,11 @@ const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:1,method:null,f
  favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(DEF(),s,{stack:[]})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Mode test : sur torreo.fr, chaque ouverture repart comme une première visite (rien n'est mémorisé). Mettre FRESH à false pour réactiver la mémoire. */
+const FRESH=!window.claude;
+if(FRESH){try{localStorage.removeItem(KEY)}catch(e){}}
+else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(DEF(),s,{stack:[]})}catch(e){}}
+const save=()=>{if(FRESH)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- i18n helpers ---------- */
 const en=()=>S.lang==='en';
@@ -1576,7 +1607,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=37',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=38',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1857,7 +1888,8 @@ function splash(){
  el.innerHTML=`<div class="splc"><div class="spls">${beanSonar(P,true)}</div><div class="splb">${mark(34,'#F1D9A8','#fff','#3B2418')}<b>torréo</b></div></div>`;
  el.hidden=false;SPLASH_ON=true;
  let done=false;
- const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob';SPLASH_ON=false;TQ.forEach((m,i)=>setTimeout(()=>toast(m),250+i*2700));TQ=[]};
+ const flush=()=>{SPLASH_ON=false;TQ.forEach((m,i)=>setTimeout(()=>toast(m),250+i*2700));TQ=[]};
+ const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob';if(!S.introSeen)intro(flush);else flush()};
  const go=()=>{if(done)return;done=true;
   if(rm){el.classList.add('out');setTimeout(end,320);return}
   const s=el.querySelector('.spls').getBoundingClientRect(),r=el.getBoundingClientRect();
@@ -1865,6 +1897,38 @@ function splash(){
   el.classList.add('zoom');setTimeout(end,900)};
  el.addEventListener('pointerdown',go,{once:true});
  setTimeout(go,rm?450:P*1000+150);
+}
+
+/* ---------- first-visit intro: 3 swipeable slides ---------- */
+function introHex(){return `<svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true"><path d="M60 7l38 18 6 37-15 41-38 9-31-13-12-52 22-24z" fill="var(--sf2)" stroke="var(--br)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="62" cy="36" r="8" fill="var(--br)" opacity=".16"/><circle cx="62" cy="36" r="4.2" fill="var(--br)"/><text x="70" y="33" font-size="10" font-weight="700" fill="var(--ink)">Paris</text><circle cx="82" cy="72" r="8" fill="var(--br)" opacity=".16"/><circle cx="82" cy="72" r="4.2" fill="var(--br)"/><text x="62" y="88" font-size="10" font-weight="700" fill="var(--ink)">Lyon</text><circle cx="40" cy="78" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="30" cy="52" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="74" cy="98" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="92" cy="40" r="2.6" fill="var(--mu)" opacity=".55"/></svg>`}
+function intro(done){
+ const host=$('#ob').parentNode,old=$('#intro');if(old)old.remove();
+ const F=[[I.sliders,t('Pour vous','For you'),t('Indiquez vos goûts en 20 secondes : Torréo met en avant les cafés qui vous ressemblent.','Tell us your taste in 20 seconds: Torréo puts forward the coffees that suit you.')],
+  [I.radar,t('La carte','The map'),t('Les shops autour de vous, leurs cafés en rayon et l’itinéraire à pied.','The shops around you, the coffees on their shelves and the walking route.')],
+  [I.spark,t('Les bons prix','Good prices'),t('Un prix en couleur coûte moitié moins que la moyenne du quartier.','A price in colour costs half the local average or less.')],
+  [I.heart,t('Vos suivis','Your saved coffees'),t('Gardez vos cafés préférés et comparez-les côte à côte.','Keep your favourite coffees and compare them side by side.')]];
+ const SL=[
+  {v:`<div class="itr-v itr-v1"><span class="itr-ring"></span><span class="itr-ring r2"></span>${mark(58,'var(--br)','var(--br)','var(--sf)')}</div>`,h:t('Le bon café en grains, près de chez vous','Great coffee beans, close to you'),p:t('Torréo repère chaque jour les sacs de café en vente dans les coffee shops et chez les torréfacteurs autour de vous : origine, notes, prix au kilo et disponibilité.','Every day, Torréo finds the bags of coffee on sale in the coffee shops and roasters around you: origin, tasting notes, price per kilo and stock.')},
+  {v:`<div class="itr-v">${introHex()}</div>`,h:t('Pensé pour la France','Made for France'),p:t('La seule appli de localisation de café entièrement dédiée à la France. Des boutiques indépendantes relevées une à une, des prix en euros, Paris et Lyon pour commencer, d’autres villes bientôt.','The only coffee-finding app built entirely for France. Independent shops tracked one by one, prices in euros, Paris and Lyon to start, more cities soon.')},
+  {v:'',h:t('Tout pour bien choisir','Everything to choose well'),p:'',l:F}];
+ const n=SL.length;
+ const d=document.createElement('div');d.id='intro';d.className='intro';
+ d.innerHTML=`<div class="itr-scrim"></div><div class="itr" role="dialog" aria-modal="true" aria-label="${t('Présentation de Torréo','Welcome to Torréo')}"><button type="button" class="itr-skip" data-x="skip">${t('Passer','Skip')}</button><div class="itr-track" tabindex="-1">${SL.map((x,i)=>`<section class="itr-s" role="group" aria-roledescription="${t('diapositive','slide')}" aria-label="${i+1} ${t('sur','of')} ${n}">${x.v}<h2>${esc(x.h)}</h2>${x.p?`<p>${esc(x.p)}</p>`:''}${x.l?`<ul class="itr-l">${x.l.map(f=>`<li><span class="itr-i">${ic(f[0],19)}</span><span><b>${esc(f[1])}</b><small>${esc(f[2])}</small></span></li>`).join('')}</ul>`:''}</section>`).join('')}</div><div class="itr-ft"><div class="itr-dots">${SL.map((x,i)=>`<button type="button" data-x="dot" data-i="${i}" aria-label="${t('Diapositive','Slide')} ${i+1}"></button>`).join('')}</div><button type="button" class="btn pri itr-next" data-x="next">${t('Suivant','Next')}</button></div></div>`;
+ host.appendChild(d);
+ const tr=d.querySelector('.itr-track'),nx=d.querySelector('.itr-next'),dots=[...d.querySelectorAll('.itr-dots button')];
+ let cur=0,closing=false;
+ const upd=()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i===cur&&nx.dataset.i)return;cur=Math.max(0,Math.min(n-1,i));nx.dataset.i=cur;dots.forEach((b,j)=>b.setAttribute('aria-current',j===cur?'true':'false'));nx.textContent=cur===n-1?t('Commencer','Get started'):t('Suivant','Next')};
+ const go=i=>{tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ const close=()=>{if(closing)return;closing=true;S.introSeen=true;save();d.classList.add('out');setTimeout(()=>{d.remove();document.removeEventListener('keydown',key,true);done&&done()},260)};
+ const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='ArrowRight'){e.preventDefault();go(Math.min(n-1,cur+1))}else if(e.key==='ArrowLeft'){e.preventDefault();go(Math.max(0,cur-1))}};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;e.stopPropagation();const x=b.dataset.x;if(x==='skip')close();else if(x==='dot')go(+b.dataset.i);else if(x==='next'){if(cur>=n-1)close();else go(cur+1)}});
+ // drag with a mouse on desktop
+ let dg=null;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dg={x:e.clientX,l:tr.scrollLeft};tr.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(dg)tr.scrollLeft=dg.l-(e.clientX-dg.x)});
+ addEventListener('pointerup',e=>{if(!dg)return;const dx=e.clientX-dg.x;tr.classList.remove('drag');dg=null;go(Math.max(0,Math.min(n-1,cur+(dx<-40?1:dx>40?-1:0))))});
+ document.addEventListener('keydown',key,true);
+ upd();if(!matchMedia('(pointer: coarse)').matches)setTimeout(()=>nx.focus({preventScroll:true}),350);
 }
 
 /* ---------- static text (desktop pitch, document) ---------- */
