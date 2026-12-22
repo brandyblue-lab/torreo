@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, de Lyon et des environs, près de chez vous.">
+<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, Lyon, Marseille et des grandes villes de France, près de chez vous.">
 <meta name="theme-color" content="#3B2418">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Torréo">
 <meta property="og:title" content="Torréo">
-<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.">
+<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops des grandes villes de France.">
 <meta property="og:image" content="https://torreo.fr/icons/og.png">
 <meta property="og:url" content="https://torreo.fr/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1042,16 +1042,137 @@ P|Jean Macé|45.7450|4.8420
 P|Gerland|45.7310|4.8340
 P|Monplaisir|45.7450|4.8700
 P|Vaise|45.7740|4.8050
-P|Villeurbanne · Gratte-Ciel|45.7690|4.8800`;
-const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.12,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6}};
+P|Villeurbanne · Gratte-Ciel|45.7690|4.8800
+A|Marseille 1er|43.2990|5.3835
+A|Marseille 2e|43.3090|5.3690
+A|Marseille 3e|43.3130|5.3830
+A|Marseille 4e|43.3060|5.4010
+A|Marseille 5e|43.2930|5.4000
+A|Marseille 6e|43.2860|5.3810
+A|Marseille 7e|43.2840|5.3600
+A|Marseille 8e|43.2550|5.3810
+A|Marseille 9e|43.2390|5.4350
+A|Marseille 10e|43.2760|5.4210
+A|Marseille 11e|43.2880|5.4800
+A|Marseille 12e|43.3080|5.4450
+A|Marseille 13e|43.3470|5.4300
+A|Marseille 14e|43.3440|5.3880
+A|Marseille 15e|43.3560|5.3650
+A|Marseille 16e|43.3640|5.3250
+P|Vieux-Port|43.2951|5.3740
+P|Le Panier|43.2985|5.3695
+P|Noailles|43.2963|5.3805
+P|Cours Julien|43.2936|5.3835
+P|Longchamp|43.3035|5.3925
+P|La Joliette|43.3045|5.3665
+P|Castellane|43.2862|5.3840
+P|Endoume|43.2860|5.3600
+P|Les Catalans|43.2905|5.3560
+P|Prado|43.2720|5.3890
+P|Capitole|43.6045|1.4440
+P|Saint-Sernin|43.6085|1.4420
+P|Carmes|43.5975|1.4450
+P|Saint-Étienne|43.6000|1.4500
+P|Saint-Cyprien|43.5985|1.4320
+P|Saint-Aubin|43.6050|1.4560
+P|Jean Jaurès|43.6060|1.4490
+P|Bonnefoy|43.6170|1.4550
+P|Compans-Caffarelli|43.6105|1.4350
+P|Minimes|43.6200|1.4350
+P|Vieux-Nice|43.6970|7.2760
+P|Port|43.6990|7.2840
+P|Masséna|43.6970|7.2705
+P|Jean Médecin|43.7020|7.2670
+P|Libération|43.7100|7.2620
+P|Riquier|43.7060|7.2890
+P|Musiciens|43.7000|7.2610
+P|Garibaldi|43.7010|7.2805
+P|Cimiez|43.7195|7.2760
+P|Bouffay|47.2150|-1.5535
+P|Graslin|47.2130|-1.5625
+P|Commerce|47.2130|-1.5575
+P|Hauts-Pavés|47.2230|-1.5640
+P|Talensac|47.2210|-1.5585
+P|Saint-Félix|47.2290|-1.5570
+P|Île de Nantes|47.2060|-1.5500
+P|Gare · Champ de Mars|47.2130|-1.5480
+P|Zola|47.2130|-1.5850
+P|Doulon|47.2260|-1.5150
+P|Écusson|43.6110|3.8770
+P|Comédie|43.6086|3.8797
+P|Gambetta|43.6060|3.8700
+P|Beaux-Arts|43.6170|3.8810
+P|Boutonnet|43.6210|3.8690
+P|Antigone|43.6080|3.8890
+P|Figuerolles|43.6060|3.8660
+P|Port Marianne|43.6000|3.8980
+P|Cathédrale|48.5818|7.7509
+P|Petite France|48.5810|7.7410
+P|Krutenau|48.5790|7.7590
+P|Gare|48.5850|7.7350
+P|Neudorf|48.5660|7.7600
+P|Neustadt · Université|48.5850|7.7600
+P|Orangerie|48.5920|7.7750
+P|Halles · Faubourg de Pierre|48.5880|7.7450
+P|Saint-Pierre|44.8400|-0.5710
+P|Pey Berland|44.8378|-0.5770
+P|Saint-Michel|44.8345|-0.5655
+P|Victoire|44.8310|-0.5725
+P|Triangle d'Or|44.8430|-0.5760
+P|Chartrons|44.8530|-0.5700
+P|Fondaudège|44.8480|-0.5830
+P|Capucins|44.8310|-0.5670
+P|Saint-Jean|44.8260|-0.5570
+P|Bastide|44.8420|-0.5560
+P|Vieux-Lille|50.6410|3.0620
+P|Grand'Place|50.6367|3.0635
+P|République · Beaux-Arts|50.6310|3.0620
+P|Gares · Euralille|50.6370|3.0710
+P|Wazemmes|50.6260|3.0500
+P|Vauban|50.6330|3.0430
+P|Moulins|50.6210|3.0670
+P|Saint-Maurice Pellevoisin|50.6430|3.0880
+P|Centre · Mairie|48.1115|-1.6800
+P|Sainte-Anne|48.1145|-1.6805
+P|Saint-Germain|48.1095|-1.6765
+P|Colombier|48.1050|-1.6800
+P|Gare|48.1035|-1.6725
+P|Thabor|48.1145|-1.6700
+P|Lices|48.1125|-1.6845
+P|Sainte-Thérèse|48.0950|-1.6680
+P|Centre ancien|43.1225|5.9330
+P|Port|43.1195|5.9310
+P|Haute-Ville · Opéra|43.1245|5.9310
+P|Gare|43.1285|5.9295
+P|Mourillon|43.1080|5.9400
+P|Cathédrale|49.2538|4.0340
+P|Boulingrin|49.2590|4.0335
+P|Place d'Erlon|49.2550|4.0270
+P|Saint-Remi|49.2430|4.0420
+P|Gare · Clairmarais|49.2590|4.0230
+P|Hôtel de Ville|45.4400|4.3870
+P|Peuple|45.4375|4.3885
+P|Jacquard|45.4425|4.3840
+P|Fauriel|45.4260|4.3990
+P|Bellevue|45.4170|4.3920
+P|Châteaucreux|45.4430|4.3990
+P|Halles centrales|49.4905|0.1050
+P|Hôtel de Ville|49.4943|0.1078
+P|Perret · Porte Océane|49.4930|0.0960
+P|Saint-François|49.4865|0.1120
+P|Gare|49.4930|0.1250
+P|Sanvic|49.5060|0.1150
+P|Bléville|49.5250|0.1000`;
+const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.12,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6},marseille:{n:'Marseille',c:[43.2955,5.379],bb:[43.2,5.27,43.39,5.53],z:13.2},toulouse:{n:'Toulouse',c:[43.603,1.444],bb:[43.52,1.33,43.68,1.54],z:13.6},nice:{n:'Nice',c:[43.6985,7.269],bb:[43.64,7.16,43.77,7.34],z:13.6},nantes:{n:'Nantes',c:[47.2155,-1.5565],bb:[47.16,-1.66,47.3,-1.46],z:13.6},montpellier:{n:'Montpellier',c:[43.6095,3.877],bb:[43.55,3.78,43.67,3.97],z:14},strasbourg:{n:'Strasbourg',c:[48.5805,7.75],bb:[48.5,7.67,48.65,7.83],z:13.6},bordeaux:{n:'Bordeaux',c:[44.839,-0.576],bb:[44.77,-0.7,44.92,-0.5],z:13.6},lille:{n:'Lille',c:[50.6355,3.062],bb:[50.57,2.97,50.71,3.18],z:13.6},rennes:{n:'Rennes',c:[48.11,-1.679],bb:[48.06,-1.76,48.17,-1.59],z:14},toulon:{n:'Toulon',c:[43.1235,5.932],bb:[43.08,5.86,43.17,6.02],z:14},reims:{n:'Reims',c:[49.256,4.032],bb:[49.2,3.96,49.31,4.12],z:14},"saint-etienne":{n:'Saint-Étienne',c:[45.435,4.3885],bb:[45.38,4.33,45.49,4.46],z:13.6},"le-havre":{n:'Le Havre',c:[49.4945,0.108],bb:[49.46,0.04,49.55,0.22],z:13.2}};
+const NCITY=Object.keys(CITIES).length;
 const cityAt=(la,lo)=>{for(const k in CITIES){const b=CITIES[k].bb;if(la>b[0]&&la<b[2]&&lo>b[1]&&lo<b[3])return k}return ''};
 const curCity=()=>{const h=here();return cityAt(h[0],h[1])||'paris'};
 const QN={paris:['Montmartre · Sacré-Cœur','Pigalle · SoPi','Batignolles','Opéra','Canal Saint-Martin','Belleville','Oberkampf','Le Marais','Saint-Germain-des-Prés','Quartier latin','Montparnasse','Butte-aux-Cailles','Bercy Village','La Villette'],lyon:null};
 function quarts(k){places();const inC=p=>cityAt(p.lat,p.lng)===k;return {A:PLACES.filter(p=>p.k==='A'&&inC(p)),P:PLACES.filter(p=>p.k==='P'&&inC(p)&&(!QN[k]||QN[k].includes(p.n))).sort((a,b)=>a.n.localeCompare(b.n,'fr'))}}
 function curQuart(k){
- const short=n=>String(n).replace(/^(Paris|Lyon) /,'');
+ const short=n=>String(n).replace(/^(Paris|Lyon|Marseille) /,'');
  if(S.loc&&typeof S.loc==='object'&&S.loc.q)return {n:S.loc.n,lab:short(S.loc.n)};
- const h=here();let b=null,bd=1e9;quarts(k).A.forEach(p=>{const d=(p.lat-h[0])**2+((p.lng-h[1])*.66)**2;if(d<bd){bd=d;b=p}});
+ const h=here(),qk=quarts(k);let b=null,bd=1e9;(qk.A.length?qk.A:qk.P).forEach(p=>{const d=(p.lat-h[0])**2+((p.lng-h[1])*.66)**2;if(d<bd){bd=d;b=p}});
  return {n:'',lab:b?short(b.n):t('Tous','All')};
 }
 function cityBar(){
@@ -1059,7 +1180,7 @@ function cityBar(){
  const opt=(a,v,lab,on,sub)=>`<button type="button" role="option" aria-selected="${on}" data-a="ddpick" data-k="${a}" data-v="${esc(v)}"><span>${esc(lab)}${sub?`<small>${sub}</small>`:''}</span>${on?ic(I.check,16):''}</button>`;
  const nIn=c=>SHOPS.filter(s=>cityAt(s.lat,s.lng)===c).length;
  return `<div class="ccq pad"><div class="ddw"><button type="button" class="ddb" data-a="dd" data-v="city" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-city"><small>${t('Ville','City')}</small><b>${esc(CITIES[k].n)}</b>${ic(I.down,14)}</button><div class="ddm" id="dd-city" role="listbox" aria-label="${t('Choisir une ville','Choose a city')}">${Object.keys(CITIES).map(c=>{const n=nIn(c);return opt('city',c,CITIES[c].n,c===k,n?pl(n,'shop','shop'):t('bientôt','soon'))}).join('')}</div></div>
-<div class="ddw"><button type="button" class="ddb" data-a="dd" data-v="quart" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-quart"><small>${t('Quartier','Area')}</small><b>${esc(cq.lab)}</b>${ic(I.down,14)}</button><div class="ddm r" id="dd-quart" role="listbox" aria-label="${t('Choisir un quartier','Choose an area')}"><div class="ddh">${t('Arrondissements','Arrondissements')}</div>${q.A.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}${q.P.length?`<div class="ddh">${t('Quartiers','Neighbourhoods')}</div>${q.P.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}`:''}</div></div></div>`;
+<div class="ddw"><button type="button" class="ddb" data-a="dd" data-v="quart" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-quart"><small>${t('Quartier','Area')}</small><b>${esc(cq.lab)}</b>${ic(I.down,14)}</button><div class="ddm r" id="dd-quart" role="listbox" aria-label="${t('Choisir un quartier','Choose an area')}">${q.A.length?`<div class="ddh">${t('Arrondissements','Arrondissements')}</div>`:''}${q.A.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}${q.P.length?`<div class="ddh">${t('Quartiers','Neighbourhoods')}</div>${q.P.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}`:''}</div></div></div>`;
 }
 function ddClose(){document.querySelectorAll('.ddm.open').forEach(m=>{m.classList.remove('open');const b=m.previousElementSibling;if(b)b.setAttribute('aria-expanded','false')})}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.ddw'))ddClose()},true);
@@ -1177,8 +1298,8 @@ function all(){const m=memo();return m.a||(m.a=C.concat(S.pro.added).map(c=>Obje
 const byId=id=>{const m=memo();if(!m.by)m.by=new Map(all().map(c=>[c.id,c]));return m.by.get(id)};
 const stockOf=c=>S.pro.stock[c.id]||c.stock;
 const inRayon=c=>stockOf(c)!=='out';
-/* prix à plus de 40 % sous le prix moyen du quartier : moyenne des prix au kilo médians des shops à moins de 1,5 km (au moins 3 shops ; sinon même arrondissement, sinon tout Paris) */
-function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3)n=D.med;r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.5*r}
+/* prix à plus de 40 % sous le prix moyen du quartier : moyenne des prix au kilo médians des shops à moins de 1,5 km (au moins 3 shops ; sinon même arrondissement, sinon même ville) */
+function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3){const ck=cityAt(s.lat,s.lng);n=D.med.filter(o=>cityAt(o.s.lat,o.s.lng)===ck)}r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.5*r}
 const pE=c=>dealOf(c)?`<span class="deal" title="${t('Moitié prix ou moins par rapport à la moyenne du quartier','Half the local average price or less')}">${eur(c.price)}</span>`:eur(c.price);
 function score(c){
  const p=S.prefs;let s=50;
@@ -1289,7 +1410,7 @@ async function loadStreets(){
  }catch(e){STREETS_ST=0}
 }
 function hiL(name,toks){let h=esc(name);const n=nrm(name);toks.forEach(w=>{if(!w)return;const i=n.indexOf(w);if(i>=0&&n.length===name.length)h=esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+w.length))+'</mark>'+esc(name.slice(i+w.length))});return h}
-const arrOf=(lat,lng)=>{let b=null,bd=1e9;(PLACES||[]).forEach(p=>{if(p.k!=='A')return;const d=(p.lat-lat)**2+((p.lng-lng)*.66)**2;if(d<bd){bd=d;b=p}});return b?b.n.replace('Paris ',''):''};
+const arrOf=(lat,lng)=>{let b=null,bd=1e9;const ck=cityAt(lat,lng);if(ck&&!['paris','lyon','marseille'].includes(ck))return CITIES[ck].n;(PLACES||[]).forEach(p=>{if(p.k!=='A')return;const d=(p.lat-lat)**2+((p.lng-lng)*.66)**2;if(d<bd){bd=d;b=p}});return b?b.n.replace('Paris ',''):''};
 let BAN={q:'',r:[]},BANP=0,BANT=0;
 function banQ(q){
  clearTimeout(BANT);q=String(q||'').slice(0,80);
@@ -1303,8 +1424,8 @@ function banQ(q){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
   }
   BANP=0;
-  const out=((j&&j.features)||[]).filter(f=>/^(75|92|93|94|69)\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
-   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||'Paris'))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
+  const out=((j&&j.features)||[]).filter(f=>f.properties&&f.geometry&&cityAt(f.geometry.coordinates[1],f.geometry.coordinates[0])).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
+   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||''))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
   BAN={q,r:out};
   const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
  },200);
@@ -1614,7 +1735,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=45',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=46',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1669,7 +1790,7 @@ V.discover=()=>{
  const shopsN=new Set(near.map(c=>c.s)).size,news=near.filter(c=>c.nw),lows=near.filter(c=>stockOf(c)==='low');
  const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
  fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8); /* 2 cafés par shop au plus tant qu'il y a le choix */
- const pxm={};all().forEach(c=>{if(inRayon(c)&&isFinite(c.shop.dist))(pxm[c.s]=pxm[c.s]||{s:c.shop,c:[]}).c.push(c)});const prox=Object.values(pxm).sort((a,b)=>a.s.dist-b.s.dist).slice(0,20),fyT=S.fyTab==='near'?'near':'fy';
+ const pxm={};all().forEach(c=>{if(inRayon(c)&&c.shop.dist<=30)(pxm[c.s]=pxm[c.s]||{s:c.shop,c:[]}).c.push(c)});const prox=Object.values(pxm).sort((a,b)=>a.s.dist-b.s.dist).slice(0,20),fyT=S.fyTab==='near'?'near':'fy';
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
  const newest=Math.min(99,...shops.filter(s=>s.dist<=p.radius).map(s=>s.h));
@@ -1679,10 +1800,10 @@ V.discover=()=>{
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Origine, arôme, coffee shop…','Origin, flavour, coffee shop…')}</span></button>
 <div class="qk"><div class="chips hs" role="group" aria-label="${t('Raccourcis','Shortcuts')}">${quick.map(x=>`<button class="chip" data-a="quick" data-k="${x[0]}" data-v="${x[1]}">${x[2]}</button>`).join('')}</div></div>
 <button class="tbtn${S.tasteSet?'':' new'}" data-a="taste"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small>${S.tasteSet?esc(prof):t('Méthode, arômes, process, budget : 20 secondes','Method, flavours, process, budget: 20 seconds')}</small></span><span class="tg2">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
-<section class="sec"><div style="margin-bottom:12px"><div class="seg fyseg" role="tablist" aria-label="${t('Sélection de cafés','Coffee selection')}"><button role="tab" data-a="fytab" data-v="fy" aria-pressed="${fyT==='fy'}" aria-selected="${fyT==='fy'}">${t('Pour vous','For you')}</button><button role="tab" data-a="fytab" data-v="near" aria-pressed="${fyT==='near'}" aria-selected="${fyT==='near'}">${t('À proximité','Nearby')}</button></div></div>
+${!LOADING&&!prox.length?'':`<section class="sec"><div style="margin-bottom:12px"><div class="seg fyseg" role="tablist" aria-label="${t('Sélection de cafés','Coffee selection')}"><button role="tab" data-a="fytab" data-v="fy" aria-pressed="${fyT==='fy'}" aria-selected="${fyT==='fy'}">${t('Pour vous','For you')}</button><button role="tab" data-a="fytab" data-v="near" aria-pressed="${fyT==='near'}" aria-selected="${fyT==='near'}">${t('À proximité','Nearby')}</button></div></div>
 ${fyT==='fy'?`<div class="sec-h"><div><div class="sub">${esc(prof)}</div></div><button class="lnk" data-a="taste">${t('Modifier','Edit')}</button></div>
 ${fy.length?`<div class="hs fyin">${fy.map(x=>card(x[0],x[1])).join('')}</div>`:`<div class="card empty fyin"><h3>${t('Rien qui corresponde à votre profil ici','Nothing matches your taste here')}</h3><span>${t('Élargissez le rayon ou ajustez vos goûts dans le profil.','Widen the radius or adjust your taste in your profile.')}</span></div>`}`:`<div class="sec-h"><div><div class="sub">${t('Du plus proche au plus lointain','Closest first')}</div></div></div>
-${prox.length?`<div class="hs fyin">${prox.map(o=>shopTile(o.s,o.c)).join('')}</div>`:`<div class="card empty fyin"><h3>${t('Aucun café en rayon pour l’instant','No coffee in stock yet')}</h3></div>`}`}</section>
+${prox.length?`<div class="hs fyin">${prox.map(o=>shopTile(o.s,o.c)).join('')}</div>`:`<div class="card empty fyin"><h3>${t('Aucun café en rayon pour l’instant','No coffee in stock yet')}</h3></div>`}`}</section>`}
 ${news.length?`<section class="sec"><div class="sec-h"><h2>${t('Arrivages','New arrivals')}</h2><button class="lnk" data-a="search">${t('Tout voir','See all')}</button></div><div class="rows">${news.slice(0,5).map(row).join('')}</div></section>`:''}
 ${lows.length?`<section class="sec"><div class="sec-h"><h2>${t('Derniers sachets','Last bags')}</h2></div><div class="hs">${lows.slice(0,10).map(c=>card(c)).join('')}</div></section>`:''}
 <section class="sec"><div class="sec-h"><h2>${t('Coffee shops autour','Coffee shops nearby')}</h2><button class="lnk" data-a="tab" data-v="radar">Radar</button></div><div class="hs">${shops.slice(0,12).map(shopCard).join('')}</div></section>
@@ -1825,7 +1946,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Vous tenez un coffee sho
 </div></details>
 </div>
 <button class="rstb" data-a="reset">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',18,2.2)} ${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')}</button>
-<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops à Paris, Lyon et autour.`,`${n} coffees tracked across ${SHOPS.length} shops in Paris, Lyon and around.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
+<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops dans ${NCITY} villes de France.`,`${n} coffees tracked across ${SHOPS.length} shops in ${NCITY} French cities.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
 };
 
 V.pro=()=>{
@@ -1917,7 +2038,7 @@ function intro(done){
   [I.heart,t('Vos suivis','Your saved coffees'),t('Gardez vos cafés préférés et comparez-les côte à côte.','Keep your favourite coffees and compare them side by side.')]];
  const SL=[
   {v:`<div class="itr-v itr-v1"><span class="itr-ring"></span><span class="itr-ring r2"></span>${mark(58,'var(--br)','var(--br)','var(--sf)')}</div>`,h:t('Le bon café en grains, près de chez vous','Great coffee beans, close to you'),p:t('Torréo repère chaque jour les sacs de café en vente dans les coffee shops et chez les torréfacteurs autour de vous : origine, notes, prix au kilo et disponibilité.','Every day, Torréo finds the bags of coffee on sale in the coffee shops and roasters around you: origin, tasting notes, price per kilo and stock.')},
-  {v:`<div class="itr-v">${introHex()}</div>`,h:t('Pensé pour la France','Made for France'),p:t('Une appli de localisation de café conçue entièrement pour la France. Des boutiques indépendantes relevées une à une, des prix en euros, Paris et Lyon pour commencer, d’autres villes bientôt.','A coffee-finding app designed entirely for France. Independent shops tracked one by one, prices in euros, Paris and Lyon to start, more cities soon.')},
+  {v:`<div class="itr-v">${introHex()}</div>`,h:t('Pensé pour la France','Made for France'),p:t(`Une appli de localisation de café conçue entièrement pour la France. Des boutiques indépendantes relevées une à une, des prix en euros, de Paris à Marseille : ${NCITY} villes, et d’autres bientôt.`,`A coffee-finding app designed entirely for France. Independent shops tracked one by one, prices in euros, from Paris to Marseille: ${NCITY} cities, with more to come.`)},
   {v:'',h:t('Tout pour bien choisir','Everything to choose well'),p:'',l:F}];
  const n=SL.length;
  const d=document.createElement('div');d.id='intro';d.className='intro';
@@ -1948,7 +2069,7 @@ function renderStatic(){
 <p>${t('Les cafés en grains vraiment en vente, dans les coffee shops autour de vous. Filtrez selon vos goûts, comparez, et ne vous déplacez plus pour rien.','The whole-bean coffees actually on sale in the coffee shops around you. Filter by taste, compare, and never make a wasted trip again.')}</p>
 <ul><li><i></i>${t('Stock déclaré par les shops ou synchro e-shop','Stock declared by shops, synced from e-shops or linked accounts')}</li><li><i></i>${t('Chaque info affiche son âge, les clients la confirment','Every piece of info shows its age, and customers confirm it')}</li><li><i></i>${t('Fiche producteur, process, altitude et prix au kilo','Producer, process, altitude and price per kilo')}</li></ul>
 <div style="margin-top:26px">${langSw(true)}</div>
-<small>${LIVE?t('Données réelles, relevées chaque jour sur les e-shops des torréfacteurs parisiens','Real data, checked daily on Paris roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
+<small>${LIVE?t('Données réelles, relevées chaque jour sur les e-shops des torréfacteurs','Real data, checked daily on roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
  $('#tabs').setAttribute('aria-label',t('Navigation principale','Main navigation'));
 }
 
@@ -1960,7 +2081,7 @@ function fitRadius(){
  if(!LIVE||S.radSet)return;
  const k=here().join()+'|'+C.length;if(S.radK===k)return;S.radK=k;
  const near={};all().forEach(c=>{if(!inRayon(c)||!isFinite(c.shop.dist))return;const id=c.shop.catalogFrom||c.s;near[id]=Math.min(near[id]??1e9,c.shop.dist)});
- const ds=Object.values(near),nb=r=>ds.filter(d=>d<=r).length,best=Math.min(3,nb(RADS[RADS.length-1])),r=best?RADS.find(x=>nb(x)>=best):RADS[0];
+ const ds=Object.values(near),nb=r=>ds.filter(d=>d<=r).length,best=Math.min(3,nb(RADS[RADS.length-1])),sn=x=>SHOPS.filter(s=>shop(s.id).dist<=x).length,r=best?RADS.find(x=>nb(x)>=best):(RADS.find(x=>sn(x)>=3)||RADS.find(x=>sn(x)>0)||RADS[0]);
  S.prefs.radius=r;S.f.radius=r;if(!S.fit0){S.fit0=true;refit()} /* carte ouverte avant l'arrivée des données */
 }
 function render(anim){
@@ -2093,7 +2214,7 @@ function autoLoc(){
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
   if(cityAt(la,lo)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
-  else toast(t('Torréo couvre Paris et Lyon pour l’instant : choisissez votre ville sur la carte','Torréo covers Paris and Lyon for now: pick your city on the map'));
+  else toast(t('Torréo n’est pas encore dans votre ville : choisissez-en une autre sur la carte','Torréo isn’t in your city yet: pick another one on the map'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
 H?.ready?H.ready(start):start(H?.data);
@@ -2108,7 +2229,7 @@ const procBase=p=>{const s=norm(p||'');return /^lav/.test(s)?'Lavé':/^nat/.test
 const KIND={roaster:['Torréfacteur','Roaster'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & torréfaction','Coffee shop & roastery']};
 function applyLive(shops,coffees,meta){
  const now=Date.now();
- SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1];return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):((String(x.addr||'').match(/\b(?:9[234]|7[78]|9[15]|69)\d{3}\s+([^,]+?)\s*$/)||[])[1]||'Paris'),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
  C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||'Assemblage'),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s)&&c.price>0);
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});

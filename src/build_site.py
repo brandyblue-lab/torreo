@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER = '45'
+VER = '46'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -19,14 +19,14 @@ def rep(old, new, count=1):
 # ---- head: PWA, MapLibre, social
 rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    '<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, de Lyon et des environs, près de chez vous.">\n'
+    '<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, Lyon, Marseille et des grandes villes de France, près de chez vous.">\n'
     '<meta name="theme-color" content="#3B2418">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     '<meta name="apple-mobile-web-app-title" content="Torréo">\n'
     '<meta property="og:title" content="Torréo">\n'
-    '<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.">\n'
+    '<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops des grandes villes de France.">\n'
     '<meta property="og:image" content="https://torreo.fr/icons/og.png">\n'
     '<meta property="og:url" content="https://torreo.fr/">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -67,8 +67,8 @@ function banQ(q){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
   }
   BANP=0;
-  const out=((j&&j.features)||[]).filter(f=>/^(75|92|93|94|69)\\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
-   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||'Paris'))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
+  const out=((j&&j.features)||[]).filter(f=>f.properties&&f.geometry&&cityAt(f.geometry.coordinates[1],f.geometry.coordinates[0])).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
+   return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||''))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
   BAN={q,r:out};
   const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
  },200);
@@ -174,7 +174,7 @@ open(f'{OUT}/index.html', 'w', encoding='utf-8').write(h)
 # ---- manifest, service worker, hosting files
 json.dump({
     'name': 'Torréo', 'short_name': 'Torréo', 'lang': 'fr',
-    'description': 'Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.',
+    'description': 'Les cafés en grains en vente en ce moment dans les coffee shops des grandes villes de France.',
     'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#3B2418', 'theme_color': '#3B2418',
     'icons': [
