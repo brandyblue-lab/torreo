@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=robots content="noindex"><pre id=o>...</pre><script>
-const B='https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets';
-(async()=>{let t='';for(const u of ['?where=search(%22osm%20france%22)&limit=40&select=dataset_id','/osm-france-food-service/records?limit=2','/osm-shop-fr/records?limit=2']){try{const r=await fetch(B+u);t+=u+' '+r.status+' '+(await r.text()).slice(0,1500)+'\n'}catch(e){t+=u+' '+e+'\n'}}
-try{const r=await fetch('https://data.geopf.fr/geocodage/search?limit=3&q='+encodeURIComponent('37 rue Jean Lolive 93170 Bagnolet'));t+=JSON.stringify((await r.json()).features.map(f=>[f.properties.label,f.properties.score,f.geometry.coordinates]))}catch(e){t+=e}
-document.getElementById('o').textContent='FIN '+t})()</script>
