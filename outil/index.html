@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name=robots content="noindex,nofollow"><title>outil</title>
+<style>body{font:12px monospace;margin:4px}pre{white-space:pre-wrap;margin:0}figure{display:inline-block;margin:3px;width:140px;vertical-align:top}figure img{width:140px;height:100px;object-fit:contain;background:#ccc}figcaption{overflow:hidden;height:15px}</style><pre id=o>...</pre><div id=g></div><script>
+const q=JSON.parse(decodeURIComponent(location.hash.slice(1)||'{}')),o=document.getElementById('o'),g=document.getElementById('g');
+const strip=(h,n)=>{const d=new DOMParser().parseFromString(h||'','text/html');d.querySelectorAll('style,script').forEach(x=>x.remove());return d.body.textContent.replace(/\s+/g,' ').trim().slice(0,n)};
+const T=(p,ms=15000)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
+const J=async u=>{const r=await T(fetch(u,{credentials:'omit'}));if(!r.ok)throw Error(r.status);return r.json()};
+const img=u=>T(new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r([i.naturalWidth,i.naturalHeight]);i.onerror=()=>r(null);i.src=u}),9000).catch(()=>null);
+const nd=q.n||160;
+const F={
+ async wp(d){const r=await J(`https://${d}/wp-json/?_fields=name,site_icon_url,site_logo,namespaces`);return JSON.stringify([r.name,r.site_icon_url||'',(r.namespaces||[]).includes('wc/store/v1')?'WOO':''])},
+ async woo(d){let L=[];for(let p=1;p<4;p++){const r=await J(`https://${d}/wp-json/wc/store/v1/products?per_page=100&page=${p}`);L=L.concat(r);if(r.length<100)break}
+  return L.filter(x=>flt(x.name+' '+x.categories.map(c=>c.name).join(' '))).map(x=>[strip(x.name,90),x.prices.price/10**x.prices.currency_minor_unit,x.is_in_stock?1:0,x.categories.map(c=>strip(c.name,30)).join('/'),x.attributes.map(a=>strip(a.name,18)+':'+a.terms.map(t=>strip(t.name,24)).slice(0,9).join('/')).join(';').slice(0,220),x.permalink.replace(/^https?:\/\/[^/]+/,''),(x.images[0]||{}).src||'',strip(x.short_description||x.description,nd)].join('|')).join('\n')},
+ async shp(d){let L=[];for(let p=1;p<4;p++){const r=await J(`https://${d}/products.json?limit=250&page=${p}`);L=L.concat(r.products);if(r.products.length<250)break}
+  return L.filter(x=>flt(x.title+' '+x.product_type+' '+x.tags)).map(x=>[x.title,x.variants.slice(0,q.v||4).map(v=>v.title+'='+v.price+(v.available?'':'x')).join('/'),x.product_type,String(x.tags).slice(0,80),x.handle,((x.images[0]||{}).src||'').replace(/\?.*/,''),strip(x.body_html,nd)].join('|')).join('\n')},
+ async ico(d){const c=['apple-touch-icon.png','apple-touch-icon-180x180.png','apple-touch-icon-precomposed.png','android-chrome-192x192.png','favicon-196x196.png','favicon.svg','favicon.png','favicon.ico','logo.png'];const R=await Promise.all(c.map(async x=>{const s=await img(`https://${d}/${x}`);return s?x+':'+s.join('x'):''}));return R.filter(Boolean).join(' ')||'-'},
+ async med(d){const r=await J(`https://${d}/wp-json/wp/v2/media?media_type=image&per_page=${q.pp||60}&page=${q.pg||1}&orderby=date&order=${q.or||'desc'}&_fields=source_url,alt_text,media_details`);
+  const L=r.filter(x=>x.media_details&&x.media_details.width>=700&&x.media_details.width<=9000);L.forEach((x,i)=>{const z=(x.media_details.sizes||{});fig((z.medium||z.thumbnail||z.full||{}).source_url||x.source_url,i)});
+  return L.map((x,i)=>{const z=(x.media_details.sizes||{});return i+' '+((z.large||z.medium_large||{}).source_url||x.source_url)+' '+strip(x.alt_text,50)}).join('\n')},
+ async js(u){return strip(JSON.stringify(await J('https://'+u)),q.n||3000)},
+ async img(u){const s=await img('https://'+u);if(s)fig('https://'+u,u.split('/')[0].slice(0,20)+' '+s.join('x'));return s?s.join('x'):'KO'}
+};
+const flt=s=>!(q.ex&&RegExp(q.ex,'i').test(s))&&!(q.in&&!RegExp(q.in,'i').test(s));
+function fig(u,c){const f=document.createElement('figure'),i=new Image();i.referrerPolicy='no-referrer';i.src=u;const t=document.createElement('figcaption');t.textContent=c;f.append(i,t);g.append(f)}
+(async()=>{const d=q.d||[];const R=await Promise.all(d.map(async x=>{const m=q.m.split('+');let out=[];for(const k of m){try{out.push((m.length>1?k+' ':'')+await F[k](x))}catch(e){out.push(k+' ERR '+String(e.message).slice(0,40))}}return '## '+x+'\n'+out.join('\n')}));o.textContent=R.join('\n')+'\nFIN';document.title='FIN'})();
+</script>
