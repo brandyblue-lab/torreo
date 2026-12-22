@@ -2444,7 +2444,7 @@ function intro(done){
 /* ---------- static text (desktop pitch, document) ---------- */
 function renderStatic(){
  document.documentElement.lang=S.lang;
- document.title='Torréo';
+ document.title=t('Torréo : coffee shops, brûleries et cafés de spécialité en France','Torréo: coffee shops, roasteries and speciality coffee in France');
  const P=$('#pitch');if(!P)return;
  P.innerHTML=`<div class="lock">${mark(54,'#F1D9A8','#fff','#3B2418')}<b>torréo</b></div>
 <p>${t('Tout le café de spécialité en France : où le boire, qui le torréfie, où acheter ses grains et comment le préparer.','All of France’s speciality coffee: where to drink it, who roasts it, where to buy beans and how to brew them.')}</p>
