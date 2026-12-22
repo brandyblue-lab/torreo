@@ -610,12 +610,12 @@ main.mapon{overflow:hidden;position:relative}
 .lc.t-roast i{border-radius:7px;transform:rotate(45deg) scale(.84)}.lc.t-roast i svg{transform:rotate(-45deg)}.lc.t-store i{border-radius:8px}
 .lc.pl{padding-left:13px}
 .lc[aria-pressed=true]{background:var(--tb,#3B2418);color:#fff}.lc[aria-pressed=true] i{background:rgb(255 255 255/.2)}
-.mv .mapc{top:auto;bottom:calc(var(--pk,188px) + 12px);right:12px;z-index:6}
+.mv .mapc{top:auto;bottom:calc(var(--pk,200px) + 12px);right:12px;z-index:6}
 .mv .mapc button{background:var(--sf);color:var(--ink)}.mv .mapc button[aria-pressed=true]{background:#6B3F24;color:#fff}
 @media (pointer:coarse){.mv .mapc .zz{display:none}}
 .mv .maph{left:12px;right:12px;top:112px}
-.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,188px)}
-.mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:188px;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,200px)}
+.mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:200px;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;transition:height .3s cubic-bezier(.2,.8,.2,1)}
 .mvs.up{height:calc(100% - 64px)}
 .mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 9px;position:relative;touch-action:none;width:100%;text-align:left}
 .mvh::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--ln)}
@@ -1772,7 +1772,7 @@ function mountRaster(){
  const el=$('#map');if(!el)return;
  if(MAP)MAP.destroy();
  const h=here();
- const st={z:S.mz||fitZ(),c:S.mc||h};
+ const st={z:Math.max(MZ[0]+1,Math.min(MZ[1],S.mz||fitZ())),c:S.mz&&S.mz<9?h:S.mc||h}; /* cette carte de secours ne descend pas à l'échelle du pays */
  el.innerHTML=`<div class="mt"></div><div class="mrad"></div><div class="mo"></div><div class="matt">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
  const tl=el.querySelector('.mt'),ov=el.querySelector('.mo'),rad=el.querySelector('.mrad'),tiles=new Map();
  // markers
@@ -1787,7 +1787,7 @@ function mountRaster(){
  const me=document.createElement('div');me.className='me';me.setAttribute('role','img');me.setAttribute('aria-label',t('Votre repère','Your pin'));ov.appendChild(me);
  let W=0,Hh=0;
  const size=()=>{W=el.clientWidth;Hh=el.clientHeight};
- const clampC=()=>{const b=CITIES[curCity()].bb;st.c=[Math.min(b[2],Math.max(b[0],st.c[0])),Math.min(b[3],Math.max(b[1],st.c[1]))]};
+ const clampC=()=>{const b=cityAt(h[0],h[1])?CITIES[curCity()].bb:[h[0]-.15,h[1]-.2,h[0]+.15,h[1]+.2];st.c=[Math.min(b[2],Math.max(b[0],st.c[0])),Math.min(b[3],Math.max(b[1],st.c[1]))]};
  const toScr=(la,lo)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z),[x,y]=wpx(la,lo,st.z);return [x-cx+W/2,y-cy+Hh/2]};
  const toLL=(sx,sy)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z);return wll(cx+sx-W/2,cy+sy-Hh/2,st.z)};
  function draw(){
@@ -1796,6 +1796,7 @@ function mountRaster(){
   const [cx,cy]=wpx(st.c[0],st.c[1],nz);const ox=W/2-cx*sc,oy=Hh/2-cy*sc;
   const x0=Math.floor(-ox/ts),x1=Math.floor((W-ox)/ts),y0=Math.floor(-oy/ts),y1=Math.floor((Hh-oy)/ts);
   const want=new Set();
+  if((x1-x0+1)*(y1-y0+1)>120)return;
   for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
    const k=fz+'/'+x+'/'+y;want.add(k);let im=tiles.get(k);
    if(!im){im=new Image();im.alt='';im.draggable=false;im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};im.src='tiles/'+k+'.jpg?v=3';tiles.set(k,im);tl.appendChild(im)}
@@ -2054,7 +2055,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=59',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=60',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2413,7 +2414,7 @@ function render(anim){
  main.scrollTop=same?st:0;
  if(!same&&anim){main.classList.remove('in-r','in-l','fade','in-s');void main.offsetWidth;main.classList.add(anim)}
  lastKey=key;setHash();
- const unr=ALERTS.filter(a=>!S.read.includes(a.id)).length;
+ const unr=LOADING?0:ALERTS.filter(a=>!S.read.includes(a.id)).length;
  const T=[['discover',t('Accueil','Home'),I.compass],['radar',t('Carte','Map'),I.pin],['beans',t('Grains','Beans'),I.bean],['follow',t('Carnet','Journal'),I.book],['profile',t('Profil','Profile'),I.user]];
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
  tabs.innerHTML=T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join('');
@@ -2646,6 +2647,7 @@ function mvsHTML(){
  const w=WK(),bb=mapBB(),h=here();let P=mapPl();
  if(w.length)P.sort((a,b)=>w.indexOf(a.id)-w.indexOf(b.id));
  else{
+  if(!bb&&P.some(s=>s.dist<=15))P=P.filter(s=>s.dist<=15);
   if(bb)P=P.filter(s=>s.lat>bb[0]&&s.lat<bb[2]&&s.lng>bb[1]&&s.lng<bb[3]);
   const inB=!bb||(h[0]>bb[0]&&h[0]<bb[2]&&h[1]>bb[1]&&h[1]<bb[3]),c=bb?[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]:h;
   P.sort(inB?byDist:(a,b)=>((a.lat-c[0])**2+(a.lng-c[1])**2*.5)-((b.lat-c[0])**2+(b.lng-c[1])**2*.5));
@@ -2834,7 +2836,7 @@ Object.assign(A,{
  mup:()=>{S.mup=!S.mup;MVL=40;const e=$('#mvs');if(!e)return;e.classList.toggle('up',S.mup);e.innerHTML=mvsHTML()},
  mvmore:()=>{MVL+=40;const e=$('#mvs'),y=e.querySelector('.mvb').scrollTop;e.innerHTML=mvsHTML();e.querySelector('.mvb').scrollTop=y},
  mfr:()=>{if(MAP&&MAP.france)MAP.france();else toast(t('Choisissez une ville ci-dessus','Pick a city above'))},
- mfrgo:()=>{S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
+ mfrgo:()=>{if(typeof glOK==='function'&&!glOK()&&window.maplibregl){toast(t('Choisissez une ville dans la liste','Pick a city from the list'));return}S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
  mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},
  orig:e=>{const v=coN(e.dataset.v);S.q=nrm(S.q)===nrm(v)?'':v;LIM=60;FLIM=20;render()},
  go:e=>nav(e.dataset.v),

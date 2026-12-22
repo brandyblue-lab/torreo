@@ -113,6 +113,7 @@ function mvsHTML(){
  const w=WK(),bb=mapBB(),h=here();let P=mapPl();
  if(w.length)P.sort((a,b)=>w.indexOf(a.id)-w.indexOf(b.id));
  else{
+  if(!bb&&P.some(s=>s.dist<=15))P=P.filter(s=>s.dist<=15);
   if(bb)P=P.filter(s=>s.lat>bb[0]&&s.lat<bb[2]&&s.lng>bb[1]&&s.lng<bb[3]);
   const inB=!bb||(h[0]>bb[0]&&h[0]<bb[2]&&h[1]>bb[1]&&h[1]<bb[3]),c=bb?[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]:h;
   P.sort(inB?byDist:(a,b)=>((a.lat-c[0])**2+(a.lng-c[1])**2*.5)-((b.lat-c[0])**2+(b.lng-c[1])**2*.5));
@@ -301,7 +302,7 @@ Object.assign(A,{
  mup:()=>{S.mup=!S.mup;MVL=40;const e=$('#mvs');if(!e)return;e.classList.toggle('up',S.mup);e.innerHTML=mvsHTML()},
  mvmore:()=>{MVL+=40;const e=$('#mvs'),y=e.querySelector('.mvb').scrollTop;e.innerHTML=mvsHTML();e.querySelector('.mvb').scrollTop=y},
  mfr:()=>{if(MAP&&MAP.france)MAP.france();else toast(t('Choisissez une ville ci-dessus','Pick a city above'))},
- mfrgo:()=>{S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
+ mfrgo:()=>{if(typeof glOK==='function'&&!glOK()&&window.maplibregl){toast(t('Choisissez une ville dans la liste','Pick a city from the list'));return}S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
  mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},
  orig:e=>{const v=coN(e.dataset.v);S.q=nrm(S.q)===nrm(v)?'':v;LIM=60;FLIM=20;render()},
  go:e=>nav(e.dataset.v),
