@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '35'
+VER = '36'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -70,7 +70,7 @@ function banQ(q){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
   }
   BANP=0;
-  const out=((j&&j.features)||[]).filter(f=>/^(75|92|93|94)\\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
+  const out=((j&&j.features)||[]).filter(f=>/^(75|92|93|94|69)\\d{3}$/.test(f.properties&&f.properties.postcode||'')&&f.geometry).slice(0,6).map(f=>{const p=f.properties,ar=/^75/.test(p.postcode)?+p.postcode.slice(3):0;
    return {k:'B',n:String(p.name||p.label),sub:(ar?ar+(ar===1?'er':'e')+' '+t('arrondissement','arrondissement'):String(p.city||'Paris'))+(p.type==='housenumber'?' · '+t('adresse exacte','exact address'):''),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],s:nrm(String(p.name||''))}});
   BAN={q,r:out};
   const el=$('#locq');if(el&&el.value.slice(0,80)===q){const r2=$('#locres');if(r2)r2.innerHTML=locRes(q)}
@@ -88,6 +88,7 @@ rep("if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value)}"
 rep("t('Rues, stations et quartiers : © contributeurs OpenStreetMap.','Streets, stations and areas: © OpenStreetMap contributors.')",
     "t('Adresses : Base Adresse Nationale. Stations et quartiers : © contributeurs OpenStreetMap.','Addresses: Base Adresse Nationale. Stations and areas: © OpenStreetMap contributors.')")
 
+rep("${curCity()!=='paris'?`<div class=\"mnt\">${t('Fond de carte de cette ville : sur torreo.fr','Street map for this city: on torreo.fr')}</div>`:''}", "")
 # ---- vector map (MapLibre + OpenFreeMap, Torréo style); the raster map stays as fallback
 rep('function mountMap(){\n const el=$(\'#map\');if(!el)return;\n if(MAP)MAP.destroy();',
     'function mountRaster(){\n const el=$(\'#map\');if(!el)return;\n if(MAP)MAP.destroy();')
@@ -107,6 +108,7 @@ function glRad(){
  GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#D9A877':'#6B3F24','fill-opacity':.05}});
  GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#D9A877':'#3B2418','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
 }
+const glB=()=>{const b=CITIES[curCity()].bb;return [[b[1]-.2,b[0]-.08],[b[3]+.2,b[2]+.08]]};
 function mountMap(){if(glOK()&&mountMapGL())return;mountRaster()}
 window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
@@ -118,7 +120,7 @@ function mountMapGL(){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
    GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||14.6,minZoom:11,maxZoom:18.5,
-    maxBounds:[[1.95,48.68],[2.75,49.05]],attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
+    maxBounds:glB(),attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
   GLM.touchZoomRotate.disableRotation();GLM.keyboard.disableRotation();
@@ -132,7 +134,7 @@ function mountMapGL(){
  }else{
   el.appendChild(GLEL);GLM.resize();
   if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
-  if(!S.mc)GLM.jumpTo({center:[h[1],h[0]],zoom:Math.max(GLM.getZoom(),14.6)});
+  GLM.setMaxBounds(null);if(!S.mc)GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||Math.max(GLM.getZoom(),14.6)});GLM.setMaxBounds(glB());
  }
  GLM.getCanvas().style.cursor=S.pick?'crosshair':'';
  GLMK.forEach(m=>m.remove());GLMK=[];

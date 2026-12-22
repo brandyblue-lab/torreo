@@ -401,6 +401,27 @@ details.how summary::-webkit-details-marker{display:none}
 #map .mt img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
 :root[data-theme=dark] #map .mt,:root[data-theme=dark] .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #map .mt,:root:not([data-theme=light]) .hmap img{filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.95)}}
+.ccq{display:flex;gap:8px;margin-top:4px;position:relative;z-index:40}
+.ddw{position:relative;flex:1;min-width:0}
+.ddb{width:100%;display:flex;align-items:center;gap:7px;height:46px;padding:0 12px 0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ddb small{color:var(--mu);font-size:12px}
+.ddb b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:650}
+.ddb svg{flex:none;color:var(--mu);transition:transform .18s}
+.ddb[aria-expanded="true"]{border-color:var(--br);box-shadow:0 0 0 3px rgb(107 63 36/.12)}
+.ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:min(300px,calc(100vw - 36px));max-height:min(380px,58vh);overflow:auto;overscroll-behavior:contain;background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:0 14px 36px rgb(59 36 24/.2);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top left;transition:opacity .16s,transform .18s,visibility 0s linear .18s}
+.ddm.r{left:auto;right:0;transform-origin:top right}
+.ddm.open{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .18s cubic-bezier(.2,.9,.3,1.2)}
+.ddm button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 10px 8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.ddm button>span{display:flex;flex-direction:column}
+.ddm button small{color:var(--mu);font-size:12.5px;margin-top:1px}
+.ddm button:hover,.ddm button:focus-visible{background:var(--sf2);outline:none}
+.ddm button[aria-selected="true"]{font-weight:650}
+.ddm button svg{color:var(--br);flex:none}
+.ddh{font-size:11.5px;font-weight:650;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:12px 12px 4px}
+.ddh:first-child{padding-top:6px}
+@media (prefers-reduced-motion:reduce){.ddm,.ddm.open,.ddb svg{transition:none}}
+.mnt{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;font-size:12.5px;color:var(--mu);background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;white-space:nowrap;pointer-events:none}
 .mrad{position:absolute;left:0;top:0;border-radius:50%;border:1.5px dashed rgb(59 36 24/.45);background:rgb(107 63 36/.05);pointer-events:none}
 .matt{position:absolute;right:0;bottom:0;font-size:10.5px;background:rgb(255 255 255/.85);color:#333;padding:2px 6px;border-top-left-radius:6px}
 .matt a{color:#6B3F24}
@@ -947,7 +968,55 @@ P|Gare Montparnasse|48.84000|2.31910
 P|Gare d'Austerlitz|48.84240|2.36500
 P|La Villette|48.89370|2.39070
 P|Bassin de la Villette|48.88600|2.37400
-P|Père-Lachaise|48.86140|2.39330`;
+P|Père-Lachaise|48.86140|2.39330
+A|Lyon 1er|45.7700|4.8310
+A|Lyon 2e|45.7500|4.8270
+A|Lyon 3e|45.7590|4.8620
+A|Lyon 4e|45.7780|4.8270
+A|Lyon 5e|45.7590|4.8020
+A|Lyon 6e|45.7700|4.8500
+A|Lyon 7e|45.7380|4.8420
+A|Lyon 8e|45.7360|4.8700
+A|Lyon 9e|45.7750|4.8050
+P|Presqu'île · Bellecour|45.7578|4.8320
+P|Terreaux · Hôtel de Ville|45.7672|4.8343
+P|Cordeliers|45.7630|4.8360
+P|Pentes de la Croix-Rousse|45.7715|4.8320
+P|Croix-Rousse|45.7790|4.8300
+P|Vieux Lyon|45.7625|4.8275
+P|Fourvière|45.7623|4.8225
+P|Ainay|45.7530|4.8280
+P|Confluence|45.7420|4.8180
+P|Part-Dieu|45.7610|4.8570
+P|Brotteaux|45.7690|4.8530
+P|Guillotière|45.7540|4.8430
+P|Saxe-Gambetta|45.7530|4.8480
+P|Jean Macé|45.7450|4.8420
+P|Gerland|45.7310|4.8340
+P|Monplaisir|45.7450|4.8700
+P|Vaise|45.7740|4.8050
+P|Villeurbanne · Gratte-Ciel|45.7690|4.8800`;
+const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.12,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6}};
+const cityAt=(la,lo)=>{for(const k in CITIES){const b=CITIES[k].bb;if(la>b[0]&&la<b[2]&&lo>b[1]&&lo<b[3])return k}return ''};
+const curCity=()=>{const h=here();return cityAt(h[0],h[1])||'paris'};
+const QN={paris:['Montmartre · Sacré-Cœur','Pigalle · SoPi','Batignolles','Opéra','Canal Saint-Martin','Belleville','Oberkampf','Le Marais','Saint-Germain-des-Prés','Quartier latin','Montparnasse','Butte-aux-Cailles','Bercy Village','La Villette'],lyon:null};
+function quarts(k){places();const inC=p=>cityAt(p.lat,p.lng)===k;return {A:PLACES.filter(p=>p.k==='A'&&inC(p)),P:PLACES.filter(p=>p.k==='P'&&inC(p)&&(!QN[k]||QN[k].includes(p.n))).sort((a,b)=>a.n.localeCompare(b.n,'fr'))}}
+function curQuart(k){
+ const short=n=>String(n).replace(/^(Paris|Lyon) /,'');
+ if(S.loc&&typeof S.loc==='object'&&S.loc.q)return {n:S.loc.n,lab:short(S.loc.n)};
+ const h=here();let b=null,bd=1e9;quarts(k).A.forEach(p=>{const d=(p.lat-h[0])**2+((p.lng-h[1])*.66)**2;if(d<bd){bd=d;b=p}});
+ return {n:'',lab:b?short(b.n):t('Tous','All')};
+}
+function cityBar(){
+ const k=curCity(),q=quarts(k),cq=curQuart(k);
+ const opt=(a,v,lab,on,sub)=>`<button type="button" role="option" aria-selected="${on}" data-a="ddpick" data-k="${a}" data-v="${esc(v)}"><span>${esc(lab)}${sub?`<small>${sub}</small>`:''}</span>${on?ic(I.check,16):''}</button>`;
+ const nIn=c=>SHOPS.filter(s=>cityAt(s.lat,s.lng)===c).length;
+ return `<div class="ccq pad"><div class="ddw"><button type="button" class="ddb" data-a="dd" data-v="city" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-city"><small>${t('Ville','City')}</small><b>${esc(CITIES[k].n)}</b>${ic(I.down,14)}</button><div class="ddm" id="dd-city" role="listbox" aria-label="${t('Choisir une ville','Choose a city')}">${Object.keys(CITIES).map(c=>{const n=nIn(c);return opt('city',c,CITIES[c].n,c===k,n?pl(n,'shop','shop'):t('bientôt','soon'))}).join('')}</div></div>
+<div class="ddw"><button type="button" class="ddb" data-a="dd" data-v="quart" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-quart"><small>${t('Quartier','Area')}</small><b>${esc(cq.lab)}</b>${ic(I.down,14)}</button><div class="ddm r" id="dd-quart" role="listbox" aria-label="${t('Choisir un quartier','Choose an area')}"><div class="ddh">${t('Arrondissements','Arrondissements')}</div>${q.A.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}${q.P.length?`<div class="ddh">${t('Quartiers','Neighbourhoods')}</div>${q.P.map(p=>opt('quart',p.n,p.n,cq.n===p.n)).join('')}`:''}</div></div></div>`;
+}
+function ddClose(){document.querySelectorAll('.ddm.open').forEach(m=>{m.classList.remove('open');const b=m.previousElementSibling;if(b)b.setAttribute('aria-expanded','false')})}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.ddw'))ddClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.ddm.open')){ddClose();e.stopPropagation()}},true);
 const LXY=[null,[48.8650,2.3770],[48.8710,2.3650],[48.8483,2.3958],[48.8663,2.3833],[48.8867,2.3431],[48.8687,2.3412],[48.8566,2.3522],[48.8539,2.3338],[48.8470,2.2950],[48.8800,2.3820]];
 const here=()=>S.loc&&typeof S.loc==='object'&&isFinite(S.loc.lat)?[S.loc.lat,S.loc.lng]:S.loc===0?(GEO||[48.8589,2.3470]):(LXY[S.loc]||LXY[1]);
 function geoD(a,b){const r=Math.PI/180,dy=(b[0]-a[0])*r,dx=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),d=Math.hypot(dx,dy)*6371;return {dist:d<1?Math.round(d*100)/100:Math.round(d*10)/10,brg:(Math.atan2(dx,dy)/r+360)%360}}
@@ -1196,12 +1265,12 @@ function locRes(q){
  res.sort((a,b)=>b[0]-a[0]);
  const seen=new Set();LRES=[];
  for(const [,p] of res){const key=p.k+p.s+(p.arr||'');if(seen.has(key))continue;seen.add(key);LRES.push(Object.assign({},p,{label:(p.k==='R'&&num?num+' ':'')+p.n}));if(LRES.length>=8)break}
- if(!LRES.length)return `<div class="lnone">${STREETS_ST===1?t('Chargement des rues…','Loading streets…'):t('Aucun résultat dans Paris. Essayez une station de métro, un quartier, ou placez votre repère sur la carte.','No result in Paris. Try a metro station, a neighbourhood, or drop your pin on the map.')}</div><button data-a="pickmap"><span class="li m">${ic(I.pin,18)}</span><span><b>${t('Choisir sur la carte','Pick on the map')}</b></span></button>`;
- return LRES.map((p,i)=>{const ab=p.k==='S'?'M':p.k==='R'?'':p.k==='A'?(p.n.match(/\d+/)||[''])[0]:'';const sub=p.k==='H'?p.sub:p.k==='R'?L(TYP.R)+' · '+(p.arr?p.arr:arrOf(p.lat,p.lng))+(num?' · '+t('au niveau de la rue','street level'):''):p.k==='A'?'Paris':L(TYP[p.k])+' · '+arrOf(p.lat,p.lng);
+ if(!LRES.length)return `<div class="lnone">${STREETS_ST===1?t('Chargement des rues…','Loading streets…'):t('Aucun résultat. Essayez une station de métro, un quartier, ou placez votre repère sur la carte.','No result. Try a metro station, a neighbourhood, or drop your pin on the map.')}</div><button data-a="pickmap"><span class="li m">${ic(I.pin,18)}</span><span><b>${t('Choisir sur la carte','Pick on the map')}</b></span></button>`;
+ return LRES.map((p,i)=>{const ab=p.k==='S'?'M':p.k==='R'?'':p.k==='A'?(p.n.match(/\d+/)||[''])[0]:'';const sub=p.k==='H'?p.sub:p.k==='R'?L(TYP.R)+' · '+(p.arr?p.arr:arrOf(p.lat,p.lng))+(num?' · '+t('au niveau de la rue','street level'):''):p.k==='A'?p.n.split(' ')[0]:L(TYP[p.k])+' · '+arrOf(p.lat,p.lng);
   return `<button data-a="setplace" data-i="${i}" role="option"><span class="li${p.k==='S'?' m':p.k==='H'?' r':''}">${p.k==='R'||p.k==='Q'||p.k==='P'?ic(I.pin,16):p.k==='H'?mark(20,'#fff','#fff','#2E6E8E'):esc(ab)}</span><span><b>${p.k==='R'&&num?esc(num)+' ':''}${hiL(p.n,toks)}</b><small>${esc(sub||'')}</small></span><span></span></button>`}).join('')+(STREETS_ST===2||!window.claude?'':`<div class="lnone" style="padding-top:10px;font-size:12.5px">${t('Les rues se chargent…','Streets are loading…')}</div>`);
 }
 function setPlace(p){
- S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};S.pick=false;S.mc=null;
+ S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;S.pick=false;S.mc=null;
  if(sheet)closeSheet();render();toast(t('Position : ','Location: ')+S.loc.n);
 }
 
@@ -1216,7 +1285,7 @@ function mountMap(){
  if(MAP)MAP.destroy();
  const h=here();
  const st={z:S.mz||15,c:S.mc||h};
- el.innerHTML=`<div class="mt"></div><div class="mrad"></div><div class="mo"></div><div class="matt">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>`;
+ el.innerHTML=`<div class="mt"></div><div class="mrad"></div><div class="mo"></div><div class="matt">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>${curCity()!=='paris'?`<div class="mnt">${t('Fond de carte de cette ville : sur torreo.fr','Street map for this city: on torreo.fr')}</div>`:''}`;
  const tl=el.querySelector('.mt'),ov=el.querySelector('.mo'),rad=el.querySelector('.mrad'),tiles=new Map();
  // markers
  const mks=[];
@@ -1233,7 +1302,7 @@ function mountMap(){
  const me=document.createElement('div');me.className='me';me.setAttribute('role','img');me.setAttribute('aria-label',t('Votre repère','Your pin'));ov.appendChild(me);
  let W=0,Hh=0;
  const size=()=>{W=el.clientWidth;Hh=el.clientHeight};
- const clampC=()=>{st.c=[Math.min(TB[1][0],Math.max(TB[0][0],st.c[0])),Math.min(TB[1][1],Math.max(TB[0][1],st.c[1]))]};
+ const clampC=()=>{const b=CITIES[curCity()].bb;st.c=[Math.min(b[2],Math.max(b[0],st.c[0])),Math.min(b[3],Math.max(b[1],st.c[1]))]};
  const toScr=(la,lo)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z),[x,y]=wpx(la,lo,st.z);return [x-cx+W/2,y-cy+Hh/2]};
  const toLL=(sx,sy)=>{const [cx,cy]=wpx(st.c[0],st.c[1],st.z);return wll(cx+sx-W/2,cy+sy-Hh/2,st.z)};
  function draw(){
@@ -1496,7 +1565,8 @@ function resHTML(){
 V.radar=()=>{
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
  return `<header class="top"><h1 style="font-size:26px">${t('Carte','Map')}</h1><button class="locp" data-a="loc">${ic(I.pin,16)}<span>${esc(locN())}</span>${ic(I.down,14)}</button></header>
-<div class="mapw" style="margin-top:8px"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des coffee shops','Map of coffee shops')}"></div>${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}<div class="mapc"><button data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}" style="${S.pick?'background:#6B3F24;color:#fff':''}">${ic(I.pin,20)}</button></div></div>
+${cityBar()}
+<div class="mapw" style="margin-top:10px"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des coffee shops','Map of coffee shops')}"></div>${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}<div class="mapc"><button data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}" style="${S.pick?'background:#6B3F24;color:#fff':''}">${ic(I.pin,20)}</button></div></div>
 <div class="leg2 pad"><span><i class="dot" style="background:#8A5A3A"></i>${t('À jour','Up to date')}</span><span><i class="dot" style="background:#D9A877"></i>${t('Récent','Recent')}</span><span><i class="dot zd"></i>${t('Référencé','Listed')}</span></div>
 <p class="sub pad" style="margin:6px 0 0">${t('Le chiffre sur chaque shop : cafés qui correspondent à vos filtres. Déplacez votre repère rouge pour changer de point de départ.','The number on each shop is how many coffees match your filters. Drag your red pin to change your starting point.')}</p>
 <section class="sec"><div class="sec-h"><h2>${t('Par distance','By distance')}</h2></div><div class="rows">${shops.map(s=>{const d=hasD(s.id),n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length;return `<button class="row" data-a="shop" data-id="${s.id}" style="${s.dist>S.f.radius?'opacity:.6':''}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${km(s.dist)} · ${walk(s.dist)}</span>${d?`<span class="row-m">${freshP(s)}<span>· ${L(SRC[s.src].t)}</span></span>`:''}</span><span class="row-p">${d?`<b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small>`:`<small style="max-width:84px;text-align:right;line-height:1.25">${NOD()}</small>`}</span></button>`}).join('')}</div></section><div style="height:80px"></div>`;
@@ -1613,7 +1683,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Vous tenez un coffee sho
 </div></details>
 </div>
 <button class="rstb" data-a="reset">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',18,2.2)} ${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')}</button>
-<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops à Paris et autour.`,`${n} coffees tracked across ${SHOPS.length} shops in and around Paris.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
+<p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} shops à Paris, Lyon et autour.`,`${n} coffees tracked across ${SHOPS.length} shops in Paris, Lyon and around.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
 };
 
 V.pro=()=>{
@@ -1755,6 +1825,8 @@ const A={
  mzin:()=>{if(MAP)MAP.zoom(1)},
  mzout:()=>{if(MAP)MAP.zoom(-1)},
  usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1]})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
+ dd:(e)=>{const m=$('#dd-'+e.dataset.v);if(!m)return;const open=!m.classList.contains('open');ddClose();if(open){m.classList.add('open');e.setAttribute('aria-expanded','true');const sel=m.querySelector('[aria-selected="true"]');if(sel){m.scrollTop=Math.max(0,sel.offsetTop-m.clientHeight/2);sel.focus({preventScroll:true})}}},
+ ddpick:(e)=>{ddClose();const k=e.dataset.k,v=e.dataset.v;S.locSet=true;if(k==='city'){const c=CITIES[v];if(!c)return;S.mz=c.z;setPlace({n:c.n,lat:c.c[0],lng:c.c[1]})}else{places();const p=PLACES.find(x=>x.n===v&&(x.k==='A'||x.k==='P'));if(!p)return;S.mz=15;setPlace({n:p.n,lat:p.lat,lng:p.lng,q:1})}},
  preset:(e)=>{S.locSet=true;const i=+e.dataset.v;setPlace({n:L(LOCS[i]),lat:LXY[i][0],lng:LXY[i][1]})},
  setloc:(e)=>{S.loc=+e.dataset.v;closeSheet();render();toast(t('Position : ','Location: ')+locN());if(S.loc===0&&!GEO){try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];render()},()=>toast(t('Position indisponible ici : centre de Paris utilisé','Location unavailable here: using central Paris')),{timeout:8000})}catch(x){}}},
  filters:()=>openSheet('filters'),
@@ -1836,8 +1908,8 @@ function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
-  if(la>48.73&&la<48.98&&lo>2.12&&lo<2.58){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
-  else toast(t('Torréo couvre Paris et la proche banlieue pour l’instant : choisissez un quartier','Torréo covers Paris and its inner suburbs for now: pick a neighbourhood'));
+  if(cityAt(la,lo)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};S.mc=null;render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  else toast(t('Torréo couvre Paris et Lyon pour l’instant : choisissez votre ville sur la carte','Torréo covers Paris and Lyon for now: pick your city on the map'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
 H?.ready?H.ready(start):start(H?.data);
@@ -1851,7 +1923,7 @@ const procBase=p=>{const s=norm(p||'');return /^lav/.test(s)?'Lavé':/^nat/.test
 const KIND={roaster:['Torréfacteur','Roaster'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & torréfaction','Coffee shop & roastery']};
 function applyLive(shops,coffees,meta){
  const now=Date.now();
- SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean);return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):((String(x.addr||'').match(/\b(?:9[234]|7[78]|9[15])\d{3}\s+([^,]+?)\s*$/)||[])[1]||'Paris'),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1];return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):((String(x.addr||'').match(/\b(?:9[234]|7[78]|9[15]|69)\d{3}\s+([^,]+?)\s*$/)||[])[1]||'Paris'),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
  C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||'Assemblage'),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s)&&c.price>0);
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
@@ -1879,6 +1951,7 @@ function dataNote(){
   applyLive(ss.docs,cs.docs,ms.exists?ms.data():{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
  }catch(e){clearTimeout(timer);demoMode()}
 })();
+
 }
 </script>
 </body>
