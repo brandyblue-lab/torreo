@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Turn the Torréo artifact page (rayon/index.html) into the standalone site in site/.
-Run again after any change to the app: python3 build_site.py"""
-import os, re, shutil, json
-from PIL import Image
+"""Build the site (repo root) from src/app.html.
+Run after any change to the app, once VER is raised: python3 src/build_site.py
+tiles/, map/ and icons/ are kept as they are in the repo."""
+import os, re, json
 
-SRC = '/home/claude/rayon/index.html'
-OUT = '/home/claude/site'
-VER = '40'
+OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = f'{OUT}/src/app.html'
+VER = '41'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -16,20 +16,17 @@ def rep(old, new, count=1):
     assert n == count, f'{n}x: {old[:70]!r}'
     h = h.replace(old, new)
 
-# ---- test hook out
-rep('window.__t=f=>eval(f);\n', '')
-
 # ---- head: PWA, MapLibre, social
 rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    '<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, près de chez toi.">\n'
+    '<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, de Lyon et des environs, près de chez vous.">\n'
     '<meta name="theme-color" content="#3B2418">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     '<meta name="apple-mobile-web-app-title" content="Torréo">\n'
     '<meta property="og:title" content="Torréo">\n'
-    '<meta property="og:description" content="Les cafés en grains en rayon dans les coffee shops de Paris.">\n'
+    '<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.">\n'
     '<meta property="og:image" content="https://torreo.fr/icons/og.png">\n'
     '<meta property="og:url" content="https://torreo.fr/">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -150,7 +147,7 @@ function mountMapGL(){
   m.getElement().style.zIndex=n&&f.c!=='f-old'?2:1;GLMK.push(m);
  });
  if(!GLME){
-  const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Ton repère','Your pin'));
+  const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Votre repère','Your pin'));
   GLME=new maplibregl.Marker({element:d,anchor:'top-left',draggable:true});
   GLME.on('dragstart',()=>d.classList.add('drag'));
   GLME.on('dragend',()=>{d.classList.remove('drag');const p=GLME.getLngLat(),c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:p.lat,lng:p.lng};S.pick=false;render();toast(t('Repère déplacé','Pin moved'))});
@@ -174,25 +171,10 @@ assert 'claude.use(\'db\')' not in h.replace("window.claude&&await window.claude
 os.makedirs(OUT, exist_ok=True)
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(h)
 
-# ---- static assets
-if os.path.exists(f'{OUT}/tiles'): shutil.rmtree(f'{OUT}/tiles')
-shutil.copytree('/home/claude/rayon/dist/tiles', f'{OUT}/tiles')
-os.makedirs(f'{OUT}/map', exist_ok=True)
-for n in ('torreo-light.json', 'torreo-dark.json'):
-    shutil.copy(f'/home/claude/torreo-map/{n}', f'{OUT}/map/{n}')
-
-os.makedirs(f'{OUT}/icons', exist_ok=True)
-ico = Image.open('/home/claude/Torreo-icone.png').convert('RGB')
-for s, n in ((180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')):
-    ico.resize((s, s), Image.LANCZOS).save(f'{OUT}/icons/{n}')
-# maskable: logo shrunk into the safe zone on the brand green
-bg = ico.getpixel((4, 4))
-m = Image.new('RGB', (512, 512), bg); m.paste(ico.resize((410, 410), Image.LANCZOS), (51, 51)); m.save(f'{OUT}/icons/maskable-512.png')
-og = Image.new('RGB', (1200, 630), bg); og.paste(ico.resize((420, 420), Image.LANCZOS), (390, 105)); og.save(f'{OUT}/icons/og.png')
-
+# ---- manifest, service worker, hosting files
 json.dump({
     'name': 'Torréo', 'short_name': 'Torréo', 'lang': 'fr',
-    'description': 'Les cafés en grains en vente en ce moment dans les coffee shops de Paris.',
+    'description': 'Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.',
     'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#3B2418', 'theme_color': '#3B2418',
     'icons': [

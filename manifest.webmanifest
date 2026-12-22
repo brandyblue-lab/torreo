@@ -2,7 +2,7 @@
  "name": "Torréo",
  "short_name": "Torréo",
  "lang": "fr",
- "description": "Les cafés en grains en vente en ce moment dans les coffee shops de Paris.",
+ "description": "Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

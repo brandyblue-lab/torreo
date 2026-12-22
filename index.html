@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, près de chez toi.">
+<meta name="description" content="Torréo : les cafés en grains en vente en ce moment dans les coffee shops et torréfacteurs de Paris, de Lyon et des environs, près de chez vous.">
 <meta name="theme-color" content="#3B2418">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Torréo">
 <meta property="og:title" content="Torréo">
-<meta property="og:description" content="Les cafés en grains en rayon dans les coffee shops de Paris.">
+<meta property="og:description" content="Les cafés en grains en vente en ce moment dans les coffee shops de Paris et de Lyon.">
 <meta property="og:image" content="https://torreo.fr/icons/og.png">
 <meta property="og:url" content="https://torreo.fr/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1607,7 +1607,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=40',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=41',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1643,7 +1643,7 @@ function mountMapGL(){
   m.getElement().style.zIndex=n&&f.c!=='f-old'?2:1;GLMK.push(m);
  });
  if(!GLME){
-  const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Ton repère','Your pin'));
+  const d=document.createElement('div');d.className='me gm';d.setAttribute('role','img');d.setAttribute('aria-label',t('Votre repère','Your pin'));
   GLME=new maplibregl.Marker({element:d,anchor:'top-left',draggable:true});
   GLME.on('dragstart',()=>d.classList.add('drag'));
   GLME.on('dragend',()=>{d.classList.remove('drag');const p=GLME.getLngLat(),c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:p.lat,lng:p.lng};S.pick=false;render();toast(t('Repère déplacé','Pin moved'))});
@@ -2118,6 +2118,7 @@ function dataNote(){
   applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
  }catch(e){clearTimeout(timer);demoMode()}
 })();
+
 }
 </script>
 </body>
