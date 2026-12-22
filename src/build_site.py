@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER = '62'
+VER = '63'
 
 h = open(SRC, encoding='utf-8').read()
 h = h.replace('/*@PLUS*/', open(f'{OUT}/src/plus.js', encoding='utf-8').read()).replace('/*@PLUSCSS*/', open(f'{OUT}/src/plus.css', encoding='utf-8').read())
