@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='67'
+VER='68'
 
 h = open(SRC, encoding='utf-8').read()
 h = h.replace('/*@PLUS*/', open(f'{OUT}/src/plus.js', encoding='utf-8').read()).replace('/*@PLUSCSS*/', open(f'{OUT}/src/plus.css', encoding='utf-8').read())
@@ -68,7 +68,7 @@ function banQ(q){
  BANP=1;
  BANT=setTimeout(async()=>{
   const h=here(),qq=q;
-  const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(4)+'&lon='+h[1].toFixed(4);
+  const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(2)+'&lon='+h[1].toFixed(2);
   let j=null;
   for(const u of ['https://data.geopf.fr/geocodage/search?index=address&','https://api-adresse.data.gouv.fr/search/?']){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}

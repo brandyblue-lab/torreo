@@ -1771,7 +1771,7 @@ function banQ(q){
  BANP=1;
  BANT=setTimeout(async()=>{
   const h=here(),qq=q;
-  const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(4)+'&lon='+h[1].toFixed(4);
+  const qs='q='+encodeURIComponent(qq)+'&limit=10&autocomplete=1&lat='+h[0].toFixed(2)+'&lon='+h[1].toFixed(2);
   let j=null;
   for(const u of ['https://data.geopf.fr/geocodage/search?index=address&','https://api-adresse.data.gouv.fr/search/?']){
    try{const r=await fetch(u+qs);if(r.ok){j=await r.json();break}}catch(e){}
@@ -1913,13 +1913,13 @@ function mountRaster(){
 const ONLINE=!window.claude;
 const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
 let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null;
-const CID=(()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}})();
+const CID=()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}};
 const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
 const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
 async function contribute(row){
  if(!ONLINE)return offline();
  try{
-  const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({client_id:CID,payload:{}},row))});
+  const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({client_id:CID(),payload:{}},row))});
   if(!r.ok){const tx=await r.text();toast(/rate_limited/.test(tx)?t('Merci, cela fait beaucoup pour aujourd’hui : revenez demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return false}
   return true;
  }catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return false}
@@ -2055,7 +2055,7 @@ function contribSheet(k,id){
   let b,f='';
   if(!SBC)b=`<p class="sub">${t('Chargement…','Loading…')}</p>`;
   else if(!SBUSER&&CLAIMSENT)b=`<p style="margin:0 0 10px;font-size:15px"><b>${t('Regardez votre boîte mail','Check your inbox')}</b></p><p class="sub" style="font-size:14px">${t(`Un lien de connexion a été envoyé à ${esc(CLAIMSENT)}. Ouvrez-le sur cet appareil : vous reviendrez ici, connecté.`,`A sign-in link was sent to ${esc(CLAIMSENT)}. Open it on this device to come back here, signed in.`)}</p>`;
-  else if(!SBUSER){b=`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Mettez à jour vous-même les horaires et les cafés en rayon de ${esc(s.name)}, gratuitement. Votre fiche passe en « Stock vérifié ».`,`Update ${esc(s.name)}’s opening hours and coffees in stock yourself, for free. Your listing shows as “Verified stock”.`)}</p><div class="fld"><label for="cle">${t('E-mail professionnel du shop','Shop’s business e-mail')}</label><input id="cle" class="fi" type="email" autocomplete="email" placeholder="contact@${esc((s.site||'monshop.fr').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}"></div><p class="sub" style="margin:10px 0 0;font-size:12.5px">${t('Utilisez l’adresse publiée sur le site ou les réseaux du shop : c’est elle qui nous permet de vérifier que c’est bien vous.','Use the address published on the shop’s website or social pages: that’s how we check it’s really you.')}</p>`;f=`<button class="btn pri" data-a="claimsend" data-id="${esc(id)}" style="flex:1">${t('Recevoir le lien de connexion','Get a sign-in link')}</button>`}
+  else if(!SBUSER){b=`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Mettez à jour vous-même les horaires et les cafés en rayon de ${esc(s.name)}, gratuitement. Votre fiche passe en « Stock vérifié ».`,`Update ${esc(s.name)}’s opening hours and coffees in stock yourself, for free. Your listing shows as “Verified stock”.`)}</p><div class="fld"><label for="cle">${t('E-mail professionnel du shop','Shop’s business e-mail')}</label><input id="cle" class="fi" type="email" autocomplete="email" placeholder="contact@${esc((s.site||'monshop.fr').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}"></div><p class="sub" style="margin:10px 0 0;font-size:12.5px">${t('Utilisez l’adresse publiée sur le site ou les réseaux du shop : c’est elle qui nous permet de vérifier que c’est bien vous. Elle ne sert à rien d’autre (détails dans Profil, Mentions légales et confidentialité).','Use the address published on the shop’s website or social pages: that’s how we check it’s really you. It is used for nothing else (details in Profile, Legal notice and privacy).')}</p>`;f=`<button class="btn pri" data-a="claimsend" data-id="${esc(id)}" style="flex:1">${t('Recevoir le lien de connexion','Get a sign-in link')}</button>`}
   else if(!st){b=`<p class="sub" style="margin:0 0 6px;font-size:14px">${t(`Connecté en tant que ${esc(SBUSER.email)}.`,`Signed in as ${esc(SBUSER.email)}.`)}</p><p class="sub" style="font-size:14px">${t(`Demandez la gestion de ${esc(s.name)}. Torréo vérifie que cette adresse appartient bien au shop, en général sous 24 h.`,`Ask to manage ${esc(s.name)}. Torréo checks that this address belongs to the shop, usually within 24 h.`)}</p>`;f=`<button class="btn pri" data-a="claimreq" data-id="${esc(id)}" style="flex:1">${t('Demander la gestion','Request access')}</button>`}
   else if(st==='pending'){b=`<p style="margin:0 0 8px;font-size:15px"><b>${t('Demande reçue','Request received')}</b></p><p class="sub" style="font-size:14px">${t('Torréo vérifie votre adresse, en général sous 24 h. Vous pouvez déjà préparer votre fiche.','Torréo is checking your address, usually within 24 h. You can already prepare your listing.')}</p>`;f=`<button class="btn pri" data-a="mine" data-id="${esc(id)}" style="flex:1">${t('Préparer ma fiche','Prepare my listing')}</button>`}
   else if(st==='verified'){b=`<p class="sub" style="font-size:14px">${t(`Vous gérez ${esc(s.name)} sur Torréo.`,`You manage ${esc(s.name)} on Torréo.`)}</p>`;f=`<button class="btn pri" data-a="mine" data-id="${esc(id)}" style="flex:1">${t('Ouvrir mon espace','Open my space')}</button>`}
@@ -2114,7 +2114,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=67',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=68',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2327,6 +2327,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Vous tenez un coffee sho
 </div></details>
 </div>
 <button class="rstb" data-a="reset">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',18,2.2)} ${LIVE?t('Réinitialiser mes réglages','Reset my settings'):t('Réinitialiser la démo','Reset the demo')}</button>
+<button class="lnk" data-a="go" data-v="legal" style="display:block;margin:14px auto 0">${t('Mentions légales et confidentialité','Legal notice and privacy')}</button>
 <p class="note">Torréo · ${LIVE?(n=>t(`${n} cafés relevés dans ${SHOPS.length} adresses partout en France.`,`${n} coffees tracked across ${SHOPS.length} places all over France.`))(new Set(C.map(c=>c.id.split('@')[0])).size):t('prototype 0.4 · coffee shops, cafés et stocks fictifs.','prototype 0.4 · fictional coffee shops, coffees and stock.')}</p>`;
 };
 
@@ -2555,7 +2556,7 @@ const A={
   d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',24,2.2)}</span><h3 id="cfmt">${t('Tout réinitialiser ?','Reset everything?')}</h3><p>${t('Vos goûts, vos shops et cafés suivis et votre position seront effacés de cet appareil. Impossible de revenir en arrière.','Your taste, followed shops and coffees, and location will be erased from this device. This can’t be undone.')}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="resetgo">${t('Réinitialiser','Reset')}</button></div></div>`;
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
  resetno:()=>{const d=$('#cfm');if(!d)return;d.classList.remove('on');d.classList.add('off');setTimeout(()=>d.remove(),220)},
- resetgo:()=>{const d=$('#cfm');if(d)d.remove();const lg=S.lang;try{localStorage.removeItem(KEY)}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(LIVE?t('Réglages réinitialisés','Settings reset'):t('Démo réinitialisée','Demo reset'))},
+ resetgo:()=>{const d=$('#cfm');if(d)d.remove();const lg=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem('torreo.cid')}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(LIVE?t('Réglages réinitialisés','Settings reset'):t('Démo réinitialisée','Demo reset'))},
  close:()=>{closeSheet();if(/^(search|beans)$/.test(cur().r))refreshSearch()}
 };
 
@@ -2815,6 +2816,24 @@ const LEX=[
 ];
 V.guide=()=>`${back(t('Guides','Guides'))}<section class="sec" style="padding-top:8px">${secH(t('Préparer son café','Brew your coffee'))}<div class="gg">${BREW.map(gdc).join('')}</div></section>
 <section class="sec">${secH(t('Comprendre','Understand'))}<div class="card" style="padding:4px 16px"><div class="lex">${LEX.map((x,i)=>`<details class="how"${i?'':' open style="border:0"'}><summary>${L(x[0])} ${ic(I.down,18)}</summary><p>${L(x[1])}</p></details>`).join('')}</div></div></section><div style="height:40px"></div>`;
+/* ---------- MENTIONS LÉGALES ET CONFIDENTIALITÉ ---------- */
+const LMAIL=['contact','torreo.fr'].join('@');
+V.legal=()=>{
+ const h=x=>`<h3 style="margin:18px 0 6px;font-size:16px">${x}</h3>`,q=x=>`<p style="margin:0 0 10px;font-size:15px;line-height:1.55">${x}</p>`,ul=x=>`<ul style="margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55;display:grid;gap:6px">${x.map(i=>`<li>${i}</li>`).join('')}</ul>`,m=`<a href="mailto:${LMAIL}" style="color:var(--br);font-weight:600;overflow-wrap:anywhere">${LMAIL}</a>`,box=(ti,x)=>`<section class="sec">${secH(ti)}<div class="card" style="padding:2px 16px 8px">${x}</div></section>`;
+ return `${back(t('Mentions légales','Legal notice'))}${box(t('Mentions légales','Legal notice'),
+h(t('Éditeur','Publisher'))+q(t('Torréo (torreo.fr) est un site gratuit, sans publicité ni vente, édité à titre non professionnel par un particulier.','Torréo (torreo.fr) is a free website with no ads or sales, published by a private individual on a non-professional basis.'))+q('Contact'+t(' : ',': ')+m)
++h(t('Hébergeur','Host'))+q('GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, '+t('États-Unis','United States')+'.')
++h(t('Contenus','Content'))+q(t('Adresses : © contributeurs OpenStreetMap (ODbL) et Base Adresse Nationale. Les noms, logos et photos des établissements appartiennent à leurs propriétaires. Horaires, cafés et prix sont donnés à titre indicatif : seul l’établissement fait foi.','Addresses: © OpenStreetMap contributors (ODbL) and Base Adresse Nationale. Names, logos and photos belong to their owners. Opening hours, coffees and prices are indicative: only the place itself is authoritative.'))
++q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`)))}${box(t('Confidentialité','Privacy'),
+q(t('<br>Torréo n’utilise ni publicité, ni mesure d’audience, ni cookie de suivi. Aucune donnée n’est vendue. Le responsable du traitement est l’éditeur du site.','<br>Torréo uses no ads, no analytics and no tracking cookies. No data is sold. The data controller is the publisher of this website.'))
++h(t('Votre position','Your location'))+q(t('Elle n’est lue qu’avec votre accord et sert à trier les adresses sur votre appareil. Torréo ne l’enregistre pas. Quand vous cherchez une adresse, votre texte et une position arrondie à environ un kilomètre sont envoyés au service public d’adresses (Géoplateforme de l’IGN).','It is only read with your consent and is used to sort places on your device. Torréo does not store it. When you search for an address, your text and a location rounded to about one kilometre are sent to the French public address service (IGN Géoplateforme).'))
++h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis et carnet restent sur votre appareil. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows and journal stay on your device. “Reset my settings”, in Profile, erases them.'))
++h(t('Ce que vous envoyez','What you send'))+ul([t('Contributions (café vu, horaires, menu, nouvelle adresse) : leur contenu, la date et un identifiant aléatoire qui limite les abus. Aucun nom ni e-mail n’est demandé. Base légale : intérêt légitime à tenir les fiches à jour.','Contributions (coffee seen, hours, menu, new place): their content, the date and a random identifier that limits abuse. No name or e-mail is requested. Legal basis: legitimate interest in keeping listings up to date.'),t('Gestion d’une fiche par un établissement : l’adresse e-mail utilisée pour la connexion et la vérification. Base légale : exécution du service demandé.','Listing management by a place: the e-mail address used for sign-in and verification. Legal basis: providing the service requested.')])
++q(t('Ces données sont lues par l’éditeur et stockées chez Supabase, sur des serveurs situés à Paris. Les contributions sont gardées le temps de les vérifier et de tenir la fiche à jour ; l’adresse e-mail, tant que l’établissement gère sa fiche. Vous pouvez en demander la suppression à tout moment.','This data is read by the publisher and stored with Supabase, on servers located in Paris. Contributions are kept as long as needed to check them and maintain the listing; the e-mail address, as long as the place manages its listing. You can ask for deletion at any time.'))
++h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements), OpenFreeMap (fond de carte), Google Fonts (polices), unpkg et jsDelivr (composants techniques), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places), OpenFreeMap (base map), Google Fonts (fonts), unpkg and jsDelivr (technical components), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
++h(t('Vos droits','Your rights'))+q(t(`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à ${m}. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>.`,`You can ask to access, correct, erase, restrict or port your data, or object to its use, by writing to ${m}. You can also contact the <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>, the French data protection authority.`))
++q(`<small class="sub">${t('Dernière mise à jour : 22 décembre 2026','Last updated: 22 December 2026')}</small>`))}<div style="height:40px"></div>`;
+};
 let TM={on:false,t:0,at:0,id:null};
 const BD={};
 const brW=(b,d)=>Math.round(d*b.r/5)*5||Math.round(d*b.r);
@@ -2923,7 +2942,7 @@ Object.assign(A,{
 });
 
 /* ---------- adresses partageables et bouton retour du navigateur ---------- */
-const HR={shop:'lieu',coffee:'cafe',city:'ville',brew:'recette',atlas:'france',guide:'guides',walk:'balade'},HT={radar:'carte',beans:'grains',follow:'carnet',profile:'profil'};
+const HR={shop:'lieu',coffee:'cafe',city:'ville',brew:'recette',atlas:'france',guide:'guides',walk:'balade',legal:'mentions'},HT={radar:'carte',beans:'grains',follow:'carnet',profile:'profil'};
 let IGN=0,HON=false;
 const hashOf=()=>{const c=cur();return S.stack.length?(HR[c.r]?'#/'+HR[c.r]+(c.id?'/'+encodeURIComponent(c.id):''):''):HT[S.tab]?'#/'+HT[S.tab]:''};
 function setHash(push){if(!HON||!ONLINE)return;const u=location.pathname+location.search+hashOf();try{if(push)history.pushState({d:S.stack.length},'',u);else if(location.pathname+location.search+location.hash!==u)history.replaceState(history.state,'',u)}catch(e){}}
