@@ -1068,7 +1068,7 @@ const METH=['Filtre','Espresso'],FAMS=['Fruité','Floral','Chocolaté','Caramel'
 /* ---------- state ---------- */
 const KEY='torreo.v1';
 const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
-const DEF=()=>({lang:navLang(),tab:'discover',stack:[],f:{radius:1,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
+const DEF=()=>({lang:'fr',tab:'discover',stack:[],f:{radius:1,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
  prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:1,decaf:false},notif:{arr:true,back:true,low:false},
  favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
@@ -1607,7 +1607,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=39',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=40',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1900,7 +1900,7 @@ function splash(){
 }
 
 /* ---------- first-visit intro: 3 swipeable slides ---------- */
-function introHex(){return `<svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true"><path d="M60 7l38 18 6 37-15 41-38 9-31-13-12-52 22-24z" fill="var(--sf2)" stroke="var(--br)" stroke-width="2.2" stroke-linejoin="round"/><circle cx="62" cy="36" r="8" fill="var(--br)" opacity=".16"/><circle cx="62" cy="36" r="4.2" fill="var(--br)"/><text x="70" y="33" font-size="10" font-weight="700" fill="var(--ink)">Paris</text><circle cx="82" cy="72" r="8" fill="var(--br)" opacity=".16"/><circle cx="82" cy="72" r="4.2" fill="var(--br)"/><text x="62" y="88" font-size="10" font-weight="700" fill="var(--ink)">Lyon</text><circle cx="40" cy="78" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="30" cy="52" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="74" cy="98" r="2.6" fill="var(--mu)" opacity=".55"/><circle cx="92" cy="40" r="2.6" fill="var(--mu)" opacity=".55"/></svg>`}
+function introHex(){return `<svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true"><path d="M64.6 10.3L66.4 13.1L71.2 14.2L79.2 18.8L84.0 20.5L85.6 24.5L92.0 27.3L96.8 28.4L101.6 31.9L109.6 33.6L111.2 34.1L108.0 38.1L106.4 44.9L106.0 49.5L101.6 51.2L100.8 52.9L94.4 60.8L93.6 64.2L100.0 63.1L101.6 68.8L100.0 71.0L102.4 76.7L98.4 79.0L101.6 82.4L100.8 85.8L105.6 92.6L101.6 95.5L98.4 99.4L92.8 100.6L88.0 98.3L84.0 97.2L79.2 96.0L74.4 98.3L70.4 101.7L70.0 107.4L65.6 109.1L59.2 107.4L53.6 105.1L45.6 105.1L40.0 102.9L34.4 100.6L31.2 97.7L34.0 94.9L36.0 84.7L35.6 73.3L36.8 68.8L33.6 64.2L28.8 58.6L28.0 54.6L25.6 52.9L20.0 49.5L12.0 47.2L8.0 44.9L7.6 40.4L11.2 37.5L17.6 35.8L24.0 38.7L29.6 37.5L32.8 37.5L33.2 31.3L30.4 25.6L35.2 25.6L36.8 29.6L44.0 30.2L47.2 28.4L46.4 25.6L54.4 22.8L58.4 17.7L58.4 12.0Z" fill="var(--sf2)" stroke="var(--br)" stroke-width="2.4" stroke-linejoin="round"/></svg>`}
 function intro(done){
  const host=$('#ob').parentNode,old=$('#intro');if(old)old.remove();
  const F=[[I.sliders,t('Pour vous','For you'),t('Indiquez vos goûts en 20 secondes : Torréo met en avant les cafés qui vous ressemblent.','Tell us your taste in 20 seconds: Torréo puts forward the coffees that suit you.')],
