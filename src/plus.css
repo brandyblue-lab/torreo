@@ -58,13 +58,13 @@ main.mapon{overflow:hidden;position:relative}
 .mvh b{font-size:15px}.mvh small{display:block;font-size:12px;color:var(--mu)}
 .mvh .go{font-size:13px;font-weight:700;color:var(--br);display:inline-flex;align-items:center;gap:4px;flex:none}
 .mvb{flex:1;overflow:auto;padding:0 12px 14px;overscroll-behavior:contain;scrollbar-width:none}
-.mvs:not(.up) .mvb{display:flex;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
+.mvs:not(.up) .mvb{display:flex;align-items:flex-start;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
 .mvs.up .mvb{display:grid;gap:10px;align-content:start}
 .mvs:not(.up) .pc{width:272px;flex:none;scroll-snap-align:start}
 .mvs .nil{width:100%;font-size:14px;color:var(--mu);padding:6px 4px}
 
 /* carte de lieu */
-.pc{display:flex;gap:12px;align-items:center;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;text-align:left;min-height:104px}
+.pc{display:flex;gap:12px;align-items:center;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;text-align:left;min-height:104px;height:auto;flex-shrink:0}
 .hs .pc{width:272px}
 .pc .av{width:52px;height:52px;border-radius:15px}
 .pc .x{flex:1;display:grid;gap:3px}
@@ -152,7 +152,7 @@ main.mapon{overflow:hidden;position:relative}
  /* carte : liste à gauche, carte à droite */
  .mvs,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
  .mvh{pointer-events:none}.mvh::before,.mvh .go{display:none}
- .mvs .mvb,.mvs:not(.up) .mvb{display:grid;gap:10px;align-content:start;overflow-y:auto;scrollbar-width:thin}.mvs:not(.up) .pc{width:auto}
+ .mvs .mvb,.mvs:not(.up) .mvb{display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}.mvs:not(.up) .pc{width:auto}
  .mv .mapw{left:400px}.mvt{left:400px}.mvr{max-width:560px}
  .mv .mapc{bottom:24px;right:20px}.mv .mapc .zz{display:grid}.mv .maplibregl-ctrl-bottom-right{bottom:0}.mv .maph{left:420px;right:90px}
 }

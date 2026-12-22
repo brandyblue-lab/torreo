@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='64'
+VER='67'
 
 h = open(SRC, encoding='utf-8').read()
 h = h.replace('/*@PLUS*/', open(f'{OUT}/src/plus.js', encoding='utf-8').read()).replace('/*@PLUSCSS*/', open(f'{OUT}/src/plus.css', encoding='utf-8').read())
@@ -26,7 +26,10 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     '<meta name="apple-mobile-web-app-title" content="Torréo">\n'
-    '<meta property="og:title" content="Torréo">\n'
+    '<meta property="og:title" content="Torréo : coffee shops, brûleries et cafés de spécialité en France">\n'
+    '<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n<meta property="og:site_name" content="Torréo">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="https://torreo.fr/">\n'
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Torréo","url":"https://torreo.fr/","inLanguage":["fr","en"],"description":"Coffee shops, brûleries, boutiques et cafés en grains de spécialité en France."}</script>\n'
     '<meta property="og:description" content="Où boire, acheter et préparer du café de spécialité, partout en France.">\n'
     '<meta property="og:image" content="https://torreo.fr/icons/og.png">\n'
     '<meta property="og:url" content="https://torreo.fr/">\n'
@@ -36,6 +39,8 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">\n'
     '<script async src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onload="window.__glReady&&window.__glReady()"></script>')
 
+rep('<title>Torréo</title>','<title>Torréo : coffee shops, brûleries et cafés de spécialité en France</title>')
+
 # ---- drop the artifact-only description
 h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 
@@ -43,15 +48,16 @@ h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 rep('LOADING=!!(window.claude&&window.claude.use)', 'LOADING=true')
 old_loader = h[h.index('(async()=>{\n if(!LOADING)return;'):h.index('})();', h.index('(async()=>{\n if(!LOADING)return;'))+5]
 h = h.replace(old_loader, '''(async()=>{
- const timer=setTimeout(demoMode,12000);
+ const fail=()=>{if(document.getElementById('nonet'))return;const d=document.createElement('div');d.id='nonet';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;max-width:420px;margin:auto;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 12px 32px -12px rgb(40 20 8/.5)';d.innerHTML='<b>'+t('La connexion semble trop faible pour charger les adresses.','The connection seems too weak to load the places.')+'</b><button class="btn pri" type="button">'+t('Réessayer','Try again')+'</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)};
+ const timer=setTimeout(fail,20000);
  const docs=o=>Object.entries(o||{}).map(([id,x])=>({id,data:()=>x}));
  try{
   const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
   const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
-  clearTimeout(timer);
-  const sd=docs(ss);if(!sd.length)return demoMode();
+  clearTimeout(timer);const nn=document.getElementById('nonet');if(nn)nn.remove();
+  const sd=docs(ss);if(!sd.length)return fail();
   applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
- }catch(e){clearTimeout(timer);demoMode()}
+ }catch(e){clearTimeout(timer);if(LIVE)throw e;fail()}
 })();''')
 
 # ---- address search: national address base (BAN / Géoplateforme)
@@ -220,5 +226,6 @@ self.addEventListener('fetch',e=>{
 open(f'{OUT}/CNAME', 'w').write('torreo.fr\n')
 open(f'{OUT}/.nojekyll', 'w').write('')
 open(f'{OUT}/404.html', 'w', encoding='utf-8').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><title>Torréo</title>')
-open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\n')
+open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://torreo.fr/sitemap.xml\n')
+open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://torreo.fr/</loc><changefreq>daily</changefreq></url></urlset>\n')
 print('ok', len(h))

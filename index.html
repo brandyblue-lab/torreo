@@ -9,7 +9,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Torréo">
-<meta property="og:title" content="Torréo">
+<meta property="og:title" content="Torréo : coffee shops, brûleries et cafés de spécialité en France">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Torréo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://torreo.fr/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Torréo","url":"https://torreo.fr/","inLanguage":["fr","en"],"description":"Coffee shops, brûleries, boutiques et cafés en grains de spécialité en France."}</script>
 <meta property="og:description" content="Où boire, acheter et préparer du café de spécialité, partout en France.">
 <meta property="og:image" content="https://torreo.fr/icons/og.png">
 <meta property="og:url" content="https://torreo.fr/">
@@ -18,7 +24,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script async src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onload="window.__glReady&&window.__glReady()"></script>
-<title>Torréo</title>
+<title>Torréo : coffee shops, brûleries et cafés de spécialité en France</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -626,13 +632,13 @@ main.mapon{overflow:hidden;position:relative}
 .mvh b{font-size:15px}.mvh small{display:block;font-size:12px;color:var(--mu)}
 .mvh .go{font-size:13px;font-weight:700;color:var(--br);display:inline-flex;align-items:center;gap:4px;flex:none}
 .mvb{flex:1;overflow:auto;padding:0 12px 14px;overscroll-behavior:contain;scrollbar-width:none}
-.mvs:not(.up) .mvb{display:flex;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
+.mvs:not(.up) .mvb{display:flex;align-items:flex-start;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
 .mvs.up .mvb{display:grid;gap:10px;align-content:start}
 .mvs:not(.up) .pc{width:272px;flex:none;scroll-snap-align:start}
 .mvs .nil{width:100%;font-size:14px;color:var(--mu);padding:6px 4px}
 
 /* carte de lieu */
-.pc{display:flex;gap:12px;align-items:center;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;text-align:left;min-height:104px}
+.pc{display:flex;gap:12px;align-items:center;padding:12px;background:var(--sf);border:1px solid var(--ln);border-radius:18px;text-align:left;min-height:104px;height:auto;flex-shrink:0}
 .hs .pc{width:272px}
 .pc .av{width:52px;height:52px;border-radius:15px}
 .pc .x{flex:1;display:grid;gap:3px}
@@ -720,7 +726,7 @@ main.mapon{overflow:hidden;position:relative}
  /* carte : liste à gauche, carte à droite */
  .mvs,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
  .mvh{pointer-events:none}.mvh::before,.mvh .go{display:none}
- .mvs .mvb,.mvs:not(.up) .mvb{display:grid;gap:10px;align-content:start;overflow-y:auto;scrollbar-width:thin}.mvs:not(.up) .pc{width:auto}
+ .mvs .mvb,.mvs:not(.up) .mvb{display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}.mvs:not(.up) .pc{width:auto}
  .mv .mapw{left:400px}.mvt{left:400px}.mvr{max-width:560px}
  .mv .mapc{bottom:24px;right:20px}.mv .mapc .zz{display:grid}.mv .maplibregl-ctrl-bottom-right{bottom:0}.mv .maph{left:420px;right:90px}
 }
@@ -1483,7 +1489,7 @@ P|Vieille ville|41.9182|8.7388
 P|Rue Fesch · Gare|41.9235|8.7375
 P|Cathédrale · Changes|48.4470|1.4880
 P|Épars · Médiathèque|48.4452|1.4835`;
-const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.15,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6},marseille:{n:'Marseille',c:[43.2955,5.379],bb:[43.2,5.27,43.39,5.53],z:13.2},toulouse:{n:'Toulouse',c:[43.603,1.444],bb:[43.52,1.33,43.68,1.54],z:13.6},nice:{n:'Nice',c:[43.6985,7.269],bb:[43.64,7.16,43.77,7.34],z:13.6},nantes:{n:'Nantes',c:[47.2155,-1.5565],bb:[47.16,-1.66,47.3,-1.46],z:13.6},montpellier:{n:'Montpellier',c:[43.6095,3.877],bb:[43.55,3.78,43.67,3.97],z:14},strasbourg:{n:'Strasbourg',c:[48.5805,7.75],bb:[48.5,7.67,48.65,7.83],z:13.6},bordeaux:{n:'Bordeaux',c:[44.839,-0.576],bb:[44.77,-0.7,44.92,-0.5],z:13.6},lille:{n:'Lille',c:[50.6355,3.062],bb:[50.57,2.97,50.71,3.18],z:13.6},rennes:{n:'Rennes',c:[48.11,-1.679],bb:[48.06,-1.76,48.17,-1.59],z:14},toulon:{n:'Toulon',c:[43.1235,5.932],bb:[43.08,5.86,43.17,6.02],z:14},reims:{n:'Reims',c:[49.256,4.032],bb:[49.2,3.96,49.31,4.12],z:14},"saint-etienne":{n:'Saint-Étienne',c:[45.435,4.3885],bb:[45.38,4.33,45.49,4.46],z:13.6},"le-havre":{n:'Le Havre',c:[49.4945,0.108],bb:[49.46,0.04,49.55,0.22],z:13.2},'tours':{n:'Tours',c:[47.3936,0.6856],bb:[47.33,0.62,47.45,0.76],z:13.8},'grenoble':{n:'Grenoble',c:[45.189,5.7245],bb:[45.13,5.66,45.24,5.79],z:13.8},'rouen':{n:'Rouen',c:[49.4425,1.095],bb:[49.38,1.01,49.49,1.17],z:13.8},'angers':{n:'Angers',c:[47.472,-0.552],bb:[47.42,-0.63,47.53,-0.48],z:13.8},'metz':{n:'Metz',c:[49.116,6.1735],bb:[49.06,6.1,49.17,6.25],z:13.8},'nancy':{n:'Nancy',c:[48.6935,6.1815],bb:[48.64,6.11,48.74,6.25],z:13.8},'clermont':{n:'Clermont-Ferrand',c:[45.7785,3.0845],bb:[45.72,3.02,45.83,3.17],z:13.8},'caen':{n:'Caen',c:[49.1835,-0.3635],bb:[49.14,-0.43,49.23,-0.3],z:13.8},'brest':{n:'Brest',c:[48.3915,-4.4855],bb:[48.35,-4.56,48.44,-4.41],z:13.6},'dijon':{n:'Dijon',c:[47.3227,5.041],bb:[47.27,4.97,47.37,5.11],z:13.8},'annecy':{n:'Annecy',c:[45.901,6.125],bb:[45.85,6.05,45.96,6.2],z:13.8},'bayonne':{n:'Pays basque',c:[43.4838,-1.553],bb:[43.42,-1.62,43.56,-1.41],z:13.6},'pau':{n:'Pau',c:[43.297,-0.37],bb:[43.25,-0.44,43.36,-0.3],z:13.8},'aix':{n:'Aix-en-Provence',c:[43.5283,5.4465],bb:[43.47,5.35,43.6,5.53],z:14},'la-rochelle':{n:'La Rochelle',c:[46.16,-1.151],bb:[46.12,-1.25,46.21,-1.08],z:13.8},'nimes':{n:'Nîmes',c:[43.8375,4.359],bb:[43.788,4.289,43.887,4.429],z:13.8},'avignon':{n:'Avignon',c:[43.948,4.8065],bb:[43.898,4.736,43.998,4.877],z:13.8},'orleans':{n:'Orléans',c:[47.901,1.9055],bb:[47.851,1.835,47.951,1.976],z:13.8},'le-mans':{n:'Le Mans',c:[48.003,0.1975],bb:[47.953,0.128,48.053,0.268],z:13.8},'limoges':{n:'Limoges',c:[45.83,1.2565],bb:[45.78,1.186,45.88,1.327],z:13.8},'amiens':{n:'Amiens',c:[49.891,2.2975],bb:[49.841,2.228,49.941,2.367],z:13.8},'perpignan':{n:'Perpignan',c:[42.6985,2.8945],bb:[42.649,2.825,42.748,2.964],z:13.8},'besancon':{n:'Besançon',c:[47.2368,6.026],bb:[47.187,5.956,47.287,6.096],z:13.8},'mulhouse':{n:'Mulhouse',c:[47.747,7.338],bb:[47.697,7.268,47.797,7.408],z:13.8},'colmar':{n:'Colmar',c:[48.0768,7.3588],bb:[48.027,7.289,48.127,7.429],z:13.8},'troyes':{n:'Troyes',c:[48.2965,4.074],bb:[48.247,4.004,48.346,4.144],z:13.8},'versailles':{n:'Versailles',c:[48.8045,2.13],bb:[48.76,2.06,48.84,2.15],z:13.8},'valence':{n:'Valence',c:[44.9327,4.892],bb:[44.883,4.822,44.983,4.962],z:13.8},'chambery':{n:'Chambéry',c:[45.566,5.9205],bb:[45.516,5.85,45.616,5.99],z:13.8},'vannes':{n:'Vannes',c:[47.6577,-2.7568],bb:[47.608,-2.827,47.708,-2.687],z:13.8},'lorient':{n:'Lorient',c:[47.7475,-3.3635],bb:[47.698,-3.433,47.797,-3.294],z:13.8},'quimper':{n:'Quimper',c:[47.9958,-4.1035],bb:[47.946,-4.174,48.046,-4.034],z:13.8},'saint-malo':{n:'Saint-Malo',c:[48.6495,-2.0235],bb:[48.6,-2.093,48.7,-1.953],z:13.8},'saint-nazaire':{n:'Saint-Nazaire',c:[47.2755,-2.2115],bb:[47.226,-2.281,47.325,-2.142],z:13.8},'poitiers':{n:'Poitiers',c:[46.5825,0.3425],bb:[46.533,0.273,46.633,0.413],z:13.8},'cannes':{n:'Cannes',c:[43.5525,7.017],bb:[43.5,6.93,43.6,7.07],z:13.8},'antibes':{n:'Antibes',c:[43.581,7.1255],bb:[43.53,7.07,43.64,7.16],z:13.8},'arles':{n:'Arles',c:[43.678,4.628],bb:[43.628,4.558,43.728,4.698],z:13.8},'angouleme':{n:'Angoulême',c:[45.6492,0.1562],bb:[45.599,0.086,45.699,0.226],z:13.8},'perigueux':{n:'Périgueux',c:[45.1845,0.7215],bb:[45.135,0.651,45.234,0.792],z:13.8},'albi':{n:'Albi',c:[43.9285,2.1445],bb:[43.879,2.075,43.978,2.214],z:13.8},'laval':{n:'Laval',c:[48.0705,-0.7725],bb:[48.021,-0.843,48.12,-0.702],z:13.8},'la-roche-sur-yon':{n:'La Roche-sur-Yon',c:[46.67,-1.4265],bb:[46.62,-1.497,46.72,-1.357],z:13.8},'bastia':{n:'Bastia',c:[42.697,9.45],bb:[42.647,9.38,42.747,9.52],z:13.8},'ajaccio':{n:'Ajaccio',c:[41.919,8.7385],bb:[41.869,8.668,41.969,8.809],z:13.8},'chartres':{n:'Chartres',c:[48.446,1.487],bb:[48.396,1.417,48.496,1.557],z:13.8}};
+const CITIES={paris:{n:'Paris',c:[48.8566,2.3522],bb:[48.73,2.15,48.98,2.58],z:13.2},lyon:{n:'Lyon',c:[45.7600,4.8357],bb:[45.68,4.74,45.83,4.95],z:13.6},marseille:{n:'Marseille',c:[43.2955,5.379],bb:[43.2,5.27,43.39,5.53],z:13.2},toulouse:{n:'Toulouse',c:[43.603,1.444],bb:[43.52,1.33,43.68,1.54],z:13.6},nice:{n:'Nice',c:[43.6985,7.269],bb:[43.64,7.16,43.77,7.34],z:13.6},nantes:{n:'Nantes',c:[47.2155,-1.5565],bb:[47.16,-1.66,47.3,-1.46],z:13.6},montpellier:{n:'Montpellier',c:[43.6095,3.877],bb:[43.55,3.78,43.67,3.97],z:14},strasbourg:{n:'Strasbourg',c:[48.5805,7.75],bb:[48.5,7.67,48.65,7.83],z:13.6},bordeaux:{n:'Bordeaux',c:[44.839,-0.576],bb:[44.77,-0.7,44.92,-0.5],z:13.6},lille:{n:'Lille',c:[50.6355,3.062],bb:[50.57,2.97,50.71,3.18],z:13.6},rennes:{n:'Rennes',c:[48.11,-1.679],bb:[48.06,-1.76,48.17,-1.59],z:14},toulon:{n:'Toulon',c:[43.1235,5.932],bb:[43.08,5.86,43.17,6.02],z:14},reims:{n:'Reims',c:[49.256,4.032],bb:[49.2,3.96,49.31,4.12],z:14},"saint-etienne":{n:'Saint-Étienne',c:[45.435,4.3885],bb:[45.38,4.33,45.49,4.46],z:13.6},"le-havre":{n:'Le Havre',c:[49.4945,0.108],bb:[49.46,0.04,49.55,0.22],z:13.2},'tours':{n:'Tours',c:[47.3936,0.6856],bb:[47.33,0.62,47.45,0.76],z:13.8},'grenoble':{n:'Grenoble',c:[45.189,5.7245],bb:[45.13,5.66,45.24,5.79],z:13.8},'rouen':{n:'Rouen',c:[49.4425,1.095],bb:[49.38,1.01,49.49,1.17],z:13.8},'angers':{n:'Angers',c:[47.472,-0.552],bb:[47.42,-0.63,47.53,-0.48],z:13.8},'metz':{n:'Metz',c:[49.116,6.1735],bb:[49.06,6.1,49.17,6.25],z:13.8},'nancy':{n:'Nancy',c:[48.6935,6.1815],bb:[48.64,6.11,48.74,6.25],z:13.8},'clermont':{n:'Clermont-Ferrand',c:[45.7785,3.0845],bb:[45.72,3.02,45.83,3.17],z:13.8},'caen':{n:'Caen',c:[49.1835,-0.3635],bb:[49.14,-0.43,49.23,-0.3],z:13.8},'brest':{n:'Brest',c:[48.3915,-4.4855],bb:[48.35,-4.56,48.44,-4.41],z:13.6},'dijon':{n:'Dijon',c:[47.3227,5.041],bb:[47.27,4.97,47.37,5.11],z:13.8},'annecy':{n:'Annecy',c:[45.901,6.125],bb:[45.85,6.05,45.96,6.2],z:13.8},'bayonne':{n:'Pays basque',c:[43.4838,-1.553],bb:[43.42,-1.62,43.56,-1.41],z:13.6},'pau':{n:'Pau',c:[43.297,-0.37],bb:[43.25,-0.44,43.36,-0.3],z:13.8},'aix':{n:'Aix-en-Provence',c:[43.5283,5.4465],bb:[43.47,5.35,43.6,5.53],z:14},'la-rochelle':{n:'La Rochelle',c:[46.16,-1.151],bb:[46.12,-1.25,46.21,-1.08],z:13.8},'nimes':{n:'Nîmes',c:[43.8375,4.359],bb:[43.788,4.289,43.887,4.429],z:13.8},'avignon':{n:'Avignon',c:[43.948,4.8065],bb:[43.898,4.736,43.998,4.877],z:13.8},'orleans':{n:'Orléans',c:[47.901,1.9055],bb:[47.851,1.835,47.951,1.976],z:13.8},'le-mans':{n:'Le Mans',c:[48.003,0.1975],bb:[47.953,0.128,48.053,0.268],z:13.8},'limoges':{n:'Limoges',c:[45.83,1.2565],bb:[45.78,1.186,45.88,1.327],z:13.8},'amiens':{n:'Amiens',c:[49.891,2.2975],bb:[49.841,2.228,49.941,2.367],z:13.8},'perpignan':{n:'Perpignan',c:[42.6985,2.8945],bb:[42.649,2.825,42.748,2.964],z:13.8},'besancon':{n:'Besançon',c:[47.2368,6.026],bb:[47.187,5.956,47.287,6.096],z:13.8},'mulhouse':{n:'Mulhouse',c:[47.747,7.338],bb:[47.697,7.268,47.797,7.408],z:13.8},'colmar':{n:'Colmar',c:[48.0768,7.3588],bb:[48.027,7.289,48.127,7.429],z:13.8},'troyes':{n:'Troyes',c:[48.2965,4.074],bb:[48.247,4.004,48.346,4.144],z:13.8},'versailles':{n:'Versailles',c:[48.8045,2.13],bb:[48.76,2.06,48.84,2.15],z:13.8},'valence':{n:'Valence',c:[44.9327,4.892],bb:[44.883,4.822,44.983,4.962],z:13.8},'chambery':{n:'Chambéry',c:[45.566,5.9205],bb:[45.516,5.85,45.616,5.99],z:13.8},'vannes':{n:'Vannes',c:[47.6577,-2.7568],bb:[47.608,-2.827,47.708,-2.687],z:13.8},'lorient':{n:'Lorient',c:[47.7475,-3.3635],bb:[47.698,-3.433,47.797,-3.294],z:13.8},'quimper':{n:'Quimper',c:[47.9958,-4.1035],bb:[47.946,-4.174,48.046,-4.034],z:13.8},'saint-malo':{n:'Saint-Malo',c:[48.6495,-2.0235],bb:[48.6,-2.093,48.7,-1.953],z:13.8},'saint-nazaire':{n:'Saint-Nazaire',c:[47.2755,-2.2115],bb:[47.226,-2.281,47.325,-2.142],z:13.8},'poitiers':{n:'Poitiers',c:[46.5825,0.3425],bb:[46.533,0.273,46.633,0.413],z:13.8},'cannes':{n:'Cannes',c:[43.5525,7.017],bb:[43.5,6.93,43.6,7.07],z:13.8},'antibes':{n:'Antibes',c:[43.581,7.1255],bb:[43.53,7.07,43.64,7.16],z:13.8},'arles':{n:'Arles',c:[43.678,4.628],bb:[43.628,4.558,43.728,4.698],z:13.8},'angouleme':{n:'Angoulême',c:[45.6492,0.1562],bb:[45.599,0.086,45.699,0.226],z:13.8},'perigueux':{n:'Périgueux',c:[45.1845,0.7215],bb:[45.135,0.651,45.234,0.792],z:13.8},'albi':{n:'Albi',c:[43.9285,2.1445],bb:[43.879,2.075,43.978,2.214],z:13.8},'laval':{n:'Laval',c:[48.0705,-0.7725],bb:[48.021,-0.843,48.12,-0.702],z:13.8},'la-roche-sur-yon':{n:'La Roche-sur-Yon',c:[46.67,-1.4265],bb:[46.62,-1.497,46.72,-1.357],z:13.8},'bastia':{n:'Bastia',c:[42.697,9.45],bb:[42.647,9.38,42.747,9.52],z:13.8},'ajaccio':{n:'Ajaccio',c:[41.919,8.7385],bb:[41.869,8.668,41.969,8.809],z:13.8},'chartres':{n:'Chartres',c:[48.446,1.487],bb:[48.396,1.417,48.496,1.557],z:13.8},'saint-etienne':{n:'Saint-Étienne',c:[45.4357,4.3877],bb:[45.406,4.343,45.466,4.433],z:14},'bourg-saint-maurice':{n:'Bourg-Saint-Maurice',c:[45.6229,6.7785],bb:[45.567,6.734,45.679,6.824],z:14},'aurillac':{n:'Aurillac',c:[44.9306,2.4451],bb:[44.901,2.400,44.961,2.490],z:14},'montauban':{n:'Montauban',c:[44.0175,1.3562],bb:[43.987,1.311,44.047,1.401],z:14},'hyeres':{n:'Hyères',c:[43.1208,6.1301],bb:[43.091,6.085,43.151,6.175],z:14}};
 const NCITY=Object.keys(CITIES).length;
 const cityAt=(la,lo)=>{for(const k in CITIES){const b=CITIES[k].bb;if(la>b[0]&&la<b[2]&&lo>b[1]&&lo<b[3])return k}return ''};
 const curCity=()=>{const h=here(),k=cityAt(h[0],h[1]);if(k)return k;let b='paris',bd=1e9;for(const c in CITIES){const d=(CITIES[c].c[0]-h[0])**2+((CITIES[c].c[1]-h[1])*.7)**2;if(d<bd){bd=d;b=c}}return b};
@@ -1515,7 +1521,7 @@ const KEY='torreo.v1';
 const navLang=()=>{try{return /^fr/i.test(navigator.language||'fr')?'fr':'en'}catch(e){return 'fr'}};
 const DEF=()=>({lang:'fr',tab:'discover',stack:[],f:{radius:1,method:null,fam:[],proc:[],maxKg:150,openNow:false,decaf:false,fresh:false},q:'',sort:'dist',
  prefs:{method:'Filtre',fam:['Fruité','Floral'],proc:[],budget:88,radius:1,decaf:false},notif:{arr:true,back:true,low:false},
- ml:'all',mf:{},mup:false,vis:{},walk:null,favs:['c4','c12'],follows:['ts'],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
+ ml:'all',mf:{},mup:false,vis:{},walk:null,favs:[],follows:[],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
 /* Mode test : sur torreo.fr, chaque ouverture repart comme une première visite (rien n'est mémorisé). Mettre FRESH à false pour réactiver la mémoire. */
@@ -1559,18 +1565,37 @@ const tint=(c,p=16)=>`color-mix(in srgb,${bagSrc(c)?(COL[c.co]||'#888'):bagPal(c
 const DAYS=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
 const hhF=x=>{const [h,m]=x.split(':');return [h.replace(/^0(?=\d)/,'')+NB+'h'+(m!=='00'?NB+m:''),(+h%12||12)+(m!=='00'?':'+m:'')+(+h<12?NB+'am':NB+'pm')]};
 const spanF=d=>d&&d.length?[d.map(r=>hhF(r[0])[0]+' – '+hhF(r[1])[0]).join(', '),d.map(r=>hhF(r[0])[1]+' – '+hhF(r[1])[1]).join(', ')]:['Fermé','Closed'];
-function weekState(w){
+/* heure locale de l'adresse (métropole ou outre-mer) et jours fériés français */
+const tzOf=(la,lo)=>lo>150?'Pacific/Noumea':lo>50?'Indian/Reunion':lo>40?'Indian/Mayotte':lo<-100?'Pacific/Tahiti':lo<-58?'America/Martinique':lo<-49?'America/Cayenne':'Europe/Paris';
+const NOWC={};
+function nowAt(tz){
+ const k=Math.floor(Date.now()/6e4),o=NOWC[tz];if(o&&o.k===k)return o.v;
+ let v;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=x=>+(p.find(q=>q.type===x)||{}).value,t=Date.UTC(g('year'),g('month')-1,g('day'));v={t,d:(new Date(t).getUTCDay()+6)%7,m:g('hour')*60+g('minute')}}
+ catch(e){const x=new Date();v={t:Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()),d:(x.getDay()+6)%7,m:x.getHours()*60+x.getMinutes()}}
+ NOWC[tz]={k,v};return v;
+}
+const HOLC={};
+function holAt(t){
+ const y=new Date(t).getUTCFullYear();
+ if(!HOLC[y]){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=b>>2,e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114,E=Date.UTC(y,Math.floor(q/31)-1,q%31+1);
+  HOLC[y]=new Set([[0,1],[4,1],[4,8],[6,14],[7,15],[10,1],[10,11],[11,25]].map(x=>Date.UTC(y,x[0],x[1])).concat([1,39,50].map(n=>E+n*864e5)));
+ }
+ return HOLC[y].has(t);
+}
+function weekState(w,tz){
  if(!Array.isArray(w)||w.length!==7||w.every(d=>d==null))return {open:null,hours:[]};
- let now;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;now={d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:(+g('hour'))*60+(+g('minute'))}}catch(e){const x=new Date();now={d:(x.getDay()+6)%7,m:x.getHours()*60+x.getMinutes()}}
+ const now=nowAt(tz),hol=holAt(now.t);
  const mn=x=>{const [h,m]=x.split(':');return +h*60+(+m)};
  const today=w[now.d]||[],cur=today.find(r=>mn(r[0])<=now.m&&now.m<mn(r[1]));
  const hours=[];for(let i=0;i<7;){let j=i;while(j<6&&JSON.stringify(w[j+1])===JSON.stringify(w[i]))j++;const lbl=i===j?DAYS[i]:[DAYS[i][0]+' – '+DAYS[j][0].toLowerCase(),DAYS[i][1]+' – '+DAYS[j][1]];hours.push([lbl,spanF(w[i])]);i=j+1}
+ if(hol)return {open:null,hol:true,hours};
  if(cur)return {open:true,closes:hhF(cur[1]),hours};
  const later=today.find(r=>mn(r[0])>now.m);if(later)return {open:false,opens:[hhF(later[0])[0],hhF(later[0])[1]],hours};
- for(let k=1;k<=7;k++){const d=(now.d+k)%7,r=(w[d]||[])[0];if(r){const h=hhF(r[0]);return {open:false,opens:k===1?['demain '+h[0],'tomorrow '+h[1]]:[DAYS[d][0].toLowerCase()+' '+h[0],DAYS[d][1]+' '+h[1]],hours}}}
- return {open:false,opens:['—','—'],hours};
+ for(let k=1;k<=7;k++){const d=(now.d+k)%7,r=(w[d]||[])[0];if(r&&!holAt(now.t+k*864e5)){const h=hhF(r[0]);return {open:false,opens:k===1?['demain '+h[0],'tomorrow '+h[1]]:[DAYS[d][0].toLowerCase()+' '+h[0],DAYS[d][1]+' '+h[1]],hours}}}
+ return {open:false,opens:null,hours};
 }
-const openT=s=>s.open==null?'':s.open?t('Ouvert · ferme à ','Open · closes ')+L(s.closes):t('Fermé · ouvre ','Closed · opens ')+L(s.opens);
+const openT=s=>s.hol?t('Jour férié','Public holiday'):s.open==null?'':!s.open&&!s.opens?t('Fermé','Closed'):s.open?t('Ouvert · ferme à ','Open · closes ')+L(s.closes):t('Fermé · ouvre ','Closed · opens ')+L(s.opens);
 const ic=(d,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I={back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -1609,7 +1634,7 @@ function bagSvg(c,w){
 
 /* ---------- model ---------- */
 let SR={a:null,m:null};const shopRaw=id=>{if(SR.a!==SHOPS)SR={a:SHOPS,m:new Map(SHOPS.map(s=>[s.id,s]))};return SR.m.get(id)||DEMO_SHOPS.find(s=>s.id===id)};
-function liveShop(s){const g=geoD(here(),[s.lat,s.lng]),ws=weekState(s.week);return Object.assign({},s,g,ws,{h:s.at?Math.max(0,(Date.now()-s.at)/3.6e6):9999})}
+function liveShop(s){const g=geoD(here(),[s.lat,s.lng]),ws=weekState(s.week,tzOf(s.lat,s.lng));return Object.assign({},s,g,ws,{h:s.at?Math.max(0,(Date.now()-s.at)/3.6e6):9999})}
 function shopCalc(id){const s0=shopRaw(id);if(!s0)return s0;const s=s0.live?liveShop(s0):Object.assign({svc:'',k:'coffeeshop',ck:'paris'},s0);if(id==='gn'&&S.pro.pubAt)return Object.assign({},s,{src:'partner',h:(Date.now()-S.pro.pubAt)/3.6e6});return s}
 let MEMO={k:null};
 function memo(){const k=[JSON.stringify(S.loc),GEO?GEO.join():'',S.pro.added.length,S.pro.pubAt,C.length,CREV,SHOPS.length,LIVE?1:0,Math.floor(Date.now()/6e4)].join('|');if(MEMO.k!==k)MEMO={k,sh:{},a:null,by:null};return MEMO}
@@ -1624,7 +1649,7 @@ const pE=c=>dealOf(c)?`<span class="deal" title="${t('Moitié prix ou moins par 
 const dj=(...a)=>a.filter(Boolean).join(' · ');
 function score(c){
  const p=S.prefs;let s=50;
- if(p.method){if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
+ if(p.method){if(c.uu)s+=0;else if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
  s+=Math.min(2,c.fam.filter(f=>p.fam.includes(f)).length)*12;
  if(p.proc.length&&p.proc.includes(c.pb||c.proc))s+=8;
  if(kgP(c)>p.budget)s-=16;
@@ -1915,7 +1940,7 @@ function applyShopLive(){
    row.coffees.slice(0,80).forEach((x,i)=>{
     const price=+x.price;if(!x||!x.name||!(price>0))return;
     const notes=(Array.isArray(x.notes)?x.notes:String(x.notes||'').split(/[,;·]/)).map(v=>String(v).trim()).filter(Boolean).slice(0,6);
-    C.push({id:s.id+'~'+i,live:true,s:s.id,lot:null,name:String(x.name).slice(0,80),co:String(x.origin||'Assemblage').slice(0,40),reg:String(x.region||'').slice(0,60),prod:null,var:String(x.variety||'').slice(0,60),proc:String(x.process||'').slice(0,40),alt:null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:famOf(notes),price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':'in',b:null,dec:!!x.decaf,first:at,nw:false,url:'',img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''});
+    C.push({id:s.id+'~'+i,live:true,s:s.id,lot:null,name:String(x.name).slice(0,80),co:String((x.origin==='El Salvador'?'Salvador':x.origin)||'Assemblage').slice(0,40),reg:String(x.region||'').slice(0,60),prod:null,var:String(x.variety||'').slice(0,60),proc:String(x.process||'').slice(0,40),alt:null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',uu:!['Filtre','Espresso','Omni'].includes(x.use),notes,fam:famOf(notes),price,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':'in',b:null,dec:!!x.decaf,first:at,nw:false,url:'',img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''});
    });
    s.src='partner';s.at=at;
   }
@@ -2089,7 +2114,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=64',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=67',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2251,7 +2276,7 @@ ${r(t('Prix','Price'),c=>`${pE(c)}<span class="sub" style="font-weight:500;font-
 ${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`<span class="${kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`:'')}
 ${r('Distance',c=>`${km(c.shop.dist)}${bar(c.shop.dist,maxD)}`)}
 ${r(t('Fraîcheur de l’info','Info freshness'),c=>freshP(c.shop))}
-${r(t('Méthode','Method'),c=>useN(c.use))}
+${r(t('Méthode','Method'),c=>c.uu?'—':useN(c.use))}
 ${r('Process',c=>esc(procN(c.proc)))}
 ${r('Altitude',c=>c.alt?c.alt.toLocaleString(en()?'en-GB':'fr-FR')+NB+'m':'—')}
 ${r(t('Variété','Variety'),c=>esc(c.var||'—'))}
@@ -2623,7 +2648,7 @@ function mkEl(s,gm){
 const mapPl=()=>{const p=places2(S.ml||'all'),w=WK();return w.length?SHOPS.filter(s=>w.includes(s.id)).map(s=>shop(s.id)):p};
 
 /* ---------- carte de lieu ---------- */
-const openS=s=>s.open==null?'':`<small class="${s.open?'op':''}">${openT(s)}</small>`;
+const openS=s=>s.open==null&&!s.hol?'':`<small class="${s.open?'op':''}">${openT(s)}</small>`;
 const pc=s=>{const n=cnt(s.id);return `<button class="pc" data-a="shop" data-id="${s.id}">${avi(s)}<span class="x"><b>${esc(s.name)}</b>${tyTag(s)}<small>${esc(dj(cityOf(s)||s.area,km(s.dist),n&&pl(n,'café','coffee')))}</small>${openS(s)}</span></button>`};
 const secH=(h,a,lab)=>`<div class="sec-h"><h2>${h}</h2>${a?`<button class="lnk" ${a}>${lab||t('Tout voir','See all')}</button>`:''}</div>`;
 const sbar=o=>{const n=o.cafe+o.both+o.roast+o.store||1;return `<span class="sbar" aria-hidden="true">${[['cafe',o.cafe+o.both],['roast',o.roast],['store',o.store]].filter(x=>x[1]).map(x=>`<i class="t-${x[0]}" style="flex:${x[1]/n}"></i>`).join('')}</span>`};
@@ -2639,7 +2664,7 @@ const tyCount=o=>dj((o.cafe+o.both)&&pl(o.cafe+o.both,'coffee shop','coffee shop
 /* ---------- ACCUEIL ---------- */
 V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c)),news=near.filter(c=>c.nw);
- const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
+ const fyA=(S.tasteSet?near.map(c=>[c,score(c)]).filter(x=>x[1]>=70):near.map(c=>[c,0])).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
  fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8);
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
  const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)&&!s.spe),opn=dr.filter(s=>s.open&&s.dist<=30),drS=(opn.length>=3?opn:dr).slice(0,10),ro=P.filter(s=>LENS.roast.f(s)&&!s.spe).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
@@ -2653,7 +2678,7 @@ V.discover=()=>{
 ${drS.length?`<section class="sec">${secH(opn.length>=3?t('Ouverts en ce moment','Open right now'):t('Où boire un bon café','Where to drink good coffee'),`data-a="intent" data-v="drink"${opn.length>=3?' data-o="1"':''}`,t('Sur la carte','On the map'))}<div class="hs">${drS.map(pc).join('')}</div></section>`:''}
 ${dr.filter(s=>s.dist<=3).length>=3?`<button class="ban" data-a="walk"><span class="bi">${walkArt()}</span><span><b>${t('Partir en balade café','Go on a coffee walk')}</b><small>${t('Torréo trace un parcours à pied entre plusieurs bonnes adresses autour de vous.','Torréo draws a walking route between several good spots around you.')}</small></span></button>`:''}
 <button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Méthode, arômes, budget : 20 secondes','Method, flavours, budget: 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
-${fy.length?`<section class="sec">${secH(t('Grains pour vous','Beans for you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
+${fy.length?`<section class="sec">${secH(S.tasteSet?t('Grains pour vous','Beans for you'):t('Cafés en grains près de vous','Whole beans near you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
 ${ro.length?`<section class="sec">${secH(t('Brûleries autour de vous','Roasteries near you'),'data-a="intent" data-v="roast"',t('Sur la carte','On the map'))}<div class="hs">${ro.map(pc).join('')}</div></section>`:''}
 ${news.length?`<section class="sec">${secH(t('Arrivages','New arrivals'),'data-a="tab" data-v="beans"')}<div class="rows">${news.slice(0,4).map(row).join('')}</div></section>`:''}
 ${st.length?`<section class="sec">${secH(t('Boutiques de café','Coffee stores'),'data-a="intent" data-v="store"',t('Sur la carte','On the map'))}<div class="hs">${st.map(pc).join('')}</div></section>`:''}
@@ -2671,7 +2696,7 @@ V.radar=()=>{
  const has=k=>SHOPS.filter(s=>s.svc&&s.svc.includes(k)).length>=15;
  return `<div class="mv" id="mv"><div class="mapw"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des adresses café','Map of coffee places')}"></div></div>
 <div class="mvt"><div class="mvr">${cityBar()}<button class="ibtn" data-a="search" aria-label="${t('Rechercher','Search')}">${ic(I.search)}</button></div>
-<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
+<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${holAt(nowAt('Europe/Paris').t)?'':mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
 ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}
 <div class="mapc"><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
@@ -2701,11 +2726,11 @@ document.addEventListener('pointerup',e=>{if(!mvD)return;const d=e.clientY-mvD.y
 
 /* ---------- GRAINS ---------- */
 V.beans=()=>{
- const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={};near.forEach(c=>{if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
+ const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={},ogs=new Set();near.forEach(c=>{const u=c.id.split('@')[0];if(ogs.has(u))return;ogs.add(u);if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
  const O=Object.entries(og).sort((a,b)=>b[1]-a[1]).slice(0,14);
  return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé chaque jour','On sale right now, checked daily')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
 <div class="bar" style="padding-top:8px"><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, torréfacteur…','Origin, flavour, roaster…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café','Search a coffee')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic(I.close,16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
-<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
+<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${holAt(nowAt('Europe/Paris').t)?'':chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
 ${O.length>3?`<div class="pad" style="margin-top:2px"><div class="chips hs" role="group" aria-label="${t('Origines','Origins')}">${O.map(x=>`<button class="chip" data-a="orig" data-v="${esc(x[0])}" aria-pressed="${nrm(S.q)===nrm(coN(x[0]))}" style="height:36px;padding:0 12px;font-size:13px">${esc(coN(x[0]))} <small style="opacity:.65">${x[1]}</small></button>`).join('')}</div></div>`:''}
 <div id="res">${resHTML()}</div>`;
 };
@@ -2919,7 +2944,7 @@ function autoLoc(){
  if(S.locSet||!navigator.geolocation)return;
  try{navigator.geolocation.getCurrentPosition(p=>{
   const la=p.coords.latitude,lo=p.coords.longitude;GEO=[la,lo];
-  if(la>41&&la<51.3&&lo>-5.6&&lo<9.8){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
+  if((la>41&&la<51.3&&lo>-5.6&&lo<9.8)||(la>-21.5&&la<-20.7&&lo>55&&lo<56)||(la>14.3&&la<18.2&&lo>-63.2&&lo<-60.7)||(la>2&&la<6&&lo>-54.7&&lo<-51.5)||(la>-13.1&&la<-12.5&&lo>44.9&&lo<45.4)){S.loc={n:t('Autour de vous','Around you'),lat:la,lng:lo,auto:true};refit();render();toast(t('Position trouvée automatiquement','Location found automatically'))}
   else toast(t('Torréo couvre la France : choisissez une ville sur la carte','Torréo covers France: pick a city on the map'));
  },()=>{},{enableHighAccuracy:false,maximumAge:6e5,timeout:7000})}catch(e){}
 }
@@ -2937,7 +2962,7 @@ function applyLive(shops,coffees,meta){
  const now=Date.now();
  SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
- C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String(x.origin||(/blend|assembl|m[ée]lange/i.test(x.name||'')?'Assemblage':'')),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price||0,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s));
+ C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String((x.origin==='El Salvador'?'Salvador':x.origin)||(/blend|assembl|m[ée]lange/i.test(x.name||'')?'Assemblage':'')),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',uu:!['Filtre','Espresso','Omni'].includes(x.use),notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price||0,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s));
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
  C.forEach(c=>{c.nw=!!c.first&&c.first-f0[c.s]>36*36e5&&now-c.first<7*864e5});
  SHOPS.forEach(s=>{const src=s.catalogFrom;if(src&&src!==s.id&&byShop[src]&&!byShop[s.id])byShop[src].forEach(c=>{c.lot=c.lot||c.id;C.push(Object.assign({},c,{id:c.id+'@'+s.id,s:s.id}))})});
@@ -2952,15 +2977,16 @@ function dataNote(){
  return `<p class="note">${LOADING?t('Chargement des données réelles…','Loading real data…'):t('Coffee shops, cafés et stocks fictifs : données de démonstration.','Coffee shops, coffees and stock are fictional: demo data.')}</p>`;
 }
 (async()=>{
- const timer=setTimeout(demoMode,12000);
+ const fail=()=>{if(document.getElementById('nonet'))return;const d=document.createElement('div');d.id='nonet';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;max-width:420px;margin:auto;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 12px 32px -12px rgb(40 20 8/.5)';d.innerHTML='<b>'+t('La connexion semble trop faible pour charger les adresses.','The connection seems too weak to load the places.')+'</b><button class="btn pri" type="button">'+t('Réessayer','Try again')+'</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)};
+ const timer=setTimeout(fail,20000);
  const docs=o=>Object.entries(o||{}).map(([id,x])=>({id,data:()=>x}));
  try{
   const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
   const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
-  clearTimeout(timer);
-  const sd=docs(ss);if(!sd.length)return demoMode();
+  clearTimeout(timer);const nn=document.getElementById('nonet');if(nn)nn.remove();
+  const sd=docs(ss);if(!sd.length)return fail();
   applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
- }catch(e){clearTimeout(timer);demoMode()}
+ }catch(e){clearTimeout(timer);if(LIVE)throw e;fail()}
 })();
 
 }

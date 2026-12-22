@@ -55,7 +55,7 @@ function mkEl(s,gm){
 const mapPl=()=>{const p=places2(S.ml||'all'),w=WK();return w.length?SHOPS.filter(s=>w.includes(s.id)).map(s=>shop(s.id)):p};
 
 /* ---------- carte de lieu ---------- */
-const openS=s=>s.open==null?'':`<small class="${s.open?'op':''}">${openT(s)}</small>`;
+const openS=s=>s.open==null&&!s.hol?'':`<small class="${s.open?'op':''}">${openT(s)}</small>`;
 const pc=s=>{const n=cnt(s.id);return `<button class="pc" data-a="shop" data-id="${s.id}">${avi(s)}<span class="x"><b>${esc(s.name)}</b>${tyTag(s)}<small>${esc(dj(cityOf(s)||s.area,km(s.dist),n&&pl(n,'café','coffee')))}</small>${openS(s)}</span></button>`};
 const secH=(h,a,lab)=>`<div class="sec-h"><h2>${h}</h2>${a?`<button class="lnk" ${a}>${lab||t('Tout voir','See all')}</button>`:''}</div>`;
 const sbar=o=>{const n=o.cafe+o.both+o.roast+o.store||1;return `<span class="sbar" aria-hidden="true">${[['cafe',o.cafe+o.both],['roast',o.roast],['store',o.store]].filter(x=>x[1]).map(x=>`<i class="t-${x[0]}" style="flex:${x[1]/n}"></i>`).join('')}</span>`};
@@ -71,7 +71,7 @@ const tyCount=o=>dj((o.cafe+o.both)&&pl(o.cafe+o.both,'coffee shop','coffee shop
 /* ---------- ACCUEIL ---------- */
 V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c)),news=near.filter(c=>c.nw);
- const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
+ const fyA=(S.tasteSet?near.map(c=>[c,score(c)]).filter(x=>x[1]>=70):near.map(c=>[c,0])).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
  fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8);
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
  const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)&&!s.spe),opn=dr.filter(s=>s.open&&s.dist<=30),drS=(opn.length>=3?opn:dr).slice(0,10),ro=P.filter(s=>LENS.roast.f(s)&&!s.spe).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
@@ -85,7 +85,7 @@ V.discover=()=>{
 ${drS.length?`<section class="sec">${secH(opn.length>=3?t('Ouverts en ce moment','Open right now'):t('Où boire un bon café','Where to drink good coffee'),`data-a="intent" data-v="drink"${opn.length>=3?' data-o="1"':''}`,t('Sur la carte','On the map'))}<div class="hs">${drS.map(pc).join('')}</div></section>`:''}
 ${dr.filter(s=>s.dist<=3).length>=3?`<button class="ban" data-a="walk"><span class="bi">${walkArt()}</span><span><b>${t('Partir en balade café','Go on a coffee walk')}</b><small>${t('Torréo trace un parcours à pied entre plusieurs bonnes adresses autour de vous.','Torréo draws a walking route between several good spots around you.')}</small></span></button>`:''}
 <button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Méthode, arômes, budget : 20 secondes','Method, flavours, budget: 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
-${fy.length?`<section class="sec">${secH(t('Grains pour vous','Beans for you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
+${fy.length?`<section class="sec">${secH(S.tasteSet?t('Grains pour vous','Beans for you'):t('Cafés en grains près de vous','Whole beans near you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
 ${ro.length?`<section class="sec">${secH(t('Brûleries autour de vous','Roasteries near you'),'data-a="intent" data-v="roast"',t('Sur la carte','On the map'))}<div class="hs">${ro.map(pc).join('')}</div></section>`:''}
 ${news.length?`<section class="sec">${secH(t('Arrivages','New arrivals'),'data-a="tab" data-v="beans"')}<div class="rows">${news.slice(0,4).map(row).join('')}</div></section>`:''}
 ${st.length?`<section class="sec">${secH(t('Boutiques de café','Coffee stores'),'data-a="intent" data-v="store"',t('Sur la carte','On the map'))}<div class="hs">${st.map(pc).join('')}</div></section>`:''}
@@ -103,7 +103,7 @@ V.radar=()=>{
  const has=k=>SHOPS.filter(s=>s.svc&&s.svc.includes(k)).length>=15;
  return `<div class="mv" id="mv"><div class="mapw"><div id="map" tabindex="0" role="region" aria-label="${t('Carte des adresses café','Map of coffee places')}"></div></div>
 <div class="mvt"><div class="mvr">${cityBar()}<button class="ibtn" data-a="search" aria-label="${t('Rechercher','Search')}">${ic(I.search)}</button></div>
-<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
+<div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${holAt(nowAt('Europe/Paris').t)?'':mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
 ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}
 <div class="mapc"><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
@@ -133,11 +133,11 @@ document.addEventListener('pointerup',e=>{if(!mvD)return;const d=e.clientY-mvD.y
 
 /* ---------- GRAINS ---------- */
 V.beans=()=>{
- const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={};near.forEach(c=>{if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
+ const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={},ogs=new Set();near.forEach(c=>{const u=c.id.split('@')[0];if(ogs.has(u))return;ogs.add(u);if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
  const O=Object.entries(og).sort((a,b)=>b[1]-a[1]).slice(0,14);
  return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé chaque jour','On sale right now, checked daily')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
 <div class="bar" style="padding-top:8px"><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, torréfacteur…','Origin, flavour, roaster…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café','Search a coffee')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic(I.close,16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
-<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
+<div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${holAt(nowAt('Europe/Paris').t)?'':chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
 ${O.length>3?`<div class="pad" style="margin-top:2px"><div class="chips hs" role="group" aria-label="${t('Origines','Origins')}">${O.map(x=>`<button class="chip" data-a="orig" data-v="${esc(x[0])}" aria-pressed="${nrm(S.q)===nrm(coN(x[0]))}" style="height:36px;padding:0 12px;font-size:13px">${esc(coN(x[0]))} <small style="opacity:.65">${x[1]}</small></button>`).join('')}</div></div>`:''}
 <div id="res">${resHTML()}</div>`;
 };
