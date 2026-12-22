@@ -1197,7 +1197,7 @@ function match(c,f=S.f,q=S.q){
  if(q){const txt=norm([c.name,cName(c),c.co,coN(c.co),c.reg,c.shop.name,c.var,c.proc,procN(c.proc),c.notes.join(' '),c.notes.map(noteN).join(' '),c.fam.join(' '),c.fam.map(famN).join(' ')].join(' '));if(!norm(q).split(/\s+/).every(w=>txt.includes(w)))return false}
  return true;
 }
-const fCount=()=>{const f=S.f;return (f.method?1:0)+f.fam.length+f.proc.length+(f.maxKg<150?1:0)+(f.openNow?1:0)+(f.decaf?1:0)+(f.fresh?1:0)+(f.radius!==3?1:0)};
+const fCount=()=>{const f=S.f;return (f.method?1:0)+f.fam.length+f.proc.length+(f.maxKg<150?1:0)+(f.openNow?1:0)+(f.decaf?1:0)+(f.fresh?1:0)+(f.radius!==S.prefs.radius?1:0)};
 function results(){
  const r=all().filter(c=>match(c));
  const so={dist:(a,b)=>a.shop.dist-b.shop.dist||kgP(a)-kgP(b),kg:(a,b)=>kgP(a)-kgP(b),fresh:(a,b)=>a.shop.h-b.shop.h,score:(a,b)=>score(b)-score(a)}[S.sort];
@@ -1607,7 +1607,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=41',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=42',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -1660,7 +1660,8 @@ V.mine=a=>mineView(a);
 V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c));
  const shopsN=new Set(near.map(c=>c.s)).size,news=near.filter(c=>c.nw),lows=near.filter(c=>stockOf(c)==='low');
- const fy=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist).slice(0,8);
+ const fyA=near.map(c=>[c,score(c)]).filter(x=>x[1]>=70).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
+ fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8); /* 2 cafés par shop au plus tant qu'il y a le choix */
  const pxm={};all().forEach(c=>{if(inRayon(c)&&isFinite(c.shop.dist))(pxm[c.s]=pxm[c.s]||{s:c.shop,c:[]}).c.push(c)});const prox=Object.values(pxm).sort((a,b)=>a.s.dist-b.s.dist).slice(0,20),fyT=S.fyTab==='near'?'near':'fy';
  const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
@@ -1947,7 +1948,16 @@ function renderStatic(){
 /* ---------- render ---------- */
 let lastKey='';
 const cur=()=>S.stack.length?S.stack[S.stack.length-1]:{r:S.tab};
+/* Rayon automatique : le plus petit qui réunit 3 shops ayant des cafés en rayon (catalogues communs comptés une fois). Un choix manuel (S.radSet) a toujours priorité. */
+function fitRadius(){
+ if(!LIVE||S.radSet)return;
+ const k=here().join()+'|'+C.length;if(S.radK===k)return;S.radK=k;
+ const near={};all().forEach(c=>{if(!inRayon(c)||!isFinite(c.shop.dist))return;const id=c.shop.catalogFrom||c.s;near[id]=Math.min(near[id]??1e9,c.shop.dist)});
+ const ds=Object.values(near),nb=r=>ds.filter(d=>d<=r).length,best=Math.min(3,nb(RADS[RADS.length-1])),r=best?RADS.find(x=>nb(x)>=best):RADS[0];
+ S.prefs.radius=r;S.f.radius=r;
+}
 function render(anim){
+ fitRadius();
  const c=cur(),key=c.r+(c.id||''),main=$('#main'),same=key===lastKey,st=main.scrollTop;
  main.innerHTML=tidy(V[c.r](c));
  if(c.r==='radar'&&S.rv!=='radar')mountMap();else if(MAP)MAP.destroy();
@@ -1999,7 +2009,7 @@ const A={
  filters:()=>openSheet('filters'),
  more:()=>{LIM+=60;refreshSearch()},
  f:(e)=>{LIM=60;const k=e.dataset.k,v=e.dataset.v,f=S.f;
-  if(k==='radius')f.radius=+v;else if(k==='method')f.method=f.method===v?null:v;else if(k==='fam'||k==='proc')f[k]=tgl(f[k],v);else f[k]=!f[k];
+  if(k==='radius'){S.radSet=true;f.radius=+v}else if(k==='method')f.method=f.method===v?null:v;else if(k==='fam'||k==='proc')f[k]=tgl(f[k],v);else f[k]=!f[k];
   if(sheet)renderSheet();
   const sl=$('#main .chips.hs')?.scrollLeft;render();const h=$('#main .chips.hs');if(h&&sl)h.scrollLeft=sl},
  fclear:()=>{S.f=Object.assign(DEF().f,{radius:S.f.radius});S.q='';if(sheet)renderSheet();render()},
@@ -2021,7 +2031,7 @@ const A={
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
  taste:()=>openSheet('taste'),
  fytab:(e)=>{const v=e.dataset.v==='near'?'near':'fy';if(S.fyTab===v)return;S.fyTab=v;save();render()},
- pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
+ pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){S.radSet=true;p.radius=+v;S.f.radius=+v}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
  pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},

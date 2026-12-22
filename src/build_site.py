@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER = '41'
+VER = '42'
 
 h = open(SRC, encoding='utf-8').read()
 
