@@ -1,13 +1,13 @@
-import json
+import json,os
 PAL={
  'light':dict(bg='#F1E7D6',water='#B4CAC6',waterline='#9DB7B2',park='#DDD5B8',wood='#D2C9A6',sand='#EEE3CC',
    building='#E6DDCE',building_line='#DACFBC',minor='#FFFDF8',minor_case='#E3D8C6',major='#F6E6C2',major_case='#E0CDA2',
    motorway='#F0D9A8',motorway_case='#D9C08E',path='#D9CDB9',rail='#C2B6A2',ink='#3B2418',ink2='#6E5442',ink3='#9A8470',
    halo='#F6EEE2',water_ink='#3E6F6A',boundary='#B9A99A',accent='#B83C26'),
- 'dark':dict(bg='#17120E',water='#1E2C2B',waterline='#29403D',park='#231F16',wood='#262217',sand='#22231D',
-   building='#211A15',building_line='#2C231C',minor='#30271F',minor_case='#1C1611',major='#3A3A2C',major_case='#24251C',
-   motorway='#4A4430',motorway_case='#2C2A1E',path='#33291F',rail='#43382D',ink='#F1E6D6',ink2='#CBB79E',ink3='#9C8873',
-   halo='#17120E',water_ink='#8FB9B3',boundary='#54473A',accent='#FF9479')}
+ 'dark':dict(bg='#1D1712',water='#233230',waterline='#2E4340',park='#27231A',wood='#2A261B',sand='#28241B',
+   building='#251D17',building_line='#30261E',minor='#362B22',minor_case='#211A14',major='#43372B',major_case='#2A221A',
+   motorway='#524433',motorway_case='#30271D',path='#382D23',rail='#463A2F',ink='#EADCC8',ink2='#B9A58D',ink3='#8F7C68',
+   halo='#1D1712',water_ink='#86AAA4',boundary='#54473A',accent='#E27A63')}
 F_REG=['Noto Sans Regular'];F_BOLD=['Noto Sans Bold'];F_IT=['Noto Sans Italic']
 def z(*pairs,base=1.5):return ['interpolate',['exponential',base],['zoom'],*[v for p in pairs for v in p]]
 def lz(*pairs):return ['interpolate',['linear'],['zoom'],*[v for p in pairs for v in p]]
@@ -60,5 +60,5 @@ def style(name,c):
   'sources':{'ofm':{'type':'vector','url':'https://tiles.openfreemap.org/planet'}},
   'glyphs':'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf','layers':L}
 for n,c in PAL.items():
-  json.dump(style(n,c),open(f'/home/claude/torreo-map/torreo-{n}.json','w'),ensure_ascii=False,indent=1)
+  json.dump(style(n,c),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','map',f'torreo-{n}.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('ok')
