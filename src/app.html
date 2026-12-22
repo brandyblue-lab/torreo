@@ -21,6 +21,10 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
+/* iOS, appli installée : 100% oublie la hauteur de la barre d'état et laisse une bande vide en bas */
+@media (display-mode:standalone){html{height:100vh}}
+/* rien de la page (menus de la carte…) ne passe devant une fenêtre ouverte */
+#main{isolation:isolate}
 @media (max-width:959px){.stage{position:fixed;inset:0;height:auto!important}}
 body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.disp{font-family:Unbounded,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
