@@ -22,13 +22,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<script async src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onload="window.__glReady&&window.__glReady()"></script>
+<link rel="preload" href="vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">
+<script async src="vendor/maplibre-gl-4.7.1.js" onload="window.__glReady&&window.__glReady()"></script>
 <title>Torréo : coffee shops, brûleries et cafés de spécialité en France</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(vendor/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(vendor/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Unbounded;font-style:normal;font-display:swap;font-weight:200 900;src:url(vendor/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Unbounded;font-style:normal;font-display:swap;font-weight:200 900;src:url(vendor/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#F6EEE2,#15100C);--sf:light-dark(#FFFBF5,#201813);--sf2:light-dark(#EEE3D3,#2B211A);
 --ink:light-dark(#2A1C14,#F4ECE1);--mu:light-dark(#6E5A4A,#B8A694);--ln:light-dark(#E3D5C1,#3D3026);
@@ -1949,7 +1952,7 @@ function applyShopLive(){
 }
 async function sb(){
  if(SBC)return SBC;
- const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ const m=await import('./vendor/supabase-2.121.0.js');
  SBC=m.createClient(SB.u,SB.k,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
  const {data}=await SBC.auth.getSession();SBUSER=data&&data.session?data.session.user:null;
  SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null});
@@ -2114,7 +2117,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=68',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=69',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2830,7 +2833,7 @@ q(t('<br>Torréo n’utilise ni publicité, ni mesure d’audience, ni cookie de
 +h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis et carnet restent sur votre appareil. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows and journal stay on your device. “Reset my settings”, in Profile, erases them.'))
 +h(t('Ce que vous envoyez','What you send'))+ul([t('Contributions (café vu, horaires, menu, nouvelle adresse) : leur contenu, la date et un identifiant aléatoire qui limite les abus. Aucun nom ni e-mail n’est demandé. Base légale : intérêt légitime à tenir les fiches à jour.','Contributions (coffee seen, hours, menu, new place): their content, the date and a random identifier that limits abuse. No name or e-mail is requested. Legal basis: legitimate interest in keeping listings up to date.'),t('Gestion d’une fiche par un établissement : l’adresse e-mail utilisée pour la connexion et la vérification. Base légale : exécution du service demandé.','Listing management by a place: the e-mail address used for sign-in and verification. Legal basis: providing the service requested.')])
 +q(t('Ces données sont lues par l’éditeur et stockées chez Supabase, sur des serveurs situés à Paris. Les contributions sont gardées le temps de les vérifier et de tenir la fiche à jour ; l’adresse e-mail, tant que l’établissement gère sa fiche. Vous pouvez en demander la suppression à tout moment.','This data is read by the publisher and stored with Supabase, on servers located in Paris. Contributions are kept as long as needed to check them and maintain the listing; the e-mail address, as long as the place manages its listing. You can ask for deletion at any time.'))
-+h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements), OpenFreeMap (fond de carte), Google Fonts (polices), unpkg et jsDelivr (composants techniques), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places), OpenFreeMap (base map), Google Fonts (fonts), unpkg and jsDelivr (technical components), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
++h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements), OpenFreeMap (fond de carte), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places), OpenFreeMap (base map), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
 +h(t('Vos droits','Your rights'))+q(t(`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à ${m}. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>.`,`You can ask to access, correct, erase, restrict or port your data, or object to its use, by writing to ${m}. You can also contact the <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>, the French data protection authority.`))
 +q(`<small class="sub">${t('Dernière mise à jour : 22 décembre 2026','Last updated: 22 December 2026')}</small>`))}<div style="height:40px"></div>`;
 };

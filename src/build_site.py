@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='68'
+VER='69'
 
 h = open(SRC, encoding='utf-8').read()
 h = h.replace('/*@PLUS*/', open(f'{OUT}/src/plus.js', encoding='utf-8').read()).replace('/*@PLUSCSS*/', open(f'{OUT}/src/plus.css', encoding='utf-8').read())
@@ -36,8 +36,10 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<link rel="manifest" href="manifest.webmanifest">\n'
     '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n'
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
-    '<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">\n'
-    '<script async src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onload="window.__glReady&&window.__glReady()"></script>')
+    '<link rel="preload" href="vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+    '<link rel="preload" href="vendor/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+    '<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">\n'
+    '<script async src="vendor/maplibre-gl-4.7.1.js" onload="window.__glReady&&window.__glReady()"></script>')
 
 rep('<title>Torréo</title>','<title>Torréo : coffee shops, brûleries et cafés de spécialité en France</title>')
 
