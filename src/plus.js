@@ -106,7 +106,7 @@ ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Ta
 <div class="mapc"><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
 <section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
 };
-let MVP=null,MVL=40;
+let MVP=null,MVL=40;const WIDE=()=>matchMedia('(min-width:1000px)').matches;
 function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return null}
 const GLMAP=()=>typeof GLM!=='undefined'?GLM:null;
 function mvsHTML(){
@@ -118,10 +118,10 @@ function mvsHTML(){
   const inB=!bb||(h[0]>bb[0]&&h[0]<bb[2]&&h[1]>bb[1]&&h[1]<bb[3]),c=bb?[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]:h;
   P.sort(inB?byDist:(a,b)=>((a.lat-c[0])**2+(a.lng-c[1])**2*.5)-((b.lat-c[0])**2+(b.lng-c[1])**2*.5));
  }
- MVP=P;const lim=S.mup?MVL:16;
+ MVP=P;const wide=WIDE(),lim=S.mup||wide?MVL:16;
  const l=S.ml||'all',lab=w.length?t('Votre balade café','Your coffee walk'):P.length?`${P.length} ${l==='all'||l==='beans'?t('adresse','place')+(P.length>1?'s':''):l==='drink'?'coffee shop'+(P.length>1?'s':''):l==='roast'?t('brûlerie'+(P.length>1?'s':''),P.length>1?'roasteries':'roastery'):t('boutique','store')+(P.length>1?'s':'')}`:t('Aucune adresse ici','No place here');
  return `<button class="mvh" data-a="mup" aria-expanded="${!!S.mup}"><span><b>${lab}</b><small>${w.length?t('Étape par étape','Stop by stop'):t('dans la zone affichée','in the visible area')}</small></span><span class="go">${w.length&&!S.mup?'':S.mup?ic(I.pin,15)+t('Carte','Map'):ic(I.list,15)+t('Liste','List')}</span></button>
-<div class="mvb">${P.slice(0,lim).map(pc).join('')||`<div class="nil">${t('Déplacez ou dézoomez la carte, ou changez de filtre.','Move or zoom out the map, or change the filter.')} <button class="lnk" data-a="mnear" style="min-height:0">${t('Aller à l’adresse la plus proche','Go to the nearest place')}</button></div>`}${S.mup&&P.length>lim?`<button class="btn sec2" data-a="mvmore">${t('Afficher plus','Show more')} (${P.length-lim})</button>`:''}</div>`;
+<div class="mvb">${P.slice(0,lim).map(pc).join('')||`<div class="nil">${t('Déplacez ou dézoomez la carte, ou changez de filtre.','Move or zoom out the map, or change the filter.')} <button class="lnk" data-a="mnear" style="min-height:0">${t('Aller à l’adresse la plus proche','Go to the nearest place')}</button></div>`}${(S.mup||wide)&&P.length>lim?`<button class="btn sec2" data-a="mvmore">${t('Afficher plus','Show more')} (${P.length-lim})</button>`:''}</div>`;
 }
 let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{const e=$('#mvs');if(!e||cur().r!=='radar')return;const b=e.querySelector('.mvb'),up=S.mup;e.innerHTML=mvsHTML();if(up&&b)e.querySelector('.mvb').scrollTop=0},130)}
 /* glisser le panneau vers le haut ou le bas */

@@ -1513,7 +1513,7 @@ const links=s=>`<div class="lks">${siteBtn(s,!!s.social)}${socBtn(s,siteOk(s))}<
 const tidy=x=>x.replace(/\s·\s(?=\s*<\/)/g,'').replace(/(<(?!\/)[^>]*>)\s*·\s/g,'$1').replace(/(\s·\s){2,}/g,' · ');
 function miniMap(){
  const h=here(),[x,y]=wpx(h[0],h[1],13),tx=Math.floor(x/512),ty=Math.floor(y/512),W=132,Hh=168;
- let im='';for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const X=tx+dx,Y=ty+dy;im+=`<img src="tiles/12/${X}/${Y}.jpg?v=3" alt="" style="left:${(X*512-x+W/2).toFixed(0)}px;top:${(Y*512-y+Hh/2).toFixed(0)}px" onerror="this.remove()">`}
+ let im='';for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const X=tx+dx,Y=ty+dy;im+=`<img src="tiles/12/${X}/${Y}.jpg?v=3" alt="" style="left:calc(50% + ${(X*512-x).toFixed(0)}px);top:calc(50% + ${(Y*512-y).toFixed(0)}px)" onerror="this.remove()">`}
  return `<span class="hmap" data-a="tab" data-v="radar" aria-hidden="true">${im}<span class="me"></span></span>`;
 }
 function beanSonar(P=4.2,once=false){
