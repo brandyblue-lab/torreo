@@ -22,6 +22,9 @@ const BR=/nespresso|starbucks|columbus|malongo|cafes? richard|costa|mccaf|paul$|
  const cnt={total:L.length,connus:Object.keys(M).length,nouveaux:R.length,avecAdresse:full.length,avecSite:R.filter(x=>x.t.website||x.t['contact:website']).length,R:R.filter(x=>x.t.craft).length};
  if(q.m==='n'){o.textContent=JSON.stringify(cnt);return}
  const use=(q.f==='site'?R.filter(x=>x.t.website||x.t['contact:website']):q.f==='adr'?full:R).sort((a,b)=>b.la-a.la).slice(q.a||0,q.z||400);
- o.textContent=JSON.stringify(cnt)+'\n'+use.map(x=>{const t=x.t,g=k=>t['addr:'+k]||t['contact:'+k]||'';return [t.name,fl(t),(g('housenumber')+' '+g('street')).trim(),g('postcode'),g('city'),x.la.toFixed(5),x.lo.toFixed(5),(t.website||t['contact:website']||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),(t.opening_hours||'').replace(/;? ?PH off/,''),(t['contact:instagram']||'').replace(/.*instagram.com\//,'').replace(/\/.*$/,'')].join('|')}).join('\n');
+ const g=(t,k)=>t['addr:'+k]||t['contact:'+k]||'';
+ let k=0;await Promise.all([...Array(12)].map(async()=>{while(k<use.length){const x=use[k++],t=x.t;x.a=(g(t,'housenumber')+' '+g(t,'street')).trim();x.c=(g(t,'postcode')+' '+g(t,'city')).trim();if(g(t,'street')&&/^\d{5} \S/.test(x.c))continue;
+  for(let z=0;z<3;z++){try{const r=await fetch('https://data.geopf.fr/geocodage/reverse?index=address&limit=1&lat='+x.la+'&lon='+x.lo);if(!r.ok)throw 0;const p=((await r.json()).features||[])[0];if(p){const q=p.properties;if(!g(t,'street'))x.a=(q.distance>60?'':(q.housenumber||''))+' '+(q.street||q.name);x.c=q.postcode+' '+q.city}break}catch(e){await new Promise(r=>setTimeout(r,700))}}}}));
+ o.textContent=JSON.stringify(cnt)+'\n'+use.map(x=>{const t=x.t;return [t.name,fl(t).replace('B',''),x.a.trim(),x.c,x.la.toFixed(4),x.lo.toFixed(4),(t.website||t['contact:website']||'').replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/$/,''),(t.opening_hours||'').replace(/;? ?PH off/,'').replace(/:00/g,'')].join('|').replace(/\|+$/,'')}).join('\n');
 }catch(e){o.textContent='ERR '+e.stack}})()
 </script>
