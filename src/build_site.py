@@ -6,7 +6,7 @@ from PIL import Image
 
 SRC = '/home/claude/rayon/index.html'
 OUT = '/home/claude/site'
-VER = '36'
+VER = '37'
 
 h = open(SRC, encoding='utf-8').read()
 
@@ -114,7 +114,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=VER',h=here(),c0=S.mc||h;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=VER',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -132,9 +132,11 @@ function mountMapGL(){
   GLM.on('zoom',zc);zc();
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{
-  el.appendChild(GLEL);GLM.resize();
+  el.appendChild(GLEL);
+  if(recenter){GLM.setMaxBounds(null);GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||Math.max(GLM.getZoom(),14.6)})}
+  GLM.setMaxBounds(glB());GLM.resize();
   if(sty!==GLSTY){GLSTY=sty;GLM.setStyle(sty)}
-  GLM.setMaxBounds(null);if(!S.mc)GLM.jumpTo({center:[h[1],h[0]],zoom:S.mz||Math.max(GLM.getZoom(),14.6)});GLM.setMaxBounds(glB());
+  if(recenter){const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100}
  }
  GLM.getCanvas().style.cursor=S.pick?'crosshair':'';
  GLMK.forEach(m=>m.remove());GLMK=[];
