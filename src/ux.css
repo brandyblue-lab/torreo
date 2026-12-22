@@ -175,3 +175,8 @@ input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:v
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--br);border:3px solid var(--sf);box-shadow:0 0 0 1px var(--br)}
 
 @media(max-width:359px){div:has(+.lsw)>svg{display:none}.top .brand b{display:none}.lsw[aria-label=Apparence] button,.lsw[aria-label=Appearance] button{padding:0 8px;font-size:12px}.seg button{font-size:12.5px;padding:0 3px}.int button small{font-size:12px}}
+
+/* téléphone couché : la carte garde la place, la liste s'ouvre d'un geste */
+@media(max-height:480px) and (max-width:959px){.mvs:not(.up){height:64px}.mvs:not(.up) .mvb{visibility:hidden}}
+@media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
+.mvs.up .mvb{grid-auto-rows:max-content}.mvs.up .pc{height:auto;min-height:min-content}

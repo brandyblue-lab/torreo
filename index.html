@@ -912,6 +912,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 @media(max-width:359px){div:has(+.lsw)>svg{display:none}.top .brand b{display:none}.lsw[aria-label=Apparence] button,.lsw[aria-label=Appearance] button{padding:0 8px;font-size:12px}.seg button{font-size:12.5px;padding:0 3px}.int button small{font-size:12px}}
 
+/* téléphone couché : la carte garde la place, la liste s'ouvre d'un geste */
+@media(max-height:480px) and (max-width:959px){.mvs:not(.up){height:64px}.mvs:not(.up) .mvb{visibility:hidden}}
+@media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
+.mvs.up .mvb{grid-auto-rows:max-content}.mvs.up .pc{height:auto;min-height:min-content}
+
 </style>
 </head>
 <body>
@@ -2213,6 +2218,7 @@ const CA={
  claim:async(e)=>{
   if(!ONLINE)return offline();const id=e.dataset.id;openSheet('claim',id);
   try{await sb();await loadClaims()}catch(x){}
+  if(!SBC){if(sheet&&sheet.k==='claim')closeSheet();toast(t('Connexion impossible pour l’instant','Can’t connect right now'));return}
   if(sheet&&sheet.k==='claim')renderSheet();
  },
  claimsend:async(e)=>{
@@ -2248,7 +2254,7 @@ function contribSheet(k,id){
 <div class="fi2"><div class="fld"><label for="sp">${t('Prix (€)','Price (€)')}</label><input id="sp" class="fi" inputmode="decimal" placeholder="14,50"></div><div class="fld"><label for="sg">${t('Format','Size')}</label><select id="sg" class="fi"><option value="250">250 g</option><option value="200">200 g</option><option value="500">500 g</option><option value="1000">1 kg</option><option value="">${t('Je ne sais pas','Not sure')}</option></select></div></div>
 <div class="fld"><label for="so">${t('Origine','Origin')}</label><input id="so" class="fi" maxlength="40" placeholder="${t('ex. Éthiopie','e.g. Ethiopia')}"></div>
 <div class="fld"><label for="sx">${t('Process, arômes (facultatif)','Process, flavours (optional)')}</label><input id="sx" class="fi" maxlength="160" placeholder="${t('ex. Lavé, agrumes, jasmin','e.g. Washed, citrus, jasmine')}"></div>`,f:`<button class="btn pri" data-a="seensend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
- if(k==='hrsfix')return {t:t('Horaires incorrects ?','Wrong opening hours?'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Indiquez les horaires que vous avez vus chez ${esc(s.name)} (vitrine, site…).`,`Tell us the hours you saw at ${esc(s.name)} (door sign, website…).`)}</p><textarea id="ht" class="fi" maxlength="400" placeholder="${t('ex. Lun–ven 8h–18h, sam 9h–19h, fermé dim','e.g. Mon–Fri 8–18, Sat 9–19, closed Sun')}"></textarea>`,f:`<button class="btn pri" data-a="hrssend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
+ if(k==='hrsfix')return {t:t('Horaires incorrects ?','Wrong opening hours?'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Indiquez les horaires que vous avez vus chez ${esc(s.name)} (vitrine, site…).`,`Tell us the hours you saw at ${esc(s.name)} (door sign, website…).`)}</p><textarea id="ht" aria-label="${t('Horaires','Opening hours')}" class="fi" maxlength="400" placeholder="${t('ex. Lun–ven 8h–18h, sam 9h–19h, fermé dim','e.g. Mon–Fri 8–18, Sat 9–19, closed Sun')}"></textarea>`,f:`<button class="btn pri" data-a="hrssend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
  if(k==='claim'){
   const st=CLAIMS[id];
   let b,f='';
@@ -2319,7 +2325,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=73',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=74',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2574,7 +2580,7 @@ function sheetHTML(k,id){
  if(k==='rshop'){const s=shop(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),f=fr(s.h);
   return {t:esc(s.name),s:`${esc(L(s.kind))} · ${km(s.dist)} · ${walk(s.dist)}`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span>${s.h<9000?`<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.c==='f-old'?f.t:f.t+' · '+ago(s.h)}</span>`:''}</div>${hasD(id)?`<div class="rows">${cs.slice(0,3).map(row).join('')}</div>`:links(s)}`,f:`<button class="btn pri" data-a="shop" data-id="${id}">${hasD(id)&&cs.length?t('Voir les','See all')+' '+pl(cs.length,'café','coffee'):t('Voir le shop','See the shop')}</button>`};}
  if(k==='addc')return {t:t('Ajouter un café','Add a coffee'),b:`<form class="frm" id="addf"><label>${t('Nom affiché','Display name')}<input id="an" required placeholder="${t('ex. Éthiopie Sidama','e.g. Ethiopia Sidama')}"></label>
-<div class="two"><label>${t('Pays','Country')}<select id="aco">${Object.keys(COL).map(c=>`<option value="${c}">${coN(c)}</option>`).join('')}</select></label><label>Process<select id="apr">${PROCS.map(p=>`<option value="${p}">${procN(p)}</option>`).join('')}</select></label></div>
+<div class="two"><label>${t('Pays','Country')}<select id="aco">${Object.keys(COL).sort((a,b)=>coN(a).localeCompare(coN(b),en()?'en':'fr')).map(c=>`<option value="${c}"${c==='Éthiopie'?' selected':''}>${coN(c)}</option>`).join('')}</select></label><label>Process<select id="apr">${PROCS.map(p=>`<option value="${p}">${procN(p)}</option>`).join('')}</select></label></div>
 <div class="two"><label>${t('Méthode','Method')}<select id="ause"><option value="Filtre">${t('Filtre','Filter')}</option><option value="Espresso">Espresso</option><option value="Omni">${t('Les deux','Both')}</option></select></label><label>${t('Poids','Weight')}<select id="ag"><option>250</option><option>1000</option><option>100</option></select></label></div>
 <div class="two"><label>${t('Prix (€)','Price (€)')}<input id="ap" type="number" inputmode="decimal" min="1" step="0.5" required placeholder="15"></label><label>Altitude (m)<input id="aal" type="number" inputmode="numeric" min="0" step="50" placeholder="1800"></label></div>
 <label>${t('Notes de dégustation','Tasting notes')}<input id="ano" placeholder="${t('Pêche, jasmin, miel','Peach, jasmine, honey')}"></label>
@@ -3151,7 +3157,7 @@ function shopMore(s){
 let VR=0;
 function plusSheet(k,id){
  if(k==='rshop'){const s=shop(id),n=cnt(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),sv=Object.keys(SVC).filter(x=>s.svc&&s.svc.includes(x));
-  return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(row).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
+  return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(rowS).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
  if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
   return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
  if(k==='menuadd'){const s=shop(id),F=[['espresso','Espresso'],['filtre',t('Filtre','Filter')],['flat_white','Flat white'],['latte','Latte']];
@@ -3369,7 +3375,7 @@ H?.ready?H.ready(start):start(H?.data);
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- live data (shops: OpenStreetMap · coffees: shops' e-shops) ---------- */
-const PAL=['#6B3F24','#B83C26','#4F6D9A','#8A5400','#6B5B95','#2E2925','#3B6E4F','#8E3B5A','#2F8C7A','#C28A1E'];
+const PAL=['#6B3F24','#B83C26','#4F6D9A','#8A5400','#6B5B95','#2E2925','#3B6E4F','#8E3B5A','#2A7D6D','#96690F'];
 const hcol=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 const FAMK=[['Fruité',/fruit|fraise|framboise|cerise|pomme|poire|p[eê]che|abricot|prune|raisin|cassis|m[uû]re|agrume|orange|citron|mandarine|pamplemousse|ananas|mangue|bergamote/],['Floral',/fleur|floral|jasmin|rose|hibiscus|lavande|bergamote|th[eé]/],['Chocolaté',/chocolat|cacao|noisette|amande|noix|praline|biscuit/],['Caramel',/caramel|toffee|sucre|miel|panela|vanille|m[eé]lasse|r[eé]glisse/]];
 const famOf=notes=>{const s=norm(notes.join(' '));return FAMK.filter(f=>f[1].test(s)).map(f=>f[0])};
