@@ -1347,11 +1347,17 @@ const DEF=()=>({lang:'fr',tab:'discover',stack:[],f:{radius:1,method:null,fam:[]
  ml:'all',mf:{},mup:false,vis:{},walk:null,favs:[],follows:[],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
-/* Mode test : sur torreo.fr, chaque ouverture repart comme une première visite (rien n'est mémorisé). Mettre FRESH à false pour réactiver la mémoire. */
-const FRESH=!window.claude;
-if(FRESH){try{localStorage.removeItem(KEY)}catch(e){}}
-else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(DEF(),s,{stack:[]})}catch(e){}}
-const save=()=>{if(FRESH)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
+const keep=s=>{
+ const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mup','pick','fitW','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ if(g){delete o.loc;delete o.locSet}
+ if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
+ return o;
+};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.prefs){S=Object.assign(DEF(),s);if(S.radSet)S.f.radius=S.prefs.radius}}catch(e){}
+let onSave=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(keep(S)))}catch(e){}if(onSave)onSave()};
 
 /* ---------- i18n helpers ---------- */
 const en=()=>S.lang==='en';
@@ -1635,7 +1641,7 @@ function locRes(q){
   return `<button data-a="setplace" data-i="${i}" role="option"><span class="li${p.k==='S'?' m':p.k==='H'?' r':''}">${p.k==='R'||p.k==='Q'||p.k==='P'?ic(I.pin,16):p.k==='H'?mark(20,'#fff'):esc(ab)}</span><span><b>${p.k==='R'&&num?esc(num)+' ':''}${hiL(p.n,toks)}</b><small>${esc(sub||'')}</small></span><span></span></button>`}).join('')+(STREETS_ST===2||!window.claude?'':`<div class="lnone" style="padding-top:10px;font-size:12.5px">${t('Les rues se chargent…','Streets are loading…')}</div>`);
 }
 function setPlace(p){
- S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;S.pick=false;S.mc=null;S.mz=p.z||null;
+ S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;if(p.geo)S.loc.geo=1;S.pick=false;S.mc=null;S.mz=p.z||null;
  if(sheet)closeSheet();render();toast(t('Position : ','Location: ')+S.loc.n);
 }
 
@@ -1735,7 +1741,7 @@ function mountMap(){
 /* ---------- contributions & shop space (Supabase; on torreo.fr only) ---------- */
 const ONLINE=!window.claude;
 const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
-let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null;
+let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
 const CID=()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}};
 const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
 const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
@@ -1775,7 +1781,7 @@ async function sb(){
  const m=await import('./vendor/supabase-2.121.0.js');
  SBC=m.createClient(SB.u,SB.k,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
  const {data}=await SBC.auth.getSession();SBUSER=data&&data.session?data.session.user:null;
- SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null});
+ SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null;if(onAuth)setTimeout(()=>onAuth(e),0)});
  return SBC;
 }
 async function loadClaims(){
@@ -2278,7 +2284,7 @@ const A={
  mapme:()=>{if(MAP)MAP.center()},
  mzin:()=>{if(MAP)MAP.zoom(1)},
  mzout:()=>{if(MAP)MAP.zoom(-1)},
- usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1]})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
+ usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1],geo:1})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
  dd:(e)=>{const m=$('#dd-'+e.dataset.v);if(!m)return;const open=!m.classList.contains('open');ddClose();if(open){m.classList.add('open');e.setAttribute('aria-expanded','true');const sel=m.querySelector('[aria-selected="true"]');if(sel){m.scrollTop=Math.max(0,sel.offsetTop-m.clientHeight/2);sel.focus({preventScroll:true})}}},
  ddpick:(e)=>{ddClose();const k=e.dataset.k,v=e.dataset.v;S.locSet=true;if(k==='city'){const c=CITIES[v];if(!c)return;setPlace({z:c.z,n:c.n,lat:c.c[0],lng:c.c[1]})}else{places();const p=PLACES.find(x=>x.n===v&&(x.k==='A'||x.k==='P'));if(!p)return;setPlace({z:15,n:p.n,lat:p.lat,lng:p.lng,q:1})}},
  preset:(e)=>{S.locSet=true;const i=+e.dataset.v;setPlace({n:L(LOCS[i]),lat:LXY[i][0],lng:LXY[i][1]})},
@@ -2320,7 +2326,7 @@ const A={
  publish:()=>{const d=S.pro.draft,n=Object.keys(d.stock).length+d.added.length;Object.assign(S.pro.stock,d.stock);S.pro.added=S.pro.added.concat(d.added);S.pro.draft={stock:{},added:[]};S.pro.pubAt=Date.now();render();toast(n?t('Stock publié : visible à l’instant','Stock published: live now'):t('Stock confirmé : badge « Stock vérifié » à jour','Stock confirmed: “Verified stock” badge refreshed'))},
  src:(e)=>{const k=e.dataset.k;S.pro[k]=!S.pro[k];render();toast(S.pro[k]?(k==='eshop'?t('E-shop connecté','E-shop connected'):t('Compte relié','Account linked')):t('Source déconnectée','Source disconnected'))},
  reset:()=>{let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
-  d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',24,2.2)}</span><h3 id="cfmt">${t('Tout réinitialiser ?','Reset everything?')}</h3><p>${t('Vos goûts, vos shops et cafés suivis et votre position seront effacés de cet appareil. Impossible de revenir en arrière.','Your taste, followed shops and coffees, and location will be erased from this device. This can’t be undone.')}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="resetgo">${t('Réinitialiser','Reset')}</button></div></div>`;
+  d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',24,2.2)}</span><h3 id="cfmt">${t('Tout réinitialiser ?','Reset everything?')}</h3><p>${SBUSER?t('Vos goûts, votre carnet, vos suivis et votre position seront effacés de cet appareil et de votre compte. Impossible de revenir en arrière.','Your taste, journal, follows and location will be erased from this device and from your account. This can’t be undone.'):t('Vos goûts, votre carnet, vos suivis et votre position seront effacés de cet appareil. Impossible de revenir en arrière.','Your taste, journal, follows and location will be erased from this device. This can’t be undone.')}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="resetgo">${t('Réinitialiser','Reset')}</button></div></div>`;
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
  resetno:()=>{const d=$('#cfm');if(!d)return;d.classList.remove('on');d.classList.add('off');setTimeout(()=>d.remove(),220)},
  resetgo:()=>{const d=$('#cfm');if(d)d.remove();const lg=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem('torreo.cid')}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(LIVE?t('Réglages réinitialisés','Settings reset'):t('Démo réinitialisée','Demo reset'))},
@@ -2362,6 +2368,7 @@ addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c
 
 /*@PLUS*/
 /*@UX*/
+/*@COMPTE*/
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;if(!S.r1){if(S.prefs&&S.prefs.radius===3)S.prefs.radius=1;if(S.f&&S.f.radius===3)S.f.radius=1;S.r1=true;save()}S.onb=true;renderStatic();splash();render();autoLoc()};
@@ -2393,7 +2400,8 @@ function applyLive(shops,coffees,meta){
  C.forEach(c=>{c.nw=!!c.first&&c.first-f0[c.s]>36*36e5&&now-c.first<7*864e5});
  SHOPS.forEach(s=>{const src=s.catalogFrom;if(src&&src!==s.id&&byShop[src]&&!byShop[s.id])byShop[src].forEach(c=>{c.lot=c.lot||c.id;C.push(Object.assign({},c,{id:c.id+'@'+s.id,s:s.id}))})});
  const cids=new Set(C.map(c=>c.id));
- S.favs=S.favs.filter(i=>cids.has(i));S.follows=S.follows.filter(i=>ids.has(i));S.cmp=S.cmp.filter(i=>cids.has(i));
+ /* les suivis restent même si le café ou l'adresse quitte la base un temps : seul l'affichage les filtre */
+ S.cmp=S.cmp.filter(i=>cids.has(i));
  ALERTS=[];
  LIVE=true;META=meta;readHash();renderStatic();
 }

@@ -1708,11 +1708,17 @@ const DEF=()=>({lang:'fr',tab:'discover',stack:[],f:{radius:1,method:null,fam:[]
  ml:'all',mf:{},mup:false,vis:{},walk:null,favs:[],follows:[],cmp:[],votes:{},read:[],seg:'cafes',loc:1,onb:false,obi:0,
  pro:{stock:{},added:[],draft:{stock:{},added:[]},pubAt:null,eshop:false,insta:true}});
 let S=DEF();
-/* Mode test : sur torreo.fr, chaque ouverture repart comme une première visite (rien n'est mémorisé). Mettre FRESH à false pour réactiver la mémoire. */
-const FRESH=!window.claude;
-if(FRESH){try{localStorage.removeItem(KEY)}catch(e){}}
-else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(DEF(),s,{stack:[]})}catch(e){}}
-const save=()=>{if(FRESH)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
+const keep=s=>{
+ const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mup','pick','fitW','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ if(g){delete o.loc;delete o.locSet}
+ if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
+ return o;
+};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.prefs){S=Object.assign(DEF(),s);if(S.radSet)S.f.radius=S.prefs.radius}}catch(e){}
+let onSave=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(keep(S)))}catch(e){}if(onSave)onSave()};
 
 /* ---------- i18n helpers ---------- */
 const en=()=>S.lang==='en';
@@ -2016,7 +2022,7 @@ function locRes(q){
   return `<button data-a="setplace" data-i="${i}" role="option"><span class="li${p.k==='S'?' m':p.k==='H'?' r':''}">${p.k==='R'||p.k==='Q'||p.k==='P'||p.k==='B'?ic(I.pin,16):p.k==='H'?mark(20,'#fff'):esc(ab)}</span><span><b>${p.k==='R'&&num?esc(num)+' ':''}${hiL(p.n,toks)}</b><small>${esc(sub||'')}</small></span><span></span></button>`}).join('')+(STREETS_ST===2||!window.claude?'':`<div class="lnone" style="padding-top:10px;font-size:12.5px">${t('Les rues se chargent…','Streets are loading…')}</div>`);
 }
 function setPlace(p){
- S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;S.pick=false;S.mc=null;S.mz=p.z||null;
+ S.locSet=true;S.loc={n:String(p.n).slice(0,70),lat:+p.lat,lng:+p.lng};if(p.q)S.loc.q=1;if(p.geo)S.loc.geo=1;S.pick=false;S.mc=null;S.mz=p.z||null;
  if(sheet)closeSheet();render();toast(t('Position : ','Location: ')+S.loc.n);
 }
 
@@ -2116,7 +2122,7 @@ function mountRaster(){
 /* ---------- contributions & shop space (Supabase; on torreo.fr only) ---------- */
 const ONLINE=!window.claude;
 const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
-let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null;
+let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
 const CID=()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}};
 const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
 const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
@@ -2156,7 +2162,7 @@ async function sb(){
  const m=await import('./vendor/supabase-2.121.0.js');
  SBC=m.createClient(SB.u,SB.k,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
  const {data}=await SBC.auth.getSession();SBUSER=data&&data.session?data.session.user:null;
- SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null});
+ SBC.auth.onAuthStateChange((e,ss)=>{SBUSER=ss?ss.user:null;if(onAuth)setTimeout(()=>onAuth(e),0)});
  return SBC;
 }
 async function loadClaims(){
@@ -2324,7 +2330,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=84',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=85',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2753,7 +2759,7 @@ const A={
  mapme:()=>{if(MAP)MAP.center()},
  mzin:()=>{if(MAP)MAP.zoom(1)},
  mzout:()=>{if(MAP)MAP.zoom(-1)},
- usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1]})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
+ usegeo:()=>{closeSheet();try{navigator.geolocation.getCurrentPosition(p=>{GEO=[p.coords.latitude,p.coords.longitude];setPlace({n:t('Position actuelle','Current location'),lat:GEO[0],lng:GEO[1],geo:1})},()=>toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address')),{timeout:8000})}catch(x){toast(t('La localisation n’est pas disponible ici : cherchez votre adresse','Location isn’t available here: search your address'))}},
  dd:(e)=>{const m=$('#dd-'+e.dataset.v);if(!m)return;const open=!m.classList.contains('open');ddClose();if(open){m.classList.add('open');e.setAttribute('aria-expanded','true');const sel=m.querySelector('[aria-selected="true"]');if(sel){m.scrollTop=Math.max(0,sel.offsetTop-m.clientHeight/2);sel.focus({preventScroll:true})}}},
  ddpick:(e)=>{ddClose();const k=e.dataset.k,v=e.dataset.v;S.locSet=true;if(k==='city'){const c=CITIES[v];if(!c)return;setPlace({z:c.z,n:c.n,lat:c.c[0],lng:c.c[1]})}else{places();const p=PLACES.find(x=>x.n===v&&(x.k==='A'||x.k==='P'));if(!p)return;setPlace({z:15,n:p.n,lat:p.lat,lng:p.lng,q:1})}},
  preset:(e)=>{S.locSet=true;const i=+e.dataset.v;setPlace({n:L(LOCS[i]),lat:LXY[i][0],lng:LXY[i][1]})},
@@ -2795,7 +2801,7 @@ const A={
  publish:()=>{const d=S.pro.draft,n=Object.keys(d.stock).length+d.added.length;Object.assign(S.pro.stock,d.stock);S.pro.added=S.pro.added.concat(d.added);S.pro.draft={stock:{},added:[]};S.pro.pubAt=Date.now();render();toast(n?t('Stock publié : visible à l’instant','Stock published: live now'):t('Stock confirmé : badge « Stock vérifié » à jour','Stock confirmed: “Verified stock” badge refreshed'))},
  src:(e)=>{const k=e.dataset.k;S.pro[k]=!S.pro[k];render();toast(S.pro[k]?(k==='eshop'?t('E-shop connecté','E-shop connected'):t('Compte relié','Account linked')):t('Source déconnectée','Source disconnected'))},
  reset:()=>{let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
-  d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',24,2.2)}</span><h3 id="cfmt">${t('Tout réinitialiser ?','Reset everything?')}</h3><p>${t('Vos goûts, vos shops et cafés suivis et votre position seront effacés de cet appareil. Impossible de revenir en arrière.','Your taste, followed shops and coffees, and location will be erased from this device. This can’t be undone.')}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="resetgo">${t('Réinitialiser','Reset')}</button></div></div>`;
+  d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',24,2.2)}</span><h3 id="cfmt">${t('Tout réinitialiser ?','Reset everything?')}</h3><p>${SBUSER?t('Vos goûts, votre carnet, vos suivis et votre position seront effacés de cet appareil et de votre compte. Impossible de revenir en arrière.','Your taste, journal, follows and location will be erased from this device and from your account. This can’t be undone.'):t('Vos goûts, votre carnet, vos suivis et votre position seront effacés de cet appareil. Impossible de revenir en arrière.','Your taste, journal, follows and location will be erased from this device. This can’t be undone.')}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="resetgo">${t('Réinitialiser','Reset')}</button></div></div>`;
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
  resetno:()=>{const d=$('#cfm');if(!d)return;d.classList.remove('on');d.classList.add('off');setTimeout(()=>d.remove(),220)},
  resetgo:()=>{const d=$('#cfm');if(d)d.remove();const lg=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem('torreo.cid')}catch(x){}S=DEF();S.lang=lg;lastKey='';renderStatic();renderOb();render('fade');toast(LIVE?t('Réglages réinitialisés','Settings reset'):t('Démo réinitialisée','Demo reset'))},
@@ -3083,12 +3089,13 @@ h(t('Éditeur','Publisher'))+q(t('Torréo (torreo.fr) est un site gratuit, sans 
 +q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`)))}${box(t('Confidentialité','Privacy'),
 q(t('<br>Torréo n’utilise ni publicité, ni mesure d’audience, ni cookie de suivi. Aucune donnée n’est vendue. Le responsable du traitement est l’éditeur du site.','<br>Torréo uses no ads, no analytics and no tracking cookies. No data is sold. The data controller is the publisher of this website.'))
 +h(t('Votre position','Your location'))+q(t('Elle n’est lue qu’avec votre accord et sert à trier les adresses sur votre appareil. Torréo ne l’enregistre pas. Quand vous cherchez une adresse, votre texte et une position arrondie à environ un kilomètre sont envoyés au service public d’adresses (Géoplateforme de l’IGN).','It is only read with your consent and is used to sort places on your device. Torréo does not store it. When you search for an address, your text and a location rounded to about one kilometre are sent to the French public address service (IGN Géoplateforme).'))
-+h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis et carnet restent sur votre appareil. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows and journal stay on your device. “Reset my settings”, in Profile, erases them.'))
++h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis, carnet et ville choisie sont gardés sur votre appareil pour votre prochaine visite. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows, journal and chosen city are kept on your device for your next visit. “Reset my settings”, in Profile, erases them.'))
++(COMPTES?h(t('Votre compte (facultatif)','Your account (optional)'))+q(t('Si vous créez un compte, votre adresse e-mail, votre carnet, vos suivis, vos avis sur les stocks, vos goûts et vos réglages d’affichage sont enregistrés chez Supabase pour vous suivre d’un appareil à l’autre. Votre position ne l’est pas. Les autres visiteurs n’y ont pas accès. Base légale : exécution du service demandé. Ces données sont gardées jusqu’à la suppression du compte, possible à tout moment dans Profil.','If you create an account, your e-mail address, journal, follows, stock feedback, tastes and display settings are stored with Supabase so they follow you from one device to another. Your location is not. Other visitors cannot access them. Legal basis: providing the service requested. This data is kept until the account is deleted, which you can do at any time in Profile.')):'')
 +h(t('Ce que vous envoyez','What you send'))+ul([t('Contributions (café vu, horaires, menu, nouvelle adresse) : leur contenu, la date et un identifiant aléatoire qui limite les abus. Aucun nom ni e-mail n’est demandé. Base légale : intérêt légitime à tenir les fiches à jour.','Contributions (coffee seen, hours, menu, new place): their content, the date and a random identifier that limits abuse. No name or e-mail is requested. Legal basis: legitimate interest in keeping listings up to date.'),t('Gestion d’une fiche par un établissement : l’adresse e-mail utilisée pour la connexion et la vérification. Base légale : exécution du service demandé.','Listing management by a place: the e-mail address used for sign-in and verification. Legal basis: providing the service requested.')])
 +q(t('Ces données sont lues par l’éditeur et stockées chez Supabase, sur des serveurs situés à Paris. Les contributions sont gardées le temps de les vérifier et de tenir la fiche à jour ; l’adresse e-mail, tant que l’établissement gère sa fiche. Vous pouvez en demander la suppression à tout moment.','This data is read by the publisher and stored with Supabase, on servers located in Paris. Contributions are kept as long as needed to check them and maintain the listing; the e-mail address, as long as the place manages its listing. You can ask for deletion at any time.'))
 +h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements), OpenFreeMap (fond de carte), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places), OpenFreeMap (base map), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
 +h(t('Vos droits','Your rights'))+q(t(`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à ${m}. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>.`,`You can ask to access, correct, erase, restrict or port your data, or object to its use, by writing to ${m}. You can also contact the <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>, the French data protection authority.`))
-+q(`<small class="sub">${t('Dernière mise à jour : 22 décembre 2026','Last updated: 22 December 2026')}</small>`))}<div style="height:40px"></div>`;
++q(`<small class="sub">${t('Dernière mise à jour : 23 décembre 2026','Last updated: 23 December 2026')}</small>`))}<div style="height:40px"></div>`;
 };
 let TM={on:false,t:0,at:0,id:null};
 const BD={};
@@ -3123,7 +3130,7 @@ V.follow=()=>{
  const v=Object.entries(S.vis||{}).filter(x=>shopRaw(x[0])).sort((a,b)=>b[1].at-a[1].at),ci=[...new Set(v.map(x=>shopRaw(x[0]).ck?CITIES[shopRaw(x[0]).ck].n:cityOf(shopRaw(x[0]))).filter(Boolean))];
  const h=follow0().replace(/<header class="ptitle">[\s\S]*?<\/header>/,'');
  return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
-<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
+<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.filter(byId).length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
 ${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
 <div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
 };
@@ -3353,6 +3360,176 @@ function chime(end){if(TM.mute||!ACX)return;try{const n=ACX.currentTime;(end?[65
 wrapA('tmgo',()=>{if(TM.on&&!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}awake(TM.on)});
 wrapA('tmrs',()=>awake(false));
 
+/* ================= Compte visiteur : le carnet et les goûts suivent la personne d'un appareil à l'autre =================
+   Connexion par e-mail, sans mot de passe (Supabase Auth). Données : table user_state, une ligne par compte, lisible par lui seul.
+   Sans compte, tout reste sur l'appareil. La position n'est jamais envoyée. */
+/* false : comptes masqués, sauf sur un appareil où l'on a ouvert torreo.fr/?comptes=1. Passer à true quand l'envoi d'e-mails est réglé dans Supabase. */
+const COMPTES_OUVERTS=false;
+const COMPTES=(()=>{if(!ONLINE)return false;if(COMPTES_OUVERTS)return true;try{if(new URLSearchParams(location.search).get('comptes')==='1')localStorage.setItem('torreo.comptes','1');return localStorage.getItem('torreo.comptes')==='1'}catch(e){return false}})();
+const BKEY='torreo.base',SETS=['favs','follows','read'],MAPS=['vis','votes'],VALS=['prefs','notif','lang','theme','tasteSet','radSet'];
+let ACC={sent:'',busy:false,st:''},SYT=0,SYB=null,SYAGAIN=false,SYAT=0;
+
+/* ---------- fusion à trois : ce qui a changé ici depuis la dernière synchro, appliqué sur le contenu du compte ---------- */
+const cano=x=>JSON.stringify(x===undefined?null:x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(i=>[i,v[i]])):v);
+const same=(a,b)=>cano(a)===cano(b);
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+/* ne garde que des valeurs de la forme attendue */
+function clean(d){
+ d=isO(d)?d:{};const D=DEF(),o={},ids=(a,n)=>[...new Set((Array.isArray(a)?a:[]).filter(x=>typeof x==='string'&&x&&x.length<=220))].slice(-n);
+ o.favs=ids(d.favs,2000);o.follows=ids(d.follows,2000);o.read=ids(d.read,400);
+ o.vis={};if(isO(d.vis))Object.keys(d.vis).slice(0,5000).forEach(k=>{const v=d.vis[k];if(isO(v)&&k.length<=80)o.vis[k]={at:+v.at||Date.now(),r:Math.max(0,Math.min(5,Math.round(+v.r)||0)),n:String(v.n||'').slice(0,300)}});
+ o.votes={};if(isO(d.votes))Object.keys(d.votes).slice(-1000).forEach(k=>{if(d.votes[k]==='yes'||d.votes[k]==='no')o.votes[k]=d.votes[k]});
+ const p=isO(d.prefs)?d.prefs:D.prefs,q=isO(d.notif)?d.notif:D.notif;
+ o.prefs={method:METH.includes(p.method)?p.method:null,fam:FAMS.filter(x=>(p.fam||[]).includes(x)),proc:PROCS.filter(x=>(p.proc||[]).includes(x)),budget:Math.max(32,Math.min(152,+p.budget||D.prefs.budget)),radius:RADS.includes(p.radius)?p.radius:D.prefs.radius,decaf:!!p.decaf};
+ o.notif={arr:q.arr!==false,back:q.back!==false,low:q.low!==false};
+ o.lang=d.lang==='en'?'en':'fr';o.theme=d.theme==='dark'||d.theme==='light'?d.theme:'';o.tasteSet=!!d.tasteSet;o.radSet=!!d.radSet;
+ /* le rayon calculé automatiquement dépend du lieu : il ne se partage que s'il a été choisi */
+ if(!o.radSet)o.prefs.radius=D.prefs.radius;
+ return o;
+}
+function merge3(b,l,r){
+ const o={};
+ SETS.forEach(k=>{const add=l[k].filter(x=>!b[k].includes(x)),del=new Set(b[k].filter(x=>!l[k].includes(x)));o[k]=[...new Set(r[k].concat(add))].filter(x=>!del.has(x))});
+ MAPS.forEach(k=>{o[k]=Object.assign({},r[k]);new Set(Object.keys(l[k]).concat(Object.keys(b[k]))).forEach(i=>{if(same(l[k][i],b[k][i]))return;if(l[k][i]===undefined)delete o[k][i];else o[k][i]=l[k][i]})});
+ VALS.forEach(k=>{o[k]=same(l[k],b[k])?r[k]:l[k]});
+ return clean(o);
+}
+const mineS=()=>clean(S);
+const baseGet=()=>{try{const b=JSON.parse(localStorage.getItem(BKEY)||'null');return b&&b.uid&&isO(b.d)?{uid:b.uid,d:clean(b.d)}:null}catch(e){return null}};
+const baseSet=d=>{try{if(d)localStorage.setItem(BKEY,JSON.stringify({uid:SBUSER.id,d}));else localStorage.removeItem(BKEY)}catch(e){}};
+/* copie des données personnelles dans l'état du site */
+function take(d){
+ if(same(mineS(),d))return false;
+ const lg=S.lang,rad=S.prefs.radius;
+ SETS.concat(MAPS,VALS).forEach(k=>{S[k]=d[k]});
+ if(S.radSet)S.f.radius=S.prefs.radius;else S.prefs=Object.assign({},S.prefs,{radius:rad});
+ applyTheme();if(lg!==S.lang)renderStatic();
+ return true;
+}
+const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName)};
+const accShow=()=>{if(LIVE&&!typing())render();if(sheet&&sheet.k==='compte')renderSheet()};
+
+/* ---------- synchronisation ---------- */
+function sync(){
+ if(!COMPTES||!SBC||!SBUSER)return Promise.resolve(false);
+ if(SYB){SYAGAIN=true;return SYB}
+ clearTimeout(SYT);SYT=0;
+ SYB=syncRun().catch(()=>false).then(ok=>{SYB=null;SYAT=Date.now();const st=ok?'ok':'ko';if(ACC.st!==st){ACC.st=st;if(cur().r==='profile')accShow()}if(SYAGAIN){SYAGAIN=false;return sync()}return ok});
+ return SYB;
+}
+async function syncRun(){
+ const uid=SBUSER.id;
+ let b=baseGet();
+ if(b&&b.uid!==uid){forget();b=null} /* un autre compte s'est servi de cet appareil : on ne mélange pas les carnets */
+ for(let i=0;i<4;i++){
+  const {data,error}=await SBC.from('user_state').select('data,rev').eq('user_id',uid).maybeSingle();
+  if(error)throw error;if(!SBUSER||SBUSER.id!==uid)return false;
+  const zero=clean(null),r=data?clean(data.data):zero,m=merge3(data&&b?b.d:zero,mineS(),r),ch=take(m);
+  if(!data||!same(m,r)){
+   const w=data?await SBC.from('user_state').update({data:m}).eq('user_id',uid).eq('rev',data.rev).select('rev'):await SBC.from('user_state').insert({user_id:uid,data:m}).select('rev');
+   if(ch){save();accShow()}
+   if(w.error&&w.error.code!=='23505')throw w.error;
+   if(w.error||!w.data.length){b={uid,d:r};continue} /* un autre appareil vient d'écrire : on relit et on refait la fusion */
+  }else if(ch){save();accShow()}
+  if(!SBUSER||SBUSER.id!==uid)return false;
+  baseSet(m);
+  if(!same(m,mineS()))SYAGAIN=true;
+  return true;
+ }
+ return false;
+}
+onSave=()=>{
+ if(!COMPTES||!SBUSER||SYT||SYB)return;
+ const b=baseGet();if(b&&b.uid===SBUSER.id&&same(b.d,mineS()))return;
+ SYT=setTimeout(()=>{SYT=0;sync()},1200);
+};
+/* remet l'appareil à neuf en gardant langue, apparence et ville choisie */
+function forget(){const o=S;S=DEF();['lang','theme','loc','locSet','introSeen','r1','onb','tab','stack','f','ml','mc','mz'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});S.tasteSet=false;baseSet(null);save()}
+
+onAuth=e=>{
+ if(!COMPTES)return;
+ if(e==='SIGNED_IN'&&SBUSER){const f=!!ACC.sent;ACC.sent='';sync().then(ok=>{if(f){if(sheet&&sheet.k==='compte')closeSheet();toast(ok?t('Connecté : votre carnet est sauvegardé','Signed in: your journal is backed up'):t('Connecté','Signed in'))}accShow()})}
+ else if(e==='SIGNED_OUT')accShow();
+};
+const hadSession=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
+const authReturn0=authReturn;
+authReturn=async function(){
+ const h=location.hash,back=/access_token|error_description/.test(h),shopLink=new URLSearchParams(location.search).get('shop');
+ await authReturn0();
+ if(!COMPTES)return;
+ if(/[?&]comptes=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.hash);
+ if(back&&!shopLink){
+  HON=true;S.tab='profile';S.stack=[];render('fade');
+  if(!SBUSER){toast(t('Ce lien a expiré : demandez-en un nouveau','This link has expired: ask for a new one'));openSheet('compte');return}
+  const ok=await sync();toast(ok?t('Connecté : votre carnet est sauvegardé','Signed in: your journal is backed up'):t('Connecté','Signed in'));render();return;
+ }
+ if(!SBC&&!hadSession())return;
+ try{await sb();if(SBUSER){await sync();render()}}catch(e){}
+};
+document.addEventListener('visibilitychange',()=>{if(!SBUSER)return;if(document.hidden){if(SYT)sync()}else if(Date.now()-SYAT>3e4)sync()});
+addEventListener('online',()=>{if(SBUSER)sync()});
+/* deux onglets ouverts : le second reprend ce que le premier vient d'enregistrer */
+addEventListener('storage',e=>{
+ if(e.key!==KEY||!e.newValue)return;
+ try{const x=JSON.parse(e.newValue);if(!x||!x.prefs)return;const r=S.radSet;if(take(clean(x))){S.radSet=!!x.radSet;if(r&&!S.radSet)S.radK='';accShow()}}catch(err){}
+});
+
+/* ---------- écrans ---------- */
+Object.assign(I,{cloud:'<path d="M7 18.500a4.200 4.200 0 0 1-.6-8.400 6 6 0 0 1 11.500 1.500 3.500 3.500 0 0 1-.4 6.900z"/><path d="M9.500 13.600l1.900 1.900 3.300-3.500"/>'});
+const accCard=()=>{
+ if(!COMPTES)return '';
+ if(!SBUSER)return `<button class="tbtn new" data-a="compte" style="max-width:720px"><span class="ti">${ic(I.user,20)}</span><span class="tt"><b>${t('Votre compte','Your account')}</b><small style="white-space:normal">${t('Retrouvez votre carnet sur tous vos appareils','Find your journal on all your devices')}</small></span><span class="tg2">${t('Se connecter','Sign in')}</span></button>`;
+ return `<div class="card grp"><div style="display:flex;align-items:center;gap:10px">${ic(I.cloud,22)}<div style="display:grid;min-width:0"><b style="font-size:15px;overflow:hidden;text-overflow:ellipsis">${esc(SBUSER.email||'')}</b><small class="sub" style="font-size:12.5px">${ACC.st==='ko'?t('Synchronisation dès le retour de la connexion','Will sync when you’re back online'):t('Carnet, suivis et goûts sauvegardés dans votre compte','Journal, follows and tastes saved to your account')}</small></div></div><div style="display:flex;gap:18px;flex-wrap:wrap"><button class="lnk" data-a="accout">${t('Se déconnecter','Sign out')}</button><button class="lnk" data-a="accdel" style="color:var(--mu)">${t('Supprimer mon compte','Delete my account')}</button></div></div>`;
+};
+const profile1=V.profile;
+V.profile=a=>profile1(a).replace('</header>',()=>'</header>'+accCard());
+const follow1=V.follow;
+V.follow=a=>{const h=follow1(a);if(!COMPTES||SBUSER||!(Object.keys(S.vis||{}).length||S.favs.length||S.follows.length))return h;return h.replace('</header>',()=>`</header><button class="tbtn" data-a="compte" style="margin-bottom:14px"><span class="ti">${ic(I.cloud,20)}</span><span class="tt"><b>${t('Sauvegarder mon carnet','Back up my journal')}</b><small style="white-space:normal">${t('Avec un compte gratuit, sans mot de passe','With a free account, no password')}</small></span><span class="tg2">${t('Créer','Create')}</span></button>`)};
+const sheetHTML1=sheetHTML;
+sheetHTML=function(k,id){
+ if(k!=='compte')return sheetHTML1(k,id);
+ if(ACC.sent)return {t:t('Consultez vos e-mails','Check your inbox'),b:`<p class="sub" style="margin:0 0 14px">${t(`Un message vient de partir à <b>${esc(ACC.sent)}</b>. Saisissez le code qu’il contient, ou ouvrez son lien sur cet appareil.`,`A message is on its way to <b>${esc(ACC.sent)}</b>. Enter the code it contains, or open its link on this device.`)}</p><div class="fld"><label for="acc-code">${t('Code reçu par e-mail','Code from the e-mail')}</label><input id="acc-code" class="fi" inputmode="numeric" autocomplete="one-time-code" maxlength="12" style="font-size:22px;letter-spacing:.2em;text-align:center"></div><button class="lnk" data-a="accagain">${t('Changer d’adresse ou renvoyer le message','Change address or send again')}</button>`,f:`<button class="btn pri" data-a="acccode" style="flex:1">${t('Valider','Confirm')}</button>`};
+ return {t:t('Votre compte','Your account'),b:`<p class="sub" style="margin:0 0 14px">${t('Votre carnet, vos suivis et vos goûts vous retrouvent sur tous vos appareils. Pas de mot de passe : vous recevez un code par e-mail. Si vous n’avez pas encore de compte, il est créé à ce moment-là.','Your journal, follows and tastes come with you on every device. No password: you get a code by e-mail. If you don’t have an account yet, it is created then.')}</p><div class="fld"><label for="acc-mail">E-mail</label><input id="acc-mail" class="fi" type="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="${t('vous@exemple.fr','you@example.com')}"></div><p class="sub" style="margin:10px 0 0;font-size:12.5px">${t('Votre adresse sert uniquement à vous connecter. Votre position n’est jamais enregistrée dans le compte.','Your address is only used to sign you in. Your location is never saved to the account.')} <button class="lnk" data-a="acclegal" style="font-size:inherit">${t('Confidentialité','Privacy')}</button></p>`,f:`<button class="btn pri" data-a="accsend" style="flex:1">${t('Recevoir mon code','Get my code')}</button>`};
+};
+const accBusy=async(e,f)=>{if(ACC.busy)return;ACC.busy=true;if(e)e.disabled=true;try{await f()}catch(x){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'))}ACC.busy=false;if(e)e.disabled=false};
+function ask(ti,tx,go,lab){
+ let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
+ d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi">${ic(I.user,24,2.2)}</span><h3 id="cfmt">${ti}</h3><p>${tx}</p><div class="cfmr"><button class="btn sec2" data-a="resetno">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="${go}">${lab}</button></div></div>`;
+ ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+}
+/* le carnet reste dans le compte : on vérifie qu'il y est avant de vider l'appareil */
+async function signOut(){
+ if(!(await sync())){toast(t('Pas de connexion : réessayez pour ne rien perdre','No connection: try again so nothing is lost'));return false}
+ await SBC.auth.signOut({scope:'local'});SBUSER=null;CLAIMS={};MINE=null;ACC.st='';forget();lastKey='';return true;
+}
+const mout0=A.mout;
+Object.assign(A,{
+ compte:()=>{ACC.sent='';openSheet('compte');setTimeout(()=>$('#acc-mail')?.focus(),80)},
+ acclegal:()=>{closeSheet();nav('legal')},
+ accagain:()=>{ACC.sent='';renderSheet();$('#acc-mail')?.focus()},
+ accsend:e=>accBusy(e,async()=>{
+  const em=($('#acc-mail')?.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast(t('Adresse e-mail invalide','Invalid e-mail address'));return}
+  const c=await sb(),{error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(error){toast(/rate|security/i.test((error.code||'')+error.message)?t('Trop de demandes : réessayez dans quelques minutes','Too many requests: try again in a few minutes'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return}
+  ACC.sent=em;if(sheet&&sheet.k==='compte'){renderSheet();$('#acc-code')?.focus()}
+ }),
+ acccode:e=>accBusy(e,async()=>{
+  const tk=($('#acc-code')?.value||'').replace(/\D/g,'');if(tk.length<6){toast(t('Saisissez le code reçu par e-mail','Enter the code from the e-mail'));return}
+  const c=await sb(),{error}=await c.auth.verifyOtp({email:ACC.sent,token:tk,type:'email'});
+  if(error)toast(error.status?t('Code incorrect ou expiré','Wrong or expired code'):t('Pas de connexion : réessayez plus tard','No connection: try again later'));
+ }),
+ accout:e=>accBusy(e,async()=>{if(await signOut()){renderStatic();render('fade');toast(t('Déconnecté : votre carnet vous attend dans votre compte','Signed out: your journal is waiting in your account'))}}),
+ accdel:()=>ask(t('Supprimer votre compte\u00a0?','Delete your account?'),t('Votre adresse e-mail et le carnet enregistré en ligne seront effacés définitivement. Le carnet de cet appareil reste en place.','Your e-mail address and the journal saved online will be permanently erased. The journal on this device stays.'),'accdelgo',t('Supprimer','Delete')),
+ accdelgo:e=>accBusy(e,async()=>{
+  await sync();const {error}=await SBC.rpc('delete_my_account');A.resetno();
+  if(error){toast(t('Suppression impossible pour l’instant','Couldn’t delete right now'));return}
+  baseSet(null);SBUSER=null;CLAIMS={};MINE=null;ACC.st='';try{await SBC.auth.signOut({scope:'local'})}catch(x){}
+  render();toast(t('Compte supprimé','Account deleted'));
+ }),
+ mout:e=>COMPTES?accBusy(e,async()=>{if(await signOut()){A.back();toast(t('Déconnecté','Signed out'))}}):mout0(e)
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const a={'acc-mail':'accsend','acc-code':'acccode'}[e.target.id];if(a){e.preventDefault();$(`#sheet [data-a=${a}]`)?.click()}});
+
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;if(!S.r1){if(S.prefs&&S.prefs.radius===3)S.prefs.radius=1;if(S.f&&S.f.radius===3)S.f.radius=1;S.r1=true;save()}S.onb=true;renderStatic();splash();render();autoLoc()};
@@ -3385,7 +3562,8 @@ function applyLive(shops,coffees,meta){
  C.forEach(c=>{c.nw=!!c.first&&c.first-f0[c.s]>36*36e5&&now-c.first<7*864e5});
  SHOPS.forEach(s=>{const src=s.catalogFrom;if(src&&src!==s.id&&byShop[src]&&!byShop[s.id])byShop[src].forEach(c=>{c.lot=c.lot||c.id;C.push(Object.assign({},c,{id:c.id+'@'+s.id,s:s.id}))})});
  const cids=new Set(C.map(c=>c.id));
- S.favs=S.favs.filter(i=>cids.has(i));S.follows=S.follows.filter(i=>ids.has(i));S.cmp=S.cmp.filter(i=>cids.has(i));
+ /* les suivis restent même si le café ou l'adresse quitte la base un temps : seul l'affichage les filtre */
+ S.cmp=S.cmp.filter(i=>cids.has(i));
  ALERTS=[];
  LIVE=true;META=meta;readHash();renderStatic();
 }
