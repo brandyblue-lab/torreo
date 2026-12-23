@@ -1560,7 +1560,7 @@ function beanSonar(P=4.2,once=false){
  return `<svg class="sonar" viewBox="-170 -170 340 340" width="270" height="270" aria-hidden="true"><defs><radialGradient id="sg0"><stop offset="0" stop-color="#8A5A3A" stop-opacity=".55"/><stop offset="1" stop-color="#3B2418" stop-opacity="0"/></radialGradient><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1D9A8" stop-opacity="0"/><stop offset="1" stop-color="#F1D9A8" stop-opacity=".42"/></linearGradient></defs>
 <circle r="160" fill="url(#sg0)"/>${[50,100,150].map(r=>`<circle r="${r}" fill="none" stroke="#F1D9A8" stroke-opacity=".16" stroke-width="1.2"/>`).join('')}<path d="M-158 0H158M0 -158V158" stroke="#F1D9A8" stroke-opacity=".08"/>
 <g class="sw2"${once?'':` style="animation-duration:${P}s"`}><path d="M0 0L0 -158A158 158 0 0 1 101.6 -121Z" fill="url(#sg1)"/><path d="M0 0L101.6 -121" stroke="#F1D9A8" stroke-opacity=".6" stroke-width="1.5"/></g>${bn}
-<circle class="cp" r="24" fill="#F1D9A8" opacity=".25"/><circle r="21" fill="#3B2418"/><g transform="scale(.78) translate(-24 -24)"><path fill="#F1D9A8" d="${HEXG}"/></g></svg>`;
+<circle class="cp" r="9" fill="#F1D9A8" opacity=".25"/><circle r="4" fill="#F1D9A8"/></svg>`;
 }
 function shopCard(s){
  const n=all().filter(c=>c.s===s.id&&inRayon(c)).length,f=fr(s.h);
