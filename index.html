@@ -2319,7 +2319,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=77',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=78',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2529,7 +2529,7 @@ ${LIVE?'':`<button class="procard" data-a="pro"><b>${t('Vous tenez un coffee sho
 <div class="card grp" style="gap:0;padding-block:6px">
 <details class="how"><summary style="border-top:0">${t('Comment Torréo trouve les stocks','How Torréo finds the stock')} ${ic(I.down,18)}</summary><div class="srcs">
 <div><i style="background:var(--brt);color:var(--br);display:grid;place-items:center">${ic('<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',20,2)}</i><span><b>${t('Stock vérifié','Verified stock')}</b>${t('Le coffee shop déclare lui-même son stock. C’est la source la plus fiable, elle passe devant les autres.','The shop declares its own stock. It’s the most reliable source and ranks first.')}</span></div>
-<div><i style="background:var(--sf2);color:var(--ink);display:grid;place-items:center">${ic('<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',20,2)}</i><span><b>${t('Synchro e-shop','E-shop sync')}</b>${t('Lecture automatique de son e-shop, chaque matin.','Automatic read of its online shop, every morning.')}</span></div>
+<div><i style="background:var(--sf2);color:var(--ink);display:grid;place-items:center">${ic('<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/>',20,2)}</i><span><b>${t('Synchro e-shop','E-shop sync')}</b>${t('Lecture automatique et régulière de son e-shop.','Regular automatic read of its online shop.')}</span></div>
 <div><i style="background:var(--cht);color:var(--ch);display:grid;place-items:center">${ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5l2 2 4-4"/>',20,2)}</i><span><b>${t('Vos retours','Your feedback')}</b>${t('Confirmations et signalements des clients, vérifiés par Torréo avant publication.','Customer confirmations and reports, checked by Torréo before publishing.')}</span></div>
 </div></details>
 </div>
@@ -2550,7 +2550,7 @@ ${dirty?`<div class="stg" style="margin-bottom:10px">${ic(I.clock,16)} ${pl(dirt
 <div class="rows">${cs.map(c=>{const v=cur(c),isNew=d.added.includes(c);return `<div class="pst"><div class="h"><div style="display:grid"><b>${esc(cName(c))}</b><small>${dj(esc(procN(c.proc)),pE(c),gT(c))}${isNew?' · '+t('nouveau','new'):''}</small></div></div><div class="seg st" role="group" aria-label="${esc(cName(c))}">${[['in',t('En stock','In stock')],['low',t('Derniers','Low')],['out',t('Épuisé','Sold out')]].map(o=>`<button class="s-${o[0]}" data-a="pstock" data-id="${c.id}" data-v="${o[0]}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join('')}</div></div>`}).join('')}</div>
 <button class="btn sec2" data-a="addc" style="width:100%;margin-top:12px">${ic(I.plus,18)} ${t('Ajouter un café','Add a coffee')}</button></section>
 <div class="card grp"><h3>${t('Sources connectées','Connected sources')}</h3>
-${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique chaque matin','Automatic check every morning'))}
+${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique régulier','Regular automatic check'))}
 <div class="sub" style="font-size:13px">${t('La saisie ici passe toujours devant les autres sources.','What you enter here always ranks above other sources.')}</div></div>
 <div class="act"><button class="btn pri" data-a="publish">${ic(I.up,18)} ${t('Publier mon stock','Publish my stock')}</button></div>`;
 };
@@ -2625,7 +2625,7 @@ function introHex(){return `<svg viewBox="0 0 240 240" width="100%" height="100%
 function intro(done){
  const host=$('#ob').parentNode,old=$('#intro');if(old)old.remove();
  const F=[[I.cup,t('Où aller','Where to go'),t('Coffee shops, brûleries et boutiques, avec horaires et distance à pied.','Coffee shops, roasteries and stores, with hours and walking distance.')],
-  [I.bean,t('Quoi acheter','What to buy'),t('Les cafés en grains en vente, relevés chaque jour et classés selon vos goûts.','Whole beans on sale, checked daily and ranked by your taste.')],
+  [I.bean,t('Quoi acheter','What to buy'),t('Les cafés en grains en vente, relevés régulièrement et classés selon vos goûts.','Whole beans on sale, checked regularly and ranked by your taste.')],
   [I.walk,t('Se balader','Take a walk'),t('Un parcours à pied entre plusieurs bonnes adresses, prêt en un geste.','A walking route between several good spots, ready in one tap.')],
   [I.timer,t('Préparer','Brew'),t('Des recettes avec minuteur, du V60 à la cafetière italienne.','Recipes with a timer, from V60 to moka pot.')]];
  const SL=[
@@ -2659,9 +2659,9 @@ function renderStatic(){
  const P=$('#pitch');if(!P)return;
  P.innerHTML=`<div class="lock">${mark(54,'#F1D9A8','#fff','#3B2418')}<b>torréo</b></div>
 <p>${t('Tout le café de spécialité en France : où le boire, qui le torréfie, où acheter ses grains et comment le préparer.','All of France’s specialty coffee: where to drink it, who roasts it, where to buy beans and how to brew them.')}</p>
-<ul><li><i></i>${t('Coffee shops, brûleries et boutiques sur une seule carte','Coffee shops, roasteries and stores on one map')}</li><li><i></i>${t('Cafés en grains en vente, relevés chaque jour','Whole beans on sale, checked daily')}</li><li><i></i>${t('Balades à pied, recettes et carnet de dégustation','Coffee walks, recipes and a tasting journal')}</li></ul>
+<ul><li><i></i>${t('Coffee shops, brûleries et boutiques sur une seule carte','Coffee shops, roasteries and stores on one map')}</li><li><i></i>${t('Cafés en grains en vente, relevés régulièrement','Whole beans on sale, checked regularly')}</li><li><i></i>${t('Balades à pied, recettes et carnet de dégustation','Coffee walks, recipes and a tasting journal')}</li></ul>
 <div style="margin-top:26px">${langSw(true)}</div>
-<small>${LIVE?t('Données réelles, relevées chaque jour sur les e-shops des torréfacteurs','Real data, checked daily on roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
+<small>${LIVE?t('Données réelles, relevées régulièrement sur les e-shops des torréfacteurs','Real data, checked regularly on roasters’ online shops'):t('Prototype · coffee shops, cafés et stocks fictifs','Prototype · fictional coffee shops, coffees and stock')}</small>`;
  $('#tabs').setAttribute('aria-label',t('Navigation principale','Main navigation'));
 }
 
@@ -2980,7 +2980,7 @@ document.addEventListener('pointerup',e=>{if(!mvD)return;const d=e.clientY-mvD.y
 V.beans=()=>{
  const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={},ogs=new Set();near.forEach(c=>{const u=c.id.split('@')[0];if(ogs.has(u))return;ogs.add(u);if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
  const O=Object.entries(og).sort((a,b)=>b[1]-a[1]).slice(0,14);
- return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé chaque jour','On sale right now, checked daily')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
+ return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé régulièrement','On sale right now, checked regularly')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
 <div class="bar" style="padding-top:8px"><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, torréfacteur…','Origin, flavour, roaster…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café','Search a coffee')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic(I.close,16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
 <div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${holAt(nowAt('Europe/Paris').t)?'':chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
 ${O.length>3?`<div class="pad" style="margin-top:2px"><div class="chips hs" role="group" aria-label="${t('Origines','Origins')}">${O.map(x=>`<button class="chip" data-a="orig" data-v="${esc(x[0])}" aria-pressed="${nrm(S.q)===nrm(coN(x[0]))}" style="height:36px;padding:0 12px;font-size:13px">${esc(coN(x[0]))} <small style="opacity:.65">${x[1]}</small></button>`).join('')}</div></div>`:''}
