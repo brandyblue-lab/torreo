@@ -174,3 +174,4 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-height:480px) and (max-width:959px){.mvs:not(.up){height:64px}.mvs:not(.up) .mvb{visibility:hidden}}
 @media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
 .mvs.up .mvb{grid-auto-rows:max-content}.mvs.up .pc{height:auto;min-height:min-content}
+.maplibregl-ctrl-attrib-button{background-color:light-dark(rgb(255 252 246/.8),#B8A694)!important}
