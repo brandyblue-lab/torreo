@@ -179,8 +179,8 @@ html{-webkit-tap-highlight-color:transparent}
 .cty.nl span{visibility:hidden}.cty.nl:hover span,.cty.nl:focus-visible span{visibility:visible}
 .accb{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.lnk.accd{font-size:12.5px;font-weight:400;color:var(--mu)}
 /* iOS 26 floute le haut des sites installés, sauf si une bande fixe et opaque touche le bord : celle-ci n'est pas peinte (background-clip), le système n'en lit que la couleur */
-.edge{display:none}
-@media (display-mode:standalone){@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;background-color:var(--deep);-webkit-background-clip:text;background-clip:text}.edge.nb{background-color:var(--bg)}}}
+.edge{display:none;background-color:var(--deep)}.edge.nb{background-color:var(--bg)}
+@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;-webkit-background-clip:text;background-clip:text}}
 
 /* ================= Alignements et petits écrans ================= */
 .btn svg,.go svg,.chip svg,.locp svg{flex:none}

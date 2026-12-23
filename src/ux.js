@@ -78,7 +78,15 @@ function uxSheet(k,id){
 
 /* ---------- apparence ---------- */
 function applyTheme(){
- const d=document.documentElement,v=S.theme==='dark'||S.theme==='light'?S.theme:'';if(v)d.dataset.theme=v;else delete d.dataset.theme;
+ const d=document.documentElement,v=S.theme==='dark'||S.theme==='light'?S.theme:'';if(v)d.dataset.theme=v;else delete d.dataset.theme;edgeUp();
+}
+/* bandeau de l'heure et de la batterie : brun pendant l'animation d'ouverture, puis couleur de la page (claire ou sombre).
+   iOS 26 lit la couleur de .edge, les autres navigateurs celle de theme-color. Si la page passe sous l'heure, il reste brun. */
+function edgeUp(open){
+ const e=document.querySelector('.edge');if(!e)return;if(open)e.dataset.o='1';
+ e.classList.toggle('nb',!!e.dataset.o&&e.offsetHeight<=12);
+ const c=getComputedStyle(e).backgroundColor,m=document.querySelector('meta[name=theme-color]');if(m&&m.content!==c)m.content=c;
+ if(e.dataset.c!==c){e.dataset.c=c;e.parentNode.insertBefore(e,e.parentNode.firstChild)} /* remis en place pour qu'iOS relise la couleur */
 }
 applyTheme();
 
@@ -165,8 +173,8 @@ function chime(end){if(TM.mute||!ACX)return;try{const n=ACX.currentTime;(end?[65
 wrapA('tmgo',()=>{if(TM.on&&!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}awake(TM.on)});
 wrapA('tmrs',()=>awake(false));
 
-/* couleur lue par iOS en haut du site installé : brun derrière l'heure, ou celle de la page quand le système réserve déjà cette zone */
-{const e=document.querySelector('.edge'),f=()=>e.classList.toggle('nb',e.offsetHeight<=12);if(e){f();addEventListener('resize',f)}}
+/* bandeau de l'heure : il suit aussi la rotation et le passage du système en sombre */
+addEventListener('resize',()=>edgeUp());matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>edgeUp());
 
 /* ---------- mouvements continus ---------- */
 const EZ='cubic-bezier(.2,.8,.2,1)';

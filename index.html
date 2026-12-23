@@ -918,8 +918,8 @@ html{-webkit-tap-highlight-color:transparent}
 .cty.nl span{visibility:hidden}.cty.nl:hover span,.cty.nl:focus-visible span{visibility:visible}
 .accb{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.lnk.accd{font-size:12.5px;font-weight:400;color:var(--mu)}
 /* iOS 26 floute le haut des sites installés, sauf si une bande fixe et opaque touche le bord : celle-ci n'est pas peinte (background-clip), le système n'en lit que la couleur */
-.edge{display:none}
-@media (display-mode:standalone){@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;background-color:var(--deep);-webkit-background-clip:text;background-clip:text}.edge.nb{background-color:var(--bg)}}}
+.edge{display:none;background-color:var(--deep)}.edge.nb{background-color:var(--bg)}
+@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;-webkit-background-clip:text;background-clip:text}}
 
 /* ================= Alignements et petits écrans ================= */
 .btn svg,.go svg,.chip svg,.locp svg{flex:none}
@@ -2380,7 +2380,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=95',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=96',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2681,10 +2681,10 @@ function splash(){
  const flush=()=>{SPLASH_ON=false;TQ.forEach((m,i)=>setTimeout(()=>toast(m),250+i*2700));TQ=[]};
  const end=()=>{el.hidden=true;el.innerHTML='';el.className='ob';if(!S.introSeen)intro(flush);else flush()};
  const go=()=>{if(done)return;done=true;
-  if(rm){el.classList.add('out');setTimeout(end,320);return}
+  if(rm){el.classList.add('out');setTimeout(()=>edgeUp(true),150);setTimeout(end,320);return}
   const s=el.querySelector('.spls').getBoundingClientRect(),r=el.getBoundingClientRect();
   el.style.setProperty('--cx',(s.left+s.width/2-r.left)+'px');el.style.setProperty('--cy',(s.top+s.height/2-r.top)+'px');
-  el.classList.add('zoom');setTimeout(end,900)};
+  el.classList.add('zoom');setTimeout(()=>edgeUp(true),560);setTimeout(end,900)}; /* 560 ms : l'ouverture atteint le haut de l'écran */
  el.addEventListener('pointerdown',go,{once:true});
  setTimeout(go,rm?450:P*1000+150);
 }
@@ -3432,7 +3432,15 @@ function uxSheet(k,id){
 
 /* ---------- apparence ---------- */
 function applyTheme(){
- const d=document.documentElement,v=S.theme==='dark'||S.theme==='light'?S.theme:'';if(v)d.dataset.theme=v;else delete d.dataset.theme;
+ const d=document.documentElement,v=S.theme==='dark'||S.theme==='light'?S.theme:'';if(v)d.dataset.theme=v;else delete d.dataset.theme;edgeUp();
+}
+/* bandeau de l'heure et de la batterie : brun pendant l'animation d'ouverture, puis couleur de la page (claire ou sombre).
+   iOS 26 lit la couleur de .edge, les autres navigateurs celle de theme-color. Si la page passe sous l'heure, il reste brun. */
+function edgeUp(open){
+ const e=document.querySelector('.edge');if(!e)return;if(open)e.dataset.o='1';
+ e.classList.toggle('nb',!!e.dataset.o&&e.offsetHeight<=12);
+ const c=getComputedStyle(e).backgroundColor,m=document.querySelector('meta[name=theme-color]');if(m&&m.content!==c)m.content=c;
+ if(e.dataset.c!==c){e.dataset.c=c;e.parentNode.insertBefore(e,e.parentNode.firstChild)} /* remis en place pour qu'iOS relise la couleur */
 }
 applyTheme();
 
@@ -3519,8 +3527,8 @@ function chime(end){if(TM.mute||!ACX)return;try{const n=ACX.currentTime;(end?[65
 wrapA('tmgo',()=>{if(TM.on&&!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}awake(TM.on)});
 wrapA('tmrs',()=>awake(false));
 
-/* couleur lue par iOS en haut du site installé : brun derrière l'heure, ou celle de la page quand le système réserve déjà cette zone */
-{const e=document.querySelector('.edge'),f=()=>e.classList.toggle('nb',e.offsetHeight<=12);if(e){f();addEventListener('resize',f)}}
+/* bandeau de l'heure : il suit aussi la rotation et le passage du système en sombre */
+addEventListener('resize',()=>edgeUp());matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>edgeUp());
 
 /* ---------- mouvements continus ---------- */
 const EZ='cubic-bezier(.2,.8,.2,1)';
