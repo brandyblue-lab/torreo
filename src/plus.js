@@ -119,7 +119,7 @@ V.radar=()=>{
 <div class="mvl" role="group" aria-label="${t('Que cherchez-vous ?','What are you looking for?')}">${Object.keys(LENS).filter(l=>l!=='store'||SHOPS.some(LENS.store.f)).map(lensBtn).join('')}${SHOPS.some(s=>s.spe)?mfBtn('spe',t('Spécialité','Specialty'),'check'):''}${holAt(nowAt('Europe/Paris').t)?'':mfBtn('open',t('Ouvert','Open'),'clock')}${mfBtn('sun',t('Dimanche','Sunday'),'sun')}${has('T')?mfBtn('terr',t('Terrasse','Terrace'),'leaf'):''}${has('W')?mfBtn('wifi','Wi-Fi','wifi'):''}</div></div>
 ${S.pick?`<div class="maph">${t('Touchez la carte pour placer votre repère','Tap the map to drop your pin')}</div>`:''}
 <div class="mapc"><button data-a="legend" aria-label="${t('Lire la carte','Reading the map')}">${ic(I.help,20)}</button><button class="zz" data-a="mzin" aria-label="${t('Zoomer','Zoom in')}">${ic('<path d="M12 5v14M5 12h14"/>',20)}</button><button class="zz" data-a="mzout" aria-label="${t('Dézoomer','Zoom out')}">${ic('<path d="M5 12h14"/>',20)}</button><button data-a="mfr" aria-label="${t('Voir toute la France','See all of France')}">${ic(I.globe,20)}</button><button data-a="mappick" aria-label="${t('Placer mon repère sur la carte','Drop my pin on the map')}" aria-pressed="${!!S.pick}">${ic(I.pin,20)}</button><button data-a="mapme" aria-label="${t('Centrer sur ma position','Center on my location')}">${ic(I.gps,20)}</button></div>
-<section class="mvs${S.mup?' up':''}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
+<section class="mvs ${mvSt()}" id="mvs" aria-label="${t('Adresses dans cette zone','Places in this area')}">${mvsHTML()}</section></div>`;
 };
 let MVP=null,MVL=40;const WIDE=()=>matchMedia('(min-width:1000px)').matches;
 function mapBB(){if(MAP&&MAP.gl&&GLMAP()){const b=GLMAP().getBounds();return [b.getSouth(),b.getWest(),b.getNorth(),b.getEast()]}return MAP&&!MAP.gl?RBB:null}
@@ -133,16 +133,93 @@ function mvsHTML(){
   const inB=!bb||(h[0]>bb[0]&&h[0]<bb[2]&&h[1]>bb[1]&&h[1]<bb[3]),c=bb?[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2]:h;
   P.sort(inB?byDist:(a,b)=>((a.lat-c[0])**2+(a.lng-c[1])**2*.5)-((b.lat-c[0])**2+(b.lng-c[1])**2*.5));
  }
- MVP=P;const wide=WIDE(),lim=S.mup||wide?MVL:16;
+ MVP=P;const lim=MVL;
  const l=S.ml||'all',lab=w.length?t('Votre balade café','Your coffee walk'):P.length?`${nf(P.length)} ${l==='all'||l==='beans'?t('adresse','place')+(P.length>1?'s':''):l==='drink'?'coffee shop'+(P.length>1?'s':''):l==='roast'?t('brûlerie'+(P.length>1?'s':''),P.length>1?'roasteries':'roastery'):t('boutique','store')+(P.length>1?'s':'')}`:t('Aucune adresse ici','No place here');
- return `<button class="mvh" data-a="mup" aria-expanded="${!!S.mup}"><span><b>${lab}</b><small>${w.length?t('Étape par étape','Stop by stop'):t('dans la zone affichée','in the visible area')}</small></span><span class="go">${w.length&&!S.mup?'':S.mup?ic(I.pin,15)+t('Carte','Map'):ic(I.list,15)+t('Liste','List')}</span></button>
-<div class="mvb">${P.slice(0,lim).map(pc).join('')||`<div class="nil">${t('Déplacez ou dézoomez la carte, ou changez de filtre.','Move or zoom out the map, or change the filter.')} <button class="lnk" data-a="mnear" style="min-height:0">${t('Aller à l’adresse la plus proche','Go to the nearest place')}</button></div>`}${(S.mup||wide)&&P.length>lim?`<button class="btn sec2" data-a="mvmore">${t('Afficher plus','Show more')} (${P.length-lim})</button>`:''}</div>`;
+ return `<button class="mvh" data-a="mup" aria-expanded="${mvSt()==='up'}"><span><b>${lab}</b><small>${w.length?t('Étape par étape','Stop by stop'):t('dans la zone affichée','in the visible area')}</small></span><span class="go">${w.length?'':`<span class="g1">${ic(I.list,15)}${t('Liste','List')}</span>`}<span class="g2">${ic(I.pin,15)}${t('Carte','Map')}</span></span></button>
+<div class="mvb">${P.slice(0,lim).map(pc).join('')||`<div class="nil">${t('Déplacez ou dézoomez la carte, ou changez de filtre.','Move or zoom out the map, or change the filter.')} <button class="lnk" data-a="mnear" style="min-height:0">${t('Aller à l’adresse la plus proche','Go to the nearest place')}</button></div>`}${P.length>lim?`<button class="btn sec2" data-a="mvmore">${t('Afficher plus','Show more')} (${P.length-lim})</button>`:''}</div>`;
 }
-let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{const e=$('#mvs');if(!e||cur().r!=='radar')return;const b=e.querySelector('.mvb'),up=S.mup;e.innerHTML=mvsHTML();if(up&&b)e.querySelector('.mvb').scrollTop=0},130)}
-/* glisser le panneau vers le haut ou le bas */
-let mvD=null;
-document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.mvh');if(h)mvD={y:e.clientY}},true);
-document.addEventListener('pointerup',e=>{if(!mvD)return;const d=e.clientY-mvD.y;mvD=null;if(Math.abs(d)<24)return;const up=d<0;if(!!S.mup!==up)A.mup()},true);
+/* mise à jour de la liste : les adresses déjà affichées gardent leur élément, donc leur logo ne clignote pas */
+function mvFill(){
+ const e=$('#mvs');if(!e)return;
+ const x=document.createElement('template');x.innerHTML=mvsHTML();
+ const b=e.querySelector('.mvb'),nb=x.content.querySelector('.mvb'),old=new Map([...b.querySelectorAll('.pc')].map(n=>[n.dataset.id,n]));
+ nb.querySelectorAll('.pc').forEach(n=>{const o=old.get(n.dataset.id);if(o){morph(o,n);n.replaceWith(o)}});
+ b.replaceChildren(...nb.childNodes);morph(e.querySelector('.mvh'),x.content.querySelector('.mvh'));
+}
+let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{if(cur().r!=='radar'||!$('#mvs'))return;if(mvD&&mvD.on)return mvSync();MVL=40;mvFill();$('#mvs .mvb').scrollTop=0},130)}
+
+/* ---------- volet de la carte : trois hauteurs (bas, milieu, haut), suivi au doigt ---------- */
+const mvSt=()=>S.mup===true?'up':S.mup?'mid':'low';
+/* positions en pixels, comptées depuis la position haute (les mêmes que dans plus.css) */
+function mvGeo(){
+ const e=$('#mvs'),p=e&&e.parentNode;if(!e||WIDE())return null;
+ const H=p.clientHeight,F=e.offsetHeight,pk=parseFloat(getComputedStyle(p).getPropertyValue('--pk'))||200,low=F-pk,at={up:0,low};
+ if(H>=520)at.mid=F-H/2;
+ return {e,p,H,F,pk,low,at};
+}
+const mvY=e=>{const m=getComputedStyle(e).transform;return m&&m!=='none'?new DOMMatrix(m).m42:0};
+/* les boutons de la carte montent avec le volet, puis s'effacent quand il couvre la carte */
+function mvCtl(g,y,tr){
+ const vis=g.F-y,c=g.p.querySelector('.mapc'),a=g.p.querySelector('.maplibregl-ctrl-bottom-right'),up=Math.max(0,vis-g.pk),half=g.H/2,op=Math.max(0,Math.min(1,1-(vis-half)/90));
+ [[c,Math.min(up,Math.max(0,g.H-g.pk-c.offsetHeight-137))],[a,up]].forEach(([n,d])=>{if(!n)return;n.style.transition=tr?tr+',opacity .2s':'none';n.style.transform=d?`translateY(${-d}px)`:'';n.style.opacity=op<1?op:'';n.style.pointerEvents=op<.5?'none':''});
+}
+function mvPlace(){
+ const g=mvGeo();
+ if(!g){const p=$('#mv');if(p)p.querySelectorAll('.mapc,.maplibregl-ctrl-bottom-right').forEach(n=>n.removeAttribute('style'));return}
+ if(mvSt()==='mid'&&g.at.mid===undefined){S.mup=false;g.e.classList.replace('mid','low')}
+ g.e.style.transition=g.e.style.transform='';mvCtl(g,g.at[mvSt()]);
+}
+let mvE=0;
+function mvGo(st,v=0){
+ const g=mvGeo();if(!g)return;
+ if(g.at[st]===undefined)st='low';
+ const y0=mvY(g.e),y=g.at[st],d=Math.abs(y-y0),ms=CALM()?0:Math.round(Math.max(220,Math.min(480,d/Math.max(1.1,Math.abs(v))+160))),tr=ms?`transform ${ms}ms cubic-bezier(.22,1,.36,1)`:'';
+ S.mup=st==='up'?true:st==='mid'?'mid':false;
+ if(st!=='up')g.e.querySelector('.mvb').scrollTop=0;
+ g.e.style.transition='none';g.e.style.transform=`translateY(${y0}px)`;void g.e.offsetHeight;
+ g.e.classList.remove('up','mid','low');g.e.classList.add(st);g.e.querySelector('.mvh').setAttribute('aria-expanded',st==='up');
+ g.e.style.transition=tr||'none';g.e.style.transform=`translateY(${y}px)`;mvCtl(g,y,tr);
+ clearTimeout(mvE);mvE=setTimeout(()=>{if(!mvD&&g.e.isConnected)g.e.style.transition=g.e.style.transform=''},ms+40);
+}
+let mvD=null,mvC=0;
+function mvDown(tg,x,y){
+ const e=tg.closest&&tg.closest('#mvs');if(!e)return;const g=mvGeo();if(!g)return;
+ const y0=mvY(e),mov=Math.abs(y0-g.at[mvSt()])>1;
+ mvD={g,x,y,y0,on:false,mov,body:!tg.closest('.mvh'),p:[[performance.now(),y]]};
+ if(mov){clearTimeout(mvE);e.style.transition='none';e.style.transform=`translateY(${y0}px)`;mvCtl(g,y0)} /* rattrapé en plein mouvement */
+}
+/* renvoie true quand le volet prend le geste, false quand la liste défile */
+function mvMove(x,y){
+ const D=mvD;if(!D)return false;const dx=x-D.x,dy=y-D.y;
+ if(!D.on){
+  if(D.body&&mvSt()==='up'&&!D.mov){if(D.g.e.querySelector('.mvb').scrollTop>0||dy<0||Math.abs(dx)>Math.abs(dy)){mvD=null;return false}}
+  if(Math.hypot(dx,dy)<5)return D.body?dy>0||mvSt()!=='up':true;
+  D.on=true;D.y=y;D.g.e.style.transition='none';D.g.e.classList.add('drag');
+ }
+ let t=D.y0+y-D.y;const lo=D.g.low;if(t<0)t*=.18;else if(t>lo)t=lo+(t-lo)*.18;
+ D.t=t;D.g.e.style.transform=`translateY(${t}px)`;mvCtl(D.g,t);
+ const n=performance.now();D.p.push([n,y]);while(D.p.length>2&&n-D.p[0][0]>90)D.p.shift();
+ return true;
+}
+function mvUp(){
+ const D=mvD;if(!D)return;mvD=null;D.g.e.classList.remove('drag');
+ if(D.on||D.mov)mvC=performance.now();
+ if(!D.on){if(D.mov)mvGo(mvSt());return}
+ const a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),O=Object.entries(D.g.at).sort((p,q)=>p[1]-q[1]);
+ const near=(L,y)=>L.reduce((p,q)=>Math.abs(q[1]-y)<Math.abs(p[1]-y)?q:p);
+ const side=Math.abs(v)>.35?O.filter(o=>v>0?o[1]>D.t:o[1]<D.t):[];
+ mvGo(near(side.length?side:O,D.t+v*180)[0],v);
+}
+document.addEventListener('touchstart',e=>{if(e.touches.length>1){mvUp();return}const f=e.touches[0];mvDown(e.target,f.clientX,f.clientY)},{passive:true});
+document.addEventListener('touchmove',e=>{if(!mvD)return;const f=e.touches[0];if(mvMove(f.clientX,f.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',mvUp);document.addEventListener('touchcancel',mvUp);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)mvDown(e.target,e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(mvD&&e.pointerType==='mouse')mvMove(e.clientX,e.clientY)});
+document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')mvUp()});
+/* après un glissement, le relâchement ne compte pas comme un clic */
+document.addEventListener('click',e=>{if(performance.now()-mvC<60&&e.target.closest&&e.target.closest('#mvs')){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('focusin',e=>{if(mvSt()!=='up'&&!WIDE()&&e.target.closest&&e.target.closest('.mvb')&&e.target.matches(':focus-visible'))mvGo('up')});
+addEventListener('resize',()=>{if(cur().r==='radar')mvPlace()});
 
 /* ---------- GRAINS ---------- */
 V.beans=()=>{
@@ -333,8 +410,8 @@ Object.assign(A,{
  intent:e=>{const v=e.dataset.v;if(S.walk)S.walk.on=false;if(v==='beans'){S.q='';return setTab('beans')}S.ml=v;S.mf={open:!!e.dataset.o};S.mup=false;refit();setTab('radar')},
  lens:e=>{S.ml=e.dataset.v;if(S.walk)S.walk.on=false;MVL=40;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
  mf:e=>{const k=e.dataset.k;S.mf=Object.assign({},S.mf,{[k]:!(S.mf&&S.mf[k])});if(S.walk)S.walk.on=false;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
- mup:()=>{S.mup=!S.mup;MVL=40;const e=$('#mvs');if(!e)return;e.classList.toggle('up',S.mup);e.innerHTML=mvsHTML()},
- mvmore:()=>{MVL+=40;const e=$('#mvs'),y=e.querySelector('.mvb').scrollTop;e.innerHTML=mvsHTML();e.querySelector('.mvb').scrollTop=y},
+ mup:()=>mvGo(mvSt()==='up'?'low':'up'),
+ mvmore:()=>{MVL+=40;mvFill()},
  mfr:()=>{if(MAP&&MAP.france)MAP.france();else toast(t('Choisissez une ville ci-dessus','Pick a city above'))},
  mfrgo:()=>{if(typeof glOK==='function'&&!glOK()&&window.maplibregl){toast(t('Choisissez une ville dans la liste','Pick a city from the list'));return}S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.7;setTab('radar')},
  mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},

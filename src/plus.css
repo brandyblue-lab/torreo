@@ -34,7 +34,7 @@
 
 /* carte plein écran */
 main.mapon{overflow:hidden;position:relative}
-.mv{position:absolute;inset:0;overflow:hidden}
+.mv{position:absolute;inset:0;overflow:hidden;overflow:clip}
 .mv .mapw{position:absolute;inset:0;margin:0;border-radius:0;height:auto;min-height:0;box-shadow:none}
 .mvt{position:absolute;left:0;right:0;top:0;z-index:20;padding:10px 0 0;pointer-events:none}
 .mvt>*{pointer-events:auto}
@@ -53,16 +53,19 @@ main.mapon{overflow:hidden;position:relative}
 @media (pointer:coarse){.mv .mapc .zz{display:none}}
 .mv .maph{left:12px;right:12px;top:112px}
 @media (max-width:999px){.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,200px);right:auto;left:0}}
-.mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:200px;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;transition:height .3s cubic-bezier(.2,.8,.2,1)}
-.mvs.up{height:calc(100% - 64px)}
-.mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 9px;position:relative;touch-action:none;width:100%;text-align:left}
-.mvh::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--ln)}
+.mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:calc(100% - 64px);background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;will-change:transform;transform:translateY(calc(100% - var(--pk,200px)))}
+.mvs::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:var(--bg)}
+.mvs.mid{transform:translateY(calc(50% - 32px))}
+.mvs.up{transform:none}
+.mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px 10px;position:relative;touch-action:none;width:100%;text-align:left;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mvs.drag,.mvs.drag *{cursor:grabbing}.mvs.drag .pc{pointer-events:none}
+.mvh::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:5px;background:var(--ln);transition:background .2s,width .2s,margin .2s}
+.mvh:active::before,.drag .mvh::before{background:var(--mu);width:46px;margin-left:-23px}
 .mvh b{font-size:15px}.mvh small{display:block;font-size:12px;color:var(--mu)}
 .mvh .go{font-size:13px;font-weight:700;color:var(--br);display:inline-flex;align-items:center;gap:4px;flex:none}
-.mvb{flex:1;overflow:auto;padding:0 12px 14px;overscroll-behavior:contain;scrollbar-width:none}
-.mvs:not(.up) .mvb{display:flex;align-items:flex-start;gap:10px;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:12px}
-.mvs.up .mvb{display:grid;gap:10px;align-content:start}
-.mvs:not(.up) .pc{width:272px;flex:none;scroll-snap-align:start}
+.mvb{flex:1;min-height:0;overflow:hidden;padding:0 12px 14px;overscroll-behavior:contain;scrollbar-width:none;display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;touch-action:none}
+.mvs.up .mvb{overflow-y:auto;touch-action:pan-y}
+.mvs .g2,.mvs.up .g1{display:none}.mvs .g1,.mvs.up .g2{display:inline-flex;align-items:center;gap:4px}
 .mvs .nil{width:100%;font-size:14px;color:var(--mu);padding:6px 4px}
 
 /* carte de lieu */
@@ -152,9 +155,9 @@ main.mapon{overflow:hidden;position:relative}
  .wk,.brw{max-width:680px}
  .shw{justify-content:center;align-items:center;padding:24px}.sh{width:min(560px,100%);border-radius:24px;max-height:100%;overflow:hidden}.sh .grab{display:none}
  /* carte : liste à gauche, carte à droite */
- .mvs,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
+ .mvs,.mvs.mid,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;transform:none;will-change:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
  .mvh{pointer-events:none}.mvh::before,.mvh .go{display:none}
- .mvs .mvb,.mvs:not(.up) .mvb{display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}.mvs:not(.up) .pc{width:auto}
+ .mvs::after{display:none}.mvs .mvb,.mvs.up .mvb{touch-action:auto;display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}
  .mv .mapw{left:400px}.mvt{left:400px}.mvr{max-width:560px}
  .mv .mapc{bottom:24px;right:20px}.mv .mapc .zz{display:grid}.mv .maplibregl-ctrl-bottom-right{bottom:0}.mv .maph{left:420px;right:90px}
 }

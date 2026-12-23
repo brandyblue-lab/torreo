@@ -133,8 +133,8 @@ details.how summary svg{transition:transform .22s var(--ease)}details.how[open] 
 .stp li{transition:background-color .25s}.tmr .br i{transition:width .25s linear}
 /* fenêtres */
 .shw.bye{pointer-events:none}.shw.bye .scrim{animation:fd2 .2s ease forwards!important}.shw.bye .sh{animation:shdn .2s ease-in forwards!important}
-@keyframes fd2{to{opacity:0}}@keyframes shdn{from{transform:translateY(var(--dy,0))}to{transform:translateY(60%);opacity:0}}
-.sh .shh2,.sh .grab{touch-action:none}
+@keyframes fd2{to{opacity:0}}@keyframes shdn{from{transform:translateY(var(--dy,0))}to{transform:translateY(100%)}}
+.sh .shh2,.sh .grab{touch-action:none}.shb{overscroll-behavior:contain}
 /* réactions */
 .fx-pop{animation:fxpop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes fxpop{40%{scale:1.22}}
 .fx-ring svg{animation:fxring .6s ease-in-out}@keyframes fxring{20%{rotate:14deg}40%{rotate:-12deg}60%{rotate:8deg}80%{rotate:-5deg}}
@@ -171,8 +171,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-width:359px){div:has(+.lsw)>svg{display:none}.top .brand b{display:none}.lsw[aria-label=Apparence] button,.lsw[aria-label=Appearance] button{padding:0 8px;font-size:12px}.seg button{font-size:12.5px;padding:0 3px}.int button small{font-size:12px}}
 
 /* téléphone couché : la carte garde la place, la liste s'ouvre d'un geste */
-@media(max-height:480px) and (max-width:959px){.mvs:not(.up){height:64px}.mvs:not(.up) .mvb{visibility:hidden}}
 @media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
-.mvs.up .mvb{grid-auto-rows:max-content}.mvs.up .pc{height:auto;min-height:min-content}
 .maplibregl-ctrl-attrib-button{background-color:light-dark(rgb(255 252 246/.8),#B8A694)!important}
 .zs .mk2:not(.st) i{border-width:1.5px;box-shadow:0 1px 2px rgb(20 10 4/.3)}.zx .mk2:not(.st) i{border-width:1px;box-shadow:none}.zs .mk2.mb:not(.st) i{border-width:1.5px}
+/* pas de voile gris au toucher : chaque élément a déjà son propre retour visuel */
+html{-webkit-tap-highlight-color:transparent}
