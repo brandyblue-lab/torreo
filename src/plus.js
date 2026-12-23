@@ -24,8 +24,8 @@ const TYN={cafe:['Coffee shop','Coffee shop'],both:['Coffee shop & brûlerie','C
 const TYI={cafe:'cup',both:'cup',roast:'flame',store:'bag',bean:'bean'};
 const tyOf=s=>s.k==='both'?'both':s.k==='roaster'?'roast':s.k==='shop'?'store':'cafe';
 const tyTag=s=>{const y=tyOf(s);return `<span class="ty t-${y}"><i>${ic(I[TYI[y]],13,2.2)}</i>${L(TYN[y])}</span>${speTag(s)}`};
-/* adresse hors de la sélection café de spécialité (champ spe:'maybe') : mention « Pas référencé sur Torréo » */
-const speTag=s=>s.spe?`<span class="mayb">${t('Pas référencé sur Torréo','Not listed on Torréo')}</span>`:'';
+/* adresse hors de la sélection café de spécialité (champ spe:'maybe') : mention « Peu d’informations sur Torréo » */
+const speTag=s=>s.spe?`<span class="mayb">${t('Peu d’informations sur Torréo','Little info on Torréo')}</span>`:'';
 /* k : filtres de la carte et de l'accueil */
 const LENS={
  all:{n:['Tout','All'],f:()=>true},
@@ -48,7 +48,7 @@ const WK=()=>S.walk&&S.walk.on?S.walk.ids:[];
 function mkEl(s,gm){
  const y=tyOf(s),n=S.ml==='beans'?all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:1e5}),'')).length:0,w=WK().indexOf(s.id);
  const b=document.createElement('button');b.className=`mk2 t-${y}${s.open===false?' cl':''}${gm?' gm':''}${s.spe?' mb':''}${w>=0?' st':''}`;b.dataset.a='rshop';b.dataset.id=s.id;
- b.setAttribute('aria-label',`${s.name}, ${L(TYN[y])}${s.spe?', '+t('pas référencé sur Torréo','not listed on Torréo'):''}, ${km(s.dist)}`);
+ b.setAttribute('aria-label',`${s.name}, ${L(TYN[y])}${s.spe?', '+t('peu d’informations sur Torréo','little info on Torréo'):''}, ${km(s.dist)}`);
  b.innerHTML=w>=0?`<i>${w+1}</i><span>${esc(s.name)}</span>`:`<i>${ic(I[TYI[y]],17,2.1)}</i>${y==='both'&&!n?`<u>${ic(I.flame,10,2.6)}</u>`:''}${n?`<em>${n}</em>`:''}<span>${esc(mapN(s))}</span>`;
  b.style.zIndex=w>=0?4:y==='cafe'?1:2;return b;
 }
@@ -374,7 +374,7 @@ function shopTop(s){
  if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
  if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
  const v=(S.vis||{})[s.id];
- return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Pas référencé sur Torréo','Not listed on Torréo')}</b> ${t('Cette adresse ne fait pas partie de la sélection café de spécialité de Torréo.','This place isn’t part of Torréo’s specialty coffee selection.')}</p>`:''}
+ return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Peu d’informations sur Torréo','Little info on Torréo')}</b> ${t('Torréo connaît encore mal cette adresse. Si vous y êtes passé, partagez ce que vous avez vu, plus bas sur cette page.','Torréo doesn’t know this place well yet. If you’ve been there, share what you saw, further down this page.')}</p>`:''}
 <button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
 }
 function shopInfo(s){
