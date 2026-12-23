@@ -655,10 +655,6 @@ main.mapon{overflow:hidden;position:relative}
 
 /* accueil */
 .int{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 18px 0}
-.int button{display:grid;gap:9px;align-content:space-between;min-height:122px;padding:14px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);text-align:left}
-.int button>i{width:40px;height:40px;display:grid;place-items:center;background:var(--tb);color:#fff;border-radius:50%}
-.int .t-roast>i{border-radius:12px;transform:rotate(45deg) scale(.86)}.int .t-roast>i svg{transform:rotate(-45deg)}.int .t-store>i,.int .t-bean>i{border-radius:13px}
-.int b{display:block;font-size:15.5px;line-height:1.2}.int small{font-size:12.5px;color:var(--mu)}
 .int button:active,.pc:active{transform:scale(.985)}
 .ban{display:flex;gap:14px;align-items:center;width:calc(100% - 36px);margin:18px 18px 0;padding:16px;border-radius:22px;background:var(--deep);color:#fff;text-align:left}
 .ban .bi{flex:none;width:74px}.ban b{font:600 16px/1.2 Unbounded,sans-serif;display:block}.ban small{display:block;margin-top:5px;color:#E3CFB3;font-size:13px;line-height:1.35}
@@ -672,8 +668,7 @@ main.mapon{overflow:hidden;position:relative}
 
 /* fiche lieu */
 .cap{display:flex;gap:8px;margin:16px 18px 0}
-.cap span{flex:1;display:grid;justify-items:center;text-align:center;gap:7px;padding:13px 6px 11px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);font-size:12.5px;font-weight:600;line-height:1.2}
-.cap i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--tb);color:#fff}.cap .t-roast i{border-radius:9px;transform:rotate(45deg) scale(.86)}.cap .t-roast i svg{transform:rotate(-45deg)}.cap .t-bean i,.cap .t-store i{border-radius:10px}
+.cap span{flex:1;display:grid;justify-items:center;text-align:center;gap:5px;padding:9px 6px 12px;border-radius:18px;background:var(--tn);font-size:12.5px;font-weight:600;line-height:1.2}
 .svc{display:flex;flex-wrap:wrap;gap:8px}.svc span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:var(--sf2);font-size:13px;font-weight:500}.svc svg{color:var(--br)}
 .hrs .td{font-weight:700;color:var(--br)}
 .star{display:flex;gap:4px}.star button{width:44px;height:44px;display:grid;place-items:center;color:var(--ln)}.star button.on{color:#C28A1E}
@@ -739,7 +734,7 @@ main.mapon{overflow:hidden;position:relative}
 
 /* ================= Harmonie : teintes, espacements ================= */
 :root{--t-cafe:light-dark(#6B3F24,#8E5E3D);--t-roast:light-dark(#A63D22,#AD5238);--t-store:light-dark(#A87412,#997030);--t-bean:light-dark(#5C5A3A,#73714B);--tg:light-dark(#fff,#FBEFDD);--ease:cubic-bezier(.2,.8,.2,1)}
-.ty i,.int button>i,.cap i,.lc i{color:var(--tg)}
+.ty i,.lc i{color:var(--tg)}
 .sec-h .lnk{white-space:nowrap;flex:none}.sec-h h2{text-wrap:balance}
 .kv,.hrs{margin:0}.note a{color:var(--br);font-weight:600}
 .srcs+*{margin-top:0}details.how>summary[style]{border-top:0}.grp>details.how:first-child{border-top:0}
@@ -846,7 +841,7 @@ div.row:active,.stile:active{transform:none}
 }
 .bag,.ph,.ownr svg{transition:transform .25s var(--ease)}
 .duo button:active .sb1{animation:shk1 .3s ease-in-out infinite}.duo button:active .sb2{animation:shk2 .3s ease-in-out infinite}
-@keyframes shk1{50%{transform:translate(23px,33px)}}@keyframes shk2{50%{transform:translate(40px,31px)}}
+@keyframes shk1{50%{transform:translate(23px,33px)}}@keyframes shk2{50%{transform:translate(41px,31px)}}
 .sb3{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 /* arrivée d'une page : les blocs montent l'un après l'autre */
 main.in-r>*,main.fade>*{animation:rise .38s var(--ease) backwards}
@@ -897,7 +892,7 @@ details.how summary svg{transition:transform .22s var(--ease)}details.how[open] 
  .grp,.rstb{max-width:720px}
 }
 
-.cap span:only-child{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:11px 14px;font-size:14px}
+.cap span:only-child{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 14px;font-size:14px}
 
 input[type=range]{-webkit-appearance:none;appearance:none;background:none;--v:50%}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--brf) var(--v),var(--ln) var(--v))}
@@ -907,7 +902,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(
 input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--brf)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--br);border:3px solid var(--sf);box-shadow:0 0 0 1px var(--br)}
 
-@media(max-width:359px){div:has(+.lsw)>svg{display:none}.top .brand b{display:none}.lsw[aria-label=Apparence] button,.lsw[aria-label=Appearance] button{padding:0 8px;font-size:12px}.seg button{font-size:12.5px;padding:0 3px}.int button small{font-size:12px}}
+@media(max-width:359px){div:has(+.lsw)>svg{display:none}.top .brand b{display:none}.lsw[aria-label=Apparence] button,.lsw[aria-label=Appearance] button{padding:0 8px;font-size:12px}.seg button{font-size:12.5px;padding:0 3px}}
 
 /* téléphone couché : la carte garde la place, la liste s'ouvre d'un geste */
 @media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
@@ -953,6 +948,41 @@ main.in-z .dh,main.in-z .covb>.av{z-index:3}
 .stage{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);box-sizing:border-box}
 .cdj-b{min-width:0}.cdj-b b{overflow-wrap:anywhere}@media(max-width:374px){.cdj{grid-template-columns:104px minmax(0,1fr)}.cdj b{font-size:15.5px}}
 .hmap img.hms{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:none!important;transition:opacity .6s}.hmap img.hms.ld{opacity:1}
+
+/* ================= Accueil illustré et finitions ================= */
+.t-cafe,.t-both{--tn:light-dark(#F0DDC6,#33221A)}.t-bean{--tn:light-dark(#E4DFC9,#2A2A1D)}.t-roast{--tn:light-dark(#F1D8C9,#38201A)}.t-store{--tn:light-dark(#F0DFBA,#332816)}
+.art{display:block;flex:none;overflow:visible}
+.int button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:172px;padding:15px 14px;border-radius:22px;background:var(--tn);text-align:left;overflow:hidden;isolation:isolate}
+.int b{display:block;font-size:clamp(14px,3.95vw,15.5px);line-height:1.2;letter-spacing:-.018em}
+.int small{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:light-dark(#66503F,#C9B7A3)}.int small span{display:block}
+.int .art{position:absolute;right:4px;bottom:8px;transform-origin:60% 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.int button:active .art,.gd:active .art{transform:scale(1.07) rotate(-1.5deg)}
+.stea path{opacity:0;stroke:light-dark(#fff,#E9D6BB);animation:stea 3.2s ease-in-out 5}.stea path+path{animation-delay:.7s}
+@keyframes stea{0%{opacity:0;transform:translateY(7px)}45%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+.adr{transform-origin:46px 47.5px}
+.int .adr{animation:adr 7s cubic-bezier(.35,0,.3,1) .5s}@keyframes adr{to{transform:rotate(720deg)}}
+.int button:active .adr{animation:adr2 1.1s linear infinite}@keyframes adr2{to{transform:rotate(360deg)}}
+/* à l'arrivée, chaque objet se pose sur sa tuile */
+main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main.fade .int button:nth-child(2) .art{animation-delay:.06s}main.fade .int button:nth-child(3) .art{animation-delay:.12s}main.fade .int button:nth-child(4) .art{animation-delay:.18s}
+@keyframes pose{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.gd .gi{height:112px;overflow:hidden}.gd .gi .art{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.apr{transition:transform .5s var(--ease)}.gd:active .apr{transform:translateY(7px)}
+.brw .adp{animation:adp 1.8s ease-in 6}@keyframes adp{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(13px)}}
+.cap b{font-weight:600}.cap .art{width:62px;height:52px}
+.tbtn .ti.ta{width:58px;height:50px;background:none!important}
+.empty .art{margin:0 auto 4px}
+@media (hover:hover){.int button:hover .art,.gd:hover .art{transform:translateY(-3px) scale(1.05)}.gd:hover .apr{transform:translateY(7px)}}
+@media (min-width:1000px){.int button{min-height:176px;padding:20px}.int b{font-size:18px}.int small{font-size:13.5px}}@media (min-width:1200px){.int .art{width:132px;height:110px;right:12px}}
+@media(max-width:374px){.int button{min-height:168px;padding:13px 12px}.int .art{width:92px;height:77px;right:2px}}
+/* cartes : un bord à peine marqué et une ombre fine, au lieu d'un contour partout */
+.card,.row,.pc,.cc,.cyc,.gd,.srch{border-color:color-mix(in srgb,var(--ln) 62%,transparent);box-shadow:0 1px 1px light-dark(rgb(70 40 20/.03),transparent),0 6px 16px -10px light-dark(rgb(70 40 20/.2),transparent)}
+/* boutons pleins : une arête éclairée, comme un objet posé */
+.btn.pri,.go,.btn.lt{box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 1px 2px rgb(40 20 8/.22)}
+.mvh .go{box-shadow:none}
+/* onglet actif : icône pleine */
+.tabs button svg *{transition:fill .25s}.tabs button[aria-current=page] svg>:first-child{fill:color-mix(in srgb,currentColor 20%,transparent)}
+.shk .sb1,.shk .sb2{filter:brightness(1.6) saturate(.85)}
+@media(max-width:374px){.top .lsw button{min-width:32px;padding:0 5px}.top .locp{padding:0 10px;gap:5px;flex:none}.top .brand b{font-size:20px}}
 
 </style>
 </head>
@@ -1790,7 +1820,7 @@ const walk=d=>{if(d>10)return'';const m=Math.round(d*13);return m<60?m+NB+t('min
 const ago=h=>h>=9000?'':h<0.02?t('à l’instant','just now'):h<1?t('il y a ','')+Math.max(1,Math.round(h*60))+NB+'min'+t('',' ago'):h<24?t('il y a ','')+Math.round(h)+NB+'h'+t('',' ago'):h<48?t('hier','yesterday'):t('il y a ','')+Math.round(h/24)+NB+t('j','d')+t('',' ago');
 const fr=h=>h<6?{t:t('À jour','Up to date'),c:'f-ok'}:h<24?{t:t('Récent','Recent'),c:'f-mid'}:{t:h<9000?t('Relevé ','Checked ')+ago(h):'',c:'f-old'};
 const rgV=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100)).toFixed(1)+'%';
-const goneV=()=>LOADING?'':`<div class="pad"><div class="card empty"><div style="color:var(--br)">${ic(I.cup||I.pin,36,1.6)}</div><h3>${t('Fiche indisponible','Page unavailable')}</h3><span>${t('Retrouvez l’adresse ou le café par la recherche.','Find the place or the coffee through search.')}</span><button class="btn pri" data-a="search">${t('Rechercher','Search')}</button></div></div>`;
+const goneV=()=>LOADING?'':`<div class="pad"><div class="card empty">${art('drink',104)}<h3>${t('Fiche indisponible','Page unavailable')}</h3><span>${t('Retrouvez l’adresse ou le café par la recherche.','Find the place or the coffee through search.')}</span><button class="btn pri" data-a="search">${t('Rechercher','Search')}</button></div></div>`;
 const pl=(n,f,e)=>nf(n)+' '+(en()?e:f)+(n>1?'s':'');
 const ini=n=>String(n).replace(/\(.*?\)/g,' ').replace(/^(Le|La|Les|L[’'])\s*/i,'').split(/[\s\-]+/).filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w.replace(/^[dl][’']/i,'')).filter((w,i,x)=>w&&(x.length<2||!/^(de|du|des|la|le|les|à|a|au|aux|et|and|the|of|en|chez|sur|by|\W)$/i.test(w))).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'·';
 const hsh=s=>{let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
@@ -2382,7 +2412,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=97',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=98',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2545,7 +2575,7 @@ ${s.live?`<p class="note">${s.ov?t('Adresse : Overture Maps Foundation (CDLA-Per
 
 V.compare=()=>{
  const cs=S.cmp.map(byId).filter(Boolean);
- if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty"><div style="color:var(--br)">${ic(I.cmp,40,1.6)}</div><h3>${t('Ajoutez au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvrez la fiche d’un café et touchez « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
+ if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty">${art('beans',116)}<h3>${t('Ajoutez au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvrez la fiche d’un café et touchez « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
  const cols=`grid-template-columns:repeat(${cs.length},minmax(0,1fr))`,ck=cs.filter(kgT).map(kgP),maxKg=Math.max(...ck),minKg=Math.min(...ck),maxD=Math.max(...cs.map(c=>c.shop.dist));
  const r=(ti,fn)=>{const v=cs.map(c=>fn(c)||'—');return v.every(x=>x==='—')?'':`<div class="crow"><h4>${ti}</h4><div class="v" style="${cols}">${v.map(x=>`<div>${x}</div>`).join('')}</div></div>`};
  const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
@@ -2903,6 +2933,89 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c=>({[t('Café','Coffee')]:cName(c),Shop:c.shop.name,Distance:km(c.shop.dist),Process:procN(c.proc),[t('Prix','Price')]:c.price>0?dj(eur(c.price),gT(c)):'',[t('Prix au kilo','Price per kilo')]:kgT(c),Notes:c.notes.map(noteN).join(', ')})))});
 
+/* ================= Illustrations =================
+   Objets dessinés pour Torréo : même lumière (en haut à gauche), mêmes matières, mêmes ombres.
+   Les dégradés sont déclarés une seule fois dans la page (artDefs), les dessins les réutilisent. */
+const artDefs=(()=>{
+ const g=(id,a,b,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:.35}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+${g('aCe','#FFFDF8','#DCC5A6')}${g('aCe2','#E9D6BB','#BFA27E')}${g('aCo','#6B4029','#3A2116',1)}${g('aCr','#D6A066','#8E552B')}${g('aKr','#E9CDA4','#BD9464')}${g('aKr2','#C9A274','#9C7347')}
+${g('aRe','#D9674A','#96331C')}${g('aRe2','#B5452A','#74240F')}${g('aOc','#EDBE5E','#B07A1A')}${g('aOl','#8F8C5E','#57553A')}${g('aSt','#F4EEE4','#A89C8C')}${g('aSt2','#B9AD9D','#6F6458')}${g('aDk','#5B3B2A','#2A1810')}${g('aWo','#C98F5B','#8A5630')}
+<linearGradient id="aGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#CDBFAC" stop-opacity=".55"/></linearGradient>
+<radialGradient id="aSh"><stop offset="0" stop-color="#2A140A" stop-opacity=".34"/><stop offset="1" stop-color="#2A140A" stop-opacity="0"/></radialGradient>
+<radialGradient id="aBe" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#A66A40"/><stop offset=".55" stop-color="#74432A"/><stop offset="1" stop-color="#432416"/></radialGradient></defs></svg>`;
+})();
+const aBean=(x,y,r=0,s=1,c='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"${c?` class="${c}"`:''}><ellipse rx="6.200" ry="8.600" fill="url(#aBe)"/><path d="M.4-8.400C-3.800-2.800 4.200 2.800-.4 8.400" fill="none" stroke="#2B150C" stroke-width="1.700" stroke-linecap="round"/><path d="M-3.600-4.800c-1 1.800-1.400 3.400-1.300 5" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.200" stroke-linecap="round"/></g>`;
+const aShade=(x,y,w,h)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#aSh)"/>`;
+const aSteam=(x,y)=>`<g class="stea" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"><path d="M${x-8} ${y}c-5-6 5-9 0-16"/><path d="M${x+5} ${y-2}c-5-6 5-10 0-18"/></g>`;
+const ART={
+ /* tasse vue de trois quarts, lait versé en rosace */
+ drink:()=>`${aShade(60,90,52,9)}${aSteam(58,26)}
+<ellipse cx="58" cy="83" rx="46" ry="11.500" fill="url(#aCe2)"/><ellipse cx="58" cy="80.500" rx="46" ry="11.500" fill="url(#aCe)"/><ellipse cx="58" cy="80" rx="27" ry="6" fill="#C4A985" opacity=".7"/>
+<path d="M88 50c17-5 22 17-1 20" fill="none" stroke="url(#aCe2)" stroke-width="7.500" stroke-linecap="round"/><path d="M88 49c16-5 21 15 0 19" fill="none" stroke="#FFF9EE" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M22 42c0 21 10 39 26 41h20c16-2 26-20 26-41z" fill="url(#aCe)"/><path d="M80 47c-1 15-7 28-17 35h5c16-2 26-20 26-40z" fill="#B99B74" opacity=".3"/><path d="M29 52c2 11 6 19 12 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<ellipse cx="58" cy="42" rx="36" ry="12.500" fill="#FFFDF8"/><ellipse cx="58" cy="42.800" rx="32" ry="10.200" fill="url(#aCr)"/><path d="M26.400 41.500c3-6.500 16-9.700 31.600-9.700s28.600 3.200 31.600 9.700c-5-4.700-17-7-31.600-7s-26.600 2.300-31.600 7z" fill="#5E3318" opacity=".5"/>
+<g fill="#FFF3DE"><path d="M58 51.300c-5.500-1.600-10.500-4-10.500-6.400 0-2 4-2.300 6.300-.9 1.600.9 3 .9 4.200.4 1.200.5 2.600.5 4.200-.4 2.300-1.400 6.300-1.100 6.300.9 0 2.400-5 4.800-10.500 6.400z"/><path d="M58 43.300c-4.500-.5-8-1.700-8-3.300 0-1.500 3.300-1.700 5.200-.8 1.200.6 2 .6 2.800.3.800.3 1.600.3 2.800-.3 1.900-.9 5.200-.7 5.200.8 0 1.600-3.500 2.800-8 3.300z"/><path d="M58 38.200c-2.600-.3-4.600-1-4.600-1.900 0-1 2.600-1.100 4.600 0 2-1.100 4.600-1 4.600 0 0 .9-2 1.600-4.600 1.900z"/></g>`,
+ /* sachet kraft et grains */
+ beans:()=>`${aShade(60,91,50,8)}
+<path d="M35 24h45l7 60c.6 5-1.500 7-6 7H33c-4.500 0-6.500-2-6-7z" fill="url(#aKr)"/><path d="M73 24h7l7 60c.6 5-1.500 7-6 7h-6c3-1 4-4 3.600-8z" fill="#8F673C" opacity=".45"/><path d="M36 30l-4 52" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".4"/>
+<path d="M34.500 12h46l-.5 14h-45z" fill="url(#aKr2)"/><path d="M34.500 12h46v3.600h-46z" fill="#E5C79C"/><path d="M34.900 25.800h45.200" stroke="#7D5731" stroke-width="1.200" opacity=".7"/><rect x="49" y="17.500" width="17" height="4.600" rx="2.300" fill="#4B4933"/>
+<rect x="38" y="39" width="38.500" height="33" rx="4" fill="url(#aOl)"/><g transform="translate(57 55.500) rotate(28)"><ellipse rx="7.600" ry="10.600" fill="#F3E6CD"/><path d="M.4-10.400C-5-3.500 5 3.500-.4 10.400" fill="none" stroke="#5F5D40" stroke-width="2.300" stroke-linecap="round"/></g>
+<g class="abn">${aBean(90,83,-62,1)}${aBean(102,88,35,.86)}${aBean(23,87,58,.94)}</g>`,
+ /* petit torréfacteur à tambour */
+ roast:()=>`${aShade(62,92,52,7)}
+<path d="M83 6h9v24h-9z" fill="url(#aSt2)"/><rect x="80.500" y="3" width="14" height="5" rx="2.500" fill="url(#aSt)"/>
+<path d="M35 9h32l-8 17H43z" fill="url(#aSt)"/><path d="M35 9h32l-1.900 4H36.900z" fill="#6A3B22"/><path d="M58 13h7.100L59 26h-5z" fill="#6F6458" opacity=".35"/>
+<rect x="38" y="24" width="66" height="47" rx="13" fill="url(#aRe)"/><path d="M50 28h40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".28"/><path d="M92 25c7 1 12 6 12 13v20c0 7-5 13-13 13h-6c7-3 9-9 9-16V38c0-6 0-10-2-13z" fill="#6E1F0C" opacity=".4"/>
+<path d="M46 70h8l-2 20h-8zM86 70h8l3 20h-8z" fill="url(#aDk)"/><path d="M14 80h42c0 7-9 11-21 11s-21-4-21-11z" fill="url(#aSt2)"/><ellipse cx="35" cy="80" rx="21" ry="5.600" fill="url(#aSt)"/><ellipse cx="35" cy="80" rx="17" ry="3.900" fill="#4A2A1A"/>${aBean(27,79.500,70,.4)}${aBean(35,81,100,.4)}${aBean(43,79.300,60,.4)}${aBean(35,78,20,.36)}
+<path d="M34 64l12 6-7 8-9-3z" fill="url(#aSt2)"/><circle cx="46" cy="47.500" r="24" fill="url(#aSt)"/><circle cx="46" cy="47.500" r="24" fill="none" stroke="#8C7F70" stroke-width="1" opacity=".6"/><circle cx="46" cy="47.500" r="16.500" fill="#2A150C"/>
+<g class="adr">${aBean(38,54,30,.62)}${aBean(46,57,-40,.62)}${aBean(54,53,70,.62)}${aBean(42,46.500,85,.54)}${aBean(52,44,15,.54)}</g>
+<path d="M33.500 45a13 13 0 0 1 10-10.300" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".6"/><g fill="#8C7F70"><circle cx="46" cy="27.300" r="1.500"/><circle cx="46" cy="67.700" r="1.500"/><circle cx="25.800" cy="47.500" r="1.500"/><circle cx="66.200" cy="47.500" r="1.500"/></g>
+<circle cx="86" cy="45" r="7" fill="#FFF8EA"/><path d="M86 45l3.200-3.600" stroke="#A63D22" stroke-width="1.800" stroke-linecap="round"/><circle cx="86" cy="45" r="1.300" fill="#3B2418"/>`,
+ /* boutique */
+ store:()=>`${aShade(60,92,54,7)}
+<rect x="17" y="27" width="86" height="64" rx="4" fill="url(#aCe)"/><path d="M92 40h11v47a4 4 0 0 1-4 4h-7z" fill="#A88960" opacity=".3"/>
+<rect x="25" y="9" width="70" height="17" rx="5" fill="url(#aDk)"/><g transform="translate(60 17.500) rotate(90)"><ellipse rx="4" ry="6" fill="#F1D9A8"/><path d="M.2-5.800C-2.700-2 2.700 2-.2 5.800" fill="none" stroke="#3A2116" stroke-width="1.400"/></g><path d="M34 17.500h13M73 17.500h13" stroke="#F1D9A8" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<rect x="24" y="50" width="44" height="30" rx="3" fill="#4A2A1A"/><rect x="26" y="52" width="40" height="26" rx="2" fill="#F8DDA2"/><path d="M26 66h40" stroke="#8A5630" stroke-width="2.400"/>
+<g><rect x="30" y="56" width="7" height="9" rx="1.200" fill="#6B3F24"/><rect x="39" y="55" width="7" height="10" rx="1.200" fill="#A63D22"/><rect x="48" y="56.500" width="7" height="8.500" rx="1.200" fill="#5C5A3A"/><rect x="57" y="55.500" width="6" height="9.500" rx="1.200" fill="#C98F5B"/><rect x="32" y="69" width="8" height="9" rx="1.200" fill="#C98F5B"/><rect x="42" y="68" width="8" height="10" rx="1.200" fill="#5C5A3A"/><rect x="53" y="69" width="8" height="9" rx="1.200" fill="#6B3F24"/></g><path d="M29 76l16-24h7L36 78h-7z" fill="#fff" opacity=".22"/>
+<path d="M74 91V54a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v37z" fill="url(#aDk)"/><rect x="77.500" y="55" width="14" height="20" rx="1.600" fill="#F8DDA2"/><circle cx="78.700" cy="81" r="1.500" fill="#F1D9A8"/><path d="M17 87h57v4H20a3 3 0 0 1-3-3z" fill="#9C7347"/>
+<g><path d="M16 27h88l6 15H10z" fill="url(#aOc)"/><path d="M30 27h12.500l-1.200 15H24.300zM55 27h12l1 15H54zM80 27h12l4.500 15H82z" fill="#FFF8EA"/>${[10,24.3,39,54,68,82,96].map((x,i)=>`<path d="M${x} 42h${i>5?14:14.3}v2.500a7.100 7.100 0 0 1-14.200 0z" fill="${i%2?'#EBDCC3':'#C08A26'}"/>`).join('')}<path d="M16 27h88l.8 2H15.200z" fill="#fff" opacity=".35"/></g>
+<path d="M99 91l-1.200-9h11l-1.200 9z" fill="url(#aRe)"/><path d="M103 82c-5-3-6-8-5-12 4 2 5 7 5 12zM103.500 82c5-2 7-7 6-11-4 2-6 6-6 11zM103.200 82c-2-5-1-10 1-14 2 5 2 9-1 14z" fill="#6F7A4B"/>`,
+ /* préparation */
+ v60:()=>`${aShade(60,92,38,7)}
+<path d="M42 58h36l6 24c1.500 6-2 9-8 9H44c-6 0-9.500-3-8-9z" fill="url(#aGl)"/><path d="M37.800 75h44.400l1.800 7c1.500 6-2 9-8 9H44c-6 0-9.500-3-8-9z" fill="url(#aCo)"/><ellipse cx="60" cy="75" rx="22.200" ry="3.200" fill="#8A5630"/><path d="M83 66c12-1 13 15 2 16" fill="none" stroke="url(#aWo)" stroke-width="4.500" stroke-linecap="round"/><path d="M42 66l-3 15" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".7"/>
+<g class="adp"><path d="M60 56c2.200 3.600 3 5 3 6.400a3 3 0 0 1-6 0c0-1.400.8-2.800 3-6.400z" fill="#6B4029"/></g>
+<rect x="34" y="50" width="52" height="6.500" rx="3.200" fill="url(#aCe)"/><path d="M26 18h68L70 51H50z" fill="url(#aCe)"/><path d="M80 18h14L70 51h-7z" fill="#B99B74" opacity=".35"/><path d="M41 24l12 21M54 24l4 22" stroke="#D9C3A3" stroke-width="2" stroke-linecap="round"/><path d="M92 27c11-1 10 13-5 12" fill="none" stroke="url(#aCe2)" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="18" rx="34" ry="8" fill="#FFFDF8"/><path d="M29 18.500C34 11 86 11 91 18.500c-6 7-56 7-62 0z" fill="#EFE0C8"/><ellipse cx="60" cy="19.500" rx="24" ry="4.300" fill="url(#aCo)"/>`,
+ aeropress:()=>`${aShade(60,92,36,7)}
+<path d="M37 68h46l-3 19c-.6 3-2 4-5 4H45c-3 0-4.400-1-5-4z" fill="url(#aCe)"/><path d="M82 72c12-2 12 13-1 13" fill="none" stroke="url(#aCe2)" stroke-width="5" stroke-linecap="round"/>
+<rect x="33" y="62" width="54" height="7" rx="3.500" fill="url(#aDk)"/><rect x="43" y="26" width="34" height="37" rx="3" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".6"/><path d="M44 46h32v17H44z" fill="url(#aCo)"/><ellipse cx="60" cy="46" rx="16" ry="2.200" fill="#8A5630"/>
+<g class="apr"><rect x="48" y="8" width="24" height="31" fill="#fff" fill-opacity=".55" stroke="#A3968A" stroke-opacity=".6"/><rect x="44.500" y="37" width="31" height="7.500" rx="3" fill="url(#aDk)"/><rect x="42" y="4" width="36" height="6.500" rx="3.200" fill="url(#aSt2)"/></g><path d="M47.500 31v24" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".75"/><g stroke="#A66A40" stroke-width="1.800" stroke-linecap="round"><path d="M66 50h6M68 55h4"/></g>`,
+ chemex:()=>`${aShade(60,92,38,7)}
+<path d="M37 8h46L68 43l19 38c3 6 0 10-6 10H39c-6 0-9-4-6-10l19-38z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".45"/><path d="M42 63h36l9 18c3 6 0 10-6 10H39c-6 0-9-4-6-10z" fill="url(#aCo)"/><ellipse cx="60" cy="63" rx="18" ry="3" fill="#8A5630"/>
+<path d="M36 6h48L65 40h-10z" fill="#FFF9EE"/><path d="M70 6h14L65 40h-4z" fill="#D9C3A3" opacity=".55"/><path d="M42 14h36l-4.500 8h-27z" fill="url(#aCo)"/>
+<path d="M49 36h22l3 7-3 8H49l-3-8z" fill="url(#aWo)"/><path d="M50 38.500h16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/><path d="M47 43.500h26" stroke="#5E3318" stroke-width="2.200"/><circle cx="60" cy="43.500" r="3.400" fill="#F1D9A8"/><path d="M42 72l-4 10" stroke="#fff" stroke-width="2.800" stroke-linecap="round" opacity=".5"/>`,
+ piston:()=>`${aShade(58,92,38,7)}
+<path d="M79 36c18-2 18 34 0 36" fill="none" stroke="url(#aDk)" stroke-width="6" stroke-linecap="round"/><rect x="35" y="28" width="46" height="60" rx="4" fill="url(#aGl)"/><path d="M36.500 46h43v38a3 3 0 0 1-3 3h-37a3 3 0 0 1-3-3z" fill="url(#aCo)"/><ellipse cx="58" cy="46" rx="21.500" ry="3" fill="#8A5630"/>
+<g class="apr"><path d="M58 8v30" stroke="url(#aSt2)" stroke-width="3"/><rect x="56.500" y="8" width="3" height="32" fill="#A89C8C"/><circle cx="58" cy="7" r="5" fill="url(#aDk)"/><rect x="38" y="37" width="40" height="4.500" rx="2" fill="url(#aSt)"/></g>
+<path d="M32 28c0-7 11-10 26-10s26 3 26 10z" fill="url(#aSt)"/><rect x="31" y="27" width="54" height="5" rx="2.500" fill="url(#aSt2)"/><path d="M31 82h54v6a3 3 0 0 1-3 3H34a3 3 0 0 1-3-3z" fill="url(#aSt)"/><path d="M35 30v54M81 30v54" stroke="#A89C8C" stroke-width="3"/><path d="M42 36v40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+ espresso:()=>`${aShade(60,93,48,6)}
+<rect x="18" y="12" width="84" height="22" rx="7" fill="url(#aRe)"/><path d="M26 17h52" stroke="#fff" stroke-width="2.800" stroke-linecap="round" opacity=".3"/><path d="M78 30h20v56H78z" fill="url(#aRe2)"/><rect x="24" y="7" width="60" height="6" rx="2" fill="url(#aSt)"/><rect x="16" y="83" width="88" height="8" rx="3" fill="url(#aSt)"/><rect x="21" y="81" width="54" height="4" rx="1.500" fill="#4A2A1A"/>
+<rect x="33" y="34" width="28" height="8" rx="2" fill="url(#aSt)"/><rect x="31" y="41" width="32" height="6" rx="3" fill="url(#aSt2)"/><path d="M30 44H11" stroke="url(#aDk)" stroke-width="6" stroke-linecap="round"/><rect x="8" y="41" width="19" height="6" rx="3" fill="#3A2116"/><path d="M41 47h12l-2 5h-8z" fill="url(#aSt2)"/>
+<g class="adp2" stroke="#6B4029" stroke-width="2.200" stroke-linecap="round"><path d="M44.500 52v12M49.500 52v12"/></g><path d="M35 62h24l-2.500 15c-.4 2.600-1.600 4-4 4h-11c-2.400 0-3.600-1.400-4-4z" fill="url(#aCe)"/><ellipse cx="47" cy="62.500" rx="12" ry="2.800" fill="url(#aCr)"/><path d="M58 66c7-1 7 8-1 8" fill="none" stroke="url(#aCe2)" stroke-width="3.200" stroke-linecap="round"/><circle cx="88" cy="23" r="5.500" fill="#FFF8EA"/><path d="M88 23l2.500-2.600" stroke="#A63D22" stroke-width="1.600" stroke-linecap="round"/>`,
+ moka:()=>`${aShade(58,92,36,7)}
+<path d="M80 26c14-2 16 14 12 30" fill="none" stroke="url(#aDk)" stroke-width="7" stroke-linecap="round"/><path d="M36 22h44l-6 32H42z" fill="url(#aSt)"/><path d="M36 22l-9 3 10 12z" fill="url(#aSt2)"/><path d="M51 22h15l-2 32H52z" fill="#fff" opacity=".38"/><path d="M71 22h9l-6 32h-6z" fill="#6F6458" opacity=".4"/>
+<rect x="38" y="53" width="40" height="7" rx="2.500" fill="url(#aSt2)"/><path d="M42 60h32l9 27c.8 2.600 0 4-3 4H36c-3 0-3.800-1.400-3-4z" fill="url(#aSt)"/><path d="M52 60h12l3 31H49z" fill="#fff" opacity=".38"/><path d="M68 60h6l9 27c.8 2.600 0 4-3 4h-7z" fill="#6F6458" opacity=".4"/>
+<path d="M35 22c4-7 12-10 23-10s19 3 23 10z" fill="url(#aSt)"/><path d="M47 14.500c3-1 7-1.500 11-1.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none"/><rect x="54" y="4" width="8" height="8.500" rx="3" fill="url(#aDk)"/><circle cx="58" cy="76" r="2.600" fill="#8C7F70"/>`,
+ coldbrew:()=>`${aShade(60,92,34,7)}
+<path d="M34 14h52l-6 72c-.3 3.600-2 5-5 5H45c-3 0-4.700-1.400-5-5z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".45"/><path d="M36.300 30h47.400L79 85c-.3 3-1.800 4-4.500 4h-29c-2.700 0-4.200-1-4.500-4z" fill="url(#aCo)"/><ellipse cx="60" cy="30" rx="23.700" ry="4.200" fill="#8A5630"/>
+<g class="aic" fill="#F6E9D4" fill-opacity=".62" stroke="#fff" stroke-opacity=".75" stroke-width="1.200"><rect x="42" y="25" width="16" height="16" rx="3.500" transform="rotate(-14 50 33)"/><rect x="61" y="28" width="15" height="15" rx="3.500" transform="rotate(18 68 35)"/><rect x="50" y="42" width="15" height="15" rx="3.500" transform="rotate(8 57 49)"/></g><path d="M43 40l3.500 38" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M70 2L62 30" stroke="#C4502F" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="14" rx="26" ry="4.600" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.600"/>`,
+ /* goûts : fruit, fleur, chocolat */
+ taste:()=>`${aShade(60,91,48,7)}
+<path d="M50 14c-2 12-10 20-15 27M50 14c4 10 12 16 18 21" fill="none" stroke="#6F7A4B" stroke-width="3" stroke-linecap="round"/><path d="M50 14c9-9 22-7 27-1-8 6-19 7-27 1z" fill="#7F8B57"/><circle cx="32" cy="55" r="16" fill="url(#aRe)"/><circle cx="66" cy="49" r="15" fill="url(#aRe2)"/><path d="M23 50a10 10 0 0 1 6-6M57 45a9 9 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<g transform="rotate(-10 74 77)"><rect x="50" y="64" width="52" height="25" rx="4" fill="url(#aDk)"/><g fill="#7A4D35"><rect x="54" y="67.500" width="13" height="8" rx="1.600"/><rect x="70" y="67.500" width="13" height="8" rx="1.600"/><rect x="86" y="67.500" width="12" height="8" rx="1.600"/><rect x="54" y="78" width="13" height="7.500" rx="1.600"/><rect x="70" y="78" width="13" height="7.500" rx="1.600"/><rect x="86" y="78" width="12" height="7.500" rx="1.600"/></g></g>`
+};
+const art=(k,w=96,c='')=>ART[k]?`<svg class="art a-${k}${c?' '+c:''}" viewBox="0 0 120 100" width="${w}" height="${Math.round(w/1.2)}" aria-hidden="true">${ART[k]()}</svg>`:'';
+
 /* ================= v2 : l'appli tout-en-un du café de spécialité =================
    Types de lieux, carte de France, accueil par intention, villes, balades, guides, carnet. */
 Object.assign(I,{
@@ -2946,7 +3059,6 @@ const sunOpen=s=>!!(s.week&&s.week[6]&&s.week[6].length);
 const places2=(l='all',mf=S.mf||{})=>SHOPS.map(s=>shop(s.id)).filter(s=>LENS[l].f(s)&&(!mf.open||s.open)&&(!mf.sun||sunOpen(s))&&(!mf.terr||s.svc.includes('T'))&&(!mf.wifi||s.svc.includes('W'))&&(!mf.spe||!s.spe));
 const byDist=(a,b)=>a.dist-b.dist;
 function nearN(l){const p=places2(l,{});for(const r of [1,2,5,10,25,60]){const n=p.filter(s=>s.dist<=r).length;if(n>=(r<5?3:1))return [n,r]}return [p.length,0]}
-const nearT=l=>{const [n,r]=nearN(l);return !r?t(`${nf(n)} en France`,`${nf(n)} in France`):t(`${n} à moins de ${r}${NB}km`,`${n} within ${r}${NB}km`)};
 
 /* ---------- marqueurs (communs aux deux cartes) ---------- */
 const WK=()=>S.walk&&S.walk.on?S.walk.ids:[];
@@ -2991,17 +3103,17 @@ V.discover=()=>{
  const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)&&!s.spe),opn=dr.filter(s=>s.open&&s.dist<=30),nxt=dr.filter(s=>s.open===false&&s.nx&&s.dist<=15).sort((a,b)=>a.nx-b.nx||a.dist-b.dist).filter((s,i,x)=>x.findIndex(z=>nrm(mapN(z)).replace(/ /g,'')===nrm(mapN(s)).replace(/ /g,''))===i),drM=opn.length>=3?0:nxt.length>=3?1:2,drS=[opn,nxt,dr][drM].slice(0,10),rec=(S.rec||[]).filter(shopRaw).map(id=>shop(id)),deals=[...new Map(all().filter(c=>c.shop.dist<=15&&inRayon(c)&&dealOf(c)).sort((a,b)=>a.shop.dist-b.shop.dist).map(c=>[c.id.split('@')[0],c])).values()].slice(0,10),ro=P.filter(s=>LENS.roast.f(s)&&!s.spe).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
  const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
  const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
- const tile=(l,sub)=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><i>${ic(I[LENS[l].i],20,2.1)}</i><span><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Trouver une brûlerie','Find a roastery'),store:t('Boutiques de café','Coffee stores')})[l]}</b><small>${LOADING?'':sub}</small></span></button>`;
+ const tile=(l,[n,r])=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Brûleries','Roasteries'),store:t('Boutiques de café','Coffee stores')})[l]}</b>${LOADING?'':`<small><span>${l==='beans'?pl(n,'café','coffee'):pl(n,'adresse','place')}</span> <span>${r?t(`à moins de ${r}${NB}km`,`within ${r}${NB}km`):t('en France','in France')}</span></small>`}${art(l,108)}</button>`;
  return `<header class="top"><div class="brand">${mark(33)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locS())}</span></button></div></header>
 <section class="hero"><div class="tx"><h1>${LOADING?t('Le café de spécialité, partout en France','Specialty coffee, all over France'):nb.length>=3?t(`${nb.length} adresses café à moins de ${R}${NB}km`,`${nb.length} coffee spots within ${R}${NB}km`):t('Le café de spécialité, partout en France','Specialty coffee, all over France')}</h1><p>${t('Coffee shops, brûleries, boutiques et cafés en grains, réunis sur une seule carte.','Coffee shops, roasteries, stores and whole beans, all on one map.')}</p><button class="go" data-a="intent" data-v="all">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Lieu, ville, café, arôme…','Place, city, coffee, flavour…')}</span><kbd aria-hidden="true">/</kbd></button>
-<div class="int">${tile('drink',nearT('drink'))}${tile('beans',beansN?t(`${beansN[0]} à moins de ${beansN[1]}${NB}km`,`${beansN[0]} coffees within ${beansN[1]}${NB}km`):t('Partout en France','All over France'))}${tile('roast',nearT('roast'))}${places2('store',{}).length?tile('store',nearT('store')):''}</div>
+<div class="int">${tile('drink',nearN('drink'))}${tile('beans',beansN||[all().filter(inRayon).length,0])}${tile('roast',nearN('roast'))}${places2('store',{}).length?tile('store',nearN('store')):''}</div>
 ${LOADING?`<section class="sec">${secH(t('Où boire un bon café','Where to drink good coffee'))}${skel(3,108)}</section>`:''}
 ${drS.length?`<section class="sec">${secH([t('Ouverts en ce moment','Open right now'),t('Les prochains à ouvrir','Next to open'),t('Où boire un bon café','Where to drink good coffee')][drM],`data-a="intent" data-v="drink"${drM?'':' data-o="1"'}`,t('Sur la carte','On the map'))}<div class="hs">${drS.map(pc).join('')}</div></section>`:''}
 ${LOADING||!P.length?'':duo(dr.filter(s=>s.dist<=3).length>=3,opn.length>=3)}
 ${rec.length?`<section class="sec">${secH(t('Vus récemment','Recently viewed'))}<div class="hs">${rec.slice(0,8).map(pc).join('')}</div></section>`:''}
 ${LOADING?'':cdjCard()}
-<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti">${ic(I.sliders,20)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Vos arômes en 20 secondes','Your flavours in 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
+<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti ta">${art('taste',62)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Vos arômes en 20 secondes','Your flavours in 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
 ${fy.length?`<section class="sec">${secH(S.tasteSet?t('Grains pour vous','Beans for you'):t('Cafés en grains près de vous','Whole beans near you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
 ${ro.length?`<section class="sec">${secH(t('Brûleries autour de vous','Roasteries near you'),'data-a="intent" data-v="roast"',t('Sur la carte','On the map'))}<div class="hs">${ro.map(pc).join('')}</div></section>`:''}
 ${news.length?`<section class="sec">${secH(t('Arrivages','New arrivals'),'data-a="tab" data-v="beans"')}<div class="rows">${news.slice(0,4).map(row).join('')}</div></section>`:''}
@@ -3199,8 +3311,7 @@ const BREW=[
  {id:'coldbrew',n:['Cold brew','Cold brew'],d:60,mn:30,mx:120,r:12.5,g:['Grossière','Coarse'],c:['Eau froide','Cold water'],s:['Une nuit au frais, très doux','A night in the fridge, very smooth'],end:0,st:[[0,{w:1},['Mélangez café et eau froide dans un bocal','Mix coffee and cold water in a jar']],[0,null,['Laissez infuser 12 à 16 h au réfrigérateur','Steep for 12 to 16 h in the fridge']],[0,null,['Filtrez, servez avec des glaçons','Filter and serve over ice']]]}
 ];
 const BART={v60:'<path d="M14 16h36l-13 22H27z"/><path d="M22 38h20M50 20h4a4 4 0 0 1 0 8h-6M24 42h16l3 14H21z"/>',aeropress:'<path d="M24 8h16v10H24zM22 18h20v24H22zM18 42h28M26 46h12l2 10H24z"/><path d="M27 26h6M27 32h6"/>',chemex:'<path d="M20 8l9 21-13 24a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L35 29l9-21"/><path d="M27 26h10v7H27zM21 46h22"/>',piston:'<path d="M19 18h24v38H19zM43 26h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6M31 6v24M19 31h24M27 6h8"/>',espresso:'<path d="M14 12h36v8H14zM24 20v5h16v-5M32 25v5M20 34h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9zM42 37h4a4 4 0 0 1 0 8h-4M16 57h32"/>',moka:'<path d="M22 12h20l3 18H19zM19 30h26M20 34h24l3 22H17zM45 14l7 3v12M29 12V8h6v4M22 14l-6-4"/>',coldbrew:'<path d="M22 8h20v6H22zM20 14h24a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4zM16 28h32"/><path d="M23 34h7v7h-7zM33 42h7v7h-7z"/>'};
-const bart=(id,s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BART[id]}</svg>`;
-const gdc=b=>`<button class="gd" data-a="brew" data-id="${b.id}"><span class="gi">${bart(b.id,58)}</span><span class="gx"><b>${L(b.n)}</b><small>${L(b.s)}</small></span></button>`;
+const gdc=b=>`<button class="gd" data-a="brew" data-id="${b.id}"><span class="gi">${art(b.id,96)}</span><span class="gx"><b>${L(b.n)}</b><small>${L(b.s)}</small></span></button>`;
 const mss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const LEX=[
  [['Café de spécialité','Specialty coffee'],['Un café noté au moins 80 sur 100 par des dégustateurs formés, sans défaut majeur, et dont on connaît le parcours : pays, ferme ou coopérative, variété, récolte.','A coffee scoring at least 80 out of 100 with trained tasters, free of major defects, and traceable: country, farm or co-operative, variety, harvest.']],
@@ -3241,7 +3352,7 @@ V.brew=({id})=>{
  if(TM.id!==b.id){clearInterval(TM.iv);TM={on:false,t:0,id:b.id,mute:TM.mute}}
  const M={v60:'Filtre',chemex:'Filtre',aeropress:'Filtre',piston:'Filtre',coldbrew:'Filtre',espresso:'Espresso',moka:'Espresso'}[b.id];
  const co=all().filter(c=>inRayon(c)&&(c.use===M||c.use==='Omni')).map(c=>[c,score(c)-Math.min(60,c.shop.dist*4)+(c.use===M?12:0)]).sort((a,z)=>z[1]-a[1]),sn={},sel=co.filter(x=>{const k=x[0].shop.catalogFrom||x[0].s;sn[k]=(sn[k]||0)+1;return sn[k]<=2}).slice(0,8);
- return `${back(L(b.n))}<div class="brw" style="padding-top:4px"><div style="display:flex;gap:16px;align-items:center;color:var(--br)">${bart(b.id,84)}<div><p style="margin:0;color:var(--ink);font-size:16px;font-weight:600">${L(b.s)}</p><p class="sub" style="margin:4px 0 0">${t('Recette de départ : ajustez-la à votre goût.','A starting recipe: tweak it to your taste.')}</p></div></div>
+ return `${back(L(b.n))}<div class="brw" style="padding-top:4px"><div style="display:flex;gap:16px;align-items:center;color:var(--br)">${art(b.id,118)}<div><p style="margin:0;color:var(--ink);font-size:16px;font-weight:600">${L(b.s)}</p><p class="sub" style="margin:4px 0 0">${t('Recette de départ : ajustez-la à votre goût.','A starting recipe: tweak it to your taste.')}</p></div></div>
 <div class="card" style="padding:14px 16px"><div class="dos"><div><b style="font-size:15px">${t('Café','Coffee')}</b><div class="sub" style="font-size:12.5px">${t('Ratio','Ratio')} 1:${String(b.r).replace('.',en()?'.':',')}</div></div><div class="st"><button data-a="dose" data-v="-1" aria-label="${t('Moins de café','Less coffee')}">${ic('<path d="M5 12h14"/>',20)}</button><b>${d}${NB}g</b><button data-a="dose" data-v="1" aria-label="${t('Plus de café','More coffee')}">${ic(I.plus,20)}</button></div></div></div>
 <div class="kv4"><div><small>${b.out?t('En tasse','In the cup'):t('Eau','Water')}</small><b>${w}${NB}g${b.out||w<200?'':` <span class="sub" style="font-weight:500;font-size:12.5px">≈ ${pl(Math.max(1,Math.round(w/(b.id==='coldbrew'?200:220))),t('tasse','cup'),'cup')}</span>`}</b></div><div><small>${t('Mouture','Grind')}</small><b>${L(b.g)}</b></div><div><small>${t('Température','Temperature')}</small><b>${L(b.c)}</b></div><div><small>${t('Durée','Time')}</small><b>${b.end?mss(b.end):b.id==='moka'?t('4 à 5 min','4 to 5 min'):'12–16 h'}</b></div></div>
 ${b.end?`<div class="tmr" id="tmr"><output id="tmo" aria-live="off">${mss(TM.t)}</output><p id="tmp">${tmMsg(b,d,TM.t)}</p><div class="br"><i id="tmb" style="width:${Math.min(100,TM.t/b.end*100)}%"></i></div><button class="tms" data-a="tmsnd" aria-pressed="${!TM.mute}" aria-label="${t('Signal sonore','Sound')}">${ic(TM.mute?I.mute:I.sound,20)}</button><div class="rw"><button class="btn" data-a="tmgo" id="tmg">${TM.on?t('Pause','Pause'):TM.t?t('Reprendre','Resume'):t('Lancer le minuteur','Start the timer')}</button><button class="btn gh" data-a="tmrs">${t('Remettre à zéro','Reset')}</button></div></div>`:''}
@@ -3279,7 +3390,7 @@ function shopTop(s){
  if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
  if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
  const v=(S.vis||{})[s.id];
- return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}"><i>${ic(I[x[1]],16,2.2)}</i>${x[2]}</span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Peu d’informations sur Torréo','Little info on Torréo')}</b> ${t('Torréo connaît encore mal cette adresse. Si vous y êtes passé, partagez ce que vous avez vu, plus bas sur cette page.','Torréo doesn’t know this place well yet. If you’ve been there, share what you saw, further down this page.')}</p>`:''}
+ return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}">${art({cup:'drink',bean:'beans',flame:'roast',bag:'store'}[x[1]],62)}<b>${x[2]}</b></span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Peu d’informations sur Torréo','Little info on Torréo')}</b> ${t('Torréo connaît encore mal cette adresse. Si vous y êtes passé, partagez ce que vous avez vu, plus bas sur cette page.','Torréo doesn’t know this place well yet. If you’ve been there, share what you saw, further down this page.')}</p>`:''}
 <button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
 }
 function shopInfo(s){
@@ -3411,7 +3522,7 @@ function cdjCard(){
  return `<button class="cdj" data-a="coffee" data-id="${esc(c.id)}"><span class="cdj-a" style="background:${tint(c,26)}">${bag(c,92)}</span><span class="cdj-b"><em>${ic(I.spark,14,2.4)} ${t('Le café du jour','Coffee of the day')}</em><b>${esc(cName(c))}</b><small>${esc(dj(coN(c.co),procN(c.proc)))}</small><span class="cdj-n">${c.notes.slice(0,3).map(n=>`<i>${esc(noteN(n))}</i>`).join('')}</span><small><strong>${pE(c)}</strong> · ${esc(mapN(c.shop))} · ${km(c.shop.dist)}</small></span></button>`;
 }
 const duo=(w,x)=>`<div class="duo${w?'':' one'}">${w?`<button data-a="walk"><span class="bi">${walkArt()}</span><b>${t('Balade café','Coffee walk')}</b><small>${t('Un parcours à pied entre plusieurs bonnes adresses','A walking route between several good spots')}</small></button>`:''}<button data-a="surprise"><span class="bi">${shaker()}</span><b>${t('Surprenez-moi','Surprise me')}</b><small>${x?t('Une adresse ouverte, tirée au hasard','An open place, picked at random'):t('Une bonne adresse, tirée au hasard','A good place, picked at random')}</small></button></div>`;
-const shaker=()=>`<svg class="shk" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><g class="sb1" transform="translate(20 38)"><g transform="rotate(-28)"><ellipse rx="10" ry="14" fill="#C9925E"/><path d="M0-13c-5 7 5 19 0 26" fill="none" stroke="#3B2418" stroke-width="2.400" stroke-linecap="round"/></g></g><g class="sb2" transform="translate(43 26)"><g transform="rotate(32)"><ellipse rx="10" ry="14" fill="#F1D9A8"/><path d="M0-13c-5 7 5 19 0 26" fill="none" stroke="#3B2418" stroke-width="2.400" stroke-linecap="round"/></g></g><g stroke="#F1D9A8" stroke-width="2.200" stroke-linecap="round" class="sb3"><path d="M14 14l-3-3M22 10V5M54 50l3 3M46 54v5"/></g></svg>`;
+const shaker=()=>`<svg class="shk" viewBox="0 0 64 64" width="62" height="62" aria-hidden="true"><g class="sb1" transform="translate(20 38)">${aBean(0,0,-28,1.6)}</g><g class="sb2" transform="translate(44 26)">${aBean(0,0,32,1.6)}</g><g stroke="#F1D9A8" stroke-width="2.200" stroke-linecap="round" class="sb3"><path d="M14 14l-3-3M22 10V5M56 50l3 3M47 54v5"/></g></svg>`;
 let SUR=[];
 function pickSurprise(){
  const A0=places2('drink',{spe:1}),n=r=>A0.filter(s=>s.dist<=r),rs=[2,5,15,60,2e4];let P=[];
@@ -3608,6 +3719,7 @@ async function hmMake(){
 function hmSoon(){clearTimeout(HMT);HMT=setTimeout(()=>{if(SPLASH_ON||$('#intro')){hmSoon();return}hmMake()},400)}
 {const r=render;render=function(a){r(a);if(cur().r==='discover')hmSoon()}}
 addEventListener('resize',()=>{if($('.hmap'))hmSoon()});
+document.body.insertAdjacentHTML('beforeend',artDefs);
 
 /* ================= Compte visiteur : le carnet et les goûts suivent la personne d'un appareil à l'autre =================
    Connexion par e-mail, sans mot de passe (Supabase Auth). Données : table user_state, une ligne par compte, lisible par lui seul.

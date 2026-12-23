@@ -1390,7 +1390,7 @@ const walk=d=>{if(d>10)return'';const m=Math.round(d*13);return m<60?m+NB+t('min
 const ago=h=>h>=9000?'':h<0.02?t('à l’instant','just now'):h<1?t('il y a ','')+Math.max(1,Math.round(h*60))+NB+'min'+t('',' ago'):h<24?t('il y a ','')+Math.round(h)+NB+'h'+t('',' ago'):h<48?t('hier','yesterday'):t('il y a ','')+Math.round(h/24)+NB+t('j','d')+t('',' ago');
 const fr=h=>h<6?{t:t('À jour','Up to date'),c:'f-ok'}:h<24?{t:t('Récent','Recent'),c:'f-mid'}:{t:h<9000?t('Relevé ','Checked ')+ago(h):'',c:'f-old'};
 const rgV=(v,a,b)=>Math.max(0,Math.min(100,(v-a)/(b-a)*100)).toFixed(1)+'%';
-const goneV=()=>LOADING?'':`<div class="pad"><div class="card empty"><div style="color:var(--br)">${ic(I.cup||I.pin,36,1.6)}</div><h3>${t('Fiche indisponible','Page unavailable')}</h3><span>${t('Retrouvez l’adresse ou le café par la recherche.','Find the place or the coffee through search.')}</span><button class="btn pri" data-a="search">${t('Rechercher','Search')}</button></div></div>`;
+const goneV=()=>LOADING?'':`<div class="pad"><div class="card empty">${art('drink',104)}<h3>${t('Fiche indisponible','Page unavailable')}</h3><span>${t('Retrouvez l’adresse ou le café par la recherche.','Find the place or the coffee through search.')}</span><button class="btn pri" data-a="search">${t('Rechercher','Search')}</button></div></div>`;
 const pl=(n,f,e)=>nf(n)+' '+(en()?e:f)+(n>1?'s':'');
 const ini=n=>String(n).replace(/\(.*?\)/g,' ').replace(/^(Le|La|Les|L[’'])\s*/i,'').split(/[\s\-]+/).filter(w=>/^[\p{L}\d]/u.test(w)).map(w=>w.replace(/^[dl][’']/i,'')).filter((w,i,x)=>w&&(x.length<2||!/^(de|du|des|la|le|les|à|a|au|aux|et|and|the|of|en|chez|sur|by|\W)$/i.test(w))).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'·';
 const hsh=s=>{let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
@@ -2020,7 +2020,7 @@ ${s.live?`<p class="note">${s.ov?t('Adresse : Overture Maps Foundation (CDLA-Per
 
 V.compare=()=>{
  const cs=S.cmp.map(byId).filter(Boolean);
- if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty"><div style="color:var(--br)">${ic(I.cmp,40,1.6)}</div><h3>${t('Ajoutez au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvrez la fiche d’un café et touchez « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
+ if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty">${art('beans',116)}<h3>${t('Ajoutez au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvrez la fiche d’un café et touchez « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
  const cols=`grid-template-columns:repeat(${cs.length},minmax(0,1fr))`,ck=cs.filter(kgT).map(kgP),maxKg=Math.max(...ck),minKg=Math.min(...ck),maxD=Math.max(...cs.map(c=>c.shop.dist));
  const r=(ti,fn)=>{const v=cs.map(c=>fn(c)||'—');return v.every(x=>x==='—')?'':`<div class="crow"><h4>${ti}</h4><div class="v" style="${cols}">${v.map(x=>`<div>${x}</div>`).join('')}</div></div>`};
  const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
@@ -2378,6 +2378,7 @@ document.addEventListener('submit',e=>{
 });
 addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c=>({[t('Café','Coffee')]:cName(c),Shop:c.shop.name,Distance:km(c.shop.dist),Process:procN(c.proc),[t('Prix','Price')]:c.price>0?dj(eur(c.price),gT(c)):'',[t('Prix au kilo','Price per kilo')]:kgT(c),Notes:c.notes.map(noteN).join(', ')})))});
 
+/*@ART*/
 /*@PLUS*/
 /*@UX*/
 /*@COMPTE*/

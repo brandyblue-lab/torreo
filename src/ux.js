@@ -55,7 +55,7 @@ function cdjCard(){
  return `<button class="cdj" data-a="coffee" data-id="${esc(c.id)}"><span class="cdj-a" style="background:${tint(c,26)}">${bag(c,92)}</span><span class="cdj-b"><em>${ic(I.spark,14,2.4)} ${t('Le café du jour','Coffee of the day')}</em><b>${esc(cName(c))}</b><small>${esc(dj(coN(c.co),procN(c.proc)))}</small><span class="cdj-n">${c.notes.slice(0,3).map(n=>`<i>${esc(noteN(n))}</i>`).join('')}</span><small><strong>${pE(c)}</strong> · ${esc(mapN(c.shop))} · ${km(c.shop.dist)}</small></span></button>`;
 }
 const duo=(w,x)=>`<div class="duo${w?'':' one'}">${w?`<button data-a="walk"><span class="bi">${walkArt()}</span><b>${t('Balade café','Coffee walk')}</b><small>${t('Un parcours à pied entre plusieurs bonnes adresses','A walking route between several good spots')}</small></button>`:''}<button data-a="surprise"><span class="bi">${shaker()}</span><b>${t('Surprenez-moi','Surprise me')}</b><small>${x?t('Une adresse ouverte, tirée au hasard','An open place, picked at random'):t('Une bonne adresse, tirée au hasard','A good place, picked at random')}</small></button></div>`;
-const shaker=()=>`<svg class="shk" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><g class="sb1" transform="translate(20 38)"><g transform="rotate(-28)"><ellipse rx="10" ry="14" fill="#C9925E"/><path d="M0-13c-5 7 5 19 0 26" fill="none" stroke="#3B2418" stroke-width="2.400" stroke-linecap="round"/></g></g><g class="sb2" transform="translate(43 26)"><g transform="rotate(32)"><ellipse rx="10" ry="14" fill="#F1D9A8"/><path d="M0-13c-5 7 5 19 0 26" fill="none" stroke="#3B2418" stroke-width="2.400" stroke-linecap="round"/></g></g><g stroke="#F1D9A8" stroke-width="2.200" stroke-linecap="round" class="sb3"><path d="M14 14l-3-3M22 10V5M54 50l3 3M46 54v5"/></g></svg>`;
+const shaker=()=>`<svg class="shk" viewBox="0 0 64 64" width="62" height="62" aria-hidden="true"><g class="sb1" transform="translate(20 38)">${aBean(0,0,-28,1.6)}</g><g class="sb2" transform="translate(44 26)">${aBean(0,0,32,1.6)}</g><g stroke="#F1D9A8" stroke-width="2.200" stroke-linecap="round" class="sb3"><path d="M14 14l-3-3M22 10V5M56 50l3 3M47 54v5"/></g></svg>`;
 let SUR=[];
 function pickSurprise(){
  const A0=places2('drink',{spe:1}),n=r=>A0.filter(s=>s.dist<=r),rs=[2,5,15,60,2e4];let P=[];
@@ -252,3 +252,4 @@ async function hmMake(){
 function hmSoon(){clearTimeout(HMT);HMT=setTimeout(()=>{if(SPLASH_ON||$('#intro')){hmSoon();return}hmMake()},400)}
 {const r=render;render=function(a){r(a);if(cur().r==='discover')hmSoon()}}
 addEventListener('resize',()=>{if($('.hmap'))hmSoon()});
+document.body.insertAdjacentHTML('beforeend',artDefs);
