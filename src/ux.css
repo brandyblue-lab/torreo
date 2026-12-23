@@ -40,8 +40,8 @@
 /* petite carte de l'accueil */
 .hmap.nt{background:repeating-radial-gradient(circle at 50% 50%,rgb(241 217 168/.16) 0 1px,transparent 1px 34px),#4A2F20}
 .hmap::after{background:linear-gradient(90deg,var(--deep) 0,color-mix(in srgb,var(--deep) 35%,transparent) 38%,transparent 70%)}
-.hd{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--tb);border:1.5px solid light-dark(#FFFCF6,#F1D9A8);z-index:1;animation:mkin .4s var(--ease) backwards}
-.hd.t-roast,.hd.t-store{border-radius:3px}
+.hmd{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--tb);border:1.5px solid light-dark(#FFFCF6,#F1D9A8);z-index:1;animation:mkin .4s var(--ease) backwards}
+.hmd.t-roast,.hmd.t-store{border-radius:3px}
 .hmap .me::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid light-dark(#B83C26,#E27A63);animation:mepulse 2.6s ease-out infinite}
 @keyframes mepulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
 

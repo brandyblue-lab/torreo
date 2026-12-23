@@ -314,8 +314,8 @@ main.in-s .bar~*{animation:sup .36s .1s cubic-bezier(.2,.8,.2,1) both}
 .best::after{content:" · le moins cher";font-weight:500}
 
 /* compare bar */
-.cbar{position:absolute;left:12px;right:12px;bottom:76px;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:up .25s ease}
-.cbar.low{bottom:96px}
+.cbar{position:absolute;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:up .25s ease}
+.cbar.low{bottom:calc(88px + env(safe-area-inset-bottom,0px))}.cbl .act{margin-top:92px}
 .cbar .t{flex:1;font-size:14px;font-weight:600}
 .cbar .mini{display:flex}
 .cbar .mini span{width:28px;height:32px;margin-left:-8px;display:grid;place-items:center}
@@ -1551,7 +1551,7 @@ function miniMap(){
  const h=here(),[x,y]=wpx(h[0],h[1],13),tx=Math.floor(x/512),ty=Math.floor(y/512),W=132,Hh=168;
  let im='';for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const X=tx+dx,Y=ty+dy;if(HTILES.has(X+'/'+Y))im+=`<img src="tiles/12/${X}/${Y}.jpg?v=3" alt="" style="left:calc(50% + ${(X*512-x).toFixed(0)}px);top:calc(50% + ${(Y*512-y).toFixed(0)}px)" onerror="this.remove()">`}
  const pts=LIVE?SHOPS.map(s=>[s,wpx(s.lat,s.lng,13)]).map(([s,q])=>[s,q[0]-x,q[1]-y]).filter(q=>Math.abs(q[1])<250&&Math.abs(q[2])<130&&Math.hypot(q[1],q[2])>20).sort((a,b)=>(a[0].spe-b[0].spe)||Math.hypot(a[1],a[2])-Math.hypot(b[1],b[2])).slice(0,60):[];
- return `<span class="hmap${im?'':' nt'}" data-a="tab" data-v="radar" aria-hidden="true">${im}${pts.map(([s,a,b],i)=>`<i class="hd t-${s.k==='roaster'?'roast':s.k==='shop'?'store':'cafe'}" style="left:calc(50% + ${a.toFixed(0)}px);top:calc(50% + ${b.toFixed(0)}px);animation-delay:${(i*22)%900}ms"></i>`).join('')}<span class="me"></span></span>`;
+ return `<span class="hmap${im?'':' nt'}" data-a="tab" data-v="radar" aria-hidden="true">${im}${pts.map(([s,a,b],i)=>`<i class="hmd t-${s.k==='roaster'?'roast':s.k==='shop'?'store':'cafe'}" style="left:calc(50% + ${a.toFixed(0)}px);top:calc(50% + ${b.toFixed(0)}px);animation-delay:${(i*22)%900}ms"></i>`).join('')}<span class="me"></span></span>`;
 }
 function beanSonar(P=4.2,once=false){
  const beans=[[28,62,20],[71,118,-30],[104,92,40],[147,138,10],[189,70,-50],[222,128,25],[256,104,-15],[293,140,50],[322,84,-35],[8,132,15],[205,40,60],[132,52,-20]];
@@ -1952,6 +1952,12 @@ ${cityBar()}
 <section class="sec"><div class="sec-h"><h2>${t('Par distance','By distance')}</h2></div><div class="rows">${shops.map(s=>{const d=hasD(s.id),n=all().filter(c=>c.s===s.id&&match(c,Object.assign({},S.f,{radius:99}),'')).length;return `<button class="row" data-a="shop" data-id="${s.id}" style="${s.dist>S.f.radius?'opacity:.6':''}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${km(s.dist)} · ${walk(s.dist)}</span>${d?`<span class="row-m">${freshP(s)}<span>· ${L(SRC[s.src].t)}</span></span>`:''}</span><span class="row-p">${d?`<b>${n}</b><small>${n>1?t('cafés','coffees'):t('café','coffee')}</small>`:`<small style="max-width:84px;text-align:right;line-height:1.25">${NOD()}</small>`}</span></button>`}).join('')}</div></section><div style="height:80px"></div>`;
 };
 
+/* ajoute un café au comparateur ; à 3, il prend la place du plus ancien */
+function cmpAdd(id){
+ S.cmp=S.cmp.filter(byId);if(S.cmp.includes(id))return;
+ const o=S.cmp.length>=3?byId(S.cmp[0]):null;S.cmp=S.cmp.slice(-2).concat(id);
+ if(o)toast(t(`3 cafés maximum : ${cName(o)} a été remplacé`,`3 coffees max: ${cName(o)} was replaced`));
+}
 V.coffee=({id})=>{
  const c=byId(id);if(!c)return back(t('Café','Coffee'))+goneV();
  const s=c.shop,f=fr(s.h),st=stockOf(c),v=S.votes[c.id],fav=S.favs.includes(c.id),inC=S.cmp.includes(c.id);
@@ -2012,11 +2018,11 @@ V.compare=()=>{
  const cs=S.cmp.map(byId).filter(Boolean);
  if(cs.length<2)return back(t('Comparer','Compare'))+`<div class="empty"><div style="color:var(--br)">${ic(I.cmp,40,1.6)}</div><h3>${t('Ajoutez au moins 2 cafés','Add at least 2 coffees')}</h3><span>${t('Ouvrez la fiche d’un café et touchez « Comparer ». Jusqu’à 3 cafés côte à côte.','Open a coffee and tap “Compare”. Up to 3 coffees side by side.')}</span><button class="btn pri" data-a="search" style="margin-top:6px">${t('Chercher des cafés','Find coffees')}</button></div>`;
  const cols=`grid-template-columns:repeat(${cs.length},minmax(0,1fr))`,ck=cs.filter(kgT).map(kgP),maxKg=Math.max(...ck),minKg=Math.min(...ck),maxD=Math.max(...cs.map(c=>c.shop.dist));
- const r=(ti,fn)=>`<div class="crow"><h4>${ti}</h4><div class="v" style="${cols}">${cs.map(c=>`<div>${fn(c)}</div>`).join('')}</div></div>`;
+ const r=(ti,fn)=>{const v=cs.map(c=>fn(c)||'—');return v.every(x=>x==='—')?'':`<div class="crow"><h4>${ti}</h4><div class="v" style="${cols}">${v.map(x=>`<div>${x}</div>`).join('')}</div></div>`};
  const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
  return back(t('Comparer','Compare'),`<button class="lnk" data-a="cmpclear" style="padding:0 6px">${t('Vider','Clear')}</button>`)+`<div class="cmpg"><div class="cmph" style="${cols}">${cs.map(c=>`<div class="hd"><button class="x" data-a="cmp" data-id="${c.id}" aria-label="${t('Retirer','Remove')} ${esc(cName(c))}">${ic(I.close,16)}</button><button data-a="coffee" data-id="${c.id}" style="display:grid;justify-items:center;gap:4px"><span style="display:grid;place-items:center;width:84px;height:96px;border-radius:16px;background:${tint(c,22)}">${bag(c,66)}</span><b>${esc(cName(c))}</b></button><small>${esc(c.shop.name)}</small></div>`).join('')}</div>
 ${r(t('Prix','Price'),c=>`${pE(c)}<span class="sub" style="font-weight:500;font-size:12px">${gT(c)}</span>`)}
-${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`<span class="${kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`:'')}
+${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`<span class="${ck.length>1&&kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`:'')}
 ${r('Distance',c=>`${km(c.shop.dist)}${bar(c.shop.dist,maxD)}`)}
 ${r(t('Fraîcheur de l’info','Info freshness'),c=>freshP(c.shop))}
 ${r(t('Méthode','Method'),c=>c.uu?'—':useN(c.use))}
@@ -2025,7 +2031,7 @@ ${r('Altitude',c=>c.alt?c.alt.toLocaleString(en()?'en-GB':'fr-FR')+NB+'m':'—')
 ${r(t('Variété','Variety'),c=>esc(c.var||'—'))}
 ${r(t('Torréfié il y a','Roasted'),c=>c.roast==null?'—':t(c.roast+NB+'j',c.roast+' days ago'))}
 ${cs.every(c=>c.b)?`${r(t('Acidité','Acidity'),c=>bar(c.b[0],100))}${r(t('Corps','Body'),c=>bar(c.b[1],100))}${r(t('Douceur','Sweetness'),c=>bar(c.b[2],100))}`:''}
-${r(t('Notes','Notes'),c=>`<span style="font-weight:500">${esc(c.notes.map(noteN).join(', '))}</span>`)}
+${r(t('Notes','Notes'),c=>c.notes.length?`<span style="font-weight:500">${esc(c.notes.map(noteN).join(', '))}</span>`:'')}
 </div><p class="note">${t('Touchez un sachet pour ouvrir sa fiche.','Tap a bag to open its page.')}</p>`;
 };
 
@@ -2248,7 +2254,7 @@ function render(anim){
  morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join(''));
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
  cb.innerHTML=show?`<div class="cbar${c.r==='coffee'?' low':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
- if(c.r==='coffee'&&show)cb.firstChild.style.bottom='92px';
+ main.classList.toggle('cbl',!!show&&c.r==='coffee');
  main.classList.toggle('cbp',!!show&&c.r!=='coffee');
  save();
 }
@@ -2302,9 +2308,9 @@ const A={
  sort:(e)=>{S.sort=e.dataset.v;refreshSearch();save()},
  fav:(e)=>{const id=e.dataset.id,on=!S.favs.includes(id);S.favs=tgl(S.favs,id);render();toast(on?t('Café ajouté à votre carnet','Coffee added to your journal'):t('Café retiré de vos suivis','Coffee unfollowed'))},
  follow:(e)=>{const id=e.dataset.id,on=!S.follows.includes(id);S.follows=tgl(S.follows,id);render();toast(on?t('Adresse suivie : ses arrivages s’affichent dans votre carnet','Following: new arrivals show in your journal'):t('Adresse retirée de vos suivis','Place unfollowed'))},
- cmp:(e)=>{const id=e.dataset.id;if(!S.cmp.includes(id)&&S.cmp.length>=3){toast(t('3 cafés maximum : retirez-en un','3 coffees max: remove one first'));return}S.cmp=tgl(S.cmp,id);render()},
+ cmp:(e)=>{const id=e.dataset.id;if(S.cmp.includes(id))S.cmp=S.cmp.filter(x=>x!==id);else cmpAdd(id);render()},
  cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
- compare:()=>nav('compare'),
+ compare:()=>{const c=cur();if(c.r==='coffee'&&byId(c.id))cmpAdd(c.id);nav('compare')},
  vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute({kind:v==='yes'?'in_stock':'out_of_stock',shop_id:c.s,coffee_id:String(id).slice(0,200)})},
  route:(e)=>{const s=shop(e.dataset.id);if(!s)return;let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
   d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi cfmr2">${ic(I.pin,24,2)}</span><h3 id="cfmt">${t('Voir ','See ')}${esc(s.name)}${t(' dans…',' in…')}</h3><p>${esc(s.addr||'')}</p><div class="cfmr"><a class="btn sec2" href="${esc(gmap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.pin,18)} Google Maps</a><a class="btn sec2" href="${esc(amap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div><button class="cfmx" data-a="resetno">${t('Annuler','Cancel')}</button></div>`;
