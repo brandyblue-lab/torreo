@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='93'
+VER='94'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css')):
@@ -26,7 +26,6 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="theme-color" content="#3B2418">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
-    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     '<meta name="apple-mobile-web-app-title" content="Torréo">\n'
     '<meta property="og:title" content="Torréo : coffee shops, brûleries et cafés de spécialité en France">\n'
     '<meta property="og:type" content="website">\n<meta property="og:locale" content="fr_FR">\n<meta property="og:site_name" content="Torréo">\n'

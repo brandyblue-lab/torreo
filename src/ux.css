@@ -178,3 +178,38 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 html{-webkit-tap-highlight-color:transparent}
 .cty.nl span{visibility:hidden}.cty.nl:hover span,.cty.nl:focus-visible span{visibility:visible}
 .accb{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.lnk.accd{font-size:12.5px;font-weight:400;color:var(--mu)}
+/* iOS 26 floute le haut des sites installés, sauf si une bande fixe et opaque touche le bord : celle-ci n'est pas peinte (background-clip), le système n'en lit que la couleur */
+.edge{display:none}
+@media (display-mode:standalone){@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;background-color:var(--deep);-webkit-background-clip:text;background-clip:text}.edge.nb{background-color:var(--bg)}}}
+
+/* ================= Alignements et petits écrans ================= */
+.btn svg,.go svg,.chip svg,.locp svg{flex:none}
+.hero .go{white-space:nowrap}
+.rmd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cc-m{display:flex}.cc-m>span{overflow:hidden;text-overflow:ellipsis}
+.tbtn .tt small{white-space:normal}
+input{text-overflow:ellipsis}
+/* pages sans onglets : la fin reste au-dessus de la barre d'accueil de l'iPhone et du comparateur */
+main.stk{padding-bottom:env(safe-area-inset-bottom,0px)}main.stk.cbp{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.cbar.nt{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.cbar{transition:bottom .3s var(--ease)}
+@media(max-width:374px){
+ .btn{padding:0 12px;font-size:14px;gap:6px}.card .vote .btn,.vote button{padding:0 6px;font-size:13.5px;gap:5px}
+ .cbar .t{font-size:13px}.nb3 b{font-size:18px}.nb3:has(>:nth-child(4)){grid-template-columns:1fr 1fr}
+ .hero h1{font-size:20px}.hero{grid-template-columns:minmax(0,1fr) 112px}
+}
+
+/* ================= Mouvements continus ================= */
+/* la pastille des choix et le trait des onglets glissent d'un choix à l'autre */
+.seg button,.lsw button{position:relative;z-index:1}
+.seg button[aria-pressed=true],.lsw button[aria-pressed=true]{z-index:0;--pb:var(--sf);background:none!important;box-shadow:none}
+.seg button[aria-pressed=true]::before,.lsw button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--pb);box-shadow:0 1px 3px rgb(0 0 0/.12);transform-origin:0 50%}
+.seg.st button[aria-pressed=true].s-in{--pb:var(--brf)}.seg.st button[aria-pressed=true].s-low{--pb:var(--mid)}.seg.st button[aria-pressed=true].s-out{--pb:var(--ch)}.lsw.dk button[aria-pressed=true]{--pb:var(--crema)}
+.tabs button::before{transition:none}
+/* ouverture d'une fiche depuis une carte : l'image fait le trajet, le reste monte */
+main.in-z>:not(.dh,.act,.bar,.shh){animation:rise .38s .04s var(--ease) backwards}
+main.in-z .covb>:not(.av){animation:rise .38s .04s var(--ease) backwards}
+main.in-z .dh,main.in-z .covb>.av{z-index:3}
+/* téléphone couché : rien sous l’encoche */
+.stage{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);box-sizing:border-box}
+.cdj-b{min-width:0}.cdj-b b{overflow-wrap:anywhere}@media(max-width:374px){.cdj{grid-template-columns:104px minmax(0,1fr)}.cdj b{font-size:15.5px}}

@@ -164,3 +164,56 @@ async function awake(on){try{if(on&&navigator.wakeLock&&!WLK){WLK=await navigato
 function chime(end){if(TM.mute||!ACX)return;try{const n=ACX.currentTime;(end?[659,784,1047]:[784]).forEach((f,i)=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+i*.16);g.gain.linearRampToValueAtTime(.16,n+i*.16+.02);g.gain.exponentialRampToValueAtTime(.0008,n+i*.16+.6);o.connect(g).connect(ACX.destination);o.start(n+i*.16);o.stop(n+i*.16+.65)})}catch(e){}}
 wrapA('tmgo',()=>{if(TM.on&&!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}awake(TM.on)});
 wrapA('tmrs',()=>awake(false));
+
+/* couleur lue par iOS en haut du site installé : brun derrière l'heure, ou celle de la page quand le système réserve déjà cette zone */
+{const e=document.querySelector('.edge'),f=()=>e.classList.toggle('nb',e.offsetHeight<=12);if(e){f();addEventListener('resize',f)}}
+
+/* ---------- mouvements continus ---------- */
+const EZ='cubic-bezier(.2,.8,.2,1)';
+/* le comparateur quitte l'écran par le bas */
+function cbOut(cb){
+ const o=cb.firstElementChild;if(!o||o.classList.contains('bye'))return;if(CALM()){cb.innerHTML='';return}
+ o.classList.add('bye');o.style.pointerEvents='none';o.animate([{},{transform:'translateY(24px)',opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>o.remove();
+}
+/* place d'un élément avant et après un rendu, pour l'animer de l'une à l'autre */
+const segs=r=>[...r.querySelectorAll('.seg,.lsw')].map(g=>{const b=g.querySelector('[aria-pressed=true]');return b?[b.offsetLeft,b.offsetWidth,b]:null});
+function segGo(r,was){
+ if(CALM())return;const now=segs(r);if(now.length!==was.length)return;
+ now.forEach((n,i)=>{const w=was[i];if(!n||!w||n[0]===w[0]||!n[1])return;n[2].animate([{transform:`translateX(${w[0]-n[0]}px) scaleX(${w[1]/n[1]})`},{transform:'none'}],{duration:300,easing:EZ,pseudoElement:'::before'})});
+}
+const tabAt=()=>{const b=$('#tabs [aria-current=page]');return b?[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2,b]:null};
+/* lignes d'une liste visibles à l'écran */
+const rowsAt=()=>{const m=new Map;for(const e of document.querySelectorAll('#main .rows>.row[data-id]')){const r=e.getBoundingClientRect();if(r.top>innerHeight)break;if(r.bottom>0)m.set(e.dataset.id,[r.top,e])}return m};
+function rowGo(was){
+ const n=rowsAt();if(!was.size||[...n.keys()].join()===[...was.keys()].join())return;
+ n.forEach(([y,e],k)=>{const w=was.get(k);if(!w)e.animate([{opacity:0},{opacity:1}],{duration:260});else if(Math.abs(w[0]-y)>1)e.animate([{transform:`translateY(${w[0]-y}px)`},{transform:'none'}],{duration:320,easing:EZ})});
+}
+let TAP=null;const SCR=[];
+document.addEventListener('click',e=>{
+ TAP=null;const b=e.target.closest&&e.target.closest('[data-a=coffee],[data-a=shop]');if(!b)return;const co=b.dataset.a==='coffee',i=b.querySelector(co?'.bag,.ph':'.av');if(!i)return;
+ const r=i.getBoundingClientRect();if(r.width)TAP={id:b.dataset.id,sel:co?'#main .dh>.bag,#main .dh>.ph':'#main .covb>.av',r,at:performance.now()};
+},true);
+function flyFrom(el,r,ms){
+ const q=el.getBoundingClientRect();if(!q.width)return;
+ el.animate([{transformOrigin:'0 0',transform:`translate(${r.left-q.left}px,${r.top-q.top}px) scale(${r.width/q.width},${r.height/q.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:ms,easing:EZ});
+}
+const render1=render;
+render=function(anim){
+ const m=$('#main'),calm=CALM(),same=!anim,sg=segs(m),tb=tabAt(),rw=same&&!calm?rowsAt():null,top=m.scrollTop;
+ if(anim==='in-r')SCR[S.stack.length-1]=top;else if(anim==='fade')SCR.length=0;
+ m.classList.remove('in-z');render1(anim);
+ /* retour : la page précédente reprend là où elle était */
+ if(anim==='in-l'&&SCR[S.stack.length])m.scrollTop=SCR[S.stack.length];
+ if(calm)return;
+ if(same)segGo(m,sg);
+ const tn=tabAt();if(tb&&tn&&(tb[0]!==tn[0]||tb[1]!==tn[1]))tn[2].animate([{transform:`translate(${tb[0]-tn[0]}px,${tb[1]-tn[1]}px)`},{transform:'none'}],{duration:320,easing:EZ,pseudoElement:'::before'});
+ if(rw&&m.scrollTop===top)rowGo(rw);
+ const c=cur();if(anim==='in-r'&&TAP&&TAP.id===c.id&&performance.now()-TAP.at<900){m.classList.remove('in-r');const x=$(TAP.sel);if(x){m.classList.add('in-z');flyFrom(x,TAP.r,420)}else m.classList.add('in-r')}
+ TAP=null;
+};
+{const o=refreshSearch;refreshSearch=function(){const m=$('#main'),calm=CALM(),sg=segs(m),rw=calm?null:rowsAt();o();if(!calm){segGo(m,sg);rowGo(rw)}}}
+const rSheet=renderSheet;
+renderSheet=function(first){const b=$('#sheet'),w=!first&&!b.hidden?segs(b):null;rSheet(first);if(w&&sheet)segGo(b,w)};
+/* le sachet ajouté rejoint le comparateur */
+{const o=A.cmp;A.cmp=e=>{const id=e.dataset.id,had=S.cmp.includes(id),h=$('#main .dh>.bag,#main .dh>.ph'),b=e.getBoundingClientRect(),r=h&&h.getBoundingClientRect();o(e);
+ if(had||CALM()||!S.cmp.includes(id))return;const x=[...document.querySelectorAll('#cbar .mini>span')].pop();if(x)flyFrom(x,r&&r.bottom>60?r:b,460)}}

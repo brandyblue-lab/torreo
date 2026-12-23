@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#3B2418">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Torréo">
 <meta property="og:title" content="Torréo : coffee shops, brûleries et cafés de spécialité en France">
 <meta property="og:type" content="website">
@@ -333,7 +332,7 @@ main.in-s .bar~*{animation:sup .36s .1s cubic-bezier(.2,.8,.2,1) both}
 .cb{height:8px;border-radius:8px;background:var(--sf2);overflow:hidden}
 .cb b{display:block;height:100%;background:var(--br);border-radius:8px}
 .best{color:var(--ok)}
-.best::after{content:" · le moins cher";font-weight:500}
+.best i{font-style:normal;font-weight:500}
 
 /* compare bar */
 .cbar{position:absolute;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:up .25s ease}
@@ -716,7 +715,7 @@ main.mapon{overflow:hidden;position:relative}
  .tabs,.tabs[hidden]{grid-column:1;grid-row:1;display:flex!important;flex-direction:column;justify-content:center;gap:8px;border-top:0;border-right:1px solid var(--ln);padding:16px 10px}
  .tabs button{min-height:66px;align-content:center;font-size:12px}.tabs button[aria-current=page]{background:var(--brt)}
  #main{grid-column:2;grid-row:1}
- #cbar{position:absolute;left:104px;right:0;bottom:0}.cbar,.cbar.low{left:50%;right:auto;width:440px;margin-left:-220px;bottom:24px}.cbar.low{bottom:92px}
+ #cbar{position:absolute;left:104px;right:0;bottom:0}.cbar,.cbar.nt,.cbar.low{left:50%;right:auto;width:440px;margin-left:-220px;bottom:24px}.cbar.low{bottom:92px}
  #main:not(.mapon){--w:1120px;padding-inline:max(0px,calc((100% - var(--w))/2))}
  #main:not(.mapon)>.shh,#main:not(.mapon)>.cth{margin-inline:calc(-1*max(0px,calc((100vw - 104px - var(--w))/2)));padding-inline:calc(18px + max(0px,calc((100vw - 104px - var(--w))/2)))}
  .hero{grid-template-columns:minmax(0,1fr) 46%}.hero .tx{padding:36px 0 36px 40px;gap:12px}.hero h1{font-size:36px;max-width:16em}.hero p{font-size:16px;max-width:34em}.hmap{min-height:260px}
@@ -918,10 +917,46 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 html{-webkit-tap-highlight-color:transparent}
 .cty.nl span{visibility:hidden}.cty.nl:hover span,.cty.nl:focus-visible span{visibility:visible}
 .accb{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.lnk.accd{font-size:12.5px;font-weight:400;color:var(--mu)}
+/* iOS 26 floute le haut des sites installés, sauf si une bande fixe et opaque touche le bord : celle-ci n'est pas peinte (background-clip), le système n'en lit que la couleur */
+.edge{display:none}
+@media (display-mode:standalone){@supports (-webkit-touch-callout:none){.edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;background-color:var(--deep);-webkit-background-clip:text;background-clip:text}.edge.nb{background-color:var(--bg)}}}
+
+/* ================= Alignements et petits écrans ================= */
+.btn svg,.go svg,.chip svg,.locp svg{flex:none}
+.hero .go{white-space:nowrap}
+.rmd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cc-m{display:flex}.cc-m>span{overflow:hidden;text-overflow:ellipsis}
+.tbtn .tt small{white-space:normal}
+input{text-overflow:ellipsis}
+/* pages sans onglets : la fin reste au-dessus de la barre d'accueil de l'iPhone et du comparateur */
+main.stk{padding-bottom:env(safe-area-inset-bottom,0px)}main.stk.cbp{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.cbar.nt{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.cbar{transition:bottom .3s var(--ease)}
+@media(max-width:374px){
+ .btn{padding:0 12px;font-size:14px;gap:6px}.card .vote .btn,.vote button{padding:0 6px;font-size:13.5px;gap:5px}
+ .cbar .t{font-size:13px}.nb3 b{font-size:18px}.nb3:has(>:nth-child(4)){grid-template-columns:1fr 1fr}
+ .hero h1{font-size:20px}.hero{grid-template-columns:minmax(0,1fr) 112px}
+}
+
+/* ================= Mouvements continus ================= */
+/* la pastille des choix et le trait des onglets glissent d'un choix à l'autre */
+.seg button,.lsw button{position:relative;z-index:1}
+.seg button[aria-pressed=true],.lsw button[aria-pressed=true]{z-index:0;--pb:var(--sf);background:none!important;box-shadow:none}
+.seg button[aria-pressed=true]::before,.lsw button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--pb);box-shadow:0 1px 3px rgb(0 0 0/.12);transform-origin:0 50%}
+.seg.st button[aria-pressed=true].s-in{--pb:var(--brf)}.seg.st button[aria-pressed=true].s-low{--pb:var(--mid)}.seg.st button[aria-pressed=true].s-out{--pb:var(--ch)}.lsw.dk button[aria-pressed=true]{--pb:var(--crema)}
+.tabs button::before{transition:none}
+/* ouverture d'une fiche depuis une carte : l'image fait le trajet, le reste monte */
+main.in-z>:not(.dh,.act,.bar,.shh){animation:rise .38s .04s var(--ease) backwards}
+main.in-z .covb>:not(.av){animation:rise .38s .04s var(--ease) backwards}
+main.in-z .dh,main.in-z .covb>.av{z-index:3}
+/* téléphone couché : rien sous l’encoche */
+.stage{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);box-sizing:border-box}
+.cdj-b{min-width:0}.cdj-b b{overflow-wrap:anywhere}@media(max-width:374px){.cdj{grid-template-columns:104px minmax(0,1fr)}.cdj b{font-size:15.5px}}
 
 </style>
 </head>
 <body>
+<div class="edge" aria-hidden="true"></div>
 <div class="stage">
  <aside class="pitch" id="pitch"></aside>
  <div class="app" id="app">
@@ -1734,6 +1769,8 @@ const procN=p=>en()?(PROC_EN[p]||String(p||'').replace(/^Lavé/,'Washed').replac
 const noteN=n=>en()?(NOTE_EN[n]||n):n;
 const cName=c=>en()?c.name.replace(c.co,coN(c.co)).replace(' déca',' decaf'):c.name;
 const useN=u=>({Filtre:t('Filtre','Filter'),Espresso:'Espresso',Omni:t('Filtre & espresso','Filter & espresso')}[u]);
+/* version courte pour les pastilles : « Paris 11e » plutôt que « Paris 11e · Ob… » */
+const locS=()=>locN().split(' · ')[0];
 const locN=()=>S.loc&&typeof S.loc==='object'?String(S.loc.n||''):typeof S.loc==='number'?L(LOCS[S.loc]||LOCS[1]):String(S.loc||'');
 
 /* ---------- formatting ---------- */
@@ -1896,9 +1933,9 @@ function badges(c){
  if(c.dec)o.push(`<span class="pill p-dec">${t('Déca','Decaf')}</span>`);
  return o.join('');
 }
-const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(c.shop.name)} · ${km(c.shop.dist)} ${freshP(c.shop)}</span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
+const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const rowS=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(dj(coN(c.co),procN(c.proc)))}</span><span class="row-t">${esc(c.notes.slice(0,3).map(noteN).join(', '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
-const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m">${esc(c.shop.name)} · ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
+const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m"><span>${esc(c.shop.name)}</span>&nbsp;· ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
 const shopTile=(s,cs)=>{cs=cs.slice().sort((a,b)=>(b.nw?1:0)-(a.nw?1:0)||(bagSrc(b)?1:0)-(bagSrc(a)?1:0));return `<div class="cc stile"><button class="st-a" data-a="shop" data-id="${s.id}" style="background:color-mix(in srgb,${s.col} 16%,var(--sf))" aria-label="${esc(s.name)}">${avi(s)}</button><button class="cc-b st-b" data-a="shop" data-id="${s.id}"><span class="cc-n">${esc(s.name)}</span><span class="cc-m">${esc(L(s.kind))} · ${km(s.dist)}</span></button><div class="st-m">${cs.slice(0,3).map(c=>`<button class="stc" data-a="coffee" data-id="${c.id}" style="background:${tint(c,22)}" aria-label="${esc(cName(c))}">${bag(c,30)}</button>`).join('')}${cs.length>3?`<button class="stc stx" data-a="shop" data-id="${s.id}">+${cs.length-3}</button>`:''}</div></div>`};
 let HD={c:null,s:null};const hasD=id=>{if(!LIVE)return true;if(HD.c!==C||HD.n!==C.length)HD={c:C,n:C.length,s:new Set(C.map(c=>c.s))};return HD.s.has(id)};
 const NOD=()=>'';
@@ -2343,7 +2380,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=93',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=94',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2512,7 +2549,7 @@ V.compare=()=>{
  const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
  return back(t('Comparer','Compare'),`<button class="lnk" data-a="cmpclear" style="padding:0 6px">${t('Vider','Clear')}</button>`)+`<div class="cmpg"><div class="cmph" style="${cols}">${cs.map(c=>`<div class="hd"><button class="x" data-a="cmp" data-id="${c.id}" aria-label="${t('Retirer','Remove')} ${esc(cName(c))}">${ic(I.close,16)}</button><button data-a="coffee" data-id="${c.id}" style="display:grid;justify-items:center;gap:4px"><span style="display:grid;place-items:center;width:84px;height:96px;border-radius:16px;background:${tint(c,22)}">${bag(c,66)}</span><b>${esc(cName(c))}</b></button><small>${esc(c.shop.name)}</small></div>`).join('')}</div>
 ${r(t('Prix','Price'),c=>`${pE(c)}<span class="sub" style="font-weight:500;font-size:12px">${gT(c)}</span>`)}
-${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`<span class="${ck.length>1&&kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`:'')}
+${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`${ck.length>1&&kgP(c)===minKg?`<span class="best">${kgT(c)} <i>${t('· le moins cher','· cheapest')}</i></span>`:`<span>${kgT(c)}</span>`}${bar(kgP(c),maxKg)}`:'')}
 ${r('Distance',c=>`${km(c.shop.dist)}${bar(c.shop.dist,maxD)}`)}
 ${r(t('Fraîcheur de l’info','Info freshness'),c=>freshP(c.shop))}
 ${r(t('Méthode','Method'),c=>c.uu?'—':useN(c.use))}
@@ -2743,7 +2780,9 @@ function render(anim){
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
  morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join(''));
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
- cb.innerHTML=show?`<div class="cbar${c.r==='coffee'?' low':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
+ const cbh=show?`<div class="cbar${c.r==='coffee'?' low':S.stack.length?' nt':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
+ if(show){cb.querySelector('.bye')?.remove();morphIn(cb,cbh)}else cbOut(cb);
+ main.classList.toggle('stk',S.stack.length>0&&c.r!=='coffee');
  main.classList.toggle('cbl',!!show&&c.r==='coffee');
  main.classList.toggle('cbp',!!show&&c.r!=='coffee');
  save();
@@ -2951,7 +2990,7 @@ V.discover=()=>{
  const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
  const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
  const tile=(l,sub)=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><i>${ic(I[LENS[l].i],20,2.1)}</i><span><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Trouver une brûlerie','Find a roastery'),store:t('Boutiques de café','Coffee stores')})[l]}</b><small>${LOADING?'':sub}</small></span></button>`;
- return `<header class="top"><div class="brand">${mark(33)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
+ return `<header class="top"><div class="brand">${mark(33)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locS())}</span></button></div></header>
 <section class="hero"><div class="tx"><h1>${LOADING?t('Le café de spécialité, partout en France','Specialty coffee, all over France'):nb.length>=3?t(`${nb.length} adresses café à moins de ${R}${NB}km`,`${nb.length} coffee spots within ${R}${NB}km`):t('Le café de spécialité, partout en France','Specialty coffee, all over France')}</h1><p>${t('Coffee shops, brûleries, boutiques et cafés en grains, réunis sur une seule carte.','Coffee shops, roasteries, stores and whole beans, all on one map.')}</p><button class="go" data-a="intent" data-v="all">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Lieu, ville, café, arôme…','Place, city, coffee, flavour…')}</span><kbd aria-hidden="true">/</kbd></button>
 <div class="int">${tile('drink',nearT('drink'))}${tile('beans',beansN?t(`${beansN[0]} à moins de ${beansN[1]}${NB}km`,`${beansN[0]} coffees within ${beansN[1]}${NB}km`):t('Partout en France','All over France'))}${tile('roast',nearT('roast'))}${places2('store',{}).length?tile('store',nearT('store')):''}</div>
@@ -3085,7 +3124,7 @@ addEventListener('resize',()=>{if(cur().r==='radar')mvPlace()});
 V.beans=()=>{
  const f=S.f,n=fCount(),near=all().filter(c=>inRayon(c)&&c.shop.dist<=Math.max(25,f.radius)),og={},ogs=new Set();near.forEach(c=>{const u=c.id.split('@')[0];if(ogs.has(u))return;ogs.add(u);if(c.co&&c.co!=='Assemblage')og[c.co]=(og[c.co]||0)+1});
  const O=Object.entries(og).sort((a,b)=>b[1]-a[1]).slice(0,14);
- return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé régulièrement','On sale right now, checked regularly')}</p></div><button class="locp" data-a="loc" style="max-width:140px">${ic(I.pin,16)}<span>${esc(locN())}</span></button></header>
+ return `<header class="ptitle" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1>${t('Café en grains','Whole beans')}</h1><p class="sub" style="margin:6px 0 0">${t('En vente en ce moment, relevé régulièrement','On sale right now, checked regularly')}</p></div><button class="locp" data-a="loc" style="max-width:140px;flex:none">${ic(I.pin,16)}<span>${esc(locS())}</span></button></header>
 <div class="bar" style="padding-top:8px"><label class="sbox" for="q">${ic(I.search,18)}<input id="q" type="search" placeholder="${t('Origine, arôme, torréfacteur…','Origin, flavour, roaster…')}" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search" aria-label="${t('Rechercher un café','Search a coffee')}"><button type="button" class="qx" data-a="qclear" aria-label="${t('Effacer la recherche','Clear search')}">${ic(I.close,16,2.2)}</button></label><button class="ibtn o fbtn" data-a="filters" aria-label="${t('Filtres','Filters')}${n?', '+n:''}">${ic(I.sliders)}${n?`<span class="n">${n}</span>`:''}</button></div>
 <div class="pad"><div class="chips hs" role="group" aria-label="${t('Filtres rapides','Quick filters')}">${METH.map(m=>chip('f','method',m,f.method===m,useN(m))).join('')}${chip('f','decaf','1',f.decaf,t('Déca','Decaf'))}${FAMS.map(x=>chip('f','fam',x,f.fam.includes(x),famN(x))).join('')}${holAt(nowAt('Europe/Paris').t)?'':chip('f','openNow','1',f.openNow,t('Shop ouvert','Shop open'))}</div></div>
 ${O.length>3?`<div class="pad" style="margin-top:2px"><div class="chips hs" role="group" aria-label="${t('Origines','Origins')}">${O.map(x=>`<button class="chip" data-a="orig" data-v="${esc(x[0])}" aria-pressed="${nrm(S.q)===nrm(coN(x[0]))}" style="height:36px;padding:0 12px;font-size:13px">${esc(coN(x[0]))} <small style="opacity:.65">${x[1]}</small></button>`).join('')}</div></div>`:''}
@@ -3176,11 +3215,11 @@ V.guide=()=>`${back(t('Guides','Guides'))}<section class="sec" style="padding-to
 const LMAIL=['contact','torreo.fr'].join('@');
 V.legal=()=>{
  const h=x=>`<h3 style="margin:18px 0 6px;font-size:16px">${x}</h3>`,q=x=>`<p style="margin:0 0 10px;font-size:15px;line-height:1.55">${x}</p>`,ul=x=>`<ul style="margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55;display:grid;gap:6px">${x.map(i=>`<li>${i}</li>`).join('')}</ul>`,m=`<a href="mailto:${LMAIL}" style="color:var(--br);font-weight:600;overflow-wrap:anywhere">${LMAIL}</a>`,box=(ti,x)=>`<section class="sec">${secH(ti)}<div class="card" style="padding:2px 16px 8px">${x}</div></section>`;
- return `${back(t('Mentions légales','Legal notice'))}${box(t('Mentions légales','Legal notice'),
+ return `${back(t('Mentions légales','Legal notice'))}<div class="card" style="margin:10px 18px 0;padding:2px 16px 8px">${[
 h(t('Éditeur','Publisher'))+q(t('Torréo (torreo.fr) est un site gratuit, sans publicité ni vente, édité à titre non professionnel par un particulier.','Torréo (torreo.fr) is a free website with no ads or sales, published by a private individual on a non-professional basis.'))+q('Contact'+t(' : ',': ')+m)
 +h(t('Hébergeur','Host'))+q('GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, '+t('États-Unis','United States')+'.')
 +h(t('Contenus','Content'))+q(t('Adresses : © contributeurs OpenStreetMap (ODbL), Overture Maps Foundation (données Places, licence CDLA-Permissive 2.0), Foursquare Open Source Places (© Foursquare Labs, Inc., <a href="vendor/foursquare-os-places/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--br)">licence Apache 2.0</a>, données triées et modifiées par Torréo, <a href="vendor/foursquare-os-places/NOTICE.txt" target="_blank" rel="noopener" style="color:var(--br)">avis complet</a>) et Base Adresse Nationale. Les noms, logos et photos des établissements appartiennent à leurs propriétaires. L’auteur et la licence des photos de devantures sont indiqués sur chaque photo ; sans photo, la vitrine est un dessin. Horaires, cafés et prix sont donnés à titre indicatif : seul l’établissement fait foi.','Addresses: © OpenStreetMap contributors (ODbL), Overture Maps Foundation (Places data, CDLA-Permissive 2.0 licence), Foursquare Open Source Places (© Foursquare Labs, Inc., <a href="vendor/foursquare-os-places/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--br)">Apache 2.0 licence</a>, data filtered and modified by Torréo, <a href="vendor/foursquare-os-places/NOTICE.txt" target="_blank" rel="noopener" style="color:var(--br)">full notice</a>) and Base Adresse Nationale. Names, logos and photos belong to their owners. The author and licence of storefront photos are shown on each photo; without a photo, the shop window is a drawing. Opening hours, coffees and prices are indicative: only the place itself is authoritative.'))
-+q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`)))}${box(t('Confidentialité','Privacy'),
++q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`))].join('')}</div>${box(t('Confidentialité','Privacy'),
 q(t('<br>Torréo n’utilise ni publicité, ni mesure d’audience, ni cookie de suivi. Aucune donnée n’est vendue. Le responsable du traitement est l’éditeur du site.','<br>Torréo uses no ads, no analytics and no tracking cookies. No data is sold. The data controller is the publisher of this website.'))
 +h(t('Votre position','Your location'))+q(t('Elle n’est lue qu’avec votre accord et sert à trier les adresses sur votre appareil. Torréo ne l’enregistre pas. Quand vous cherchez une adresse, votre texte et une position arrondie à environ un kilomètre sont envoyés au service public d’adresses (Géoplateforme de l’IGN).','It is only read with your consent and is used to sort places on your device. Torréo does not store it. When you search for an address, your text and a location rounded to about one kilometre are sent to the French public address service (IGN Géoplateforme).'))
 +h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis, carnet et ville choisie sont gardés sur votre appareil pour votre prochaine visite. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows, journal and chosen city are kept on your device for your next visit. “Reset my settings”, in Profile, erases them.'))
@@ -3260,7 +3299,7 @@ function plusSheet(k,id){
  if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
   return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
  if(k==='menuadd'){const s=shop(id),F=[['espresso','Espresso'],['filtre',t('Filtre','Filter')],['flat_white','Flat white'],['latte','Latte']];
-  return {t:t('Prix vus sur place','Prices seen on site'),s:esc(s.name),b:`<div class="fi2">${F.map(f=>`<div class="fld"><label for="m-${f[0]}">${f[1]} (€)</label><input id="m-${f[0]}" class="fi" inputmode="decimal" placeholder="3,50"></div>`).join('')}</div><div class="fld"><label for="m-link">${t('Lien vers la carte (facultatif)','Link to the menu (optional)')}</label><input id="m-link" class="fi" maxlength="300" inputmode="url" placeholder="https://"></div>`,f:`<button class="btn pri" data-a="menusend" data-id="${id}" style="flex:1">${t('Envoyer','Send')}</button>`};}
+  return {t:t('Prix vus sur place','Prices seen on site'),s:esc(s.name),b:`<div class="fi2">${F.map(f=>`<div class="fld"><label for="m-${f[0]}">${f[1]} (€)</label><input id="m-${f[0]}" class="fi" inputmode="decimal" placeholder="${t('3,50','3.50')}"></div>`).join('')}</div><div class="fld"><label for="m-link">${t('Lien vers la carte (facultatif)','Link to the menu (optional)')}</label><input id="m-link" class="fi" maxlength="300" inputmode="url" placeholder="https://"></div>`,f:`<button class="btn pri" data-a="menusend" data-id="${id}" style="flex:1">${t('Envoyer','Send')}</button>`};}
  if(k==='addplace')return {t:t('Proposer une adresse','Suggest a place'),b:`<div class="fld"><label for="pn">${t('Nom','Name')} *</label><input id="pn" class="fi" maxlength="80"></div><div class="fld"><label for="pa">${t('Adresse ou ville','Address or city')} *</label><input id="pa" class="fi" maxlength="160"></div><div class="fld"><label for="pt">Type</label><select id="pt" class="fi"><option value="coffeeshop">Coffee shop</option><option value="roaster">${t('Brûlerie','Roastery')}</option><option value="both">${t('Coffee shop & brûlerie','Coffee shop & roastery')}</option><option value="shop">${t('Boutique de café','Coffee store')}</option></select></div><div class="fld"><label for="pl">${t('Site ou Instagram (facultatif)','Website or Instagram (optional)')}</label><input id="pl" class="fi" maxlength="200"></div>`,f:`<button class="btn pri" data-a="placesend" style="flex:1">${t('Envoyer','Send')}</button>`};
  return null;
 }
@@ -3479,6 +3518,59 @@ async function awake(on){try{if(on&&navigator.wakeLock&&!WLK){WLK=await navigato
 function chime(end){if(TM.mute||!ACX)return;try{const n=ACX.currentTime;(end?[659,784,1047]:[784]).forEach((f,i)=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+i*.16);g.gain.linearRampToValueAtTime(.16,n+i*.16+.02);g.gain.exponentialRampToValueAtTime(.0008,n+i*.16+.6);o.connect(g).connect(ACX.destination);o.start(n+i*.16);o.stop(n+i*.16+.65)})}catch(e){}}
 wrapA('tmgo',()=>{if(TM.on&&!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}awake(TM.on)});
 wrapA('tmrs',()=>awake(false));
+
+/* couleur lue par iOS en haut du site installé : brun derrière l'heure, ou celle de la page quand le système réserve déjà cette zone */
+{const e=document.querySelector('.edge'),f=()=>e.classList.toggle('nb',e.offsetHeight<=12);if(e){f();addEventListener('resize',f)}}
+
+/* ---------- mouvements continus ---------- */
+const EZ='cubic-bezier(.2,.8,.2,1)';
+/* le comparateur quitte l'écran par le bas */
+function cbOut(cb){
+ const o=cb.firstElementChild;if(!o||o.classList.contains('bye'))return;if(CALM()){cb.innerHTML='';return}
+ o.classList.add('bye');o.style.pointerEvents='none';o.animate([{},{transform:'translateY(24px)',opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=()=>o.remove();
+}
+/* place d'un élément avant et après un rendu, pour l'animer de l'une à l'autre */
+const segs=r=>[...r.querySelectorAll('.seg,.lsw')].map(g=>{const b=g.querySelector('[aria-pressed=true]');return b?[b.offsetLeft,b.offsetWidth,b]:null});
+function segGo(r,was){
+ if(CALM())return;const now=segs(r);if(now.length!==was.length)return;
+ now.forEach((n,i)=>{const w=was[i];if(!n||!w||n[0]===w[0]||!n[1])return;n[2].animate([{transform:`translateX(${w[0]-n[0]}px) scaleX(${w[1]/n[1]})`},{transform:'none'}],{duration:300,easing:EZ,pseudoElement:'::before'})});
+}
+const tabAt=()=>{const b=$('#tabs [aria-current=page]');return b?[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2,b]:null};
+/* lignes d'une liste visibles à l'écran */
+const rowsAt=()=>{const m=new Map;for(const e of document.querySelectorAll('#main .rows>.row[data-id]')){const r=e.getBoundingClientRect();if(r.top>innerHeight)break;if(r.bottom>0)m.set(e.dataset.id,[r.top,e])}return m};
+function rowGo(was){
+ const n=rowsAt();if(!was.size||[...n.keys()].join()===[...was.keys()].join())return;
+ n.forEach(([y,e],k)=>{const w=was.get(k);if(!w)e.animate([{opacity:0},{opacity:1}],{duration:260});else if(Math.abs(w[0]-y)>1)e.animate([{transform:`translateY(${w[0]-y}px)`},{transform:'none'}],{duration:320,easing:EZ})});
+}
+let TAP=null;const SCR=[];
+document.addEventListener('click',e=>{
+ TAP=null;const b=e.target.closest&&e.target.closest('[data-a=coffee],[data-a=shop]');if(!b)return;const co=b.dataset.a==='coffee',i=b.querySelector(co?'.bag,.ph':'.av');if(!i)return;
+ const r=i.getBoundingClientRect();if(r.width)TAP={id:b.dataset.id,sel:co?'#main .dh>.bag,#main .dh>.ph':'#main .covb>.av',r,at:performance.now()};
+},true);
+function flyFrom(el,r,ms){
+ const q=el.getBoundingClientRect();if(!q.width)return;
+ el.animate([{transformOrigin:'0 0',transform:`translate(${r.left-q.left}px,${r.top-q.top}px) scale(${r.width/q.width},${r.height/q.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:ms,easing:EZ});
+}
+const render1=render;
+render=function(anim){
+ const m=$('#main'),calm=CALM(),same=!anim,sg=segs(m),tb=tabAt(),rw=same&&!calm?rowsAt():null,top=m.scrollTop;
+ if(anim==='in-r')SCR[S.stack.length-1]=top;else if(anim==='fade')SCR.length=0;
+ m.classList.remove('in-z');render1(anim);
+ /* retour : la page précédente reprend là où elle était */
+ if(anim==='in-l'&&SCR[S.stack.length])m.scrollTop=SCR[S.stack.length];
+ if(calm)return;
+ if(same)segGo(m,sg);
+ const tn=tabAt();if(tb&&tn&&(tb[0]!==tn[0]||tb[1]!==tn[1]))tn[2].animate([{transform:`translate(${tb[0]-tn[0]}px,${tb[1]-tn[1]}px)`},{transform:'none'}],{duration:320,easing:EZ,pseudoElement:'::before'});
+ if(rw&&m.scrollTop===top)rowGo(rw);
+ const c=cur();if(anim==='in-r'&&TAP&&TAP.id===c.id&&performance.now()-TAP.at<900){m.classList.remove('in-r');const x=$(TAP.sel);if(x){m.classList.add('in-z');flyFrom(x,TAP.r,420)}else m.classList.add('in-r')}
+ TAP=null;
+};
+{const o=refreshSearch;refreshSearch=function(){const m=$('#main'),calm=CALM(),sg=segs(m),rw=calm?null:rowsAt();o();if(!calm){segGo(m,sg);rowGo(rw)}}}
+const rSheet=renderSheet;
+renderSheet=function(first){const b=$('#sheet'),w=!first&&!b.hidden?segs(b):null;rSheet(first);if(w&&sheet)segGo(b,w)};
+/* le sachet ajouté rejoint le comparateur */
+{const o=A.cmp;A.cmp=e=>{const id=e.dataset.id,had=S.cmp.includes(id),h=$('#main .dh>.bag,#main .dh>.ph'),b=e.getBoundingClientRect(),r=h&&h.getBoundingClientRect();o(e);
+ if(had||CALM()||!S.cmp.includes(id))return;const x=[...document.querySelectorAll('#cbar .mini>span')].pop();if(x)flyFrom(x,r&&r.bottom>60?r:b,460)}}
 
 /* ================= Compte visiteur : le carnet et les goûts suivent la personne d'un appareil à l'autre =================
    Connexion par e-mail, sans mot de passe (Supabase Auth). Données : table user_state, une ligne par compte, lisible par lui seul.

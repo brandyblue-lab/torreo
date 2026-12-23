@@ -311,7 +311,7 @@ main.in-s .bar~*{animation:sup .36s .1s cubic-bezier(.2,.8,.2,1) both}
 .cb{height:8px;border-radius:8px;background:var(--sf2);overflow:hidden}
 .cb b{display:block;height:100%;background:var(--br);border-radius:8px}
 .best{color:var(--ok)}
-.best::after{content:" · le moins cher";font-weight:500}
+.best i{font-style:normal;font-weight:500}
 
 /* compare bar */
 .cbar{position:absolute;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:var(--sh);animation:up .25s ease}
@@ -557,6 +557,7 @@ details.how summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
+<div class="edge" aria-hidden="true"></div>
 <div class="stage">
  <aside class="pitch" id="pitch"></aside>
  <div class="app" id="app">
@@ -1369,6 +1370,8 @@ const procN=p=>en()?(PROC_EN[p]||String(p||'').replace(/^Lavé/,'Washed').replac
 const noteN=n=>en()?(NOTE_EN[n]||n):n;
 const cName=c=>en()?c.name.replace(c.co,coN(c.co)).replace(' déca',' decaf'):c.name;
 const useN=u=>({Filtre:t('Filtre','Filter'),Espresso:'Espresso',Omni:t('Filtre & espresso','Filter & espresso')}[u]);
+/* version courte pour les pastilles : « Paris 11e » plutôt que « Paris 11e · Ob… » */
+const locS=()=>locN().split(' · ')[0];
 const locN=()=>S.loc&&typeof S.loc==='object'?String(S.loc.n||''):typeof S.loc==='number'?L(LOCS[S.loc]||LOCS[1]):String(S.loc||'');
 
 /* ---------- formatting ---------- */
@@ -1531,9 +1534,9 @@ function badges(c){
  if(c.dec)o.push(`<span class="pill p-dec">${t('Déca','Decaf')}</span>`);
  return o.join('');
 }
-const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(c.shop.name)} · ${km(c.shop.dist)} ${freshP(c.shop)}</span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
+const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const rowS=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(dj(coN(c.co),procN(c.proc)))}</span><span class="row-t">${esc(c.notes.slice(0,3).map(noteN).join(', '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
-const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m">${esc(c.shop.name)} · ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
+const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m"><span>${esc(c.shop.name)}</span>&nbsp;· ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
 const shopTile=(s,cs)=>{cs=cs.slice().sort((a,b)=>(b.nw?1:0)-(a.nw?1:0)||(bagSrc(b)?1:0)-(bagSrc(a)?1:0));return `<div class="cc stile"><button class="st-a" data-a="shop" data-id="${s.id}" style="background:color-mix(in srgb,${s.col} 16%,var(--sf))" aria-label="${esc(s.name)}">${avi(s)}</button><button class="cc-b st-b" data-a="shop" data-id="${s.id}"><span class="cc-n">${esc(s.name)}</span><span class="cc-m">${esc(L(s.kind))} · ${km(s.dist)}</span></button><div class="st-m">${cs.slice(0,3).map(c=>`<button class="stc" data-a="coffee" data-id="${c.id}" style="background:${tint(c,22)}" aria-label="${esc(cName(c))}">${bag(c,30)}</button>`).join('')}${cs.length>3?`<button class="stc stx" data-a="shop" data-id="${s.id}">+${cs.length-3}</button>`:''}</div></div>`};
 let HD={c:null,s:null};const hasD=id=>{if(!LIVE)return true;if(HD.c!==C||HD.n!==C.length)HD={c:C,n:C.length,s:new Set(C.map(c=>c.s))};return HD.s.has(id)};
 const NOD=()=>'';
@@ -2022,7 +2025,7 @@ V.compare=()=>{
  const bar=(v,m)=>`<span class="cb"><b style="width:${Math.max(6,v/m*100)}%"></b></span>`;
  return back(t('Comparer','Compare'),`<button class="lnk" data-a="cmpclear" style="padding:0 6px">${t('Vider','Clear')}</button>`)+`<div class="cmpg"><div class="cmph" style="${cols}">${cs.map(c=>`<div class="hd"><button class="x" data-a="cmp" data-id="${c.id}" aria-label="${t('Retirer','Remove')} ${esc(cName(c))}">${ic(I.close,16)}</button><button data-a="coffee" data-id="${c.id}" style="display:grid;justify-items:center;gap:4px"><span style="display:grid;place-items:center;width:84px;height:96px;border-radius:16px;background:${tint(c,22)}">${bag(c,66)}</span><b>${esc(cName(c))}</b></button><small>${esc(c.shop.name)}</small></div>`).join('')}</div>
 ${r(t('Prix','Price'),c=>`${pE(c)}<span class="sub" style="font-weight:500;font-size:12px">${gT(c)}</span>`)}
-${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`<span class="${ck.length>1&&kgP(c)===minKg?'best':''}">${kgT(c)}</span>${bar(kgP(c),maxKg)}`:'')}
+${r(t('Prix au kilo','Price per kilo'),c=>kgT(c)?`${ck.length>1&&kgP(c)===minKg?`<span class="best">${kgT(c)} <i>${t('· le moins cher','· cheapest')}</i></span>`:`<span>${kgT(c)}</span>`}${bar(kgP(c),maxKg)}`:'')}
 ${r('Distance',c=>`${km(c.shop.dist)}${bar(c.shop.dist,maxD)}`)}
 ${r(t('Fraîcheur de l’info','Info freshness'),c=>freshP(c.shop))}
 ${r(t('Méthode','Method'),c=>c.uu?'—':useN(c.use))}
@@ -2253,7 +2256,9 @@ function render(anim){
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
  morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join(''));
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
- cb.innerHTML=show?`<div class="cbar${c.r==='coffee'?' low':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
+ const cbh=show?`<div class="cbar${c.r==='coffee'?' low':S.stack.length?' nt':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
+ if(show){cb.querySelector('.bye')?.remove();morphIn(cb,cbh)}else cbOut(cb);
+ main.classList.toggle('stk',S.stack.length>0&&c.r!=='coffee');
  main.classList.toggle('cbl',!!show&&c.r==='coffee');
  main.classList.toggle('cbp',!!show&&c.r!=='coffee');
  save();
