@@ -148,13 +148,12 @@ function mvFill(){
 }
 let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{if(cur().r!=='radar'||!$('#mvs'))return;if(mvD&&mvD.on)return mvSync();MVL=40;mvFill();$('#mvs .mvb').scrollTop=0},130)}
 
-/* ---------- volet de la carte : trois hauteurs (bas, milieu, haut), suivi au doigt ---------- */
-const mvSt=()=>S.mup===true?'up':S.mup?'mid':'low';
+/* ---------- volet de la carte : ouvert ou fermé. Il suit le doigt, puis termine seul sa course dans le sens du geste ---------- */
+const mvSt=()=>S.mup?'up':'low';
 /* positions en pixels, comptées depuis la position haute (les mêmes que dans plus.css) */
 function mvGeo(){
  const e=$('#mvs'),p=e&&e.parentNode;if(!e||WIDE())return null;
  const H=p.clientHeight,F=e.offsetHeight,pk=parseFloat(getComputedStyle(p).getPropertyValue('--pk'))||200,low=F-pk,at={up:0,low};
- if(H>=520)at.mid=F-H/2;
  return {e,p,H,F,pk,low,at};
 }
 const mvY=e=>{const m=getComputedStyle(e).transform;return m&&m!=='none'?new DOMMatrix(m).m42:0};
@@ -166,18 +165,16 @@ function mvCtl(g,y,tr){
 function mvPlace(){
  const g=mvGeo();
  if(!g){const p=$('#mv');if(p)p.querySelectorAll('.mapc,.maplibregl-ctrl-bottom-right').forEach(n=>n.removeAttribute('style'));return}
- if(mvSt()==='mid'&&g.at.mid===undefined){S.mup=false;g.e.classList.replace('mid','low')}
  g.e.style.transition=g.e.style.transform='';mvCtl(g,g.at[mvSt()]);
 }
 let mvE=0;
 function mvGo(st,v=0){
  const g=mvGeo();if(!g)return;
- if(g.at[st]===undefined)st='low';
  const y0=mvY(g.e),y=g.at[st],d=Math.abs(y-y0),ms=CALM()?0:Math.round(Math.max(220,Math.min(480,d/Math.max(1.1,Math.abs(v))+160))),tr=ms?`transform ${ms}ms cubic-bezier(.22,1,.36,1)`:'';
- S.mup=st==='up'?true:st==='mid'?'mid':false;
+ S.mup=st==='up';
  if(st!=='up')g.e.querySelector('.mvb').scrollTop=0;
  g.e.style.transition='none';g.e.style.transform=`translateY(${y0}px)`;void g.e.offsetHeight;
- g.e.classList.remove('up','mid','low');g.e.classList.add(st);g.e.querySelector('.mvh').setAttribute('aria-expanded',st==='up');
+ g.e.classList.remove('up','low');g.e.classList.add(st);g.e.querySelector('.mvh').setAttribute('aria-expanded',st==='up');
  g.e.style.transition=tr||'none';g.e.style.transform=`translateY(${y}px)`;mvCtl(g,y,tr);
  clearTimeout(mvE);mvE=setTimeout(()=>{if(!mvD&&g.e.isConnected)g.e.style.transition=g.e.style.transform=''},ms+40);
 }
@@ -205,10 +202,9 @@ function mvUp(){
  const D=mvD;if(!D)return;mvD=null;D.g.e.classList.remove('drag');
  if(D.on||D.mov)mvC=performance.now();
  if(!D.on){if(D.mov)mvGo(mvSt());return}
- const a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),O=Object.entries(D.g.at).sort((p,q)=>p[1]-q[1]);
- const near=(L,y)=>L.reduce((p,q)=>Math.abs(q[1]-y)<Math.abs(p[1]-y)?q:p);
- const side=Math.abs(v)>.35?O.filter(o=>v>0?o[1]>D.t:o[1]<D.t):[];
- mvGo(near(side.length?side:O,D.t+v*180)[0],v);
+ /* le dernier mouvement du doigt décide ; s'il s'est arrêté avant de lâcher, c'est le sens de tout le geste */
+ const a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),d=D.t-D.y0,w=Math.abs(v)>.06?v:Math.abs(d)>12?d:0;
+ mvGo(w?w>0?'low':'up':mvSt(),v);
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length>1){mvUp();return}const f=e.touches[0];mvDown(e.target,f.clientX,f.clientY)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!mvD)return;const f=e.touches[0];if(mvMove(f.clientX,f.clientY)&&e.cancelable)e.preventDefault()},{passive:false});

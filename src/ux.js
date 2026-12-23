@@ -144,7 +144,7 @@ function shMove(x,y){
 function shUp(){
  const D=shD;if(!D)return;shD=null;if(!D.on)return;shC=performance.now();
  const {s,d}=D,a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),c=$('#sheet .scrim'),tr=CALM()?'none':'.28s cubic-bezier(.22,1,.36,1)';
- if(v>-.2&&(d>s.offsetHeight*.38||(d>24&&v>.5))){s.style.setProperty('--dy',d+'px');s.style.transform='';closeSheet();return}
+ if(d>28&&v>-.06){s.style.setProperty('--dy',d+'px');s.style.transform='';closeSheet();return}
  s.style.transition=tr==='none'?tr:'transform '+tr;s.style.transform='';if(c){c.style.transition=tr==='none'?tr:'opacity '+tr;c.style.opacity=''}
 }
 let shC=0;

@@ -632,7 +632,6 @@ main.mapon{overflow:hidden;position:relative}
 @media (max-width:999px){.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,200px);right:auto;left:0}}
 .mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:calc(100% - 64px);background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;will-change:transform;transform:translateY(calc(100% - var(--pk,200px)))}
 .mvs::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:var(--bg)}
-.mvs.mid{transform:translateY(calc(50% - 32px))}
 .mvs.up{transform:none}
 .mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px 10px;position:relative;touch-action:none;width:100%;text-align:left;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mvs.drag,.mvs.drag *{cursor:grabbing}.mvs.drag .pc{pointer-events:none}
@@ -732,7 +731,7 @@ main.mapon{overflow:hidden;position:relative}
  .wk,.brw{max-width:680px}
  .shw{justify-content:center;align-items:center;padding:24px}.sh{width:min(560px,100%);border-radius:24px;max-height:100%;overflow:hidden}.sh .grab{display:none}
  /* carte : liste à gauche, carte à droite */
- .mvs,.mvs.mid,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;transform:none;will-change:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
+ .mvs,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;transform:none;will-change:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
  .mvh{pointer-events:none}.mvh::before,.mvh .go{display:none}
  .mvs::after{display:none}.mvs .mvb,.mvs.up .mvb{touch-action:auto;display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}
  .mv .mapw{left:400px}.mvt{left:400px}.mvr{max-width:560px}
@@ -2333,7 +2332,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=89',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=90',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2994,13 +2993,12 @@ function mvFill(){
 }
 let mvT;function mvSync(){clearTimeout(mvT);mvT=setTimeout(()=>{if(cur().r!=='radar'||!$('#mvs'))return;if(mvD&&mvD.on)return mvSync();MVL=40;mvFill();$('#mvs .mvb').scrollTop=0},130)}
 
-/* ---------- volet de la carte : trois hauteurs (bas, milieu, haut), suivi au doigt ---------- */
-const mvSt=()=>S.mup===true?'up':S.mup?'mid':'low';
+/* ---------- volet de la carte : ouvert ou fermé. Il suit le doigt, puis termine seul sa course dans le sens du geste ---------- */
+const mvSt=()=>S.mup?'up':'low';
 /* positions en pixels, comptées depuis la position haute (les mêmes que dans plus.css) */
 function mvGeo(){
  const e=$('#mvs'),p=e&&e.parentNode;if(!e||WIDE())return null;
  const H=p.clientHeight,F=e.offsetHeight,pk=parseFloat(getComputedStyle(p).getPropertyValue('--pk'))||200,low=F-pk,at={up:0,low};
- if(H>=520)at.mid=F-H/2;
  return {e,p,H,F,pk,low,at};
 }
 const mvY=e=>{const m=getComputedStyle(e).transform;return m&&m!=='none'?new DOMMatrix(m).m42:0};
@@ -3012,18 +3010,16 @@ function mvCtl(g,y,tr){
 function mvPlace(){
  const g=mvGeo();
  if(!g){const p=$('#mv');if(p)p.querySelectorAll('.mapc,.maplibregl-ctrl-bottom-right').forEach(n=>n.removeAttribute('style'));return}
- if(mvSt()==='mid'&&g.at.mid===undefined){S.mup=false;g.e.classList.replace('mid','low')}
  g.e.style.transition=g.e.style.transform='';mvCtl(g,g.at[mvSt()]);
 }
 let mvE=0;
 function mvGo(st,v=0){
  const g=mvGeo();if(!g)return;
- if(g.at[st]===undefined)st='low';
  const y0=mvY(g.e),y=g.at[st],d=Math.abs(y-y0),ms=CALM()?0:Math.round(Math.max(220,Math.min(480,d/Math.max(1.1,Math.abs(v))+160))),tr=ms?`transform ${ms}ms cubic-bezier(.22,1,.36,1)`:'';
- S.mup=st==='up'?true:st==='mid'?'mid':false;
+ S.mup=st==='up';
  if(st!=='up')g.e.querySelector('.mvb').scrollTop=0;
  g.e.style.transition='none';g.e.style.transform=`translateY(${y0}px)`;void g.e.offsetHeight;
- g.e.classList.remove('up','mid','low');g.e.classList.add(st);g.e.querySelector('.mvh').setAttribute('aria-expanded',st==='up');
+ g.e.classList.remove('up','low');g.e.classList.add(st);g.e.querySelector('.mvh').setAttribute('aria-expanded',st==='up');
  g.e.style.transition=tr||'none';g.e.style.transform=`translateY(${y}px)`;mvCtl(g,y,tr);
  clearTimeout(mvE);mvE=setTimeout(()=>{if(!mvD&&g.e.isConnected)g.e.style.transition=g.e.style.transform=''},ms+40);
 }
@@ -3051,10 +3047,9 @@ function mvUp(){
  const D=mvD;if(!D)return;mvD=null;D.g.e.classList.remove('drag');
  if(D.on||D.mov)mvC=performance.now();
  if(!D.on){if(D.mov)mvGo(mvSt());return}
- const a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),O=Object.entries(D.g.at).sort((p,q)=>p[1]-q[1]);
- const near=(L,y)=>L.reduce((p,q)=>Math.abs(q[1]-y)<Math.abs(p[1]-y)?q:p);
- const side=Math.abs(v)>.35?O.filter(o=>v>0?o[1]>D.t:o[1]<D.t):[];
- mvGo(near(side.length?side:O,D.t+v*180)[0],v);
+ /* le dernier mouvement du doigt décide ; s'il s'est arrêté avant de lâcher, c'est le sens de tout le geste */
+ const a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),d=D.t-D.y0,w=Math.abs(v)>.06?v:Math.abs(d)>12?d:0;
+ mvGo(w?w>0?'low':'up':mvSt(),v);
 }
 document.addEventListener('touchstart',e=>{if(e.touches.length>1){mvUp();return}const f=e.touches[0];mvDown(e.target,f.clientX,f.clientY)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!mvD)return;const f=e.touches[0];if(mvMove(f.clientX,f.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
@@ -3445,7 +3440,7 @@ function shMove(x,y){
 function shUp(){
  const D=shD;if(!D)return;shD=null;if(!D.on)return;shC=performance.now();
  const {s,d}=D,a=D.p[0],b=D.p[D.p.length-1],v=performance.now()-b[0]>90||b[0]===a[0]?0:(b[1]-a[1])/(b[0]-a[0]),c=$('#sheet .scrim'),tr=CALM()?'none':'.28s cubic-bezier(.22,1,.36,1)';
- if(v>-.2&&(d>s.offsetHeight*.38||(d>24&&v>.5))){s.style.setProperty('--dy',d+'px');s.style.transform='';closeSheet();return}
+ if(d>28&&v>-.06){s.style.setProperty('--dy',d+'px');s.style.transform='';closeSheet();return}
  s.style.transition=tr==='none'?tr:'transform '+tr;s.style.transform='';if(c){c.style.transition=tr==='none'?tr:'opacity '+tr;c.style.opacity=''}
 }
 let shC=0;

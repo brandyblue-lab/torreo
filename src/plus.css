@@ -55,7 +55,6 @@ main.mapon{overflow:hidden;position:relative}
 @media (max-width:999px){.mv .maplibregl-ctrl-bottom-right{bottom:var(--pk,200px);right:auto;left:0}}
 .mvs{position:absolute;left:0;right:0;bottom:0;z-index:25;height:calc(100% - 64px);background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px -10px rgb(40 20 8/.35);display:flex;flex-direction:column;will-change:transform;transform:translateY(calc(100% - var(--pk,200px)))}
 .mvs::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:var(--bg)}
-.mvs.mid{transform:translateY(calc(50% - 32px))}
 .mvs.up{transform:none}
 .mvh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px 10px;position:relative;touch-action:none;width:100%;text-align:left;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mvs.drag,.mvs.drag *{cursor:grabbing}.mvs.drag .pc{pointer-events:none}
@@ -155,7 +154,7 @@ main.mapon{overflow:hidden;position:relative}
  .wk,.brw{max-width:680px}
  .shw{justify-content:center;align-items:center;padding:24px}.sh{width:min(560px,100%);border-radius:24px;max-height:100%;overflow:hidden}.sh .grab{display:none}
  /* carte : liste à gauche, carte à droite */
- .mvs,.mvs.mid,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;transform:none;will-change:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
+ .mvs,.mvs.up{left:0;right:auto;top:0;bottom:0;width:400px;height:auto;transform:none;will-change:auto;border-radius:0;box-shadow:8px 0 28px -14px rgb(40 20 8/.35);padding-top:4px}
  .mvh{pointer-events:none}.mvh::before,.mvh .go{display:none}
  .mvs::after{display:none}.mvs .mvb,.mvs.up .mvb{touch-action:auto;display:grid;grid-auto-rows:max-content;gap:10px;align-content:start;align-items:stretch;overflow-y:auto;scrollbar-width:thin}
  .mv .mapw{left:400px}.mvt{left:400px}.mvr{max-width:560px}
