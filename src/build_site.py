@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='79'
+VER='80'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@UXCSS*/', 'ux.css')):
@@ -135,8 +135,7 @@ function glMarks(){
   Object.values(by).sort((a,b)=>b.p.length-a.p.length||(a.k<b.k?-1:1)).forEach(o=>{const c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],q=wp(c[0],c[1]),h=G.find(x=>Math.hypot(x.q[0]-q[0],x.q[1]-q[1])<r0+(x.o.p.length>40?10:0));if(h){h.o.p=h.o.p.concat(o.p);if(h.o.c!==o.c)h.o.m=1}else{G.push({q,o});g[o.k]=o}});
   Object.values(g).forEach(o=>{const n=o.p.length,c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],nm=o.c?CITIES[o.c].n:n===1?mapN(o.p[0]):'';want.set('c'+o.k+n,{ll:c,z:n,mk(){const e=document.createElement('button'),d=Math.round(Math.min(56,20+Math.sqrt(n)*4.4));e.className='cty'+(n<9||!o.c?' sm':'');e.innerHTML=`<b style="width:${d}px;height:${d}px;font-size:${d<28?11:13}px">${n}</b>${nm?`<span>${esc(nm)}</span>`:''}`;e.setAttribute('aria-label',(nm||'')+' '+pl(n,'adresse','place'));e.style.marginTop=nm&&n>=9?'8px':'0';e.onclick=ev=>{ev.stopPropagation();const la=o.p.map(s=>s.lat),lo=o.p.map(s=>s.lng);if(o.c&&!o.m)GLM.flyTo({center:[c[1],c[0]],zoom:CITIES[o.c].z-1.2,duration:900});else if(n===1)GLM.flyTo({center:[c[1],c[0]],zoom:14,duration:900});else GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:90,maxZoom:13,duration:800})};return e},an:'center'})});
  }else{
-  let Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
-  if(Q.length>320){const c=GLM.getCenter();Q=Q.sort((a,d)=>((a.lat-c.lat)**2+(a.lng-c.lng)**2)-((d.lat-c.lat)**2+(d.lng-c.lng)**2)).slice(0,320)}
+  const Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
   Q.forEach(s=>want.set('s'+s.id+GLSIG,{ll:[s.lat,s.lng],mk:()=>mkEl(s,true),an:'top-left'}));
  }
  GLK.forEach((m,k)=>{if(!want.has(k)){m.remove();GLK.delete(k)}});
@@ -170,7 +169,7 @@ function mountMapGL(){
   GLM.on('style.load',()=>{glRad();glWalk()});
   GLM.on('error',e=>{if(e&&e.error&&/webgl|context/i.test(String(e.error.message||''))){GLBAD=true}});
   GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100;if(cur().r==='radar'){glMarks();mvSync()}});
-  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6);GLEL.classList.toggle('zs',z<12.2);GLEL.classList.toggle('zm',z>=6.4)};
+  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6);GLEL.classList.toggle('zs',z<12.2);GLEL.classList.toggle('zx',z<11);GLEL.classList.toggle('zm',z>=6.4)};
   GLM.on('zoom',zc);zc();
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{

@@ -600,7 +600,9 @@ details.how summary::-webkit-details-marker{display:none}
 .mk2.cl i{opacity:.62}.mk2:hover i,.mk2:focus-visible i{transform:scale(1.12)}.mk2.t-roast:hover i,.mk2.t-roast:focus-visible i{transform:rotate(45deg) scale(1)}
 .mk2:focus-visible{outline:none}.mk2:focus-visible i{outline:3px solid #6B3F24;outline-offset:2px}
 .zl .mk2 span{display:block}.mk2:not(.lb):not(:hover):not(:focus-visible) span{display:none}
-.zs .mk2{width:20px;height:20px;margin:-10px 0 0 -10px}.zs .mk2 svg,.zs .mk2 u,.zs .mk2 em{display:none}.zs .mk2 i{border-width:2px;border-radius:50%}.zs .mk2.t-roast i{border-radius:5px}.zs .mk2.t-store i{border-radius:5px}
+.zs .mk2{--d:12px;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);will-change:auto}.zx .mk2{--d:9px}
+.zs .mk2::before{content:"";position:absolute;inset:-5px}.zs .mk2 svg,.zs .mk2 u,.zs .mk2 em{display:none}
+.zs .mk2 i{border-width:1.5px;border-radius:50%}.zs .mk2.t-roast i{border-radius:2px}.zs .mk2.t-store i{border-radius:2.5px}
 .mk2.st{width:38px;height:38px;margin:-19px 0 0 -19px;z-index:4!important}.mk2.st i{background:#3B2418;color:#F1D9A8;border-radius:50%;transform:none;font:700 16px/1 Unbounded,sans-serif;font-style:normal}
 .cty{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:3px;width:max-content;transform-origin:center;cursor:pointer}
 .cty b{display:grid;place-items:center;border-radius:50%;background:#6B3F24;color:#FFF6EA;border:3px solid rgb(255 255 255/.92);box-shadow:0 3px 10px rgb(40 20 8/.3);font:700 13px/1 Unbounded,sans-serif}
@@ -911,6 +913,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-height:480px) and (max-width:959px){.mv{--pk:64px!important}.mv .mapc{display:flex;flex-direction:row;gap:8px}}
 .mvs.up .mvb{grid-auto-rows:max-content}.mvs.up .pc{height:auto;min-height:min-content}
 .maplibregl-ctrl-attrib-button{background-color:light-dark(rgb(255 252 246/.8),#B8A694)!important}
+.zs .mk2:not(.st) i{border-width:1.5px;box-shadow:0 1px 2px rgb(20 10 4/.3)}.zx .mk2:not(.st) i{border-width:1px;box-shadow:none}.zs .mk2.mb:not(.st) i{border-width:1.5px}
 
 </style>
 </head>
@@ -2065,7 +2068,7 @@ function mountRaster(){
   const [mx,my]=toScr(h[0],h[1]);me.style.transform=`translate(${mx.toFixed(1)}px,${my.toFixed(1)}px)`;
   const mpp=156543.03*Math.cos(h[0]*Math.PI/180)/2**st.z,r=S.f.radius*1000/mpp;
   rad.style.transform=`translate(${(mx-r).toFixed(1)}px,${(my-r).toFixed(1)}px)`;rad.style.width=rad.style.height=(2*r).toFixed(1)+'px';
-  el.classList.toggle('zl',st.z>=14.6);el.classList.toggle('zl2',st.z>=15.6);
+  el.classList.toggle('zl',st.z>=14.6);el.classList.toggle('zl2',st.z>=15.6);el.classList.toggle('zs',st.z<13.2);el.classList.toggle('zx',st.z<12);
   clearTimeout(setT);setT=setTimeout(settle,160);
  }
  let setT=0;const settle=()=>{if(!el.isConnected||!W||typeof labels!=='function')return;const p=toLL(0,Hh),q=toLL(W,0);RBB=[p[0],p[1],q[0],q[1]];if(st.z>=14.6)labels(mks.map(([e,la,lo])=>{const [x,y]=toScr(la,lo);return {e,x,y}}),W,Hh,toScr(h[0],h[1]));mvSync()};
@@ -2299,8 +2302,7 @@ function glMarks(){
   Object.values(by).sort((a,b)=>b.p.length-a.p.length||(a.k<b.k?-1:1)).forEach(o=>{const c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],q=wp(c[0],c[1]),h=G.find(x=>Math.hypot(x.q[0]-q[0],x.q[1]-q[1])<r0+(x.o.p.length>40?10:0));if(h){h.o.p=h.o.p.concat(o.p);if(h.o.c!==o.c)h.o.m=1}else{G.push({q,o});g[o.k]=o}});
   Object.values(g).forEach(o=>{const n=o.p.length,c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],nm=o.c?CITIES[o.c].n:n===1?mapN(o.p[0]):'';want.set('c'+o.k+n,{ll:c,z:n,mk(){const e=document.createElement('button'),d=Math.round(Math.min(56,20+Math.sqrt(n)*4.4));e.className='cty'+(n<9||!o.c?' sm':'');e.innerHTML=`<b style="width:${d}px;height:${d}px;font-size:${d<28?11:13}px">${n}</b>${nm?`<span>${esc(nm)}</span>`:''}`;e.setAttribute('aria-label',(nm||'')+' '+pl(n,'adresse','place'));e.style.marginTop=nm&&n>=9?'8px':'0';e.onclick=ev=>{ev.stopPropagation();const la=o.p.map(s=>s.lat),lo=o.p.map(s=>s.lng);if(o.c&&!o.m)GLM.flyTo({center:[c[1],c[0]],zoom:CITIES[o.c].z-1.2,duration:900});else if(n===1)GLM.flyTo({center:[c[1],c[0]],zoom:14,duration:900});else GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:90,maxZoom:13,duration:800})};return e},an:'center'})});
  }else{
-  let Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
-  if(Q.length>320){const c=GLM.getCenter();Q=Q.sort((a,d)=>((a.lat-c.lat)**2+(a.lng-c.lng)**2)-((d.lat-c.lat)**2+(d.lng-c.lng)**2)).slice(0,320)}
+  const Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
   Q.forEach(s=>want.set('s'+s.id+GLSIG,{ll:[s.lat,s.lng],mk:()=>mkEl(s,true),an:'top-left'}));
  }
  GLK.forEach((m,k)=>{if(!want.has(k)){m.remove();GLK.delete(k)}});
@@ -2320,7 +2322,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=79',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=80',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2334,7 +2336,7 @@ function mountMapGL(){
   GLM.on('style.load',()=>{glRad();glWalk()});
   GLM.on('error',e=>{if(e&&e.error&&/webgl|context/i.test(String(e.error.message||''))){GLBAD=true}});
   GLM.on('moveend',()=>{const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.mz=Math.round(GLM.getZoom()*100)/100;if(cur().r==='radar'){glMarks();mvSync()}});
-  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6);GLEL.classList.toggle('zs',z<12.2);GLEL.classList.toggle('zm',z>=6.4)};
+  const zc=()=>{const z=GLM.getZoom();GLEL.classList.toggle('zl',z>=14.6);GLEL.classList.toggle('zl2',z>=15.6);GLEL.classList.toggle('zs',z<12.2);GLEL.classList.toggle('zx',z<11);GLEL.classList.toggle('zm',z>=6.4)};
   GLM.on('zoom',zc);zc();
   GLM.on('click',e=>{if(!S.pick)return;const c=GLM.getCenter();S.mc=[c.lat,c.lng];S.locSet=true;S.loc={n:t('Repère sur la carte','Pin on the map'),lat:e.lngLat.lat,lng:e.lngLat.lng};S.pick=false;render();toast(t('Repère placé','Pin dropped'))});
  }else{
