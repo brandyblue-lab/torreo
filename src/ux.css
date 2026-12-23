@@ -213,3 +213,4 @@ main.in-z .dh,main.in-z .covb>.av{z-index:3}
 /* téléphone couché : rien sous l’encoche */
 .stage{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);box-sizing:border-box}
 .cdj-b{min-width:0}.cdj-b b{overflow-wrap:anywhere}@media(max-width:374px){.cdj{grid-template-columns:104px minmax(0,1fr)}.cdj b{font-size:15.5px}}
+.hmap img.hms{inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:none!important;transition:opacity .6s}.hmap img.hms.ld{opacity:1}

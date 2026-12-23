@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='96'
+VER='97'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css')):
@@ -159,7 +159,7 @@ let GLSIG='';
 /* zoom d'ouverture : assez large pour voir au moins 6 adresses, assez près pour lire les symboles */
 function glZ(){const d=places2(S.ml||'all',{}).map(s=>s.dist).sort((a,b)=>a-b)[5]||20,w=Math.min(GLEL&&GLEL.clientWidth||380,520);return Math.max(8,Math.min(13.4,Math.log2(40075*Math.cos(here()[0]*Math.PI/180)*w/(512*2.3*Math.max(.3,d)))))}
 function mountMap(){if(glOK()&&mountMapGL())return;mountRaster()}
-window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
+window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();

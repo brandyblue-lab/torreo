@@ -225,3 +225,30 @@ renderSheet=function(first){const b=$('#sheet'),w=!first&&!b.hidden?segs(b):null
 /* le sachet ajouté rejoint le comparateur */
 {const o=A.cmp;A.cmp=e=>{const id=e.dataset.id,had=S.cmp.includes(id),h=$('#main .dh>.bag,#main .dh>.ph'),b=e.getBoundingClientRect(),r=h&&h.getBoundingClientRect();o(e);
  if(had||CALM()||!S.cmp.includes(id))return;const x=[...document.querySelectorAll('#cbar .mini>span')].pop();if(x)flyFrom(x,r&&r.bottom>60?r:b,460)}}
+
+/* ---------- fond de carte de l'accueil ----------
+   Les images de tiles/ ne couvrent que quelques villes. Une vue sans texte est donc dessinée une fois par MapLibre
+   autour de la position, partout en France, puis gardée en image. En attendant, ou sans WebGL : tiles/ ou des cercles. */
+const HM=new Map,HMC='torreo-carte';let HMB='',HMT=0;
+const hmKey=()=>{const e=$('.hmap'),h=here(),w=e?e.clientWidth:HM.w||0,g=e?e.clientHeight:HM.h||0;if(!w||!g)return '';HM.w=w;HM.h=g;return [h[0].toFixed(4),h[1].toFixed(4),w,g,isDark()?'n':'j'].join('_')};
+const hmUrl=()=>HM.get(hmKey())||'';
+function hmShow(k,b){
+ if(!HM.has(k)){HM.forEach((u,x)=>{if(HM.size>5){URL.revokeObjectURL(u);HM.delete(x)}});HM.set(k,URL.createObjectURL(b))}
+ const e=$('.hmap');if(!e||hmKey()!==k)return;const i=new Image;i.className='hms';i.alt='';i.onload=()=>{if(!e.isConnected||e.querySelector('.hms'))return;e.prepend(i);requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add('ld')));setTimeout(()=>e.querySelectorAll('img:not(.hms)').forEach(x=>x.remove()),500)};i.src=HM.get(k);
+}
+async function hmMake(){
+ const k=hmKey(),e=$('.hmap');if(!k||!e||e.querySelector('.hms')||HMB===k||SPLASH_ON)return;const u='carte-accueil/'+k;
+ try{const c=await caches.open(HMC),r=await c.match(u);if(r)return hmShow(k,await r.blob())}catch(x){}
+ if(HMB||!glOK()||!navigator.onLine)return;HMB=k;
+ const [,,w,g]=k.split('_'),h=here(),box=document.createElement('div');box.style.cssText=`position:fixed;left:-9999px;top:0;width:${w}px;height:${g}px;visibility:hidden`;document.body.appendChild(box);let m=null;
+ const off=()=>{if(!box.isConnected)return;clearTimeout(to);try{m&&m.remove()}catch(x){}box.remove();HMB='';if(hmKey()&&hmKey()!==k)hmSoon()},to=setTimeout(off,15000);
+ try{
+  const st=await (await fetch('map/torreo-'+(isDark()?'dark':'light')+'.json')).json();st.layers=st.layers.filter(l=>l.type!=='symbol');
+  m=new maplibregl.Map({container:box,style:st,center:[h[1],h[0]],zoom:12,interactive:false,attributionControl:false,preserveDrawingBuffer:true,fadeDuration:0,pixelRatio:Math.min(devicePixelRatio||1,2)});
+  let ko=0;m.on('error',()=>{ko=1});
+  m.once('idle',()=>{if(ko)return off();m.getCanvas().toBlob(async b=>{if(b){hmShow(k,b);try{const c=await caches.open(HMC);for(const q of (await c.keys()).slice(0,-5))await c.delete(q);await c.put(u,new Response(b))}catch(x){}}off()},'image/jpeg',.86)});
+ }catch(x){off()}
+}
+function hmSoon(){clearTimeout(HMT);HMT=setTimeout(()=>{if(SPLASH_ON||$('#intro')){hmSoon();return}hmMake()},400)}
+{const r=render;render=function(a){r(a);if(cur().r==='discover')hmSoon()}}
+addEventListener('resize',()=>{if($('.hmap'))hmSoon()});
