@@ -824,12 +824,6 @@ main.in-r .wkh i b{animation:grow .5s .15s var(--ease) backwards;transform-origi
 .surp{display:grid;gap:8px;justify-items:start}.surp .covf{width:100%;border-radius:18px;height:178px}.surp h3{font-size:19px;margin-top:6px}
 
 /* ================= Carnet : badges ================= */
-.bdgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}
-.bdgs div{display:grid;justify-items:center;text-align:center;gap:2px;align-content:start}
-.bdgs span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;color:var(--mu);background:radial-gradient(circle closest-side,var(--sf) 86%,transparent 87%),conic-gradient(var(--br) calc(var(--p)*1%),var(--ln) 0)}
-.bdgs .ok span{color:light-dark(#fff,#2B1C13);background:radial-gradient(circle closest-side,light-dark(#6B3F24,#E0B27E) 84%,var(--bg) 85% 91%,light-dark(#6B3F24,#E0B27E) 92%)}
-.bdgs b{font-size:12px;line-height:1.25}.bdgs small{font-size:11.5px;color:var(--mu)}
-.bdgs div:not(.ok) b{color:var(--mu)}
 
 /* ================= Micro-animations ================= */
 .btn,.ibtn,.chip,.lc,.row,.cc,.gd,.cyc,.atl button,.nb3 button,.go,.locp,.tbtn,.duo button,.cdj,.int button,.pc,.vote button,.mapc button,.seg button,.ownr,.lsw button,.srch{transition:transform .18s var(--ease),background-color .18s,border-color .18s,color .18s,box-shadow .2s}
@@ -896,7 +890,7 @@ details.how summary svg{transition:transform .22s var(--ease)}details.how[open] 
  .cols{columns:2;column-gap:16px;padding:0 18px;margin-top:16px}.cols>*{break-inside:avoid;margin:0 0 16px!important;width:100%!important}
  .duo b{font-size:17px}.duo button{grid-template-columns:auto 1fr;column-gap:18px;align-items:center;align-content:center}.duo .bi{grid-row:1/3;margin:0}.duo b{align-self:end}.duo small{align-self:start}
  .cdj{grid-template-columns:200px minmax(0,1fr)}
- .cdj b{font-size:19px}.bdgs{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .cdj b{font-size:19px}
  .grp,.rstb{max-width:720px}
 }
 
@@ -2325,7 +2319,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=76',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=77',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -3126,7 +3120,6 @@ V.follow=()=>{
  return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
 <div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
 ${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
-${badgesHTML()}
 <div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
 };
 
@@ -3282,12 +3275,6 @@ function pickSurprise(){
 }
 const skel=(n,h)=>`<div class="hs" aria-hidden="true">${`<span class="sk" style="width:${h>120?164:272}px;height:${h}px"></span>`.repeat(n)}</div>`;
 
-/* ---------- badges du carnet ---------- */
-function badgesV(){
- const v=Object.entries(S.vis||{}).map(x=>[shop(x[0]),x[1]]).filter(x=>x[0]),n=v.length,ci=new Set(v.map(x=>x[0].ck||cityOf(x[0]))).size,ro=v.filter(x=>LENS.roast.f(x[0])).length,st=v.filter(x=>x[0].k==='shop').length,no=v.filter(x=>x[1].r).length,wr=v.filter(x=>x[1].n).length;
- return [['cup',t('Première tasse','First cup'),n,1],['pin',t('Habitué','Regular'),n,5],['star',t('Fin palais','Fine palate'),no,5],['flame',t('Nez au-dessus du feu','Close to the fire'),ro,3],['walk',t('Tour de France','Tour de France'),ci,5],['bag',t('Chasseur de sachets','Bag hunter'),st,2],['book',t('Plume caféinée','Caffeinated pen'),wr,5],['trophy',t('Grand explorateur','Great explorer'),n,25]];
-}
-const badgesHTML=()=>`<section class="sec">${secH(t('Badges','Badges'))}<div class="bdgs">${badgesV().map(b=>{const ok=b[2]>=b[3];return `<div class="${ok?'ok':''}"><span style="--p:${Math.min(100,b[2]/b[3]*100)}">${ic(I[b[0]],22,2)}</span><b>${b[1]}</b><small>${ok?t('Obtenu','Earned'):Math.min(b[2],b[3])+' / '+b[3]}</small></div>`}).join('')}</div></section>`;
 
 /* ---------- fenêtres ---------- */
 function uxSheet(k,id){
@@ -3329,7 +3316,7 @@ wrapA('dose',()=>fx('.dos .st b','fx-num',260));
 wrapA('vrate',e=>{document.querySelectorAll('.star button').forEach((b,i)=>{if(i<VR)setTimeout(()=>fxEl(b,'fx-pop'),i*45)})});
 wrapA('mapme',()=>fx('.mapc [data-a=mapme]','fx-pop'));
 wrapA('walkmix',()=>document.querySelectorAll('.wks').forEach((x,i)=>{if(!CALM())x.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}));
-wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9);const g=badgesV().filter(b=>b[2]===b[3]).pop();if(g&&g[0]&&S.bdgSeen!==g[1]){S.bdgSeen=g[1];setTimeout(()=>toast(t('Badge obtenu : ','Badge earned: ')+g[1]),2700)}});
+wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9)});
 wrapA('shop',e=>{const id=e.dataset.id;S.rec=[id].concat((S.rec||[]).filter(x=>x!==id)).slice(0,10)});
 Object.assign(A,{
  shall:e=>{S.shAll=e.dataset.id;render()},

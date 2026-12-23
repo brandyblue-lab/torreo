@@ -288,7 +288,6 @@ V.follow=()=>{
  return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
 <div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
 ${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
-${badgesHTML()}
 <div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
 };
 

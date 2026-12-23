@@ -66,12 +66,6 @@ function pickSurprise(){
 }
 const skel=(n,h)=>`<div class="hs" aria-hidden="true">${`<span class="sk" style="width:${h>120?164:272}px;height:${h}px"></span>`.repeat(n)}</div>`;
 
-/* ---------- badges du carnet ---------- */
-function badgesV(){
- const v=Object.entries(S.vis||{}).map(x=>[shop(x[0]),x[1]]).filter(x=>x[0]),n=v.length,ci=new Set(v.map(x=>x[0].ck||cityOf(x[0]))).size,ro=v.filter(x=>LENS.roast.f(x[0])).length,st=v.filter(x=>x[0].k==='shop').length,no=v.filter(x=>x[1].r).length,wr=v.filter(x=>x[1].n).length;
- return [['cup',t('Première tasse','First cup'),n,1],['pin',t('Habitué','Regular'),n,5],['star',t('Fin palais','Fine palate'),no,5],['flame',t('Nez au-dessus du feu','Close to the fire'),ro,3],['walk',t('Tour de France','Tour de France'),ci,5],['bag',t('Chasseur de sachets','Bag hunter'),st,2],['book',t('Plume caféinée','Caffeinated pen'),wr,5],['trophy',t('Grand explorateur','Great explorer'),n,25]];
-}
-const badgesHTML=()=>`<section class="sec">${secH(t('Badges','Badges'))}<div class="bdgs">${badgesV().map(b=>{const ok=b[2]>=b[3];return `<div class="${ok?'ok':''}"><span style="--p:${Math.min(100,b[2]/b[3]*100)}">${ic(I[b[0]],22,2)}</span><b>${b[1]}</b><small>${ok?t('Obtenu','Earned'):Math.min(b[2],b[3])+' / '+b[3]}</small></div>`}).join('')}</div></section>`;
 
 /* ---------- fenêtres ---------- */
 function uxSheet(k,id){
@@ -113,7 +107,7 @@ wrapA('dose',()=>fx('.dos .st b','fx-num',260));
 wrapA('vrate',e=>{document.querySelectorAll('.star button').forEach((b,i)=>{if(i<VR)setTimeout(()=>fxEl(b,'fx-pop'),i*45)})});
 wrapA('mapme',()=>fx('.mapc [data-a=mapme]','fx-pop'));
 wrapA('walkmix',()=>document.querySelectorAll('.wks').forEach((x,i)=>{if(!CALM())x.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}));
-wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9);const g=badgesV().filter(b=>b[2]===b[3]).pop();if(g&&g[0]&&S.bdgSeen!==g[1]){S.bdgSeen=g[1];setTimeout(()=>toast(t('Badge obtenu : ','Badge earned: ')+g[1]),2700)}});
+wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9)});
 wrapA('shop',e=>{const id=e.dataset.id;S.rec=[id].concat((S.rec||[]).filter(x=>x!==id)).slice(0,10)});
 Object.assign(A,{
  shall:e=>{S.shAll=e.dataset.id;render()},
