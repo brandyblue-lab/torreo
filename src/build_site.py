@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='91'
+VER='92'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css')):
@@ -116,7 +116,10 @@ function glRad(){
  GLM.addLayer({id:'rad-f',type:'fill',source:'rad',paint:{'fill-color':isDark()?'#D9A877':'#6B3F24','fill-opacity':.05}});
  GLM.addLayer({id:'rad-l',type:'line',source:'rad',paint:{'line-color':isDark()?'#D9A877':'#3B2418','line-opacity':.5,'line-width':1.5,'line-dasharray':[3,2]}});
 }
-const glB=()=>[[-12,38.5],[16,54]];
+/* limites larges : la vue doit pouvoir glisser même quand toute la France tient à l'écran, et atteindre l'outre-mer */
+const glB=()=>[[-179.9,-58],[179.9,72]];
+/* toute la France dans la partie visible : sous les filtres, au-dessus du volet, à gauche des boutons */
+function glFr(ms){const g=mvGeo();GLM.fitBounds([[-5.1,41.35],[9.6,51.1]],{padding:g?{top:Math.min(128,g.H*.37),bottom:g.pk+14,left:20,right:g.H<480?20:62}:{top:120,bottom:30,left:30,right:80},duration:ms})}
 function glWalk(){
  if(!GLM||!GLM.isStyleLoaded())return;
  const w=WK(),h=here(),d={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:w.length?[[h[1],h[0]]].concat(w.map(i=>{const s=shopRaw(i);return s?[s.lng,s.lat]:null}).filter(Boolean)):[]}},src=GLM.getSource('walk');
@@ -133,14 +136,20 @@ function glMarks(){
   /* regroupement en pixels : les grandes villes d'abord, puis tout ce qui tombe trop près rejoint le groupe */
   const g={},r0=z<6?40:46,wp=(la,lo)=>wpx(la,lo,z+1),G=[],by={};P.forEach(s=>{const k=s.ck||'z'+s.id;(by[k]=by[k]||{k,c:s.ck,p:[]}).p.push(s)});
   Object.values(by).sort((a,b)=>b.p.length-a.p.length||(a.k<b.k?-1:1)).forEach(o=>{const c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],q=wp(c[0],c[1]),h=G.find(x=>Math.hypot(x.q[0]-q[0],x.q[1]-q[1])<r0+(x.o.p.length>40?10:0));if(h){h.o.p=h.o.p.concat(o.p);if(h.o.c!==o.c)h.o.m=1}else{G.push({q,o});g[o.k]=o}});
-  Object.values(g).forEach(o=>{const n=o.p.length,c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],nm=o.c?CITIES[o.c].n:n===1?mapN(o.p[0]):'';want.set('c'+o.k+n,{ll:c,z:n,mk(){const e=document.createElement('button'),d=Math.round(Math.min(56,20+Math.sqrt(n)*4.4));e.className='cty'+(n<9||!o.c?' sm':'');e.innerHTML=`<b style="width:${d}px;height:${d}px;font-size:${d<28?11:13}px">${n}</b>${nm?`<span>${esc(nm)}</span>`:''}`;e.setAttribute('aria-label',(nm||'')+' '+pl(n,'adresse','place'));e.style.marginTop=nm&&n>=9?'8px':'0';e.onclick=ev=>{ev.stopPropagation();const la=o.p.map(s=>s.lat),lo=o.p.map(s=>s.lng);if(o.c&&!o.m)GLM.flyTo({center:[c[1],c[0]],zoom:CITIES[o.c].z-1.2,duration:900});else if(n===1)GLM.flyTo({center:[c[1],c[0]],zoom:14,duration:900});else GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:90,maxZoom:13,duration:800})};return e},an:'center'})});
+  Object.values(g).forEach(o=>{const n=o.p.length,c=o.c?CITIES[o.c].c:[o.p[0].lat,o.p[0].lng],nm=o.c?CITIES[o.c].n:n===1?mapN(o.p[0]):'';want.set('c'+o.k+n+(z<6?'p':''),{ll:c,z:n,mk(){const e=document.createElement('button'),d=Math.round(z<6?Math.min(42,18+Math.sqrt(n)*2.6):Math.min(56,20+Math.sqrt(n)*4.4));e.className='cty'+(n<9||!o.c?' sm':'');e.innerHTML=`<b style="width:${d}px;height:${d}px;font-size:${d<28?10.5:d<40||n>999?11.5:13}px">${n}</b>${nm?`<span>${esc(nm)}</span>`:''}`;e.setAttribute('aria-label',(nm||'')+' '+pl(n,'adresse','place'));e.style.marginTop=nm&&n>=9?'8px':'0';e.onclick=ev=>{ev.stopPropagation();const la=o.p.map(s=>s.lat),lo=o.p.map(s=>s.lng);if(o.c&&!o.m)GLM.flyTo({center:[c[1],c[0]],zoom:CITIES[o.c].z-1.2,duration:900});else if(n===1)GLM.flyTo({center:[c[1],c[0]],zoom:14,duration:900});else GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:90,maxZoom:13,duration:800})};return e},an:'center'})});
  }else{
   const Q=P.filter(s=>s.lng>b.getWest()-px&&s.lng<b.getEast()+px&&s.lat>b.getSouth()-py&&s.lat<b.getNorth()+py);
   Q.forEach(s=>want.set('s'+s.id+GLSIG,{ll:[s.lat,s.lng],mk:()=>mkEl(s,true),an:'top-left'}));
  }
  GLK.forEach((m,k)=>{if(!want.has(k)){m.remove();GLK.delete(k)}});
  want.forEach((o,k)=>{if(GLK.has(k))return;const e=o.mk(),zi=e.style.zIndex,m=new maplibregl.Marker({element:e,anchor:o.an}).setLngLat([o.ll[1],o.ll[0]]).addTo(GLM);if(zi)m.getElement().style.zIndex=zi;else if(o.z)m.getElement().style.zIndex=o.z;GLK.set(k,m)});
- glLab();
+ glLab();glCty();
+}
+/* noms de villes : les plus fournies d'abord, seulement s'ils ne recouvrent ni un autre nom ni une pastille */
+function glCty(){
+ const A=[],T=[],hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];LCX.font='600 11.5px Inter,sans-serif';
+ GLK.forEach(m=>{const e=m.getElement();if(!e.classList.contains('cty'))return;const q=GLM.project(m.getLngLat()),b=e.firstElementChild,s=e.querySelector('span'),r=parseFloat(b.style.width)/2;A.push({e,s,n:+b.textContent,x:q.x,y:q.y,r,w:s?LCX.measureText(s.textContent).width/2+7:0})});
+ A.sort((a,b)=>b.n-a.n).forEach(o=>{if(!o.s)return;const q=[o.x-o.w,o.y+o.r,o.x+o.w,o.y+o.r+19],ok=!T.some(z=>hit(q,z))&&!A.some(z=>z!==o&&hit(q,[z.x-z.r,z.y-z.r,z.x+z.r,z.y+z.r]));o.e.classList.toggle('nl',!ok);if(ok&&!(o.e.classList.contains('sm')&&GLM.getZoom()<6.4))T.push(q)});
 }
 function glLab(){
  if(!GLM||GLM.getZoom()<14.6)return;
@@ -160,7 +169,7 @@ function mountMapGL(){
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
   try{
-   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||glZ(),minZoom:4.3,maxZoom:18.5,
+   GLM=new maplibregl.Map({container:GLEL,style:sty,center:[c0[1],c0[0]],zoom:S.mz||glZ(),minZoom:2.6,maxZoom:18.5,
     maxBounds:glB(),attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,cooperativeGestures:false});
   }catch(e){GLBAD=true;GLM=null;GLEL.remove();GLEL=null;return false}
   GLSTY=sty;
@@ -190,7 +199,9 @@ function mountMapGL(){
  GLME.setLngLat([h[1],h[0]]).addTo(GLM);GLME.getElement().style.zIndex=3;
  glRad();glWalk();
  if(S.fitW&&WK().length){S.fitW=false;const w=WK().map(shopRaw).filter(Boolean),la=w.map(s=>s.lat).concat(h[0]),lo=w.map(s=>s.lng).concat(h[1]);GLM.resize();GLM.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:150,bottom:220,left:50,right:70},maxZoom:16,duration:0})}
- MAP={gl:true,france(){GLM.fitBounds([[-4.9,42.2],[8.3,51.1]],{padding:{top:110,bottom:190,left:14,right:14},duration:900})},fly(c,z){GLM.flyTo({center:[c[1],c[0]],zoom:Math.max(z||14,12),duration:900})},destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(14.2,GLM.getZoom())})}};
+ /* la barre d'onglets n'a sa place qu'à l'image suivante : on recadre alors sur la vraie hauteur */
+ if(S.fitF){S.fitF=false;GLM.resize();glFr(0);requestAnimationFrame(()=>{if(GLM&&cur().r==='radar'){GLM.resize();glFr(0)}})}
+ MAP={gl:true,france(){if(S.mup)mvGo('low');glFr(CALM()?0:900)},fly(c,z){GLM.flyTo({center:[c[1],c[0]],zoom:Math.max(z||14,12),duration:900})},destroy(){MAP=null},zoom(d){GLM.easeTo({zoom:GLM.getZoom()+d,duration:250})},center(){const h=here();GLM.easeTo({center:[h[1],h[0]],zoom:Math.max(14.2,GLM.getZoom())})}};
  glLab();mvSync();
  return true;
 }

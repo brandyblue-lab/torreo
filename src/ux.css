@@ -176,3 +176,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .zs .mk2:not(.st) i{border-width:1.5px;box-shadow:0 1px 2px rgb(20 10 4/.3)}.zx .mk2:not(.st) i{border-width:1px;box-shadow:none}.zs .mk2.mb:not(.st) i{border-width:1.5px}
 /* pas de voile gris au toucher : chaque élément a déjà son propre retour visuel */
 html{-webkit-tap-highlight-color:transparent}
+.cty.nl span{visibility:hidden}.cty.nl:hover span,.cty.nl:focus-visible span{visibility:visible}
+.accb{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.lnk.accd{font-size:12.5px;font-weight:400;color:var(--mu)}
