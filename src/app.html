@@ -2399,7 +2399,7 @@ function applyLive(shops,coffees,meta){
 }
 function demoMode(){LOADING=false;if(!LIVE){SHOPS=DEMO_SHOPS;C=DEMO_C}render()}
 function dataNote(){
- if(LIVE)return `<p class="note">${t('Données réelles : adresses © contributeurs OpenStreetMap (ODbL), Overture Maps Foundation et Base Adresse Nationale, cafés relevés sur les boutiques en ligne','Real data: addresses © OpenStreetMap contributors (ODbL), Overture Maps Foundation and Base Adresse Nationale, coffees read from the online shops')}${META&&META.lastRun?' · '+t('dernier relevé ','last run ')+ago((Date.now()-Date.parse(META.lastRun))/3.6e6):''}.</p>`;
+ if(LIVE)return `<p class="note">${t('Données réelles : adresses © contributeurs OpenStreetMap (ODbL), Overture Maps Foundation, Foursquare Open Source Places et Base Adresse Nationale, cafés relevés sur les boutiques en ligne','Real data: addresses © OpenStreetMap contributors (ODbL), Overture Maps Foundation, Foursquare Open Source Places and Base Adresse Nationale, coffees read from the online shops')}${META&&META.lastRun?' · '+t('dernier relevé ','last run ')+ago((Date.now()-Date.parse(META.lastRun))/3.6e6):''}.</p>`;
  return `<p class="note">${LOADING?t('Chargement des données réelles…','Loading real data…'):t('Coffee shops, cafés et stocks fictifs : données de démonstration.','Coffee shops, coffees and stock are fictional: demo data.')}</p>`;
 }
 (async()=>{
