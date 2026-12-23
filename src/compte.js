@@ -1,8 +1,8 @@
 /* ================= Compte visiteur : le carnet et les goûts suivent la personne d'un appareil à l'autre =================
    Connexion par e-mail, sans mot de passe (Supabase Auth). Données : table user_state, une ligne par compte, lisible par lui seul.
    Sans compte, tout reste sur l'appareil. La position n'est jamais envoyée. */
-/* false : comptes masqués, sauf sur un appareil où l'on a ouvert torreo.fr/?comptes=1. Passer à true quand l'envoi d'e-mails est réglé dans Supabase. */
-const COMPTES_OUVERTS=false;
+/* Comptes ouverts à tous depuis le 23 décembre 2026. false : comptes masqués, sauf sur un appareil où l'on a ouvert torreo.fr/?comptes=1. */
+const COMPTES_OUVERTS=true;
 const COMPTES=(()=>{if(!ONLINE)return false;if(COMPTES_OUVERTS)return true;try{if(new URLSearchParams(location.search).get('comptes')==='1')localStorage.setItem('torreo.comptes','1');return localStorage.getItem('torreo.comptes')==='1'}catch(e){return false}})();
 const BKEY='torreo.base',SETS=['favs','follows','read'],MAPS=['vis','votes'],VALS=['prefs','notif','lang','theme','tasteSet','radSet'];
 let ACC={sent:'',busy:false,st:''},SYT=0,SYB=null,SYAGAIN=false,SYAT=0;
