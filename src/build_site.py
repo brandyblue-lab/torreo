@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='81'
+VER='82'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@UXCSS*/', 'ux.css')):
@@ -33,11 +33,11 @@ rep('<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="https://torreo.fr/">\n'
     '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Torréo","url":"https://torreo.fr/","inLanguage":["fr","en"],"description":"Coffee shops, brûleries, boutiques et cafés en grains de spécialité en France."}</script>\n'
     '<meta property="og:description" content="Où boire, acheter et préparer du café de spécialité, partout en France.">\n'
-    '<meta property="og:image" content="https://torreo.fr/icons/og.png?v=hexagone">\n'
+    '<meta property="og:image" content="https://torreo.fr/icons/og.png?v=hexagone2">\n'
     '<meta property="og:url" content="https://torreo.fr/">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
-    '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=hexagone">\n'
-    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=hexagone">\n'
+    '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=hexagone2">\n'
+    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=hexagone2">\n'
     '<link rel="preload" href="vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
     '<link rel="preload" href="vendor/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
     '<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">\n'

@@ -17,11 +17,11 @@
 <link rel="canonical" href="https://torreo.fr/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Torréo","url":"https://torreo.fr/","inLanguage":["fr","en"],"description":"Coffee shops, brûleries, boutiques et cafés en grains de spécialité en France."}</script>
 <meta property="og:description" content="Où boire, acheter et préparer du café de spécialité, partout en France.">
-<meta property="og:image" content="https://torreo.fr/icons/og.png?v=hexagone">
+<meta property="og:image" content="https://torreo.fr/icons/og.png?v=hexagone2">
 <meta property="og:url" content="https://torreo.fr/">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=hexagone">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=hexagone">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=hexagone2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=hexagone2">
 <link rel="preload" href="vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">
@@ -74,7 +74,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 .stage{height:100%;display:flex;justify-content:center;align-items:center;gap:64px}
 .pitch{display:none;color:#F5EBDD;max-width:380px}
 .pitch .lock{display:flex;align-items:center;gap:14px;color:#fff}
-.pitch .lock b{font-size:62px;line-height:1}
+.pitch .lock b{font:700 52px/1 Unbounded,sans-serif;letter-spacing:-.03em}
 .pitch p{font-size:17px;line-height:1.55;color:#E8D5B8;margin:22px 0 26px}
 .pitch ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px;color:#EEE0CB}
 .pitch li{display:flex;gap:10px;align-items:flex-start}
@@ -138,8 +138,7 @@ main.fade{animation:fd .2s ease}
 /* top bars */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--logo)}
-.wm{display:block;height:0.93em;width:auto}
-.brand b{font-size:27px;line-height:1;color:var(--ink)}
+.brand b{font:700 21px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--ink)}
 .locp{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:13px;font-weight:600;max-width:60%}
 .locp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -549,7 +548,7 @@ details.how summary::-webkit-details-marker{display:none}
 @keyframes splbob{0%{transform:scale(1)}18%{transform:scale(.82)}30%{transform:scale(.9)}40%{transform:scale(.86)}100%{transform:scale(9);opacity:0}}
 @keyframes splfade{to{opacity:0;transform:translateY(8px)}}
 .splc{display:grid;justify-items:center;gap:6px;animation:splin .35s ease-out both}.splc .sonar{width:min(64vw,240px)}
-.splb{display:flex;align-items:center;gap:9px}.splb b{font-size:33px;line-height:1;color:#fff}
+.splb{display:flex;align-items:center;gap:9px}.splb b{font:700 24px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff}
 @keyframes splin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .obs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .obs::-webkit-scrollbar{display:none}
@@ -1794,10 +1793,9 @@ const I={back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M9 6l6 6-6 6"/>',down
  share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',gps:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const heartF=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${I.heart}</svg>`;
-/* logo : le grain de l'Hexagone (fente transparente) et le mot « torréo » tracé */
+/* logo : le grain de l'Hexagone (fente transparente) ; le mot « torréo » est écrit en Unbounded */
 const HEXG='M25.24 1.83 28.41 3.64Q26.52 6.37 25.23 9.49Q23.32 14.13 21.78 23.64Q20.32 32.63 18.61 36.8Q17.44 39.65 15.67 42.12L5.26 36.17Q4 35.45 4 34V14Q4 12.55 5.26 11.83L22.76 1.83Q24 1.12 25.24 1.83ZM32.33 5.88 42.74 11.83Q44 12.55 44 14V34Q44 35.45 42.74 36.17L25.24 46.17Q24 46.88 22.76 46.17L19.59 44.36Q21.48 41.63 22.77 38.51Q24.68 33.87 26.22 24.36Q27.68 15.37 29.39 11.2Q30.56 8.35 32.33 5.88Z';
 const mark=(s=28,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path fill="${c}" d="${HEXG}"/></svg>`;
-const wordm=()=>`<svg class="wm" viewBox="0 0 2938 929" role="img" aria-label="Torréo"><path fill="currentColor" d="M247 740Q196 740 160 724Q125 709 108 678Q90 647 90 603V320H21V201H95L129 47H253V201H356V320H253V563Q253 591 264 606Q275 621 304 621H356V723Q343 727 324 732Q304 736 284 738Q264 740 247 740ZM672 740Q584 740 522 710Q459 680 426 618Q392 557 392 464Q392 371 426 310Q459 249 522 219Q584 189 672 189Q761 189 824 219Q886 249 920 310Q953 371 953 464Q953 557 920 618Q886 680 824 710Q761 740 672 740ZM672 621Q713 621 738 605Q764 589 776 558Q787 528 787 483V446Q787 401 776 370Q764 339 738 324Q713 308 672 308Q632 308 606 324Q581 339 570 370Q558 401 558 446V483Q558 528 570 558Q581 589 606 605Q632 621 672 621ZM1022 728V201H1157L1169 282H1176Q1188 255 1206 234Q1223 212 1248 200Q1274 188 1305 188Q1323 188 1338 192Q1353 195 1360 199V342H1308Q1277 342 1254 350Q1230 359 1215 376Q1200 394 1193 419Q1186 444 1186 477V728ZM1399 728V201H1534L1546 282H1553Q1565 255 1582 234Q1600 212 1626 200Q1651 188 1682 188Q1700 188 1715 192Q1730 195 1737 199V342H1685Q1654 342 1630 350Q1607 359 1592 376Q1577 394 1570 419Q1563 444 1563 477V728ZM2034 740Q1944 740 1881 710Q1818 681 1784 620Q1751 559 1751 464Q1751 371 1784 310Q1817 249 1879 219Q1941 189 2028 189Q2114 189 2174 218Q2233 247 2264 307Q2295 367 2295 462V497H1917Q1917 539 1929 568Q1941 597 1966 612Q1991 627 2033 627Q2058 627 2077 621Q2096 615 2109 604Q2122 592 2129 576Q2136 560 2136 540H2295Q2295 588 2278 626Q2260 663 2226 688Q2192 714 2144 727Q2095 740 2034 740ZM1918 406H2128Q2128 380 2122 360Q2115 341 2102 328Q2090 315 2072 308Q2055 302 2032 302Q1996 302 1972 314Q1948 326 1935 349Q1922 372 1918 406ZM1943 136 2030 4H2198L2200 7L2063 136ZM2620 740Q2532 740 2470 710Q2407 680 2374 618Q2340 557 2340 464Q2340 371 2374 310Q2407 249 2470 219Q2532 189 2620 189Q2709 189 2772 219Q2834 249 2868 310Q2901 371 2901 464Q2901 557 2868 618Q2834 680 2772 710Q2709 740 2620 740ZM2620 621Q2661 621 2686 605Q2712 589 2724 558Q2735 528 2735 483V446Q2735 401 2724 370Q2712 339 2686 324Q2661 308 2620 308Q2580 308 2554 324Q2529 339 2518 370Q2506 401 2506 446V483Q2506 528 2518 558Q2529 589 2554 605Q2580 621 2620 621Z"/></svg>`;
 const langSw=(dark)=>`<div class="lsw${dark?' dk':''}" role="group" aria-label="${t('Langue','Language')}"><button data-a="lang" data-v="fr" aria-pressed="${!en()}" lang="fr">FR</button><button data-a="lang" data-v="en" aria-pressed="${en()}" lang="en">EN</button></div>`;
 
 const REMOTE_IMG=!window.claude;
@@ -2326,7 +2324,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=81',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=82',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2379,7 +2377,7 @@ V.discover=()=>{
  const shops=SHOPS.map(s=>shop(s.id)).sort((a,b)=>a.dist-b.dist);
  const newest=Math.min(1e4,...shops.filter(s=>s.dist<=p.radius&&hasD(s.id)).map(s=>s.h));
  const quick=[['m','Filtre',t('Filtre','Filter')],['m','Espresso','Espresso'],['fam','Fruité',famN('Fruité')],['fam','Chocolaté',famN('Chocolaté')],['open','1',t('Ouvert maintenant','Open now')],['dec','1',t('Déca','Decaf')]];
- return `<header class="top"><div class="brand">${mark(32)}<b>${wordm()}</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
+ return `<header class="top"><div class="brand">${mark(30)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
 <section class="hero"><div class="tx"><h1>${LOADING?t('Relevé des cafés en rayon…','Loading coffees in stock…'):near.length?t(`${near.length} cafés en grains en rayon à moins de ${p.radius}${NB}km`,`${near.length} whole-bean coffees in stock within ${p.radius}${NB}km`):shops.some(s=>s.dist<=p.radius&&hasD(s.id))?t(`Aucun café en rayon à moins de ${p.radius}${NB}km pour l’instant`,`No coffee in stock within ${p.radius}${NB}km right now`):t('Les coffee shops autour de vous','Coffee shops around you')}</h1><p>${near.length?pl(shopsN,'coffee shop','coffee shop')+' · '+t('dernier relevé','last check')+' '+ago(newest):t('Votre prochain sac de café, à portée de main, en soutenant vos vendeurs et torréfacteurs locaux.','Your next bag of coffee, close at hand, while supporting your local sellers and roasters.')}</p><button class="go" data-a="tab" data-v="radar">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Café, arôme, shop, ville…','Coffee, flavour, shop, city…')}</span></button>
 <div class="qk"><div class="chips hs" role="group" aria-label="${t('Raccourcis','Shortcuts')}">${quick.map(x=>`<button class="chip" data-a="quick" data-k="${x[0]}" data-v="${x[1]}">${x[2]}</button>`).join('')}</div></div>
@@ -2613,7 +2611,7 @@ function splash(){
  const el=$('#ob');if(!el||SPLASHED)return;SPLASHED=true;
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,P=1.6;
  el.className='ob spl';el.setAttribute('aria-hidden','true');
- el.innerHTML=`<div class="splc"><div class="spls">${beanSonar(P,true)}</div><div class="splb">${mark(38,'#F1D9A8')}<b>${wordm()}</b></div></div>`;
+ el.innerHTML=`<div class="splc"><div class="spls">${beanSonar(P,true)}</div><div class="splb">${mark(38,'#F1D9A8')}<b>torréo</b></div></div>`;
  el.hidden=false;SPLASH_ON=true;
  let done=false;
  const flush=()=>{SPLASH_ON=false;TQ.forEach((m,i)=>setTimeout(()=>toast(m),250+i*2700));TQ=[]};
@@ -2664,7 +2662,7 @@ function renderStatic(){
  document.documentElement.lang=S.lang;
  document.title=t('Torréo : coffee shops, brûleries et cafés de spécialité en France','Torréo: coffee shops, roasteries and specialty coffee in France');
  const P=$('#pitch');if(!P)return;
- P.innerHTML=`<div class="lock">${mark(62,'#F1D9A8')}<b>${wordm()}</b></div>
+ P.innerHTML=`<div class="lock">${mark(62,'#F1D9A8')}<b>torréo</b></div>
 <p>${t('Tout le café de spécialité en France : où le boire, qui le torréfie, où acheter ses grains et comment le préparer.','All of France’s specialty coffee: where to drink it, who roasts it, where to buy beans and how to brew them.')}</p>
 <ul><li><i></i>${t('Coffee shops, brûleries et boutiques sur une seule carte','Coffee shops, roasteries and stores on one map')}</li><li><i></i>${t('Cafés en grains en vente, relevés régulièrement','Whole beans on sale, checked regularly')}</li><li><i></i>${t('Balades à pied, recettes et carnet de dégustation','Coffee walks, recipes and a tasting journal')}</li></ul>
 <div style="margin-top:26px">${langSw(true)}</div>
@@ -2926,7 +2924,7 @@ V.discover=()=>{
  const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
  const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
  const tile=(l,sub)=>`<button class="t-${LENS[l].c}" data-a="intent" data-v="${l}"><i>${ic(I[LENS[l].i],20,2.1)}</i><span><b>${({drink:t('Boire un café','Drink a coffee'),beans:t('Acheter des grains','Buy beans'),roast:t('Trouver une brûlerie','Find a roastery'),store:t('Boutiques de café','Coffee stores')})[l]}</b><small>${LOADING?'':sub}</small></span></button>`;
- return `<header class="top"><div class="brand">${mark(32)}<b>${wordm()}</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
+ return `<header class="top"><div class="brand">${mark(30)}<b>torréo</b></div><div style="display:flex;gap:8px;align-items:center;min-width:0">${langSw()}<button class="locp" data-a="loc" aria-label="${t('Changer de position','Change location')} : ${esc(locN())}">${ic(I.pin,16)}<span>${esc(locN())}</span></button></div></header>
 <section class="hero"><div class="tx"><h1>${LOADING?t('Le café de spécialité, partout en France','Specialty coffee, all over France'):nb.length>=3?t(`${nb.length} adresses café à moins de ${R}${NB}km`,`${nb.length} coffee spots within ${R}${NB}km`):t('Le café de spécialité, partout en France','Specialty coffee, all over France')}</h1><p>${t('Coffee shops, brûleries, boutiques et cafés en grains, réunis sur une seule carte.','Coffee shops, roasteries, stores and whole beans, all on one map.')}</p><button class="go" data-a="intent" data-v="all">${ic(I.pin,16)} ${t('Voir la carte','Open the map')}</button></div>${miniMap()}</section>
 <button class="srch" data-a="search">${ic(I.search,20)}<span>${t('Lieu, ville, café, arôme…','Place, city, coffee, flavour…')}</span><kbd aria-hidden="true">/</kbd></button>
 <div class="int">${tile('drink',nearT('drink'))}${tile('beans',beansN?t(`${beansN[0]} à moins de ${beansN[1]}${NB}km`,`${beansN[0]} coffees within ${beansN[1]}${NB}km`):t('Partout en France','All over France'))}${tile('roast',nearT('roast'))}${places2('store',{}).length?tile('store',nearT('store')):''}</div>
