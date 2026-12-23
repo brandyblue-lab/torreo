@@ -2325,7 +2325,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=75',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=76',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2459,7 +2459,7 @@ V.shop=({id})=>{
  const f=fr(s.h),fol=S.follows.includes(id),P=frontOf(s),y=tyOf(s);
  const cs=all().filter(c=>c.s===id),inr=cs.filter(inRayon).sort((a,b)=>score(b)-score(a)),out=cs.filter(c=>!inRayon(c)),lim=S.shAll===id?1e3:14;
  const net=siteOk(s)||s.social?`<div class="lks">${siteBtn(s,!!s.social)}${socBtn(s,siteOk(s))}</div>`:'';
- return `<div class="shh cov"><figure class="covf${P?' ph1':''}">${P?`<img src="${esc(P.u)}" alt="${esc(P.k==='rep'?t('Photo du quartier de ','Photo of the area around ')+s.name:t('Photo de ','Photo of ')+s.name)}" referrerpolicy="no-referrer" data-id="${esc(id)}" onerror="covKo(this)">${crd(P)}`:vitrine(s)}</figure>
+ return `<div class="shh cov"><figure class="covf${P?' ph1':''}">${P?`<img src="${esc(P.u)}" alt="${esc(P.k==='rep'?t('Photo du quartier de ','Photo of the area around ')+s.name:P.k==='br'?t('Photo de l’enseigne ','Brand photo of ')+s.name:t('Photo de ','Photo of ')+s.name)}" referrerpolicy="no-referrer" data-id="${esc(id)}" onerror="covKo(this)">${crd(P)}`:vitrine(s)}</figure>
 <div class="bar"><button class="ibtn o" data-a="back" aria-label="${t('Retour','Back')}">${ic(I.back)}</button><span style="flex:1"></span><button class="ibtn o" data-a="share" aria-label="${t('Partager','Share')}">${ic(I.share)}</button></div>
 <div class="covb">${avi(s,';width:64px;height:64px;border-radius:20px;font-size:19px')}
 <h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
@@ -3227,7 +3227,8 @@ const CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- photo de devanture, ou vitrine dessinée ---------- */
 const frontOf=s=>{const f=s.front;if(f&&!BADI.has(f.u))return f;return REMOTE_IMG&&s.photo&&!BADI.has(s.photo)?{u:s.photo,by:s.name,lic:'',src:siteOk(s)?s.site:'',k:'front'}:null};
-const crd=P=>{const x=esc((P.k==='rep'?t('Photo du quartier','Photo of the area'):'Photo')+t(' : ',': ')+(P.by||t('source','source'))+(P.lic?' · '+P.lic:''));return `<figcaption>${P.src?`<a href="${esc(P.src)}" target="_blank" rel="noopener">${x}</a>`:x}</figcaption>`};
+const phK=P=>P.k==='rep'?t('Photo du quartier','Photo of the area'):P.k==='br'?t('Photo de l’enseigne','Brand photo'):'Photo';
+const crd=P=>{const x=esc(phK(P)+t(' : ',': ')+(P.by||t('source','source'))+(P.lic?' · '+P.lic:''));return `<figcaption>${P.src?`<a href="${esc(P.src)}" target="_blank" rel="noopener">${x}</a>`:x}</figcaption>`};
 function covKo(el){BADI.add(el.getAttribute('src'));const f=el.parentNode,s=shop(el.dataset.id);f.classList.remove('ph1');f.innerHTML=s?vitrine(s):''}
 window.covKo=covKo;
 /* une petite façade aux couleurs de l'adresse ; la lumière est allumée quand c'est ouvert */
@@ -3382,7 +3383,7 @@ const famOf=notes=>{const s=norm(notes.join(' '));return FAMK.filter(f=>f[1].tes
 const procBase=p=>{const s=norm(p||'');return /^lav/.test(s)?'Lavé':/^nat/.test(s)?'Nature':/^hon/.test(s)?'Honey':/^semi/.test(s)?'Semi-lavé':(p||'')};
 const KIND={roaster:['Brûlerie','Roastery'],coffeeshop:['Coffee shop','Coffee shop'],both:['Coffee shop & brûlerie','Coffee shop & roastery'],shop:['Boutique de café','Coffee store']};
 /* photo de devanture : {u, by, lic, src, k} ; k = front (devanture), in (intérieur) ou rep (rue ou quartier) */
-function frontIn(f){if(!f||typeof f.u!=='string'||!(/^img\/front\/[\w.-]+\.(jpe?g|png|webp)$/.test(f.u)||/^https:\/\/[^\s"'<>]+$/.test(f.u)))return null;const z=x=>typeof x==='string'?x.slice(0,120):'';return {u:f.u,by:z(f.by),lic:z(f.lic),src:typeof f.src==='string'&&/^https:\/\/[^\s"'<>]+$/.test(f.src)?f.src:'',k:['in','rep'].includes(f.k)?f.k:'front'}}
+function frontIn(f){if(!f||typeof f.u!=='string'||!(/^img\/front\/[\w.-]+\.(jpe?g|png|webp)$/.test(f.u)||/^https:\/\/[^\s"'<>]+$/.test(f.u)))return null;const z=x=>typeof x==='string'?x.slice(0,120):'';return {u:f.u,by:z(f.by),lic:z(f.lic),src:typeof f.src==='string'&&/^https:\/\/[^\s"'<>]+$/.test(f.src)?f.src:'',k:['front','in','rep','br'].includes(f.k)?f.k:'shop'}}
 function applyLive(shops,coffees,meta){
  const now=Date.now();
  SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',front:frontIn(x.front),catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,ov:x.src==='overture',src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));

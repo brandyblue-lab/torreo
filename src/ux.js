@@ -11,7 +11,8 @@ const CALM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- photo de devanture, ou vitrine dessinée ---------- */
 const frontOf=s=>{const f=s.front;if(f&&!BADI.has(f.u))return f;return REMOTE_IMG&&s.photo&&!BADI.has(s.photo)?{u:s.photo,by:s.name,lic:'',src:siteOk(s)?s.site:'',k:'front'}:null};
-const crd=P=>{const x=esc((P.k==='rep'?t('Photo du quartier','Photo of the area'):'Photo')+t(' : ',': ')+(P.by||t('source','source'))+(P.lic?' · '+P.lic:''));return `<figcaption>${P.src?`<a href="${esc(P.src)}" target="_blank" rel="noopener">${x}</a>`:x}</figcaption>`};
+const phK=P=>P.k==='rep'?t('Photo du quartier','Photo of the area'):P.k==='br'?t('Photo de l’enseigne','Brand photo'):'Photo';
+const crd=P=>{const x=esc(phK(P)+t(' : ',': ')+(P.by||t('source','source'))+(P.lic?' · '+P.lic:''));return `<figcaption>${P.src?`<a href="${esc(P.src)}" target="_blank" rel="noopener">${x}</a>`:x}</figcaption>`};
 function covKo(el){BADI.add(el.getAttribute('src'));const f=el.parentNode,s=shop(el.dataset.id);f.classList.remove('ph1');f.innerHTML=s?vitrine(s):''}
 window.covKo=covKo;
 /* une petite façade aux couleurs de l'adresse ; la lumière est allumée quand c'est ouvert */
