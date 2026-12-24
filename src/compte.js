@@ -19,6 +19,7 @@ function clean(d){
  o.votes={};if(isO(d.votes))Object.keys(d.votes).slice(-1000).forEach(k=>{if(d.votes[k]==='yes'||d.votes[k]==='no')o.votes[k]=d.votes[k]});
  const p=isO(d.prefs)?d.prefs:D.prefs,q=isO(d.notif)?d.notif:D.notif;
  o.prefs={method:METH.includes(p.method)?p.method:null,fam:FAMS.filter(x=>(p.fam||[]).includes(x)),proc:PROCS.filter(x=>(p.proc||[]).includes(x)),budget:Math.max(32,Math.min(152,+p.budget||D.prefs.budget)),radius:RADS.includes(p.radius)?p.radius:D.prefs.radius,decaf:!!p.decaf};
+ Object.assign(o.prefs,cleanTaste(p));
  o.notif={arr:q.arr!==false,back:q.back!==false,low:q.low!==false};
  o.lang=d.lang==='en'?'en':'fr';o.theme=d.theme==='dark'||d.theme==='light'?d.theme:'';o.tasteSet=!!d.tasteSet;o.radSet=!!d.radSet;
  /* le rayon calculé automatiquement dépend du lieu : il ne se partage que s'il a été choisi */

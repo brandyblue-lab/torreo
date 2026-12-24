@@ -984,6 +984,40 @@ main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main
 .shk .sb1,.shk .sb2{filter:brightness(1.6) saturate(.85)}
 @media(max-width:374px){.top .lsw button{min-width:32px;padding:0 5px}.top .locp{padding:0 10px;gap:5px;flex:none}.top .brand b{font-size:20px}}
 
+/* ================= Quiz « Mes goûts » ================= */
+.sh[data-k=taste]{height:min(88%,780px)}.sh[data-k=taste] .shb{display:block;flex:1;padding-top:2px;overflow-x:hidden}
+.qpr{display:flex;gap:5px;margin:0 0 20px}.qpr i{flex:1;height:4px;border-radius:4px;background:var(--sf2);position:relative;overflow:hidden}
+.qpr i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--brf);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}.qpr i.on::after{transform:none}
+.qz h3{font:600 21px/1.25 Unbounded,sans-serif;letter-spacing:-.02em;margin:0;outline:none;text-wrap:balance}.qz>h3+.sub{margin:6px 0 0;font-size:14px}
+.qz>h3{animation:qin .4s var(--ease) backwards}.qz.fw{--qd:26px}.qz.bk{--qd:-26px}.qz>.sub,.qz>.fld,.qz>.tg{animation:qin .4s .05s var(--ease) backwards}
+@keyframes qin{from{opacity:0;transform:translateX(var(--qd,0))}}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}.ql{display:grid;gap:10px;margin:18px 0 4px}
+.qo{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 6px;border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ln) 70%,transparent),0 6px 16px -12px light-dark(rgb(70 40 20/.3),transparent);text-align:center;transition:background-color .25s,box-shadow .25s,transform .18s var(--ease);animation:qup .45s calc(var(--i)*35ms + 60ms) var(--ease) backwards}
+@keyframes qup{from{opacity:0;transform:translate(calc(var(--qd,0)*.6),14px)}}
+.qo:active{transform:scale(.965)}.qa{display:block;flex:none;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.qg .qa .art{width:min(78px,21vw);height:auto;aspect-ratio:1.2}
+.qx2{display:grid;gap:2px;min-width:0}.qx2 b{font-size:13.5px;line-height:1.2}.qx2 small{font-size:11.5px;line-height:1.3;color:var(--mu)}
+.qo[aria-pressed=true]{background:light-dark(#F3E2CB,#3A2619);box-shadow:inset 0 0 0 2px var(--brf)}.qo[aria-pressed=true] .qa{transform:translateY(-3px) scale(1.09)}.qo[aria-pressed=true] .qa .art{animation:qhop .5s var(--ease)}
+@keyframes qhop{0%{rotate:0deg}30%{rotate:-7deg}65%{rotate:5deg}100%{rotate:0deg}}
+.qck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brf);color:#fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.qo[aria-pressed=true] .qck{transform:none}
+.qck path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s .12s}.qo[aria-pressed=true] .qck path{stroke-dashoffset:0}
+.no .qo[aria-pressed=true]{background:var(--sf2);box-shadow:inset 0 0 0 2px var(--mu)}.no .qo[aria-pressed=true] .qa{transform:scale(.9);opacity:.5;filter:grayscale(.8)}.no .qck{background:var(--mu)}
+.ql .qo{flex-direction:row;gap:14px;padding:12px 44px 12px 14px;text-align:left}.ql .qa .art{width:92px;height:77px}.ql .qx2 b{font-size:16px}.ql .qx2 small{font-size:13.5px}.ql .qck{top:50%;right:14px;margin-top:-12px;width:24px;height:24px}
+.bul circle{animation:bul 2.6s ease-in infinite}.bul circle:nth-child(2){animation-delay:.7s}.bul circle:nth-child(3){animation-delay:1.3s}.bul circle:nth-child(4){animation-delay:1.9s}@keyframes bul{0%{opacity:0;transform:translateY(5px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.wav{transform-box:fill-box;transform-origin:center;animation:wav 2.8s ease-in-out infinite}@keyframes wav{50%{transform:scaleY(.72) rotate(1.4deg)}}
+.hny{animation:hny 3s ease-in infinite}@keyframes hny{0%,20%{transform:translateY(-4px);opacity:0}45%{opacity:1}90%,100%{transform:translateY(9px);opacity:0}}
+.qz>.fld{margin-top:22px}.qz>.tg{margin-top:20px}.shf .qbk{flex:none;width:52px;padding:0}
+/* résultat : les arômes choisis viennent se poser autour de la tasse */
+.qrs{text-align:center}.qrs .sub{margin:4px 0 4px;animation:qin .5s .75s backwards}.qrs h3{font-size:25px;animation:qres .6s .8s var(--ease) backwards}@keyframes qres{from{opacity:0;transform:translateY(12px)}}
+.qsc{position:relative;height:164px;width:280px;max-width:100%;margin:0 auto}.qc{position:absolute;left:50%;bottom:0;margin-left:-75px;animation:qres .5s .05s var(--ease) backwards}
+.qf{position:absolute;animation:qdrop .75s cubic-bezier(.3,1.35,.5,1) backwards;z-index:1}.f0{left:0;bottom:2px;animation-delay:.25s}.f1{right:0;bottom:2px;animation-delay:.4s;--r:30deg}.f2{right:26px;top:4px;animation-delay:.55s;--r:-20deg;scale:.8}
+@keyframes qdrop{from{opacity:0;transform:translateY(-70px) rotate(var(--r,-30deg)) scale(.6)}}
+.qtg{justify-content:center;margin:16px 0 0;animation:qin .5s .95s backwards}.qtg .chip{height:auto;min-height:36px;padding:7px 14px;font-size:13px;white-space:normal;text-align:left}
+.qtp{margin-top:24px}.qtp h4{margin:0;font:600 17px/1.3 Unbounded,sans-serif}.qtp .sub{margin:4px 0 12px;font-size:14px}.qtp .row{animation:qup .45s calc(var(--i)*90ms + 1.05s) var(--ease) backwards}.qtp .rows{grid-template-columns:minmax(0,1fr)}
+.qcd{display:flex;align-items:center;gap:14px;width:100%;text-align:left}.qct{flex:1;min-width:0;display:grid;gap:3px}.qct b{font-size:16px;line-height:1.25}.qct small{font-size:13px;color:var(--mu);line-height:1.4}.qcd>svg{flex:none;color:var(--mu)}
+.fyw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--brt);text-align:left;font-size:13.5px;line-height:1.4;max-width:100%}.fyw b{color:var(--br)}
+@media(max-width:359px){.qg{gap:8px}.qx2 b{font-size:12.5px}.qx2 small{font-size:11px}.qo{padding:10px 4px}.ql .qa .art{width:76px;height:64px}.qz h3{font-size:19px}.qrs h3{font-size:22px}}
+@media(hover:hover){.qo:hover .qa{transform:translateY(-3px) scale(1.05)}}
+
 </style>
 </head>
 <body>
@@ -1916,15 +1950,6 @@ const inRayon=c=>stockOf(c)!=='out';
 function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3){const ck=cityAt(s.lat,s.lng);n=D.med.filter(o=>cityAt(o.s.lat,o.s.lng)===ck)}r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.5*r}
 const pE=c=>dealOf(c)?`<span class="deal" title="${t('Moitié prix ou moins par rapport à la moyenne du quartier','Half the local average price or less')}">${eur(c.price)}</span>`:c.price>0?eur(c.price):'';
 const dj=(...a)=>a.filter(Boolean).join(' · ');
-function score(c){
- const p=S.prefs;let s=50;
- if(p.method){if(c.uu)s+=0;else if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
- s+=Math.min(2,c.fam.filter(f=>p.fam.includes(f)).length)*12;
- if(p.proc.length&&p.proc.includes(c.pb||c.proc))s+=8;
- if(kgP(c)>p.budget)s-=16;
- if(p.decaf&&!c.dec)s-=30;
- return Math.max(5,Math.min(98,s));
-}
 function match(c,f=S.f,q=S.q){
  if(c.shop.dist>f.radius||!inRayon(c))return false;
  if(f.method&&c.use!==f.method&&c.use!=='Omni')return false;
@@ -1964,7 +1989,7 @@ function badges(c){
  if(c.dec)o.push(`<span class="pill p-dec">${t('Déca','Decaf')}</span>`);
  return o.join('');
 }
-const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
+const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${scPill(c)||badges(c)?`<span class="row-g">${scPill(c)}${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const rowS=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(dj(coN(c.co),procN(c.proc)))}</span><span class="row-t">${esc(c.notes.slice(0,3).map(noteN).join(', '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m"><span>${esc(c.shop.name)}</span>&nbsp;· ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
 const shopTile=(s,cs)=>{cs=cs.slice().sort((a,b)=>(b.nw?1:0)-(a.nw?1:0)||(bagSrc(b)?1:0)-(bagSrc(a)?1:0));return `<div class="cc stile"><button class="st-a" data-a="shop" data-id="${s.id}" style="background:color-mix(in srgb,${s.col} 16%,var(--sf))" aria-label="${esc(s.name)}">${avi(s)}</button><button class="cc-b st-b" data-a="shop" data-id="${s.id}"><span class="cc-n">${esc(s.name)}</span><span class="cc-m">${esc(L(s.kind))} · ${km(s.dist)}</span></button><div class="st-m">${cs.slice(0,3).map(c=>`<button class="stc" data-a="coffee" data-id="${c.id}" style="background:${tint(c,22)}" aria-label="${esc(cName(c))}">${bag(c,30)}</button>`).join('')}${cs.length>3?`<button class="stc stx" data-a="shop" data-id="${s.id}">+${cs.length-3}</button>`:''}</div></div>`};
@@ -2412,7 +2437,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=100',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=101',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2534,7 +2559,7 @@ V.coffee=({id})=>{
 <div class="at">${t('chez','at')} <button data-a="shop" data-id="${s.id}">${esc(s.name)}</button><span>· ${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="row-g" style="margin-top:2px"><span class="pill ${v==='no'||st==='low'?'p-low':'p-new'}">${stT}</span>${c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:''}${c.dec?`<span class="pill p-dec">${t('Déca','Decaf')}</span>`:''}${s.h<9000?`<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.c==='f-old'?f.t:f.t+' · '+ago(s.h)}</span>`:''}</div>
 ${c.price>0||gT(c)?`<div class="pr"><div><div class="big">${pE(c)}</div><div class="per">${dj(gT(c),kgT(c))}</div></div><div class="sub" style="text-align:right;max-width:52%">${vs}</div></div>`:''}
-<div class="chips" style="margin-top:6px">${c.notes.map(n=>`<span class="pill" style="background:${tint(c,22)};color:var(--ink);font-size:13px;padding:6px 12px">${esc(noteN(n))}</span>`).join('')}</div></div>
+<div class="chips" style="margin-top:6px">${c.notes.map(n=>`<span class="pill" style="background:${tint(c,22)};color:var(--ink);font-size:13px;padding:6px 12px">${esc(noteN(n))}</span>`).join('')}</div>${whyBox(c)}</div>
 ${c.b?`<div class="card blk"><h3>${t('En tasse','In the cup')}</h3><div class="bars">${[[t('Acidité','Acidity'),c.b[0]],[t('Corps','Body'),c.b[1]],[t('Douceur','Sweetness'),c.b[2]]].map(x=>`<div><span>${x[0]}</span><i><b style="width:${x[1]}%"></b></i><em>${Math.round(x[1]/10)}/10</em></div>`).join('')}</div><div class="sub">${t('Torréfié pour','Roasted for')} ${uL}.</div></div>`:''}
 ${c.roast!=null?`<div class="card blk"><h3>${t('Fraîcheur de torréfaction','Roast freshness')}</h3><div class="sub" style="color:var(--ink)">${t(`Torréfié il y a ${c.roast}${NB}j`,`Roasted ${c.roast} days ago`)}${roastMsg}.</div>
 <div class="tl" aria-hidden="true"><div class="tr"></div><div class="z" style="left:${z[0]/mx*100}%;width:${(z[1]-z[0])/mx*100}%"></div><div class="mk" style="left:${Math.min(c.roast,mx)/mx*100}%"></div></div><div class="tl-l"><span>${t('Torréfaction','Roast')}</span><span>${t(`Repère : ${z[0]} à ${z[1]}${NB}j`,`Guide: ${z[0]} to ${z[1]} days`)}</span><span>${mx}${NB}${t('j','d')}</span></div></div>`:''}
@@ -2605,15 +2630,6 @@ V.follow=()=>{
  return `<header class="ptitle"><h1>${t('Suivis','Following')}</h1></header><div class="pad" style="margin:8px 0 16px"><div class="seg" role="group">${segs.map(s=>`<button data-a="seg" data-v="${s[0]}" aria-pressed="${S.seg===s[0]}">${s[1]}</button>`).join('')}</div></div><div class="pad">${body}</div><div style="height:90px"></div>`;
 };
 
-function tasteHTML(){
- const p=S.prefs,bud=budT(p.budget);
- return `<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
-<div class="fld"><span class="lb">${t('Arômes que vous aimez','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
-<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
-<div class="fld"><label for="budget">${t('Budget max pour un paquet de 250 g','Max budget for a 250 g bag')}</label><input id="budget" style="--v:${rgV(p.budget/4,8,38)}" type="range" min="8" max="38" step="1" value="${Math.round(p.budget/4)}"><div class="rg-v"><span>${eur(8).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(38).replace(',00','')}+</span></div></div>
-<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
-${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}`;
-}
 V.profile=()=>{
  const p=S.prefs,n=S.notif,bud=budT(p.budget);
  return `<header class="ptitle"><h1>${t('Profil','Profile')}</h1></header>
@@ -2659,7 +2675,6 @@ ${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique régulier','Regu
 /* ---------- sheets ---------- */
 function sheetHTML(k,id){
  const px=plusSheet(k,id)||uxSheet(k,id);if(px)return px;const cs=contribSheet(k,id);if(cs)return cs;
- if(k==='taste')return {t:t('Mes goûts','My taste'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t('Torréo classe les cafés selon ce que vous aimez : le score « pour vous » et la section Pour vous de l’accueil en dépendent.','Torréo ranks coffees by what you like: the “for you” score and the For you section on the home screen depend on it.')}</p>${tasteHTML()}`,f:`<button class="btn pri" data-a="close" style="flex:1">${t('Enregistrer','Save')}</button>`};
  if(k==='filters'){
   const f=S.f,n=all().filter(c=>match(c)).length;
   return {t:t('Filtres','Filters'),b:`<div class="fld"><span class="lb">${t('Rayon','Radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="f" data-k="radius" data-v="${r}" aria-pressed="${f.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
@@ -2698,7 +2713,7 @@ function renderSheet(first){
  el.hidden=false;el.querySelector('.shb').scrollTop=sc;
  if(first)el.querySelector('#sht').focus();
 }
-function closeSheet(){sheet=null;renderSheet();lastFocus?.focus?.()}
+function closeSheet(){const k=sheet&&sheet.k;sheet=null;renderSheet();if(k==='taste'){clearTimeout(QZ.t);render()}lastFocus?.focus?.()}
 
 /* ---------- onboarding ---------- */
 function renderOb(){}
@@ -2882,9 +2897,7 @@ const A={
  seg:(e)=>{S.seg=e.dataset.v;render()},
  readall:()=>{S.read=ALERTS.map(a=>a.id);render()},
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
- taste:()=>openSheet('taste'),
  fytab:(e)=>{const v=e.dataset.v==='near'?'near':'fy';if(S.fyTab===v)return;S.fyTab=v;save();render()},
- pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){S.radSet=true;p.radius=+v;S.f.radius=+v;refit()}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
  pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},
@@ -2917,7 +2930,7 @@ document.addEventListener('input',e=>{
  if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value);banQ(el.value)}
  if(el.type==='range')el.style.setProperty('--v',rgV(+el.value,+el.min,+el.max));
  if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
- if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value*4;$('#budv').textContent=budT(S.prefs.budget);save()}
+ if(el.id==='budget'){setTaste({budget:+el.value*4});$('#budv').textContent=budT(S.prefs.budget)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(/^(search|beans)$/.test(cur().r))refreshSearch();save()}});
 document.addEventListener('submit',e=>{
@@ -2941,6 +2954,7 @@ const artDefs=(()=>{
  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 ${g('aCe','#FFFDF8','#DCC5A6')}${g('aCe2','#E9D6BB','#BFA27E')}${g('aCo','#6B4029','#3A2116',1)}${g('aCr','#D6A066','#8E552B')}${g('aKr','#E9CDA4','#BD9464')}${g('aKr2','#C9A274','#9C7347')}
 ${g('aRe','#D9674A','#96331C')}${g('aRe2','#B5452A','#74240F')}${g('aOc','#EDBE5E','#B07A1A')}${g('aOl','#8F8C5E','#57553A')}${g('aSt','#F4EEE4','#A89C8C')}${g('aSt2','#B9AD9D','#6F6458')}${g('aDk','#5B3B2A','#2A1810')}${g('aWo','#C98F5B','#8A5630')}
+${g('aGn','#98A565','#59683A')}${g('aBl','#6C74B0','#2F3463')}${g('aOg','#F6A443','#D0661A')}${g('aYe','#F8D765','#D79E1E')}${g('aPk','#F8BE74','#E07A4C')}${g('aMg','#F3A63C','#CF5230')}${g('aLi','#F0E6FA','#AE96CF')}${g('aPi','#F4C3BD','#D5817F')}${g('aAm','#B9713A','#7A3F1B',1)}${g('aVi','#E27A32','#B23A18',1)}${g('aFe','#C9705C','#7E2E22',1)}
 <linearGradient id="aGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#CDBFAC" stop-opacity=".55"/></linearGradient>
 <radialGradient id="aSh"><stop offset="0" stop-color="#2A140A" stop-opacity=".34"/><stop offset="1" stop-color="#2A140A" stop-opacity="0"/></radialGradient>
 <radialGradient id="aBe" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#A66A40"/><stop offset=".55" stop-color="#74432A"/><stop offset="1" stop-color="#432416"/></radialGradient></defs></svg>`;
@@ -3014,6 +3028,68 @@ const ART={
 <path d="M50 14c-2 12-10 20-15 27M50 14c4 10 12 16 18 21" fill="none" stroke="#6F7A4B" stroke-width="3" stroke-linecap="round"/><path d="M50 14c9-9 22-7 27-1-8 6-19 7-27 1z" fill="#7F8B57"/><circle cx="32" cy="55" r="16" fill="url(#aRe)"/><circle cx="66" cy="49" r="15" fill="url(#aRe2)"/><path d="M23 50a10 10 0 0 1 6-6M57 45a9 9 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
 <g transform="rotate(-10 74 77)"><rect x="50" y="64" width="52" height="25" rx="4" fill="url(#aDk)"/><g fill="#7A4D35"><rect x="54" y="67.500" width="13" height="8" rx="1.600"/><rect x="70" y="67.500" width="13" height="8" rx="1.600"/><rect x="86" y="67.500" width="12" height="8" rx="1.600"/><rect x="54" y="78" width="13" height="7.500" rx="1.600"/><rect x="70" y="78" width="13" height="7.500" rx="1.600"/><rect x="86" y="78" width="12" height="7.500" rx="1.600"/></g></g>`
 };
+/* ---------- quiz des goûts : familles d'arômes, manières de boire, caractère ---------- */
+const aLeaf=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C6-11 20-13 30-6 22 4 9 7 0 0z" fill="url(#aGn)"/><path d="M2-.4C10-3 18-5 26-5.600" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.300" stroke-linecap="round"/></g>`;
+const aShine=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+const aFlower=(x,y,s=1,c='#FFFDF8',d='#E7D3C4')=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><path d="M0-2C-9-8-9-21 0-24 9-21 9-8 0-2z" fill="${c}"/><path d="M0-4V-15" stroke="${d}" stroke-width="1.600" stroke-linecap="round"/></g>`).join('')}<circle r="4.600" fill="#E5AE3E"/><circle cx="-1.300" cy="-1.300" r="1.600" fill="#F8DC94"/></g>`;
+const aSlice=(x,y,r,a,b,c,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="${a}"/><circle r="${r*.87}" fill="#FFF4DA"/>${[0,45,90,135,180,225,270,315].map(q=>`<path transform="rotate(${q})" d="M0-${(r*.1).toFixed(1)}L${(r*.27).toFixed(1)}-${(r*.7).toFixed(1)}Q0-${(r*.88).toFixed(1)}-${(r*.27).toFixed(1)}-${(r*.7).toFixed(1)}z" fill="${b}"/>`).join('')}<path d="M${-r*.62} ${-r*.3}a${r*.7} ${r*.7} 0 0 1 ${r*.36}-${r*.34}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>`;
+/* verre de café vu de face : la couleur et l'agitation disent le caractère de la tasse */
+const aGlass=(c1,c2,top,extra='')=>`${aShade(60,92,34,7)}<path d="M36 16h48l-5 69c-.3 4-2 6-6 6H47c-4 0-5.700-2-6-6z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".45"/>
+<svg x="0" y="0" width="120" height="100" viewBox="0 0 120 100"><path d="M38.200 38h43.600L78.500 84c-.3 3.200-1.800 4.600-5 4.600h-27c-3.200 0-4.700-1.400-5-4.600z" fill="${c1}"/><path d="M70 40h11.700L78.500 84c-.3 3.200-1.800 4.600-5 4.600H66c4-12 5-30 4-48.600z" fill="${c2}" opacity=".6"/></svg><ellipse class="wav" cx="60" cy="38" rx="21.800" ry="4.200" fill="${top}"/>${extra}
+<path d="M43 26l4 52" stroke="#fff" stroke-width="3.200" stroke-linecap="round" opacity=".55"/><ellipse cx="60" cy="16" rx="24" ry="4.400" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.700"/>`;
+Object.assign(ART,{
+ baies:()=>`${aShade(60,91,48,7)}
+<circle cx="88" cy="70" r="17" fill="url(#aBl)"/><path d="M82 57l6 4 6-4-1.500 7H83.500z" fill="#26294A"/>${aShine('M78 72a10 10 0 0 1 4-9')}
+<path d="M46 28c17-6 31 6 27 25-3 16-15 33-25 36-12-3-25-19-28-35C17 36 29 23 46 28z" fill="url(#aRe)"/><path d="M62 28c12 3 13 16 11 25-3 16-15 33-25 36 12-14 22-40 14-61z" fill="#6E1F0C" opacity=".32"/>
+<g fill="#F8DC94">${[[32,46],[44,42],[57,45],[37,58],[50,56],[62,58],[43,70],[55,70],[48,80],[27,54]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="1.300" ry="2.100"/>`).join('')}</g>
+<path d="M46 30c-7-7-15-7-20-3 5 1 8 4 11 8 3-1 6-2 9-1 4 1 7 3 10 4 1-5 4-8 9-10-6-4-13-4-19 2z" fill="url(#aGn)"/><path d="M46 30c0-7 2-12 6-15" fill="none" stroke="#6F7A4B" stroke-width="3.200" stroke-linecap="round"/>${aShine('M26 47a13 13 0 0 1 4-8')}`,
+ agrumes:()=>`${aShade(60,91,48,7)}
+<circle cx="43" cy="50" r="31" fill="url(#aOg)"/><path d="M56 22a31 31 0 0 1-9 59 37 37 0 0 0 9-59z" fill="#A34B0C" opacity=".3"/>${aShine('M20 47a24 24 0 0 1 10-18')}<g fill="#B85A12" opacity=".45"><circle cx="31" cy="60" r="1.200"/><circle cx="38" cy="67" r="1.200"/><circle cx="27" cy="51" r="1.200"/></g>${aLeaf(42,21,-8,.95)}
+${aSlice(79,65,24,'url(#aYe)','#F4C648','',12)}`,
+ verger:()=>`${aShade(60,92,46,7)}
+<path d="M60 32C45 20 21 29 20 53c0 21 17 38 38 38 22 0 40-15 40-38C98 29 74 21 60 32z" fill="url(#aPk)"/><path d="M60 32c14-11 38-3 38 21 0 23-18 38-40 38 20-8 26-36 2-59z" fill="#B8402A" opacity=".34"/><path d="M60 32c-7 12-8 25-2 38" fill="none" stroke="#A8472B" stroke-width="2.600" stroke-linecap="round" opacity=".6"/>
+<path d="M60 33c-1-8 1-14 5-19" fill="none" stroke="#7A5230" stroke-width="4" stroke-linecap="round"/>${aLeaf(62,24,4,1.050)}${aShine('M28 52a19 19 0 0 1 9-14')}`,
+ tropic:()=>`${aShade(60,92,48,7)}
+<g fill="url(#aGn)"><path d="M48 36C44 22 33 16 24 17c8 5 11 12 15 21zM48 36c6-14 17-20 26-19-8 5-11 12-15 21zM48 38C37 28 25 28 18 33c10 0 17 4 24 9zM48 38c11-10 23-10 30-5-10 0-17 4-24 9z"/><path d="M48 38C41 24 43 11 49 5c6 7 7 21-1 33z"/></g>
+<path d="M48 35c15 0 22 13 22 28S61 91 48 91 26 78 26 63s7-28 22-28z" fill="url(#aOc)"/><g stroke="#8A5A12" stroke-width="1.700" opacity=".6" fill="none"><path d="M31 46l34 34M27 57l28 32M40 38l29 27M65 46L31 80M69 57L41 89M56 38L27 66"/></g>${aShine('M32 60a22 22 0 0 1 5-15')}
+<path d="M71 71c6-10 21-14 30-6 6 6 4 17-6 22-9 4-19 4-24-1-4-4-3-10 0-15z" fill="url(#aMg)"/>${aShine('M78 72c4-4 8-6 13-5')}`,
+ floral:()=>`${aShade(60,92,46,6)}
+<path d="M56 90C54 72 52 62 40 50M56 90c3-16 11-26 26-32" fill="none" stroke="#6F7A4B" stroke-width="3.400" stroke-linecap="round"/>${aLeaf(56,80,-28,.95)}${aLeaf(54,76,200,.8)}
+${aFlower(82,56,.86,'url(#aPi)','#B65C63')}${aFlower(40,42,1.300,'url(#aLi)','#8E74B5')}${aFlower(84,22,.56,'url(#aLi)','#8E74B5')}`,
+ choco:()=>`${aShade(60,91,50,7)}
+<g transform="rotate(-9 60 54)"><rect x="20" y="22" width="80" height="62" rx="6" fill="url(#aDk)"/>${[0,1,2].map(i=>[0,1].map(j=>`<g transform="translate(${25+i*24} ${27+j*27})"><rect width="22" height="25" rx="3" fill="#7C4C33"/><path d="M3 22V4.500A1.500 1.500 0 0 1 4.500 3H19" fill="none" stroke="#B98563" stroke-width="1.800" stroke-linecap="round" opacity=".85"/><path d="M22 3v19a3 3 0 0 1-3 3H3z" fill="#2A1810" opacity=".3"/></g>`).join('')).join('')}
+<path d="M14 55l9-5 11 4 10-5 11 5 10-5 11 4 10-5 12 5 8-3v32c0 4-2 6-6 6H20c-4 0-6-2-6-6z" fill="url(#aRe)"/><path d="M14 55l9-5 11 4 10-5 11 5 10-5 11 4 10-5 12 5 8-3v5l-8 3-12-5-10 5-11-4-10 5-11-5-10 5-11-4-9 5z" fill="#F4EEE4"/><rect x="38" y="68" width="44" height="11" rx="5.500" fill="#F1D9A8" opacity=".9"/></g>`,
+ noix:()=>`${aShade(60,92,48,7)}
+<path d="M41 27C59 26 71 41 69 58 67 76 54 86 42 91 28 86 15 75 14 58 13 41 24 28 41 27z" fill="url(#aCr)"/><path d="M52 29c14 5 19 17 17 29-2 18-15 28-27 33 15-16 21-41 10-62z" fill="#5E3318" opacity=".34"/><path d="M15 50c2-15 13-24 26-23 14-1 25 8 28 22-9-6-15-3-20 0-5-4-11-4-16 0-6-3-12-3-18 1z" fill="url(#aKr)"/><path d="M30 60c1 9 4 15 9 20" fill="none" stroke="#7A4622" stroke-width="2" stroke-linecap="round" opacity=".5"/>${aShine('M23 60c0 6 2 10 5 14')}
+<g transform="rotate(38 88 68)"><path d="M88 43c10 7 15 18 14 29-1 10-7 17-14 19-7-2-13-9-14-19-1-11 4-22 14-29z" fill="url(#aWo)"/><path d="M83 53c-3 10-3 20 0 30M90 50c1 12 1 24-1 36M96 58c1 8 0 16-2 23" fill="none" stroke="#7A4622" stroke-width="1.700" stroke-linecap="round" opacity=".55"/></g>`,
+ sucre:()=>`${aShade(56,92,46,7)}
+<path d="M24 40h56c5 6 7 14 7 23 0 11-3 20-8 25-2 2-4 3-7 3H32c-3 0-5-1-7-3-5-5-8-14-8-25 0-9 2-17 7-23z" fill="url(#aOc)"/><path d="M72 40h8c5 6 7 14 7 23 0 11-3 20-8 25-2 2-4 3-7 3h-6c9-12 12-34 6-51z" fill="#8A5205" opacity=".32"/><rect x="21" y="29" width="62" height="13" rx="5" fill="url(#aCe)"/><path d="M27 33.500h34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<rect x="30" y="54" width="44" height="22" rx="4" fill="#FFF8EA"/><path d="M52 58l6 3.500v7L52 72l-6-3.500v-7z" fill="#E0A83A"/>${aShine('M25 56c-1 8 0 14 3 20')}
+<g transform="rotate(32 92 40)"><rect x="89.500" y="2" width="5" height="38" rx="2.500" fill="url(#aWo)"/><rect x="82" y="36" width="20" height="28" rx="9" fill="url(#aWo)"/><path d="M82.500 44h19M82 50h20M82.500 56h19" stroke="#6B3F1C" stroke-width="2.200" opacity=".7"/></g><path class="hny" d="M75 66c4 2 6 5 5 10-.3 5-6 5-6.500 0-.3-3 1-6 1.500-10z" fill="#EDBE5E"/>`,
+ epices:()=>`${aShade(60,91,50,7)}
+<g transform="rotate(-24 50 48)"><rect x="8" y="40" width="82" height="15" rx="7" fill="url(#aCr)"/><path d="M12 45h72" stroke="#F0C894" stroke-width="2.200" stroke-linecap="round" opacity=".6"/><ellipse cx="88" cy="47.500" rx="5" ry="7.500" fill="#6B3A1C"/><path d="M88 43c-3 2-3 7 0 9 2-1 2-5 0-6" fill="none" stroke="#D6A066" stroke-width="1.500"/><rect x="16" y="56" width="80" height="14" rx="7" fill="url(#aWo)"/><path d="M20 60.500h68" stroke="#F0C894" stroke-width="2" stroke-linecap="round" opacity=".5"/><ellipse cx="94" cy="63" rx="4.700" ry="7" fill="#5E3318"/><path d="M94 59c-3 2-3 6 0 8 2-1 2-4 0-5" fill="none" stroke="#D6A066" stroke-width="1.400"/></g>
+<g transform="translate(82 68)">${[0,45,90,135,180,225,270,315].map(a=>`<g transform="rotate(${a})"><path d="M0 0C-7-7-6-17 0-24 6-17 7-7 0 0z" fill="url(#aDk)"/><path d="M0-4C-2.500-9-2-14 0-18 2-14 2.500-9 0-4z" fill="#C98F5B"/><circle cy="-10.500" r="1.900" fill="#5E2414"/></g>`).join('')}<circle r="3.600" fill="#8A5630"/></g>`,
+ /* avec ou sans lait */
+ noir:()=>`${aShade(60,90,52,9)}${aSteam(58,26)}
+<ellipse cx="58" cy="83" rx="46" ry="11.500" fill="url(#aCe2)"/><ellipse cx="58" cy="80.500" rx="46" ry="11.500" fill="url(#aCe)"/><ellipse cx="58" cy="80" rx="27" ry="6" fill="#C4A985" opacity=".7"/>
+<path d="M88 50c17-5 22 17-1 20" fill="none" stroke="url(#aCe2)" stroke-width="7.500" stroke-linecap="round"/><path d="M22 42c0 21 10 39 26 41h20c16-2 26-20 26-41z" fill="url(#aCe)"/><path d="M80 47c-1 15-7 28-17 35h5c16-2 26-20 26-40z" fill="#B99B74" opacity=".3"/>${aShine('M29 52c2 11 6 19 12 24')}
+<ellipse cx="58" cy="42" rx="36" ry="12.500" fill="#FFFDF8"/><ellipse cx="58" cy="42.800" rx="32" ry="10.200" fill="url(#aCo)"/><path d="M34 40c6-4 14-5 22-5" fill="none" stroke="#C98F5B" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>`,
+ duo2:()=>`${aShade(60,90,54,8)}
+<g transform="translate(-6 24) scale(.62)">${ART.noir().replace(/<ellipse[^>]*aSh[^>]*>/,'').replace(/<g class="stea"[\s\S]*?<\/g>/,'')}</g><g transform="translate(50 24) scale(.62)">${ART.drink().replace(/<ellipse[^>]*aSh[^>]*>/,'').replace(/<g class="stea"[\s\S]*?<\/g>/,'')}</g>${aSteam(30,40)}${aSteam(87,40)}`,
+ /* rond, équilibré, vif */
+ rond:()=>aGlass('url(#aCo)','#1E0F08','#7A4A2E'),
+ equi:()=>aGlass('url(#aAm)','#6B3413','#C98448'),
+ vif:()=>aGlass('url(#aVi)','#9C2F12','#F0A24E',`<g class="bul" fill="#FFE2B0"><circle cx="52" cy="76" r="2.200"/><circle cx="63" cy="66" r="1.700"/><circle cx="70" cy="79" r="2"/><circle cx="57" cy="58" r="1.500"/></g>${aSlice(84,20,14,'url(#aYe)','#F4C648','',20)}`),
+ /* classique, curieux, audacieux : le café lavé, la cerise séchée, la fermentation */
+ curieux:()=>`${aShade(60,92,46,7)}
+<path d="M14 30C40 18 74 18 106 32" fill="none" stroke="#7A5230" stroke-width="4.600" stroke-linecap="round"/>${aLeaf(30,25,-34,1.150)}${aLeaf(74,22,-18,1.150)}
+<path d="M44 24l-4 20M62 22v26M80 25l4 17" stroke="#6F7A4B" stroke-width="2.800" stroke-linecap="round"/><circle cx="37" cy="59" r="17" fill="url(#aRe)"/><circle cx="85" cy="57" r="16" fill="url(#aRe2)"/><circle cx="61" cy="69" r="19" fill="url(#aRe)"/><path d="M61 50a19 19 0 0 1 0 38 26 26 0 0 0 0-38z" fill="#6E1F0C" opacity=".35"/>${aBean(61,70,24,.98)}${aShine('M26 57a11 11 0 0 1 6-8M76 55a10 10 0 0 1 5-6')}`,
+ audace:()=>`${aShade(60,92,40,7)}
+<path d="M52 4h16v8H52z" fill="url(#aSt2)"/><path d="M60 8c0-8 16-8 16 2v6" fill="none" stroke="#A3968A" stroke-width="3"/><rect x="40" y="12" width="40" height="11" rx="4" fill="url(#aWo)"/>
+<path d="M38 22h44v7c9 4 13 10 13 19v33c0 7-4 10-11 10H36c-7 0-11-3-11-10V48c0-9 4-15 13-19z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".5"/><path d="M27.500 50h65v31c0 5-3 7.500-8.500 7.500H36c-5.500 0-8.500-2.500-8.500-7.500z" fill="url(#aFe)"/><ellipse cx="60" cy="50" rx="32.500" ry="4.600" fill="#D98A74"/>
+<g><circle cx="41" cy="77" r="8" fill="url(#aRe)"/><circle cx="58" cy="79" r="8" fill="url(#aRe2)"/><circle cx="75" cy="76" r="8" fill="url(#aRe)"/><circle cx="50" cy="66" r="7.500" fill="url(#aRe2)"/><circle cx="67" cy="65" r="7.500" fill="url(#aRe)"/></g>
+<g class="bul" fill="#FFE9D6"><circle cx="40" cy="62" r="2.400"/><circle cx="59" cy="58" r="2"/><circle cx="80" cy="61" r="2.300"/><circle cx="49" cy="55" r="1.600"/></g><path d="M34 38v38" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".6"/>`
+});
 const art=(k,w=96,c='')=>ART[k]?`<svg class="art a-${k}${c?' '+c:''}" viewBox="0 0 120 100" width="${w}" height="${Math.round(w/1.2)}" aria-hidden="true">${ART[k]()}</svg>`:'';
 
 /* ================= v2 : l'appli tout-en-un du café de spécialité =================
@@ -3099,7 +3175,7 @@ V.discover=()=>{
  const p=S.prefs,near=all().filter(c=>c.shop.dist<=p.radius&&inRayon(c)),news=near.filter(c=>c.nw);
  const fyA=(S.tasteSet?near.map(c=>[c,score(c)]).filter(x=>x[1]>=70):near.map(c=>[c,0])).sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist),fyC={},fyS=[],fyR=[];
  fyA.forEach(x=>{const i=x[0].shop.catalogFrom||x[0].s;fyC[i]=(fyC[i]||0)+1;(fyC[i]<=2?fyS:fyR).push(x)});const fy=fyS.concat(fyR).slice(0,8);
- const prof=[p.method?useN(p.method):t('Toutes méthodes','All methods'),p.fam.map(famN).join(', ')||t('tous arômes','all flavours')].join(' · ');
+ const prof=tasteName();
  const P=places2('all',{}).sort(byDist),dr=P.filter(s=>LENS.drink.f(s)&&!s.spe),opn=dr.filter(s=>s.open&&s.dist<=30),nxt=dr.filter(s=>s.open===false&&s.nx&&s.dist<=15).sort((a,b)=>a.nx-b.nx||a.dist-b.dist).filter((s,i,x)=>x.findIndex(z=>nrm(mapN(z)).replace(/ /g,'')===nrm(mapN(s)).replace(/ /g,''))===i),drM=opn.length>=3?0:nxt.length>=3?1:2,drS=[opn,nxt,dr][drM].slice(0,10),rec=(S.rec||[]).filter(shopRaw).map(id=>shop(id)),deals=[...new Map(all().filter(c=>c.shop.dist<=15&&inRayon(c)&&dealOf(c)).sort((a,b)=>a.shop.dist-b.shop.dist).map(c=>[c.id.split('@')[0],c])).values()].slice(0,10),ro=P.filter(s=>LENS.roast.f(s)&&!s.spe).slice(0,10),st=P.filter(s=>LENS.store.f(s)).slice(0,10);
  const nb=P.filter(s=>s.dist<=(P[2]?Math.max(2,Math.ceil(P[2].dist)):5)),R=P[2]?Math.max(2,Math.ceil(P[2].dist)):5;
  const beansN=[1,2,3,5,10,25,60].map(r=>[all().filter(c=>c.shop.dist<=r&&inRayon(c)).length,r]).find(x=>x[0]>=10);
@@ -3113,7 +3189,7 @@ ${drS.length?`<section class="sec">${secH([t('Ouverts en ce moment','Open right 
 ${LOADING||!P.length?'':duo(dr.filter(s=>s.dist<=3).length>=3,opn.length>=3)}
 ${rec.length?`<section class="sec">${secH(t('Vus récemment','Recently viewed'))}<div class="hs">${rec.slice(0,8).map(pc).join('')}</div></section>`:''}
 ${LOADING?'':cdjCard()}
-<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti ta">${art('taste',62)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Vos arômes en 20 secondes','Your flavours in 20 seconds')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Modifier','Edit'):t('Régler','Set up')}</span></button>
+<button class="tbtn${S.tasteSet?'':' new'}" data-a="taste" style="${S.tasteSet?'':'background:var(--brt);color:var(--ink)'}"><span class="ti ta">${art('taste',62)}</span><span class="tt"><b>${S.tasteSet?t('Mes goûts','My taste'):t('Dites-nous ce que vous aimez','Tell us what you like')}</b><small style="${S.tasteSet?'':'color:var(--mu)'}">${S.tasteSet?esc(prof):t('Sept questions en images, une minute','Seven picture questions, one minute')}</small></span><span class="tg2" style="${S.tasteSet?'':'background:var(--brf);color:#fff'}">${S.tasteSet?t('Voir','View'):t('Commencer','Start')}</span></button>
 ${fy.length?`<section class="sec">${secH(S.tasteSet?t('Grains pour vous','Beans for you'):t('Cafés en grains près de vous','Whole beans near you'),'data-a="tab" data-v="beans"')}<div class="hs">${fy.map(x=>card(x[0],x[1])).join('')}</div></section>`:''}
 ${ro.length?`<section class="sec">${secH(t('Brûleries autour de vous','Roasteries near you'),'data-a="intent" data-v="roast"',t('Sur la carte','On the map'))}<div class="hs">${ro.map(pc).join('')}</div></section>`:''}
 ${news.length?`<section class="sec">${secH(t('Arrivages','New arrivals'),'data-a="tab" data-v="beans"')}<div class="rows">${news.slice(0,4).map(row).join('')}</div></section>`:''}
@@ -3722,6 +3798,157 @@ function hmSoon(){clearTimeout(HMT);HMT=setTimeout(()=>{if(SPLASH_ON||$('#intro'
 addEventListener('resize',()=>{if($('.hmap'))hmSoon()});
 document.body.insertAdjacentHTML('beforeend',artDefs);
 
+/* ================= Quiz « Mes goûts » et score « pour vous » =================
+   Sept questions en images. Réponses dans S.prefs : brew, milk, ar (arômes aimés), no (à éviter), viv, adv, proc, budget, decaf.
+   method et fam en sont déduits, pour les filtres. Une question laissée sans réponse ne compte pas dans le score. */
+const AR=[['baies','Fruits rouges','Berries','Fraise, cassis','Strawberry, currant'],['agrumes','Agrumes','Citrus','Orange, citron','Orange, lemon'],['verger','Fruits du verger','Orchard fruit','Pêche, pomme','Peach, apple'],
+ ['tropic','Fruits exotiques','Tropical fruit','Ananas, mangue','Pineapple, mango'],['floral','Fleurs et thé','Floral and tea','Jasmin, bergamote','Jasmine, bergamot'],['choco','Chocolat','Chocolate','Cacao, chocolat noir','Cocoa, dark chocolate'],
+ ['noix','Fruits à coque','Nuts','Noisette, amande','Hazelnut, almond'],['sucre','Caramel et miel','Caramel and honey','Caramel, vanille','Caramel, vanilla'],['epices','Épices et bois','Spice and wood','Cannelle, tabac','Cinnamon, tobacco']];
+const ARK=AR.map(a=>a[0]),arN=k=>{const a=AR.find(x=>x[0]===k);return t(a[1],a[2])};
+const ARX={baies:/fraise|framboise|myrtille|cassis|\bmures?\b|groseille|cranberry|canneberge|cerise|griotte|fruits? (rouge|noir)s?|\bbaies?\b|grenad|airelle|sureau|fruits? des bois/,agrumes:/agrume|citron(?!nelle)|orange(?!r)|mandarine|clementine|pamplemousse|bergamote|yuzu|kumquat|zeste|earl grey|\blime\b|pomelo/,
+ verger:/peche|abricot|prune|mirabelle|nectarine|quetsche|pomme|poire|coing|raisin|figue|datte|fruits? (jaune|blanc)s?|fruits? a noyau|rhubarbe/,tropic:/tropica|exotique|ananas|mangue|passion|goyave|papaye|litchi|coco(?!a)|banane|kiwi|melon|pasteque|maracuja|tamarin|fruit du dragon|physalis/,
+ floral:/fleur|floral|jasmin|\brose\b|lavande|violette|hibiscus|camomille|chevrefeuille|\bthe\b|earl grey|bergamote|citronnelle|verveine|sencha|rooibos|pivoine|coquelicot/,choco:/chocolat|cacao|brownie/,
+ noix:/noisette|amande|\bnoix\b(?! de coco)|praline|cacahuete|arachide|nougat|macadamia|cajou|pecan|pistache|fruits? (secs?|a coque)|biscuit|cereale|malt|pain (grille|toaste)|brioche|pralin|massepain|speculoos|amaretto/,sucre:/caramel|toffee|sucre|miel|panela|vanille|melasse|cassonade|sirop|gourmand|confiture de lait|guimauve|rapadura/,
+ epices:/epice|cannelle|cardamome|poivre|gingembre|girofle|muscade|reglisse|\banis|tabac|cuir|cedre|boise|fume|piment|terreux|curcuma|tonka|eucalyptus|\brhum\b|cognac|whisky/};
+/* tendances connues des origines : elles ne servent, à petit poids, que pour les cafés sans notes publiées */
+const ORA={'Éthiopie':{floral:1,agrumes:.7,baies:.5},Kenya:{baies:1,agrumes:.7},Rwanda:{agrumes:.6,floral:.5,baies:.5},Burundi:{agrumes:.6,baies:.6},Colombie:{sucre:.8,choco:.5,agrumes:.4},'Brésil':{noix:1,choco:1,sucre:.5},Guatemala:{choco:.9,sucre:.6},Mexique:{noix:.7,choco:.8},'Pérou':{choco:.6,sucre:.6},Honduras:{choco:.6,sucre:.7},Nicaragua:{choco:.7,noix:.5},Salvador:{sucre:.8,choco:.7},'Costa Rica':{sucre:.7,verger:.5},Inde:{epices:1,choco:.5},'Indonésie':{epices:1,choco:.5},Panama:{floral:.8,agrumes:.5}};
+const ARV={agrumes:1,baies:.65,floral:.5,tropic:.6,verger:.4,choco:-.7,noix:-.7,sucre:-.4,epices:-.4},ORV={'Éthiopie':.5,Kenya:.7,Rwanda:.45,Burundi:.45,Panama:.4,'Brésil':-.55,Inde:-.7,'Indonésie':-.7,Cuba:-.6,Vietnam:-.8};
+const BRW=[['v60','v60','Filtre','Filter','V60, Chemex, cafetière','V60, Chemex, drip'],['piston','piston','Piston','French press','Tout en corps','Full-bodied'],['aeropress','aeropress','AeroPress','AeroPress','Rapide, net','Quick, clean'],['espresso','espresso','Espresso','Espresso','Machine','Machine'],['moka','moka','Moka','Moka pot','Cafetière italienne','Stovetop'],['coldbrew','coldbrew','Cold brew','Cold brew','Infusé à froid','Steeped cold']],BRE=['espresso','moka'];
+const nrmA=s=>norm(s).replace(/(pamplemousse|pomelo|poivre|baies?) roses?/g,'$1');
+const noteK=n=>{const s=nrmA(n);return ARK.filter(k=>ARX[k].test(s))};
+let FT={c:null,m:new Map()};
+/* portrait d'un café : arômes de ses notes, vivacité et originalité estimées */
+function feat(c){
+ if(FT.c!==C)FT={c:C,m:new Map()};let f=FT.m.get(c.id);if(f)return f;
+ const by=(c.notes||[]).map(n=>[n,noteK(n)]).filter(x=>x[1].length),w={};by.forEach(x=>x[1].forEach(k=>{w[k]=(w[k]||0)+1/by.length}));
+ const fruit=(c.notes||[]).some(n=>/^fruit(e|s)?$/.test(norm(n)))||undefined,p=norm(c.proc||''),x=norm([c.proc,c.name].join(' ')),ks=Object.keys(w);
+ let v=null;const o=ORV[c.co];if(ks.length){const sw=ks.reduce((a,k)=>a+w[k],0);v=ks.reduce((a,k)=>a+w[k]*ARV[k],0)/sw;if(o!=null)v=v*.8+o*.2}else if(o!=null)v=o*.6;
+ if(v!=null){if(/moussonne/.test(p))v-=.4;else if(/^lave/.test(p))v+=.08;v=Math.max(-1,Math.min(1,v))}
+ const adv=/anaerobi|co-?ferment|carbonique|choc thermique|fermentation|levure|koji|infuse|impregne/.test(x)?1:/geisha|gesha|sidra|wush|pacamara|laurina|sudan rume/.test(norm(c.var||'')+' '+x)?.75:/honey|nature|semi-lave|depulpe/.test(p)?.5:/^lave|moussonne/.test(p)||c.co==='Assemblage'?.05:null;
+ f={by,w,ks,fruit,v,adv,or:ORA[c.co]||null};FT.m.set(c.id,f);return f;
+}
+const TNEW={brew:null,milk:null,ar:null,no:[],viv:null,adv:null},TNIL={method:null,fam:[],proc:[],budget:152,decaf:false,brew:[],milk:null,ar:[],no:[],viv:null,adv:null};
+/* réponses en cours ; les réglages d'avant le quiz sont repris tels quels */
+function tp(){
+ if(!S.tasteSet)return Object.assign({},TNIL,{radius:S.prefs.radius});
+ const p=Object.assign({},TNEW,S.prefs);
+ if(!p.ar)p.ar=ARK.filter(k=>[['Fruité',['baies','agrumes','verger','tropic']],['Floral',['floral']],['Chocolaté',['choco','noix']],['Caramel',['sucre']]].some(x=>(p.fam||[]).includes(x[0])&&x[1].includes(k)));
+ p.old=!p.brew;if(!p.brew)p.brew=p.method==='Filtre'?['v60']:p.method==='Espresso'?['espresso']:[];p.no=p.no||[];return p;
+}
+function cleanTaste(p){
+ const l=(a,K)=>Array.isArray(a)?K.filter(k=>a.includes(k)):null,n=(v,K)=>K.includes(v)?v:null,ar=l(p.ar,ARK);
+ return {brew:l(p.brew,BRW.map(b=>b[0])),milk:n(p.milk,['non','oui','deux']),ar,no:(l(p.no,ARK)||[]).filter(k=>!(ar||[]).includes(k)),viv:n(p.viv,[-1,0,1]),adv:n(p.adv,[0,1,2])};
+}
+function setTaste(o){
+ const p=Object.assign(tp(),o);delete p.old;S.tasteSet=true;
+ const e=p.brew.filter(b=>BRE.includes(b)).length;p.method=!p.brew.length||(e&&e<p.brew.length)?null:e?'Espresso':'Filtre';
+ p.fam=FAMS.filter(f=>({'Fruité':['baies','agrumes','verger','tropic'],Floral:['floral'],'Chocolaté':['choco','noix'],Caramel:['sucre']})[f].some(k=>p.ar.includes(k)));
+ S.prefs=p;save();
+}
+let SCK=[],SCM=new Map();
+/* de 5 à 98. Chaque réponse pèse son poids ; ce que l'on ignore d'un café ne lui donne ni ne lui retire de points. */
+function score(c){
+ if(SCK[0]!==S.prefs||SCK[1]!==S.tasteSet||SCK[2]!==C||SCK[3]!==C.length){SCK=[S.prefs,S.tasteSet,C,C.length];SCM=new Map()}
+ let r=SCM.get(c.id);if(r!=null)return r;
+ const p=tp(),f=feat(c);let g=0,W=0,pen=0;const add=(w,v)=>{W+=w;g+=w*v};
+ if(p.method){const v=c.uu?0:c.use===p.method?1:c.use==='Omni'?.85:-1;add(14,v);if(v<0)pen+=14}
+ if(p.ar.length){
+  const L=p.ar.filter(k=>f.w[k]),fr=['baies','agrumes','verger','tropic'].some(k=>p.ar.includes(k));let v;
+  if(f.by.length){const sh=f.by.filter(x=>x[1].some(k=>p.ar.includes(k))).length/f.by.length;v=L.length?.4+.45*sh+(L.length>1?.15:0):f.fruit&&fr?.3:-.7}
+  else v=f.fruit&&fr?.5:f.or?.3*Math.max(0,...p.ar.map(k=>f.or[k]||0)):0;
+  add(34,v)}
+ if(p.no.length)pen+=f.by.length?26*f.by.filter(x=>x[1].some(k=>p.no.includes(k))).length/f.by.length:f.or?6*Math.max(0,...p.no.map(k=>f.or[k]||0)):0;
+ if(p.viv!=null)add(16,f.v==null?0:(1-1.7*Math.abs([-.6,.05,.65][p.viv+1]-f.v))*(f.by.length?1:.5));
+ if(p.adv!=null)add(14,f.adv==null?0:1-1.9*Math.abs([.05,.5,1][p.adv]-f.adv));
+ if(p.milk==='oui')add(8,f.v==null?0:Math.max(-1,Math.min(1,-f.v*1.5)));
+ if(p.proc.length)add(12,!c.proc?0:p.proc.includes(c.pb||c.proc)?1:-.5);
+ if(p.budget<150&&c.price>0&&!c.gu){const o=kgP(c)/p.budget;if(o>1)pen+=Math.min(30,8+(o-1)*45)}
+ if(p.decaf){if(c.dec)add(12,1);else pen+=35}else if(S.tasteSet&&c.dec)pen+=6;
+ r=Math.round(Math.max(5,Math.min(98,52+46*g/Math.max(40,W)-pen)));SCM.set(c.id,r);return r;
+}
+/* les raisons, toutes tirées de la fiche du café */
+function why(c){
+ const p=tp(),f=feat(c),o=f.by.filter(x=>x[1].some(k=>p.ar.includes(k))).map(x=>noteN(x[0])).slice(0,3);
+ if(p.method&&!c.uu&&(c.use===p.method||c.use==='Omni'))o.push(p.method==='Filtre'?t('pour filtre','for filter'):t('pour espresso','for espresso'));
+ if(c.proc&&(p.proc.includes(c.pb||c.proc)||(p.adv===2&&f.adv>=.75)||(p.adv===1&&f.adv===.5)))o.push(String(procN(c.proc)).toLowerCase());
+ if(p.decaf&&c.dec)o.push(t('déca','decaf'));
+ if(p.budget<150&&c.price>0&&!c.gu&&kgP(c)<=p.budget)o.push(t('dans votre budget','within your budget'));
+ return o;
+}
+/* score affiché dans la liste triée « Pour vous » */
+const scPill=c=>S.sort==='score'&&S.tasteSet?`<span class="pill p-new">${t(score(c)+NB+'% pour vous',score(c)+'% match')}</span>`:'';
+const whyBox=c=>{if(!S.tasteSet)return'';const s=score(c),w=why(c);return s<70||!w.length?'':`<button class="fyw" data-a="taste"><b>${t(s+NB+'% pour vous',s+'% match')}</b><span>${esc(w.join(' · '))}</span></button>`};
+/* nom du profil : deux mots justes, tirés des réponses */
+function tasteName(){
+ const p=tp(),n=K=>p.ar.filter(k=>K.includes(k)).length,G=[[n(['baies','agrumes','verger','tropic']),'Fruité','Fruity'],[n(['floral']),'Floral','Floral'],[n(['choco','noix','sucre']),'Gourmand','Indulgent'],[n(['epices']),'Épicé','Spicy']].filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+ if(p.ar.length>=7)return t('Curieux de tout','Curious about everything');
+ const a=G.slice(0,2).map(x=>t(x[1],x[2])),v=p.viv==null?'':[t('rond','round'),t('équilibré','balanced'),t('vif','bright')][p.viv+1],b=p.adv===2?t('audacieux','bold'):'';
+ const w=(a.length?a.length>1&&(v||b)?[a[0]]:a:[]).concat(v||[],b||[]).slice(0,3);
+ if(!w.length)return t('Ouvert à tout','Open to anything');
+ const s=w.map((x,i)=>i?x.toLowerCase():x[0].toUpperCase()+x.slice(1));return s.length<2?s[0]:s.slice(0,-1).join(', ')+t(' et ',' and ')+s[s.length-1];
+}
+
+/* ---------- les écrans ---------- */
+const QZ={i:0,one:false,t:0,d:1},QZN=7;
+const VIV=[[-1,'rond','Rond et doux','Round and smooth','Peu d’acidité, une texture enveloppante','Low acidity, a coating texture'],[0,'equi','Équilibré','Balanced','Un peu des deux','A bit of both'],[1,'vif','Vif et fruité','Bright and juicy','Une acidité fraîche, comme un fruit mûr','A fresh acidity, like ripe fruit']];
+const ADV=[[0,'beans','Les classiques','The classics','Assemblages et cafés lavés, au goût familier','Blends and washed coffees, familiar taste'],[1,'curieux','Un peu de nouveauté','A little novelty','Cafés nature et honey, plus fruités','Natural and honey coffees, fruitier'],[2,'audace','Surprenez-moi','Surprise me','Fermentations poussées, arômes inattendus','Advanced fermentation, unexpected flavours']];
+const MLK=[['non','noir','Noir','Black','Pour goûter le café seul','To taste the coffee on its own'],['oui','drink','Avec du lait','With milk','Cappuccino, flat white, latte','Cappuccino, flat white, latte'],['deux','duo2','Les deux','Both','Selon l’envie','Depends on the mood']];
+const qT=(k,v,a,on,n,s,i)=>`<button class="qo" style="--i:${i}" data-a="qz" data-k="${k}" data-v="${v}" aria-pressed="${on}"><span class="qa">${art(a,92)}</span><span class="qx2"><b>${n}</b>${s?`<small>${s}</small>`:''}</span><span class="qck" aria-hidden="true">${ic(I.check,14,3.2)}</span></button>`;
+const qL=(k,A,v)=>`<div class="ql">${A.map((x,i)=>qT(k,x[0],x[1],v===x[0],t(x[2],x[3]),t(x[4],x[5]),i)).join('')}</div>`;
+function qStep(i){
+ const p=tp(),H=(h,s,b)=>`<h3 id="qzh" tabindex="-1">${h}</h3>${s?`<p class="sub">${s}</p>`:''}${b}`,many=t('Plusieurs réponses possibles.','Pick as many as you like.');
+ if(i===0)return H(t('Comment préparez-vous votre café ?','How do you brew your coffee?'),many,`<div class="qg">${BRW.map((b,j)=>qT('brew',b[0],b[1],p.brew.includes(b[0]),t(b[2],b[3]),t(b[4],b[5]),j)).join('')}</div>`);
+ if(i===1)return H(t('Noir ou avec du lait ?','Black or with milk?'),'',qL('milk',MLK,p.milk));
+ if(i===2)return H(t('Qu’aimez-vous retrouver dans la tasse ?','What do you like to find in the cup?'),many,`<div class="qg">${AR.map((a,j)=>qT('ar',a[0],a[0],p.ar.includes(a[0]),t(a[1],a[2]),t(a[3],a[4]),j)).join('')}</div>`);
+ if(i===3)return H(t('Et qu’est-ce que vous évitez ?','And what do you avoid?'),t('Ces cafés passeront après les autres.','These coffees will rank after the others.'),`<div class="qg no">${AR.filter(a=>!p.ar.includes(a[0])).map((a,j)=>qT('no',a[0],a[0],p.no.includes(a[0]),t(a[1],a[2]),t(a[3],a[4]),j)).join('')}</div>`);
+ if(i===4)return H(t('Quel caractère en bouche ?','What character do you like?'),'',qL('viv',VIV,p.viv));
+ if(i===5)return H(t('Classique ou aventure ?','Classic or adventurous?'),'',qL('adv',ADV,p.adv));
+ return H(t('Derniers détails','Final touches'),'',`<div class="fld"><label for="budget">${t('Budget max pour un paquet de 250 g','Max budget for a 250 g bag')}</label><input id="budget" style="--v:${rgV(p.budget/4,8,38)}" type="range" min="8" max="38" step="1" value="${Math.round(p.budget/4)}"><div class="rg-v"><span>${eur(8).replace(',00','')}</span><b id="budv">${budT(p.budget)}</b><span>${eur(38).replace(',00','')}+</span></div></div>
+<div class="fld"><span class="lb">${t('Un process préféré ? (facultatif)','A favourite process? (optional)')}</span><div class="chips">${PROCS.map(x=>`<button class="chip" data-a="qz" data-k="proc" data-v="${x}" aria-pressed="${p.proc.includes(x)}">${p.proc.includes(x)?ic(I.check,14,2.6):''}${procN(x)}</button>`).join('')}</div></div>
+${tog('qz','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}`);
+}
+/* les cafés qui correspondent le mieux : d'abord à moins de 30 km, un par adresse */
+function tasteTop(){
+ const A=all().filter(inRayon).map(c=>[c,score(c)]).filter(x=>x[1]>=70),pick=l=>{const sn={},o=[];l.sort((a,b)=>b[1]-a[1]||a[0].shop.dist-b[0].shop.dist).forEach(x=>{const k=x[0].shop.catalogFrom||x[0].s;if(o.length<3&&!sn[k]){sn[k]=1;o.push(x)}});return o};
+ const nr=pick(A.filter(x=>x[0].shop.dist<=30)),far=nr.length>=3?nr:nr.concat(pick(A.filter(x=>x[0].shop.dist>30))).slice(0,3);
+ return {n:new Set(A.map(x=>x[0].id.split('@')[0])).size,l:far};
+}
+function qRes(){
+ const p=tp(),T=tasteTop(),br=p.brew[0]||'',im=p.ar.slice(0,3),tag=(k,x)=>x?`<button class="chip" data-a="qzed" data-v="${k}">${x}</button>`:'';
+ return `<div class="qrs"><div class="qsc n${im.length}">${im.map((k,i)=>`<span class="qf f${i}">${art(k,78)}</span>`).join('')}<span class="qc">${art(p.milk==='oui'?'drink':'noir',150)}</span></div><p class="sub">${t('Votre profil','Your profile')}</p><h3 id="qzh" tabindex="-1">${tasteName()}</h3></div>
+<div class="chips qtg">${tag(0,p.brew.map(b=>{const x=BRW.find(y=>y[0]===b);return t(x[2],x[3])}).join(', '))}${tag(1,p.milk?t(...MLK.find(m=>m[0]===p.milk).slice(2,4)):'')}${tag(2,p.ar.length>=7?t('Presque tous les arômes','Nearly every flavour'):p.ar.map(arN).join(', '))}${tag(3,p.no.length?t('Sans : ','No: ')+p.no.map(arN).join(', ').toLowerCase():'')}${tag(4,p.viv==null?'':t(...VIV[p.viv+1].slice(2,4)))}${tag(5,p.adv==null?'':t(...ADV[p.adv].slice(2,4)))}${tag(6,p.budget<150?t('Jusqu’à ','Up to ')+budT(p.budget):'')}${tag(6,p.proc.map(procN).join(', '))}${tag(6,p.decaf?t('Déca','Decaf'):'')}</div>
+${LOADING?'':!T.l.length?(p.ar.length?'':`<div class="qtp" style="text-align:center"><p class="sub">${t('Choisissez quelques arômes pour découvrir les cafés qui vous ressemblent.','Pick a few flavours to find the coffees that suit you.')}</p><button class="btn sec2" data-a="qzed" data-v="2">${t('Choisir mes arômes','Pick my flavours')}</button></div>`):`<div class="qtp"><h4>${t('Pour commencer','To start with')}</h4><p class="sub">${t(`${T.n===1?'Un café en vente en France vous correspond':T.n.toLocaleString('fr-FR')+' cafés en vente en France vous correspondent'} à 70${NB}% ou plus.`,`${T.n.toLocaleString('en-GB')} ${T.n===1?'coffee':'coffees'} on sale in France match${T.n===1?'es':''} you at 70% or more.`)}</p><div class="rows">${T.l.map(([c,s],i)=>`<button class="row" style="--i:${i}" data-a="coffee" data-id="${esc(c.id)}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(c.shop.name)} · ${km(c.shop.dist)}</span><span class="row-t">${esc(why(c).join(' · '))}</span></span><span class="row-p"><b>${s}${NB}%</b><small>${pE(c)}</small></span></button>`).join('')}</div></div>`}`;
+}
+function qSheet(){
+ const i=QZ.i,res=i>=QZN,p=tp(),em=[!p.brew.length,p.milk==null,!p.ar.length,!p.no.length,p.viv==null,p.adv==null,false][i];
+ return {t:t('Mes goûts','My taste'),b:`${res||QZ.one?'':`<div class="qpr" role="img" aria-label="${t(`Question ${i+1} sur ${QZN}`,`Question ${i+1} of ${QZN}`)}">${Array.from({length:QZN},(x,j)=>`<i class="${j<i?'on':j===i?'on cu':''}"></i>`).join('')}</div>`}<div class="qz ${QZ.d<0?'bk':'fw'}" data-id="q${i}">${res?qRes():qStep(i)}</div>`,
+  f:res?`<button class="btn sec2" data-a="qzed" data-v="r">${t('Refaire le quiz','Retake the quiz')}</button><button class="btn pri" data-a="qzsee">${t('Voir mes cafés','See my coffees')}</button>`:QZ.one?`<button class="btn pri" data-a="qzgo" data-v="${QZN}">${t('Enregistrer','Save')}</button>`:`${i?`<button class="btn sec2 qbk" data-a="qzgo" data-v="${i-1}" aria-label="${t('Question précédente','Previous question')}">${ic(I.back,20)}</button>`:''}<button class="btn pri" data-a="qzgo" data-v="${i+1}">${i===QZN-1?t('Voir mon profil','See my profile'):em?t('Passer','Skip'):t('Continuer','Continue')}</button>`};
+}
+function qGo(i){
+ clearTimeout(QZ.t);if(i>=QZN&&!S.tasteSet){closeSheet();return}
+ QZ.d=i<QZ.i?-1:1;QZ.i=i;if(i>=QZN)QZ.one=false;renderSheet();const b=$('#sheet .shb');if(b)b.scrollTop=0;$('#qzh')?.focus({preventScroll:true});
+}
+const sheetHTML2=sheetHTML;
+sheetHTML=function(k,id){return k==='taste'?qSheet():sheetHTML2(k,id)};
+/* Profil : le portrait, et l'entrée du quiz */
+function tasteHTML(){
+ const p=tp(),im=p.ar.slice(0,3);
+ return `<button class="qcd" data-a="taste"><span class="qci">${art(im[0]||'taste',84)}</span><span class="qct"><b>${S.tasteSet?tasteName():t('Quel café est fait pour vous ?','Which coffee is made for you?')}</b><small>${S.tasteSet?(p.ar.length&&p.ar.length<7?esc(p.ar.map(arN).join(', ')):t('Voir le détail','See details')):t('Sept questions en images, une minute','Seven picture questions, one minute')}</small></span>${ic(I.chev,20)}</button>
+<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="rad" data-v="${r}" aria-pressed="${S.prefs.radius===r}">${r}${NB}km</button>`).join('')}</div></div>`;
+}
+Object.assign(A,{
+ taste:()=>{QZ.i=S.tasteSet&&!tp().old?QZN:0;QZ.one=false;QZ.d=1;openSheet('taste')},
+ rad:e=>{S.radSet=true;S.prefs=Object.assign({},S.prefs,{radius:+e.dataset.v});S.f.radius=+e.dataset.v;refit();render()},
+ qz:e=>{const k=e.dataset.k,v=e.dataset.v,p=tp();clearTimeout(QZ.t);
+  if(k==='decaf')setTaste({decaf:!p.decaf});
+  else if(k==='milk'||k==='viv'||k==='adv'){setTaste({[k]:k==='milk'?v:+v});if(!QZ.one){const i=QZ.i;QZ.t=setTimeout(()=>{if(sheet&&sheet.k==='taste'&&QZ.i===i)qGo(i+1)},520)}}
+  else{const o={[k]:tgl(p[k],v)};if(k==='ar')o.no=p.no.filter(x=>x!==v);setTaste(o)}
+  renderSheet()},
+ qzgo:e=>qGo(+e.dataset.v),
+ qzed:e=>{QZ.one=e.dataset.v!=='r';qGo(e.dataset.v==='r'?0:+e.dataset.v)},
+ qzsee:()=>{S.sort='score';S.q='';closeSheet();setTab('beans')}
+});
+
 /* ================= Compte visiteur : le carnet et les goûts suivent la personne d'un appareil à l'autre =================
    Connexion par e-mail, sans mot de passe (Supabase Auth). Données : table user_state, une ligne par compte, lisible par lui seul.
    Sans compte, tout reste sur l'appareil. La position n'est jamais envoyée. */
@@ -3743,6 +3970,7 @@ function clean(d){
  o.votes={};if(isO(d.votes))Object.keys(d.votes).slice(-1000).forEach(k=>{if(d.votes[k]==='yes'||d.votes[k]==='no')o.votes[k]=d.votes[k]});
  const p=isO(d.prefs)?d.prefs:D.prefs,q=isO(d.notif)?d.notif:D.notif;
  o.prefs={method:METH.includes(p.method)?p.method:null,fam:FAMS.filter(x=>(p.fam||[]).includes(x)),proc:PROCS.filter(x=>(p.proc||[]).includes(x)),budget:Math.max(32,Math.min(152,+p.budget||D.prefs.budget)),radius:RADS.includes(p.radius)?p.radius:D.prefs.radius,decaf:!!p.decaf};
+ Object.assign(o.prefs,cleanTaste(p));
  o.notif={arr:q.arr!==false,back:q.back!==false,low:q.low!==false};
  o.lang=d.lang==='en'?'en':'fr';o.theme=d.theme==='dark'||d.theme==='light'?d.theme:'';o.tasteSet=!!d.tasteSet;o.radSet=!!d.radSet;
  /* le rayon calculé automatiquement dépend du lieu : il ne se partage que s'il a été choisi */

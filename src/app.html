@@ -1486,15 +1486,6 @@ const inRayon=c=>stockOf(c)!=='out';
 function dealOf(c){if(!c||c.gu||!c.shop||!(c.price>0)||!(c.g>0))return false;const m=memo();if(!m.deal){const by={};all().forEach(x=>{if(!x.gu&&x.price>0&&x.g>0&&x.shop&&inRayon(x))(by[x.s]=by[x.s]||{s:x.shop,v:[]}).v.push(kgP(x))});const med=Object.values(by).map(o=>{const v=o.v.sort((p,q)=>p-q),n=v.length;return {s:o.s,m:n%2?v[n>>1]:(v[n/2-1]+v[n/2])/2}});m.deal={med,r:{},c:{}}}const D=m.deal;if(c.id in D.c)return D.c[c.id];const s=c.shop;let r=D.r[s.id];if(r==null){const avg=a=>a.reduce((p,o)=>p+o.m,0)/a.length;let n=D.med.filter(o=>isFinite(s.lat)&&isFinite(o.s.lat)&&Math.hypot((o.s.lat-s.lat)*111,(o.s.lng-s.lng)*73)<=1.5);if(n.length<3)n=D.med.filter(o=>o.s.area===s.area&&/\d/.test(s.area));if(n.length<3){const ck=cityAt(s.lat,s.lng);n=D.med.filter(o=>cityAt(o.s.lat,o.s.lng)===ck)}r=D.r[s.id]=n.length>=3?avg(n):0}return D.c[c.id]=r>0&&kgP(c)<.5*r}
 const pE=c=>dealOf(c)?`<span class="deal" title="${t('Moitié prix ou moins par rapport à la moyenne du quartier','Half the local average price or less')}">${eur(c.price)}</span>`:c.price>0?eur(c.price):'';
 const dj=(...a)=>a.filter(Boolean).join(' · ');
-function score(c){
- const p=S.prefs;let s=50;
- if(p.method){if(c.uu)s+=0;else if(c.use===p.method||c.use==='Omni')s+=15;else s-=22}
- s+=Math.min(2,c.fam.filter(f=>p.fam.includes(f)).length)*12;
- if(p.proc.length&&p.proc.includes(c.pb||c.proc))s+=8;
- if(kgP(c)>p.budget)s-=16;
- if(p.decaf&&!c.dec)s-=30;
- return Math.max(5,Math.min(98,s));
-}
 function match(c,f=S.f,q=S.q){
  if(c.shop.dist>f.radius||!inRayon(c))return false;
  if(f.method&&c.use!==f.method&&c.use!=='Omni')return false;
@@ -1534,7 +1525,7 @@ function badges(c){
  if(c.dec)o.push(`<span class="pill p-dec">${t('Déca','Decaf')}</span>`);
  return o.join('');
 }
-const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
+const row=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m"><span>${esc(c.shop.name)}</span><span class="rmd">${km(c.shop.dist)} ${freshP(c.shop)}</span></span><span class="row-t">${esc([procN(c.proc),c.notes.slice(0,2).map(noteN).join(', ')].filter(Boolean).join(' · '))}</span>${scPill(c)||badges(c)?`<span class="row-g">${scPill(c)}${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const rowS=c=>`<button class="row" data-a="coffee" data-id="${c.id}"><span class="row-a" style="background:${tint(c)}">${bag(c,46)}</span><span class="row-b"><span class="row-n">${esc(cName(c))}</span><span class="row-m">${esc(dj(coN(c.co),procN(c.proc)))}</span><span class="row-t">${esc(c.notes.slice(0,3).map(noteN).join(', '))}</span>${badges(c)?`<span class="row-g">${badges(c)}</span>`:''}</span><span class="row-p"><b>${pE(c)}</b><small>${dj(gT(c),kgT(c))}</small></span></button>`;
 const card=(c,sc)=>`<button class="cc" data-a="coffee" data-id="${c.id}"><span class="cc-a" style="background:${tint(c,20)}">${sc?`<span class="pill p-new">${t(sc+NB+'% pour vous',sc+'% match')}</span>`:c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:stockOf(c)==='low'?`<span class="pill p-low">${t('Derniers sachets','Last bags')}</span>`:''}${bag(c,84)}</span><span class="cc-b"><span class="cc-n">${esc(cName(c))}</span><span class="cc-m"><span>${esc(c.shop.name)}</span>&nbsp;· ${km(c.shop.dist)}</span><span class="cc-p">${pE(c)}${kgT(c)?` <small>· ${kgT(c)}</small>`:''}</span></span></button>`;
 const shopTile=(s,cs)=>{cs=cs.slice().sort((a,b)=>(b.nw?1:0)-(a.nw?1:0)||(bagSrc(b)?1:0)-(bagSrc(a)?1:0));return `<div class="cc stile"><button class="st-a" data-a="shop" data-id="${s.id}" style="background:color-mix(in srgb,${s.col} 16%,var(--sf))" aria-label="${esc(s.name)}">${avi(s)}</button><button class="cc-b st-b" data-a="shop" data-id="${s.id}"><span class="cc-n">${esc(s.name)}</span><span class="cc-m">${esc(L(s.kind))} · ${km(s.dist)}</span></button><div class="st-m">${cs.slice(0,3).map(c=>`<button class="stc" data-a="coffee" data-id="${c.id}" style="background:${tint(c,22)}" aria-label="${esc(cName(c))}">${bag(c,30)}</button>`).join('')}${cs.length>3?`<button class="stc stx" data-a="shop" data-id="${s.id}">+${cs.length-3}</button>`:''}</div></div>`};
@@ -1979,7 +1970,7 @@ V.coffee=({id})=>{
 <div class="at">${t('chez','at')} <button data-a="shop" data-id="${s.id}">${esc(s.name)}</button><span>· ${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="row-g" style="margin-top:2px"><span class="pill ${v==='no'||st==='low'?'p-low':'p-new'}">${stT}</span>${c.nw?`<span class="pill p-new">${t('Nouveau','New')}</span>`:''}${c.dec?`<span class="pill p-dec">${t('Déca','Decaf')}</span>`:''}${s.h<9000?`<span class="pill ${f.c}" style="background:var(--sf2)"><span class="dot"></span>${f.c==='f-old'?f.t:f.t+' · '+ago(s.h)}</span>`:''}</div>
 ${c.price>0||gT(c)?`<div class="pr"><div><div class="big">${pE(c)}</div><div class="per">${dj(gT(c),kgT(c))}</div></div><div class="sub" style="text-align:right;max-width:52%">${vs}</div></div>`:''}
-<div class="chips" style="margin-top:6px">${c.notes.map(n=>`<span class="pill" style="background:${tint(c,22)};color:var(--ink);font-size:13px;padding:6px 12px">${esc(noteN(n))}</span>`).join('')}</div></div>
+<div class="chips" style="margin-top:6px">${c.notes.map(n=>`<span class="pill" style="background:${tint(c,22)};color:var(--ink);font-size:13px;padding:6px 12px">${esc(noteN(n))}</span>`).join('')}</div>${whyBox(c)}</div>
 ${c.b?`<div class="card blk"><h3>${t('En tasse','In the cup')}</h3><div class="bars">${[[t('Acidité','Acidity'),c.b[0]],[t('Corps','Body'),c.b[1]],[t('Douceur','Sweetness'),c.b[2]]].map(x=>`<div><span>${x[0]}</span><i><b style="width:${x[1]}%"></b></i><em>${Math.round(x[1]/10)}/10</em></div>`).join('')}</div><div class="sub">${t('Torréfié pour','Roasted for')} ${uL}.</div></div>`:''}
 ${c.roast!=null?`<div class="card blk"><h3>${t('Fraîcheur de torréfaction','Roast freshness')}</h3><div class="sub" style="color:var(--ink)">${t(`Torréfié il y a ${c.roast}${NB}j`,`Roasted ${c.roast} days ago`)}${roastMsg}.</div>
 <div class="tl" aria-hidden="true"><div class="tr"></div><div class="z" style="left:${z[0]/mx*100}%;width:${(z[1]-z[0])/mx*100}%"></div><div class="mk" style="left:${Math.min(c.roast,mx)/mx*100}%"></div></div><div class="tl-l"><span>${t('Torréfaction','Roast')}</span><span>${t(`Repère : ${z[0]} à ${z[1]}${NB}j`,`Guide: ${z[0]} to ${z[1]} days`)}</span><span>${mx}${NB}${t('j','d')}</span></div></div>`:''}
@@ -2050,15 +2041,6 @@ V.follow=()=>{
  return `<header class="ptitle"><h1>${t('Suivis','Following')}</h1></header><div class="pad" style="margin:8px 0 16px"><div class="seg" role="group">${segs.map(s=>`<button data-a="seg" data-v="${s[0]}" aria-pressed="${S.seg===s[0]}">${s[1]}</button>`).join('')}</div></div><div class="pad">${body}</div><div style="height:90px"></div>`;
 };
 
-function tasteHTML(){
- const p=S.prefs,bud=budT(p.budget);
- return `<div class="fld"><span class="lb">${t('Méthode','Method')}</span><div class="seg" role="group">${[['Filtre',t('Filtre','Filter')],['Espresso','Espresso'],['',t('Les deux','Both')]].map(m=>`<button data-a="pref" data-k="method" data-v="${m[0]}" aria-pressed="${(p.method||'')===m[0]}">${m[1]}</button>`).join('')}</div></div>
-<div class="fld"><span class="lb">${t('Arômes que vous aimez','Flavours you like')}</span><div class="chips">${FAMS.map(x=>chip('pref','fam',x,p.fam.includes(x),famN(x))).join('')}</div></div>
-<div class="fld"><span class="lb">Process</span><div class="chips">${PROCS.map(x=>chip('pref','proc',x,p.proc.includes(x),procN(x))).join('')}</div></div>
-<div class="fld"><label for="budget">${t('Budget max pour un paquet de 250 g','Max budget for a 250 g bag')}</label><input id="budget" style="--v:${rgV(p.budget/4,8,38)}" type="range" min="8" max="38" step="1" value="${Math.round(p.budget/4)}"><div class="rg-v"><span>${eur(8).replace(',00','')}</span><b id="budv">${bud}</b><span>${eur(38).replace(',00','')}+</span></div></div>
-<div class="fld"><span class="lb">${t('Rayon par défaut','Default radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="pref" data-k="radius" data-v="${r}" aria-pressed="${p.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
-${tog('pref','decaf',p.decaf,t('Je bois surtout du déca','I mostly drink decaf'),t('Les décas passent en tête','Decafs come first'))}`;
-}
 V.profile=()=>{
  const p=S.prefs,n=S.notif,bud=budT(p.budget);
  return `<header class="ptitle"><h1>${t('Profil','Profile')}</h1></header>
@@ -2104,7 +2086,6 @@ ${tog('src','eshop',S.pro.eshop,'E-shop',t('Relevé automatique régulier','Regu
 /* ---------- sheets ---------- */
 function sheetHTML(k,id){
  const px=plusSheet(k,id)||uxSheet(k,id);if(px)return px;const cs=contribSheet(k,id);if(cs)return cs;
- if(k==='taste')return {t:t('Mes goûts','My taste'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t('Torréo classe les cafés selon ce que vous aimez : le score « pour vous » et la section Pour vous de l’accueil en dépendent.','Torréo ranks coffees by what you like: the “for you” score and the For you section on the home screen depend on it.')}</p>${tasteHTML()}`,f:`<button class="btn pri" data-a="close" style="flex:1">${t('Enregistrer','Save')}</button>`};
  if(k==='filters'){
   const f=S.f,n=all().filter(c=>match(c)).length;
   return {t:t('Filtres','Filters'),b:`<div class="fld"><span class="lb">${t('Rayon','Radius')}</span><div class="seg" role="group">${RADS.map(r=>`<button data-a="f" data-k="radius" data-v="${r}" aria-pressed="${f.radius===r}">${r}${NB}km</button>`).join('')}</div></div>
@@ -2143,7 +2124,7 @@ function renderSheet(first){
  el.hidden=false;el.querySelector('.shb').scrollTop=sc;
  if(first)el.querySelector('#sht').focus();
 }
-function closeSheet(){sheet=null;renderSheet();lastFocus?.focus?.()}
+function closeSheet(){const k=sheet&&sheet.k;sheet=null;renderSheet();if(k==='taste'){clearTimeout(QZ.t);render()}lastFocus?.focus?.()}
 
 /* ---------- onboarding ---------- */
 function renderOb(){}
@@ -2327,9 +2308,7 @@ const A={
  seg:(e)=>{S.seg=e.dataset.v;render()},
  readall:()=>{S.read=ALERTS.map(a=>a.id);render()},
  alert:(e)=>{const a=ALERTS.find(x=>x.id===e.dataset.id);if(!S.read.includes(a.id))S.read=S.read.concat([a.id]);nav('coffee',a.c)},
- taste:()=>openSheet('taste'),
  fytab:(e)=>{const v=e.dataset.v==='near'?'near':'fy';if(S.fyTab===v)return;S.fyTab=v;save();render()},
- pref:(e)=>{S.tasteSet=true;const k=e.dataset.k,v=e.dataset.v,p=S.prefs;if(k==='method')p.method=v||null;else if(k==='radius'){S.radSet=true;p.radius=+v;S.f.radius=+v;refit()}else if(k==='fam'||k==='proc')p[k]=tgl(p[k],v);else p[k]=!p[k];render();if(sheet)renderSheet();save()},
  notif:(e)=>{const k=e.dataset.k;S.notif[k]=!S.notif[k];render()},
  pro:()=>nav('pro'),
  pstock:(e)=>{const id=e.dataset.id,v=e.dataset.v,d=S.pro.draft,base=S.pro.stock[id]||(C.concat(S.pro.added).find(c=>c.id===id)||{}).stock;const nw=d.added.find(c=>c.id===id);if(nw)nw.stock=v;else if(v===base)delete d.stock[id];else d.stock[id]=v;render()},
@@ -2362,7 +2341,7 @@ document.addEventListener('input',e=>{
  if(el.id==='locq'){const r=$('#locres');if(r)r.innerHTML=locRes(el.value)}
  if(el.type==='range')el.style.setProperty('--v',rgV(+el.value,+el.min,+el.max));
  if(el.id==='maxkg'){S.f.maxKg=+el.value;$('#mkv').textContent=mkT();const g=$('#fgo');if(g)g.textContent=t('Voir','Show')+' '+pl(all().filter(c=>match(c)).length,'café','coffee')}
- if(el.id==='budget'){S.tasteSet=true;S.prefs.budget=+el.value*4;$('#budv').textContent=budT(S.prefs.budget);save()}
+ if(el.id==='budget'){setTaste({budget:+el.value*4});$('#budv').textContent=budT(S.prefs.budget)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='maxkg'){if(/^(search|beans)$/.test(cur().r))refreshSearch();save()}});
 document.addEventListener('submit',e=>{
@@ -2381,6 +2360,7 @@ addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c
 /*@ART*/
 /*@PLUS*/
 /*@UX*/
+/*@GOUTS*/
 /*@COMPTE*/
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);

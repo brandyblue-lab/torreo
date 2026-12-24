@@ -249,3 +249,37 @@ main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main
 .tabs button svg *{transition:fill .25s}.tabs button[aria-current=page] svg>:first-child{fill:color-mix(in srgb,currentColor 20%,transparent)}
 .shk .sb1,.shk .sb2{filter:brightness(1.6) saturate(.85)}
 @media(max-width:374px){.top .lsw button{min-width:32px;padding:0 5px}.top .locp{padding:0 10px;gap:5px;flex:none}.top .brand b{font-size:20px}}
+
+/* ================= Quiz « Mes goûts » ================= */
+.sh[data-k=taste]{height:min(88%,780px)}.sh[data-k=taste] .shb{display:block;flex:1;padding-top:2px;overflow-x:hidden}
+.qpr{display:flex;gap:5px;margin:0 0 20px}.qpr i{flex:1;height:4px;border-radius:4px;background:var(--sf2);position:relative;overflow:hidden}
+.qpr i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--brf);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}.qpr i.on::after{transform:none}
+.qz h3{font:600 21px/1.25 Unbounded,sans-serif;letter-spacing:-.02em;margin:0;outline:none;text-wrap:balance}.qz>h3+.sub{margin:6px 0 0;font-size:14px}
+.qz>h3{animation:qin .4s var(--ease) backwards}.qz.fw{--qd:26px}.qz.bk{--qd:-26px}.qz>.sub,.qz>.fld,.qz>.tg{animation:qin .4s .05s var(--ease) backwards}
+@keyframes qin{from{opacity:0;transform:translateX(var(--qd,0))}}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}.ql{display:grid;gap:10px;margin:18px 0 4px}
+.qo{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 6px;border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ln) 70%,transparent),0 6px 16px -12px light-dark(rgb(70 40 20/.3),transparent);text-align:center;transition:background-color .25s,box-shadow .25s,transform .18s var(--ease);animation:qup .45s calc(var(--i)*35ms + 60ms) var(--ease) backwards}
+@keyframes qup{from{opacity:0;transform:translate(calc(var(--qd,0)*.6),14px)}}
+.qo:active{transform:scale(.965)}.qa{display:block;flex:none;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.qg .qa .art{width:min(78px,21vw);height:auto;aspect-ratio:1.2}
+.qx2{display:grid;gap:2px;min-width:0}.qx2 b{font-size:13.5px;line-height:1.2}.qx2 small{font-size:11.5px;line-height:1.3;color:var(--mu)}
+.qo[aria-pressed=true]{background:light-dark(#F3E2CB,#3A2619);box-shadow:inset 0 0 0 2px var(--brf)}.qo[aria-pressed=true] .qa{transform:translateY(-3px) scale(1.09)}.qo[aria-pressed=true] .qa .art{animation:qhop .5s var(--ease)}
+@keyframes qhop{0%{rotate:0deg}30%{rotate:-7deg}65%{rotate:5deg}100%{rotate:0deg}}
+.qck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brf);color:#fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.qo[aria-pressed=true] .qck{transform:none}
+.qck path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s .12s}.qo[aria-pressed=true] .qck path{stroke-dashoffset:0}
+.no .qo[aria-pressed=true]{background:var(--sf2);box-shadow:inset 0 0 0 2px var(--mu)}.no .qo[aria-pressed=true] .qa{transform:scale(.9);opacity:.5;filter:grayscale(.8)}.no .qck{background:var(--mu)}
+.ql .qo{flex-direction:row;gap:14px;padding:12px 44px 12px 14px;text-align:left}.ql .qa .art{width:92px;height:77px}.ql .qx2 b{font-size:16px}.ql .qx2 small{font-size:13.5px}.ql .qck{top:50%;right:14px;margin-top:-12px;width:24px;height:24px}
+.bul circle{animation:bul 2.6s ease-in infinite}.bul circle:nth-child(2){animation-delay:.7s}.bul circle:nth-child(3){animation-delay:1.3s}.bul circle:nth-child(4){animation-delay:1.9s}@keyframes bul{0%{opacity:0;transform:translateY(5px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.wav{transform-box:fill-box;transform-origin:center;animation:wav 2.8s ease-in-out infinite}@keyframes wav{50%{transform:scaleY(.72) rotate(1.4deg)}}
+.hny{animation:hny 3s ease-in infinite}@keyframes hny{0%,20%{transform:translateY(-4px);opacity:0}45%{opacity:1}90%,100%{transform:translateY(9px);opacity:0}}
+.qz>.fld{margin-top:22px}.qz>.tg{margin-top:20px}.shf .qbk{flex:none;width:52px;padding:0}
+/* résultat : les arômes choisis viennent se poser autour de la tasse */
+.qrs{text-align:center}.qrs .sub{margin:4px 0 4px;animation:qin .5s .75s backwards}.qrs h3{font-size:25px;animation:qres .6s .8s var(--ease) backwards}@keyframes qres{from{opacity:0;transform:translateY(12px)}}
+.qsc{position:relative;height:164px;width:280px;max-width:100%;margin:0 auto}.qc{position:absolute;left:50%;bottom:0;margin-left:-75px;animation:qres .5s .05s var(--ease) backwards}
+.qf{position:absolute;animation:qdrop .75s cubic-bezier(.3,1.35,.5,1) backwards;z-index:1}.f0{left:0;bottom:2px;animation-delay:.25s}.f1{right:0;bottom:2px;animation-delay:.4s;--r:30deg}.f2{right:26px;top:4px;animation-delay:.55s;--r:-20deg;scale:.8}
+@keyframes qdrop{from{opacity:0;transform:translateY(-70px) rotate(var(--r,-30deg)) scale(.6)}}
+.qtg{justify-content:center;margin:16px 0 0;animation:qin .5s .95s backwards}.qtg .chip{height:auto;min-height:36px;padding:7px 14px;font-size:13px;white-space:normal;text-align:left}
+.qtp{margin-top:24px}.qtp h4{margin:0;font:600 17px/1.3 Unbounded,sans-serif}.qtp .sub{margin:4px 0 12px;font-size:14px}.qtp .row{animation:qup .45s calc(var(--i)*90ms + 1.05s) var(--ease) backwards}.qtp .rows{grid-template-columns:minmax(0,1fr)}
+.qcd{display:flex;align-items:center;gap:14px;width:100%;text-align:left}.qct{flex:1;min-width:0;display:grid;gap:3px}.qct b{font-size:16px;line-height:1.25}.qct small{font-size:13px;color:var(--mu);line-height:1.4}.qcd>svg{flex:none;color:var(--mu)}
+.fyw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--brt);text-align:left;font-size:13.5px;line-height:1.4;max-width:100%}.fyw b{color:var(--br)}
+@media(max-width:359px){.qg{gap:8px}.qx2 b{font-size:12.5px}.qx2 small{font-size:11px}.qo{padding:10px 4px}.ql .qa .art{width:76px;height:64px}.qz h3{font-size:19px}.qrs h3{font-size:22px}}
+@media(hover:hover){.qo:hover .qa{transform:translateY(-3px) scale(1.05)}}

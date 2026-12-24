@@ -6,6 +6,7 @@ const artDefs=(()=>{
  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 ${g('aCe','#FFFDF8','#DCC5A6')}${g('aCe2','#E9D6BB','#BFA27E')}${g('aCo','#6B4029','#3A2116',1)}${g('aCr','#D6A066','#8E552B')}${g('aKr','#E9CDA4','#BD9464')}${g('aKr2','#C9A274','#9C7347')}
 ${g('aRe','#D9674A','#96331C')}${g('aRe2','#B5452A','#74240F')}${g('aOc','#EDBE5E','#B07A1A')}${g('aOl','#8F8C5E','#57553A')}${g('aSt','#F4EEE4','#A89C8C')}${g('aSt2','#B9AD9D','#6F6458')}${g('aDk','#5B3B2A','#2A1810')}${g('aWo','#C98F5B','#8A5630')}
+${g('aGn','#98A565','#59683A')}${g('aBl','#6C74B0','#2F3463')}${g('aOg','#F6A443','#D0661A')}${g('aYe','#F8D765','#D79E1E')}${g('aPk','#F8BE74','#E07A4C')}${g('aMg','#F3A63C','#CF5230')}${g('aLi','#F0E6FA','#AE96CF')}${g('aPi','#F4C3BD','#D5817F')}${g('aAm','#B9713A','#7A3F1B',1)}${g('aVi','#E27A32','#B23A18',1)}${g('aFe','#C9705C','#7E2E22',1)}
 <linearGradient id="aGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#CDBFAC" stop-opacity=".55"/></linearGradient>
 <radialGradient id="aSh"><stop offset="0" stop-color="#2A140A" stop-opacity=".34"/><stop offset="1" stop-color="#2A140A" stop-opacity="0"/></radialGradient>
 <radialGradient id="aBe" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#A66A40"/><stop offset=".55" stop-color="#74432A"/><stop offset="1" stop-color="#432416"/></radialGradient></defs></svg>`;
@@ -79,4 +80,66 @@ const ART={
 <path d="M50 14c-2 12-10 20-15 27M50 14c4 10 12 16 18 21" fill="none" stroke="#6F7A4B" stroke-width="3" stroke-linecap="round"/><path d="M50 14c9-9 22-7 27-1-8 6-19 7-27 1z" fill="#7F8B57"/><circle cx="32" cy="55" r="16" fill="url(#aRe)"/><circle cx="66" cy="49" r="15" fill="url(#aRe2)"/><path d="M23 50a10 10 0 0 1 6-6M57 45a9 9 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
 <g transform="rotate(-10 74 77)"><rect x="50" y="64" width="52" height="25" rx="4" fill="url(#aDk)"/><g fill="#7A4D35"><rect x="54" y="67.500" width="13" height="8" rx="1.600"/><rect x="70" y="67.500" width="13" height="8" rx="1.600"/><rect x="86" y="67.500" width="12" height="8" rx="1.600"/><rect x="54" y="78" width="13" height="7.500" rx="1.600"/><rect x="70" y="78" width="13" height="7.500" rx="1.600"/><rect x="86" y="78" width="12" height="7.500" rx="1.600"/></g></g>`
 };
+/* ---------- quiz des goûts : familles d'arômes, manières de boire, caractère ---------- */
+const aLeaf=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C6-11 20-13 30-6 22 4 9 7 0 0z" fill="url(#aGn)"/><path d="M2-.4C10-3 18-5 26-5.600" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.300" stroke-linecap="round"/></g>`;
+const aShine=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+const aFlower=(x,y,s=1,c='#FFFDF8',d='#E7D3C4')=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><path d="M0-2C-9-8-9-21 0-24 9-21 9-8 0-2z" fill="${c}"/><path d="M0-4V-15" stroke="${d}" stroke-width="1.600" stroke-linecap="round"/></g>`).join('')}<circle r="4.600" fill="#E5AE3E"/><circle cx="-1.300" cy="-1.300" r="1.600" fill="#F8DC94"/></g>`;
+const aSlice=(x,y,r,a,b,c,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="${a}"/><circle r="${r*.87}" fill="#FFF4DA"/>${[0,45,90,135,180,225,270,315].map(q=>`<path transform="rotate(${q})" d="M0-${(r*.1).toFixed(1)}L${(r*.27).toFixed(1)}-${(r*.7).toFixed(1)}Q0-${(r*.88).toFixed(1)}-${(r*.27).toFixed(1)}-${(r*.7).toFixed(1)}z" fill="${b}"/>`).join('')}<path d="M${-r*.62} ${-r*.3}a${r*.7} ${r*.7} 0 0 1 ${r*.36}-${r*.34}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>`;
+/* verre de café vu de face : la couleur et l'agitation disent le caractère de la tasse */
+const aGlass=(c1,c2,top,extra='')=>`${aShade(60,92,34,7)}<path d="M36 16h48l-5 69c-.3 4-2 6-6 6H47c-4 0-5.700-2-6-6z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".45"/>
+<svg x="0" y="0" width="120" height="100" viewBox="0 0 120 100"><path d="M38.200 38h43.600L78.500 84c-.3 3.200-1.800 4.600-5 4.600h-27c-3.200 0-4.700-1.400-5-4.600z" fill="${c1}"/><path d="M70 40h11.700L78.500 84c-.3 3.200-1.800 4.600-5 4.600H66c4-12 5-30 4-48.600z" fill="${c2}" opacity=".6"/></svg><ellipse class="wav" cx="60" cy="38" rx="21.800" ry="4.200" fill="${top}"/>${extra}
+<path d="M43 26l4 52" stroke="#fff" stroke-width="3.200" stroke-linecap="round" opacity=".55"/><ellipse cx="60" cy="16" rx="24" ry="4.400" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.700"/>`;
+Object.assign(ART,{
+ baies:()=>`${aShade(60,91,48,7)}
+<circle cx="88" cy="70" r="17" fill="url(#aBl)"/><path d="M82 57l6 4 6-4-1.500 7H83.500z" fill="#26294A"/>${aShine('M78 72a10 10 0 0 1 4-9')}
+<path d="M46 28c17-6 31 6 27 25-3 16-15 33-25 36-12-3-25-19-28-35C17 36 29 23 46 28z" fill="url(#aRe)"/><path d="M62 28c12 3 13 16 11 25-3 16-15 33-25 36 12-14 22-40 14-61z" fill="#6E1F0C" opacity=".32"/>
+<g fill="#F8DC94">${[[32,46],[44,42],[57,45],[37,58],[50,56],[62,58],[43,70],[55,70],[48,80],[27,54]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="1.300" ry="2.100"/>`).join('')}</g>
+<path d="M46 30c-7-7-15-7-20-3 5 1 8 4 11 8 3-1 6-2 9-1 4 1 7 3 10 4 1-5 4-8 9-10-6-4-13-4-19 2z" fill="url(#aGn)"/><path d="M46 30c0-7 2-12 6-15" fill="none" stroke="#6F7A4B" stroke-width="3.200" stroke-linecap="round"/>${aShine('M26 47a13 13 0 0 1 4-8')}`,
+ agrumes:()=>`${aShade(60,91,48,7)}
+<circle cx="43" cy="50" r="31" fill="url(#aOg)"/><path d="M56 22a31 31 0 0 1-9 59 37 37 0 0 0 9-59z" fill="#A34B0C" opacity=".3"/>${aShine('M20 47a24 24 0 0 1 10-18')}<g fill="#B85A12" opacity=".45"><circle cx="31" cy="60" r="1.200"/><circle cx="38" cy="67" r="1.200"/><circle cx="27" cy="51" r="1.200"/></g>${aLeaf(42,21,-8,.95)}
+${aSlice(79,65,24,'url(#aYe)','#F4C648','',12)}`,
+ verger:()=>`${aShade(60,92,46,7)}
+<path d="M60 32C45 20 21 29 20 53c0 21 17 38 38 38 22 0 40-15 40-38C98 29 74 21 60 32z" fill="url(#aPk)"/><path d="M60 32c14-11 38-3 38 21 0 23-18 38-40 38 20-8 26-36 2-59z" fill="#B8402A" opacity=".34"/><path d="M60 32c-7 12-8 25-2 38" fill="none" stroke="#A8472B" stroke-width="2.600" stroke-linecap="round" opacity=".6"/>
+<path d="M60 33c-1-8 1-14 5-19" fill="none" stroke="#7A5230" stroke-width="4" stroke-linecap="round"/>${aLeaf(62,24,4,1.050)}${aShine('M28 52a19 19 0 0 1 9-14')}`,
+ tropic:()=>`${aShade(60,92,48,7)}
+<g fill="url(#aGn)"><path d="M48 36C44 22 33 16 24 17c8 5 11 12 15 21zM48 36c6-14 17-20 26-19-8 5-11 12-15 21zM48 38C37 28 25 28 18 33c10 0 17 4 24 9zM48 38c11-10 23-10 30-5-10 0-17 4-24 9z"/><path d="M48 38C41 24 43 11 49 5c6 7 7 21-1 33z"/></g>
+<path d="M48 35c15 0 22 13 22 28S61 91 48 91 26 78 26 63s7-28 22-28z" fill="url(#aOc)"/><g stroke="#8A5A12" stroke-width="1.700" opacity=".6" fill="none"><path d="M31 46l34 34M27 57l28 32M40 38l29 27M65 46L31 80M69 57L41 89M56 38L27 66"/></g>${aShine('M32 60a22 22 0 0 1 5-15')}
+<path d="M71 71c6-10 21-14 30-6 6 6 4 17-6 22-9 4-19 4-24-1-4-4-3-10 0-15z" fill="url(#aMg)"/>${aShine('M78 72c4-4 8-6 13-5')}`,
+ floral:()=>`${aShade(60,92,46,6)}
+<path d="M56 90C54 72 52 62 40 50M56 90c3-16 11-26 26-32" fill="none" stroke="#6F7A4B" stroke-width="3.400" stroke-linecap="round"/>${aLeaf(56,80,-28,.95)}${aLeaf(54,76,200,.8)}
+${aFlower(82,56,.86,'url(#aPi)','#B65C63')}${aFlower(40,42,1.300,'url(#aLi)','#8E74B5')}${aFlower(84,22,.56,'url(#aLi)','#8E74B5')}`,
+ choco:()=>`${aShade(60,91,50,7)}
+<g transform="rotate(-9 60 54)"><rect x="20" y="22" width="80" height="62" rx="6" fill="url(#aDk)"/>${[0,1,2].map(i=>[0,1].map(j=>`<g transform="translate(${25+i*24} ${27+j*27})"><rect width="22" height="25" rx="3" fill="#7C4C33"/><path d="M3 22V4.500A1.500 1.500 0 0 1 4.500 3H19" fill="none" stroke="#B98563" stroke-width="1.800" stroke-linecap="round" opacity=".85"/><path d="M22 3v19a3 3 0 0 1-3 3H3z" fill="#2A1810" opacity=".3"/></g>`).join('')).join('')}
+<path d="M14 55l9-5 11 4 10-5 11 5 10-5 11 4 10-5 12 5 8-3v32c0 4-2 6-6 6H20c-4 0-6-2-6-6z" fill="url(#aRe)"/><path d="M14 55l9-5 11 4 10-5 11 5 10-5 11 4 10-5 12 5 8-3v5l-8 3-12-5-10 5-11-4-10 5-11-5-10 5-11-4-9 5z" fill="#F4EEE4"/><rect x="38" y="68" width="44" height="11" rx="5.500" fill="#F1D9A8" opacity=".9"/></g>`,
+ noix:()=>`${aShade(60,92,48,7)}
+<path d="M41 27C59 26 71 41 69 58 67 76 54 86 42 91 28 86 15 75 14 58 13 41 24 28 41 27z" fill="url(#aCr)"/><path d="M52 29c14 5 19 17 17 29-2 18-15 28-27 33 15-16 21-41 10-62z" fill="#5E3318" opacity=".34"/><path d="M15 50c2-15 13-24 26-23 14-1 25 8 28 22-9-6-15-3-20 0-5-4-11-4-16 0-6-3-12-3-18 1z" fill="url(#aKr)"/><path d="M30 60c1 9 4 15 9 20" fill="none" stroke="#7A4622" stroke-width="2" stroke-linecap="round" opacity=".5"/>${aShine('M23 60c0 6 2 10 5 14')}
+<g transform="rotate(38 88 68)"><path d="M88 43c10 7 15 18 14 29-1 10-7 17-14 19-7-2-13-9-14-19-1-11 4-22 14-29z" fill="url(#aWo)"/><path d="M83 53c-3 10-3 20 0 30M90 50c1 12 1 24-1 36M96 58c1 8 0 16-2 23" fill="none" stroke="#7A4622" stroke-width="1.700" stroke-linecap="round" opacity=".55"/></g>`,
+ sucre:()=>`${aShade(56,92,46,7)}
+<path d="M24 40h56c5 6 7 14 7 23 0 11-3 20-8 25-2 2-4 3-7 3H32c-3 0-5-1-7-3-5-5-8-14-8-25 0-9 2-17 7-23z" fill="url(#aOc)"/><path d="M72 40h8c5 6 7 14 7 23 0 11-3 20-8 25-2 2-4 3-7 3h-6c9-12 12-34 6-51z" fill="#8A5205" opacity=".32"/><rect x="21" y="29" width="62" height="13" rx="5" fill="url(#aCe)"/><path d="M27 33.500h34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<rect x="30" y="54" width="44" height="22" rx="4" fill="#FFF8EA"/><path d="M52 58l6 3.500v7L52 72l-6-3.500v-7z" fill="#E0A83A"/>${aShine('M25 56c-1 8 0 14 3 20')}
+<g transform="rotate(32 92 40)"><rect x="89.500" y="2" width="5" height="38" rx="2.500" fill="url(#aWo)"/><rect x="82" y="36" width="20" height="28" rx="9" fill="url(#aWo)"/><path d="M82.500 44h19M82 50h20M82.500 56h19" stroke="#6B3F1C" stroke-width="2.200" opacity=".7"/></g><path class="hny" d="M75 66c4 2 6 5 5 10-.3 5-6 5-6.500 0-.3-3 1-6 1.500-10z" fill="#EDBE5E"/>`,
+ epices:()=>`${aShade(60,91,50,7)}
+<g transform="rotate(-24 50 48)"><rect x="8" y="40" width="82" height="15" rx="7" fill="url(#aCr)"/><path d="M12 45h72" stroke="#F0C894" stroke-width="2.200" stroke-linecap="round" opacity=".6"/><ellipse cx="88" cy="47.500" rx="5" ry="7.500" fill="#6B3A1C"/><path d="M88 43c-3 2-3 7 0 9 2-1 2-5 0-6" fill="none" stroke="#D6A066" stroke-width="1.500"/><rect x="16" y="56" width="80" height="14" rx="7" fill="url(#aWo)"/><path d="M20 60.500h68" stroke="#F0C894" stroke-width="2" stroke-linecap="round" opacity=".5"/><ellipse cx="94" cy="63" rx="4.700" ry="7" fill="#5E3318"/><path d="M94 59c-3 2-3 6 0 8 2-1 2-4 0-5" fill="none" stroke="#D6A066" stroke-width="1.400"/></g>
+<g transform="translate(82 68)">${[0,45,90,135,180,225,270,315].map(a=>`<g transform="rotate(${a})"><path d="M0 0C-7-7-6-17 0-24 6-17 7-7 0 0z" fill="url(#aDk)"/><path d="M0-4C-2.500-9-2-14 0-18 2-14 2.500-9 0-4z" fill="#C98F5B"/><circle cy="-10.500" r="1.900" fill="#5E2414"/></g>`).join('')}<circle r="3.600" fill="#8A5630"/></g>`,
+ /* avec ou sans lait */
+ noir:()=>`${aShade(60,90,52,9)}${aSteam(58,26)}
+<ellipse cx="58" cy="83" rx="46" ry="11.500" fill="url(#aCe2)"/><ellipse cx="58" cy="80.500" rx="46" ry="11.500" fill="url(#aCe)"/><ellipse cx="58" cy="80" rx="27" ry="6" fill="#C4A985" opacity=".7"/>
+<path d="M88 50c17-5 22 17-1 20" fill="none" stroke="url(#aCe2)" stroke-width="7.500" stroke-linecap="round"/><path d="M22 42c0 21 10 39 26 41h20c16-2 26-20 26-41z" fill="url(#aCe)"/><path d="M80 47c-1 15-7 28-17 35h5c16-2 26-20 26-40z" fill="#B99B74" opacity=".3"/>${aShine('M29 52c2 11 6 19 12 24')}
+<ellipse cx="58" cy="42" rx="36" ry="12.500" fill="#FFFDF8"/><ellipse cx="58" cy="42.800" rx="32" ry="10.200" fill="url(#aCo)"/><path d="M34 40c6-4 14-5 22-5" fill="none" stroke="#C98F5B" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>`,
+ duo2:()=>`${aShade(60,90,54,8)}
+<g transform="translate(-6 24) scale(.62)">${ART.noir().replace(/<ellipse[^>]*aSh[^>]*>/,'').replace(/<g class="stea"[\s\S]*?<\/g>/,'')}</g><g transform="translate(50 24) scale(.62)">${ART.drink().replace(/<ellipse[^>]*aSh[^>]*>/,'').replace(/<g class="stea"[\s\S]*?<\/g>/,'')}</g>${aSteam(30,40)}${aSteam(87,40)}`,
+ /* rond, équilibré, vif */
+ rond:()=>aGlass('url(#aCo)','#1E0F08','#7A4A2E'),
+ equi:()=>aGlass('url(#aAm)','#6B3413','#C98448'),
+ vif:()=>aGlass('url(#aVi)','#9C2F12','#F0A24E',`<g class="bul" fill="#FFE2B0"><circle cx="52" cy="76" r="2.200"/><circle cx="63" cy="66" r="1.700"/><circle cx="70" cy="79" r="2"/><circle cx="57" cy="58" r="1.500"/></g>${aSlice(84,20,14,'url(#aYe)','#F4C648','',20)}`),
+ /* classique, curieux, audacieux : le café lavé, la cerise séchée, la fermentation */
+ curieux:()=>`${aShade(60,92,46,7)}
+<path d="M14 30C40 18 74 18 106 32" fill="none" stroke="#7A5230" stroke-width="4.600" stroke-linecap="round"/>${aLeaf(30,25,-34,1.150)}${aLeaf(74,22,-18,1.150)}
+<path d="M44 24l-4 20M62 22v26M80 25l4 17" stroke="#6F7A4B" stroke-width="2.800" stroke-linecap="round"/><circle cx="37" cy="59" r="17" fill="url(#aRe)"/><circle cx="85" cy="57" r="16" fill="url(#aRe2)"/><circle cx="61" cy="69" r="19" fill="url(#aRe)"/><path d="M61 50a19 19 0 0 1 0 38 26 26 0 0 0 0-38z" fill="#6E1F0C" opacity=".35"/>${aBean(61,70,24,.98)}${aShine('M26 57a11 11 0 0 1 6-8M76 55a10 10 0 0 1 5-6')}`,
+ audace:()=>`${aShade(60,92,40,7)}
+<path d="M52 4h16v8H52z" fill="url(#aSt2)"/><path d="M60 8c0-8 16-8 16 2v6" fill="none" stroke="#A3968A" stroke-width="3"/><rect x="40" y="12" width="40" height="11" rx="4" fill="url(#aWo)"/>
+<path d="M38 22h44v7c9 4 13 10 13 19v33c0 7-4 10-11 10H36c-7 0-11-3-11-10V48c0-9 4-15 13-19z" fill="url(#aGl)" stroke="#A3968A" stroke-opacity=".5"/><path d="M27.500 50h65v31c0 5-3 7.500-8.500 7.500H36c-5.500 0-8.500-2.500-8.500-7.500z" fill="url(#aFe)"/><ellipse cx="60" cy="50" rx="32.500" ry="4.600" fill="#D98A74"/>
+<g><circle cx="41" cy="77" r="8" fill="url(#aRe)"/><circle cx="58" cy="79" r="8" fill="url(#aRe2)"/><circle cx="75" cy="76" r="8" fill="url(#aRe)"/><circle cx="50" cy="66" r="7.500" fill="url(#aRe2)"/><circle cx="67" cy="65" r="7.500" fill="url(#aRe)"/></g>
+<g class="bul" fill="#FFE9D6"><circle cx="40" cy="62" r="2.400"/><circle cx="59" cy="58" r="2"/><circle cx="80" cy="61" r="2.300"/><circle cx="49" cy="55" r="1.600"/></g><path d="M34 38v38" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".6"/>`
+});
 const art=(k,w=96,c='')=>ART[k]?`<svg class="art a-${k}${c?' '+c:''}" viewBox="0 0 120 100" width="${w}" height="${Math.round(w/1.2)}" aria-hidden="true">${ART[k]()}</svg>`:'';
