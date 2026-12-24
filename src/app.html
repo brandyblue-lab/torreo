@@ -1351,7 +1351,7 @@ let S=DEF();
 /* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
 const keep=s=>{
  const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
- ['stack','tab','q','f','sort','mc','mz','ml','mf','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
  if(g){delete o.loc;delete o.locSet}
  if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
  return o;
@@ -2242,7 +2242,7 @@ function morph(a,b){
  }
  while(x){const n=x.nextSibling;x.remove();x=n}
 }
-function render(anim){
+function render(anim){mapBack();
  fitRadius();if(!LOADING)liveAlerts();
  const c=cur(),key=c.r+(c.id||''),main=$('#main'),same=key===lastKey,st=main.scrollTop;
  main.classList.toggle('mapon',c.r==='radar');const html=tidy(V[c.r](c));

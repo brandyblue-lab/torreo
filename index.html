@@ -1781,7 +1781,7 @@ let S=DEF();
 /* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
 const keep=s=>{
  const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
- ['stack','tab','q','f','sort','mc','mz','ml','mf','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
  if(g){delete o.loc;delete o.locSet}
  if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
  return o;
@@ -2412,7 +2412,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=99',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=100',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2797,7 +2797,7 @@ function morph(a,b){
  }
  while(x){const n=x.nextSibling;x.remove();x=n}
 }
-function render(anim){
+function render(anim){mapBack();
  fitRadius();if(!LOADING)liveAlerts();
  const c=cur(),key=c.r+(c.id||''),main=$('#main'),same=key===lastKey,st=main.scrollTop;
  main.classList.toggle('mapon',c.r==='radar');const html=tidy(V[c.r](c));
@@ -3127,6 +3127,7 @@ ${dataNote()}`;
 const walkArt=()=>`<svg viewBox="0 0 74 64" width="74" height="64" aria-hidden="true"><path d="M10 52C24 58 26 34 38 34S50 14 64 12" fill="none" stroke="#C9A97F" stroke-width="2.500" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="10" cy="52" r="6" fill="#B83C26" stroke="#fff" stroke-width="2"/><circle cx="37" cy="34" r="9" fill="#F1D9A8"/><circle cx="63" cy="12" r="9" fill="#F1D9A8"/><g fill="none" stroke="#3B2418" stroke-width="1.800" stroke-linecap="round"><path d="M33.500 32h6v2.500a3 3 0 0 1-6 0zM39.500 33h1a1.300 1.300 0 0 1 0 2.600"/><path d="M59.500 10h6v2.500a3 3 0 0 1-6 0zM65.500 11h1a1.300 1.300 0 0 1 0 2.600"/></g></svg>`;
 
 /* ---------- CARTE ---------- */
+const mapBack=()=>{const h=S.mT;if(!h||S.tab==='radar')return;S.mT=null;S.ml=h.p.ml;S.mf=h.p.mf;refit()};
 const lensBtn=l=>{const x=LENS[l],on=(S.ml||'all')===l;return `<button class="lc ${x.c?'t-'+x.c:'pl'}" data-a="lens" data-v="${l}" aria-pressed="${on}">${x.i?`<i>${ic(I[x.i],14,2.3)}</i>`:''}${L(x.n)}</button>`};
 const mfBtn=(k,lab,i)=>`<button class="lc pl" data-a="mf" data-k="${k}" aria-pressed="${!!(S.mf&&S.mf[k])}">${ic(I[i],15,2.1)}${lab}</button>`;
 V.radar=()=>{
@@ -3419,18 +3420,19 @@ function plusSheet(k,id){
 
 /* ---------- actions ---------- */
 Object.assign(A,{
- intent:e=>{const v=e.dataset.v;if(S.walk)S.walk.on=false;if(v==='beans'){S.q='';return setTab('beans')}S.ml=v;S.mf={open:!!e.dataset.o};S.mup=false;refit();setTab('radar')},
- lens:e=>{S.ml=e.dataset.v;if(S.walk)S.walk.on=false;MVL=40;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
- mf:e=>{const k=e.dataset.k;S.mf=Object.assign({},S.mf,{[k]:!(S.mf&&S.mf[k])});if(S.walk)S.walk.on=false;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
+ /* filtre posé depuis l'accueil : le temps de cette visite de la carte seulement (rendu par mapBack), sauf si la personne le change elle-même */
+ intent:e=>{const v=e.dataset.v;if(S.walk)S.walk.on=false;if(v==='beans'){S.q='';return setTab('beans')}const p=S.mT?S.mT.p:{ml:S.ml||'all',mf:S.mf||{}};S.ml=v;S.mf={open:!!e.dataset.o};S.mT={p,ml:v,mf:S.mf};S.mup=false;refit();setTab('radar')},
+ lens:e=>{S.mT=null;S.ml=e.dataset.v;if(S.walk)S.walk.on=false;MVL=40;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
+ mf:e=>{const k=e.dataset.k;S.mT=null;S.mf=Object.assign({},S.mf,{[k]:!(S.mf&&S.mf[k])});if(S.walk)S.walk.on=false;const x=$('.mvl')?.scrollLeft;render();const m=$('.mvl');if(m)m.scrollLeft=x||0},
  mup:()=>mvGo(mvSt()==='up'?'low':'up'),
  mvmore:()=>{MVL+=40;mvFill()},
  mfr:()=>{if(MAP&&MAP.france)MAP.france();else toast(t('Choisissez une ville ci-dessus','Pick a city above'))},
- mfrgo:()=>{if(typeof glOK==='function'&&!glOK()&&window.maplibregl){toast(t('Choisissez une ville dans la liste','Pick a city from the list'));return}S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.2;S.fitF=true;setTab('radar')},
- mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},
+ mfrgo:()=>{if(typeof glOK==='function'&&!glOK()&&window.maplibregl){toast(t('Choisissez une ville dans la liste','Pick a city from the list'));return}S.mT=null;S.ml='all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;S.mc=[46.6,2.4];S.mz=4.2;S.fitF=true;setTab('radar')},
+ mnear:()=>{const c=mapBB(),h=c?[(c[0]+c[2])/2,(c[1]+c[3])/2]:here(),p=places2(S.ml||'all').map(s=>[s,geoD(h,[s.lat,s.lng]).dist]).sort((a,b)=>a[1]-b[1])[0];if(!p){S.mT=null;S.mf={};S.ml='all';render();return}if(MAP&&MAP.fly)MAP.fly([p[0].lat,p[0].lng],14)},
  orig:e=>{const v=coN(e.dataset.v);S.q=nrm(S.q)===nrm(v)?'':v;LIM=60;FLIM=20;render()},
  go:e=>nav(e.dataset.v),
  city:e=>{if(sheet)closeSheet();nav('city',e.dataset.id)},
- citymap:e=>{const c=CITIES[e.dataset.id];if(!c)return;S.ml=e.dataset.v||'all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;if(e.dataset.v==='beans'){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.radSet=true;S.f.radius=10;S.q='';return setTab('beans')}
+ citymap:e=>{const c=CITIES[e.dataset.id];if(!c)return;S.mT=null;S.ml=e.dataset.v||'all';S.mf={};S.mup=false;if(S.walk)S.walk.on=false;if(e.dataset.v==='beans'){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.radSet=true;S.f.radius=10;S.q='';return setTab('beans')}
   S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=c.z-1;setTab('radar')},
  brew:e=>nav('brew',e.dataset.id),
  dose:e=>{const b=BREW.find(x=>x.id===cur().id),d=(BD[b.id]||b.d)+(+e.dataset.v)*(b.d>=60?5:1);BD[b.id]=Math.max(b.mn,Math.min(b.mx,d));render()},
@@ -3438,7 +3440,7 @@ Object.assign(A,{
  tmrs:()=>{clearInterval(TM.iv);TM.on=false;TM.t=0;render()},
  walk:e=>{const c=e.dataset.id&&CITIES[e.dataset.id];if(c){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=null}S.walk=Object.assign({n:4,open:true},S.walk,{sd:0,on:false,from:null});nav('walk')},
  walkn:e=>{S.walk.n=+e.dataset.v;render()},walko:()=>{S.walk.open=!S.walk.open;render()},walkmix:()=>{S.walk.sd=(S.walk.sd||0)+1;render()},
- walkmap:()=>{S.walk.on=true;S.mup=false;S.ml='all';S.mf={};S.mc=null;S.fitW=true;setTab('radar')},
+ walkmap:()=>{S.walk.on=true;S.mup=false;S.mT=null;S.ml='all';S.mf={};S.mc=null;S.fitW=true;setTab('radar')},
  visit:e=>{VR=((S.vis||{})[e.dataset.id]||{}).r||0;openSheet('visit',e.dataset.id)},
  vrate:e=>{VR=+e.dataset.v;document.querySelectorAll('.star button').forEach((b,i)=>b.classList.toggle('on',i<VR))},
  vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:VR,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
