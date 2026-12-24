@@ -39,9 +39,8 @@ ${aw}<path d="M65 74h260" stroke="#000" stroke-opacity=".14" stroke-width="3"/>
 function hoursW(s){
  if(!s.hours||!s.hours.length)return'';
  const w=s.week;if(!Array.isArray(w)||w.length!==7)return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><dl class="hrs">${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl></div>`;
- const m=x=>{const [h,q]=x.split(':');return +h*60+(+q)},f=w.flatMap(d=>d||[]);let a=Math.min(...f.map(r=>m(r[0]))),b=Math.max(...f.map(r=>m(r[1])));a=Math.floor(a/60)*60;b=Math.ceil(b/60)*60;
- const now=nowAt(tzOf(s.lat,s.lng)),hol=holAt(now.t),pc1=v=>((v-a)/(b-a)*100).toFixed(1);
- return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><div class="wkh" role="list">${w.map((d,i)=>{const td=i===now.d;return `<div role="listitem" class="${td?'td':''}${d&&d.length?'':' no'}"><span>${L(DAYS[i])}</span><i aria-hidden="true">${(d||[]).map(r=>`<b style="left:${pc1(m(r[0]))}%;width:${((m(r[1])-m(r[0]))/(b-a)*100).toFixed(1)}%"></b>`).join('')}${td&&!hol&&now.m>a&&now.m<b?`<u style="left:${pc1(now.m)}%"></u>`:''}</i><em>${L(spanF(d))}</em></div>`}).join('')}</div>${hol?`<div class="sub" style="font-size:13px">${t('Aujourd’hui est un jour férié : l’adresse peut avoir d’autres horaires.','Today is a public holiday: this place may keep different hours.')}</div>`:''}</div>`;
+ const now=nowAt(tzOf(s.lat,s.lng)),hol=holAt(now.t),col=(d,k)=>d.map(r=>`<span>${L(hhF(r[k]))}</span>`).join('');
+ return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><table class="wkh"><tbody>${w.map((d,i)=>{const td=i===now.d;return `<tr class="${td?'td':''}${d&&d.length?'':' no'}"${td?' aria-current="date"':''}><th scope="row">${L(DAYS[i])}${td&&s.open?'<i class="led" aria-hidden="true"></i>':''}</th>${d&&d.length?`<td class="a">${col(d,0)}</td><td class="s">${d.map(()=>'<span>–</span>').join('')}</td><td class="z">${col(d,1)}</td>`:`<td colspan="3">${L(spanF(d))}</td>`}</tr>`}).join('')}</tbody></table>${hol?`<div class="sub" style="font-size:13px">${t('Aujourd’hui est un jour férié : l’adresse peut avoir d’autres horaires.','Today is a public holiday: this place may keep different hours.')}</div>`:''}</div>`;
 }
 
 /* ---------- widgets de l'accueil ---------- */

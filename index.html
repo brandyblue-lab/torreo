@@ -799,14 +799,14 @@ main.mapon{overflow:hidden;position:relative}
 .stm path{animation:stm 2.8s ease-in-out infinite}.stm path:nth-child(2){animation-delay:.5s}.stm path:nth-child(3){animation-delay:1s}
 @keyframes stm{0%{opacity:0;transform:translateY(3px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-5px)}}
 .drm{transform-box:fill-box;transform-origin:center;animation:spin 5s linear infinite}
-.wkh{display:grid;gap:2px}
-.wkh>div{display:grid;grid-template-columns:74px minmax(30px,1fr) auto;gap:10px;align-items:center;min-height:32px;font-size:13.5px;padding:0 8px;margin:0 -8px;border-radius:10px}
-.wkh span{color:var(--mu)}.wkh em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.wkh i{position:relative;height:7px;border-radius:7px;background:var(--sf2)}.wkh i b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--br) 55%,var(--sf2))}
-.wkh i u{position:absolute;top:-4px;width:3px;height:15px;margin-left:-1.5px;border-radius:3px;background:var(--ch)}
-.wkh .td{background:var(--brt)}.wkh .td span{color:var(--ink);font-weight:700}.wkh .td i{background:var(--sf)}.wkh .td i b{background:var(--br)}
-.wkh .no em{color:var(--mu);font-weight:500}
-main.in-r .wkh i b{animation:grow .5s .15s var(--ease) backwards;transform-origin:left}
+.wkh{width:calc(100% + 20px);margin:-2px -10px -6px;border-collapse:separate;border-spacing:0 1px;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums}
+.wkh th,.wkh td{padding:8px 0;font-weight:500;vertical-align:top;white-space:nowrap;text-align:right}.wkh td span{display:block}
+.wkh th{width:100%;padding-left:10px;text-align:left;font-weight:400;color:var(--mu)}.wkh td:last-child{padding-right:10px}
+.wkh .s{padding:8px 7px;color:var(--mu);font-weight:400}.wkh .z{text-align:left}
+.wkh .no td{color:var(--mu);font-weight:400}
+.wkh .td th,.wkh .td td{background:var(--brt);color:var(--ink);font-weight:700}.wkh .td .s{font-weight:400}
+.wkh .td th{border-radius:12px 0 0 12px}.wkh .td td:last-child{border-radius:0 12px 12px 0}
+.wkh .led{display:inline-block;background:var(--ok);margin-left:8px;vertical-align:2px}
 @keyframes grow{from{transform:scaleX(0)}}
 
 /* ================= Accueil : widgets ================= */
@@ -919,7 +919,7 @@ html{-webkit-tap-highlight-color:transparent}
 /* ================= Alignements et petits écrans ================= */
 .btn svg,.go svg,.chip svg,.locp svg{flex:none}
 .hero .go{white-space:nowrap}
-.rmd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rmd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}@media(max-width:359px){.rmd{flex-wrap:wrap;row-gap:2px}}
 .cc-m{display:flex}.cc-m>span{overflow:hidden;text-overflow:ellipsis}
 .tbtn .tt small{white-space:normal}
 input{text-overflow:ellipsis}
@@ -2412,7 +2412,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=98',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=99',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -3506,9 +3506,8 @@ ${aw}<path d="M65 74h260" stroke="#000" stroke-opacity=".14" stroke-width="3"/>
 function hoursW(s){
  if(!s.hours||!s.hours.length)return'';
  const w=s.week;if(!Array.isArray(w)||w.length!==7)return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><dl class="hrs">${s.hours.map(h=>`<dt>${L(h[0])}</dt><dd>${L(h[1])}</dd>`).join('')}</dl></div>`;
- const m=x=>{const [h,q]=x.split(':');return +h*60+(+q)},f=w.flatMap(d=>d||[]);let a=Math.min(...f.map(r=>m(r[0]))),b=Math.max(...f.map(r=>m(r[1])));a=Math.floor(a/60)*60;b=Math.ceil(b/60)*60;
- const now=nowAt(tzOf(s.lat,s.lng)),hol=holAt(now.t),pc1=v=>((v-a)/(b-a)*100).toFixed(1);
- return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><div class="wkh" role="list">${w.map((d,i)=>{const td=i===now.d;return `<div role="listitem" class="${td?'td':''}${d&&d.length?'':' no'}"><span>${L(DAYS[i])}</span><i aria-hidden="true">${(d||[]).map(r=>`<b style="left:${pc1(m(r[0]))}%;width:${((m(r[1])-m(r[0]))/(b-a)*100).toFixed(1)}%"></b>`).join('')}${td&&!hol&&now.m>a&&now.m<b?`<u style="left:${pc1(now.m)}%"></u>`:''}</i><em>${L(spanF(d))}</em></div>`}).join('')}</div>${hol?`<div class="sub" style="font-size:13px">${t('Aujourd’hui est un jour férié : l’adresse peut avoir d’autres horaires.','Today is a public holiday: this place may keep different hours.')}</div>`:''}</div>`;
+ const now=nowAt(tzOf(s.lat,s.lng)),hol=holAt(now.t),col=(d,k)=>d.map(r=>`<span>${L(hhF(r[k]))}</span>`).join('');
+ return `<div class="card blk"><h3>${t('Horaires','Opening hours')}</h3><table class="wkh"><tbody>${w.map((d,i)=>{const td=i===now.d;return `<tr class="${td?'td':''}${d&&d.length?'':' no'}"${td?' aria-current="date"':''}><th scope="row">${L(DAYS[i])}${td&&s.open?'<i class="led" aria-hidden="true"></i>':''}</th>${d&&d.length?`<td class="a">${col(d,0)}</td><td class="s">${d.map(()=>'<span>–</span>').join('')}</td><td class="z">${col(d,1)}</td>`:`<td colspan="3">${L(spanF(d))}</td>`}</tr>`}).join('')}</tbody></table>${hol?`<div class="sub" style="font-size:13px">${t('Aujourd’hui est un jour férié : l’adresse peut avoir d’autres horaires.','Today is a public holiday: this place may keep different hours.')}</div>`:''}</div>`;
 }
 
 /* ---------- widgets de l'accueil ---------- */
