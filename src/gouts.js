@@ -89,7 +89,7 @@ function tasteName(){
 }
 
 /* ---------- les écrans ---------- */
-const QZ={i:0,one:false,t:0,d:1},QZN=7;
+const QZ={i:0,one:false,d:1},QZN=7;
 const VIV=[[-1,'rond','Rond et doux','Round and smooth','Peu d’acidité, une texture enveloppante','Low acidity, a coating texture'],[0,'equi','Équilibré','Balanced','Un peu des deux','A bit of both'],[1,'vif','Vif et fruité','Bright and juicy','Une acidité fraîche, comme un fruit mûr','A fresh acidity, like ripe fruit']];
 const ADV=[[0,'beans','Les classiques','The classics','Assemblages et cafés lavés, au goût familier','Blends and washed coffees, familiar taste'],[1,'curieux','Un peu de nouveauté','A little novelty','Cafés nature et honey, plus fruités','Natural and honey coffees, fruitier'],[2,'audace','Surprenez-moi','Surprise me','Fermentations poussées, arômes inattendus','Advanced fermentation, unexpected flavours']];
 const MLK=[['non','noir','Noir','Black','Pour goûter le café seul','To taste the coffee on its own'],['oui','drink','Avec du lait','With milk','Cappuccino, flat white, latte','Cappuccino, flat white, latte'],['deux','duo2','Les deux','Both','Selon l’envie','Depends on the mood']];
@@ -125,7 +125,7 @@ function qSheet(){
   f:res?`<button class="btn sec2" data-a="qzed" data-v="r">${t('Refaire le quiz','Retake the quiz')}</button><button class="btn pri" data-a="qzsee">${t('Voir mes cafés','See my coffees')}</button>`:QZ.one?`<button class="btn pri" data-a="qzgo" data-v="${QZN}">${t('Enregistrer','Save')}</button>`:`${i?`<button class="btn sec2 qbk" data-a="qzgo" data-v="${i-1}" aria-label="${t('Question précédente','Previous question')}">${ic(I.back,20)}</button>`:''}<button class="btn pri" data-a="qzgo" data-v="${i+1}">${i===QZN-1?t('Voir mon profil','See my profile'):em?t('Passer','Skip'):t('Continuer','Continue')}</button>`};
 }
 function qGo(i){
- clearTimeout(QZ.t);if(i>=QZN&&!S.tasteSet){closeSheet();return}
+ if(i>=QZN&&!S.tasteSet){closeSheet();return}
  QZ.d=i<QZ.i?-1:1;QZ.i=i;if(i>=QZN)QZ.one=false;renderSheet();const b=$('#sheet .shb');if(b)b.scrollTop=0;$('#qzh')?.focus({preventScroll:true});
 }
 const sheetHTML2=sheetHTML;
@@ -139,9 +139,9 @@ function tasteHTML(){
 Object.assign(A,{
  taste:()=>{QZ.i=S.tasteSet&&!tp().old?QZN:0;QZ.one=false;QZ.d=1;openSheet('taste')},
  rad:e=>{S.radSet=true;S.prefs=Object.assign({},S.prefs,{radius:+e.dataset.v});S.f.radius=+e.dataset.v;refit();render()},
- qz:e=>{const k=e.dataset.k,v=e.dataset.v,p=tp();clearTimeout(QZ.t);
+ qz:e=>{const k=e.dataset.k,v=e.dataset.v,p=tp();
   if(k==='decaf')setTaste({decaf:!p.decaf});
-  else if(k==='milk'||k==='viv'||k==='adv'){setTaste({[k]:k==='milk'?v:+v});if(!QZ.one){const i=QZ.i;QZ.t=setTimeout(()=>{if(sheet&&sheet.k==='taste'&&QZ.i===i)qGo(i+1)},520)}}
+  else if(k==='milk'||k==='viv'||k==='adv'){const x=k==='milk'?v:+v;setTaste({[k]:p[k]===x?null:x})}
   else{const o={[k]:tgl(p[k],v)};if(k==='ar')o.no=p.no.filter(x=>x!==v);setTaste(o)}
   renderSheet()},
  qzgo:e=>qGo(+e.dataset.v),

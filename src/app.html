@@ -2124,7 +2124,7 @@ function renderSheet(first){
  el.hidden=false;el.querySelector('.shb').scrollTop=sc;
  if(first)el.querySelector('#sht').focus();
 }
-function closeSheet(){const k=sheet&&sheet.k;sheet=null;renderSheet();if(k==='taste'){clearTimeout(QZ.t);render()}lastFocus?.focus?.()}
+function closeSheet(){const k=sheet&&sheet.k;sheet=null;renderSheet();if(k==='taste')render();lastFocus?.focus?.()}
 
 /* ---------- onboarding ---------- */
 function renderOb(){}

@@ -6,7 +6,7 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='101'
+VER='102'
 
 h = open(SRC, encoding='utf-8').read()
 for mark, name in (('/*@ART*/', 'art.js'), ('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@GOUTS*/', 'gouts.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css')):
