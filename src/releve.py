@@ -301,18 +301,23 @@ def publier():
     st = load()
 
     def git(*a):
-        return subprocess.run(['git', '-C', ROOT, *a], check=True, capture_output=True, text=True).stdout.strip()
+        r = subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f'git {a[0]} a échoué : {r.stderr.strip()}')
+        return r.stdout.strip()
     git('pull', '-q', '--rebase')
     for name, obj in (('shops', {i: d['data'] for i, d in st['base']['shops'].items()}),
                       ('coffees', {i: d['data'] for i, d in st['base']['coffees'].items()}),
                       ('meta', st['base']['meta']['status']['data'])):
         with open(os.path.join(ROOT, 'data', name + '.json'), 'w', encoding='utf-8') as f:
             json.dump(obj, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
-    if not git('status', '--porcelain', 'data'):
+    changed = git('status', '--porcelain', 'data')
+    if not changed and not git('rev-list', '@{u}..HEAD'):
         return print('Aucun changement à publier.')
     git('add', 'data')
-    git('-c', 'user.name=brandyblue-lab', '-c', 'user.email=371385839+brandyblue-lab@users.noreply.github.com',
-        'commit', '-qm', f'Relevé du {now()[:10]}')
+    if changed:
+        git('-c', 'user.name=brandyblue-lab', '-c', 'user.email=371385839+brandyblue-lab@users.noreply.github.com',
+            'commit', '-qm', f'Relevé du {now()[:10]}')
     git('push', '-q', 'origin', 'HEAD:main')
     print('Publié :', git('log', '-1', '--format=%h %s'), '|', git('show', '--shortstat', '--format='))
 
