@@ -356,14 +356,13 @@ function tmTick(){
 }
 
 /* ---------- CARNET ---------- */
-const stars=n=>n?`<span class="str" aria-label="${n}/5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
 const follow0=V.follow;
 V.follow=()=>{
- const v=Object.entries(S.vis||{}).filter(x=>shopRaw(x[0])).sort((a,b)=>b[1].at-a[1].at),ci=[...new Set(v.map(x=>shopRaw(x[0]).ck?CITIES[shopRaw(x[0]).ck].n:cityOf(shopRaw(x[0]))).filter(Boolean))];
+ const v=jrL(),ci=[...new Set(v.map(x=>shopRaw(x.id).ck?CITIES[shopRaw(x.id).ck].n:cityOf(shopRaw(x.id))).filter(Boolean))];
  const h=follow0().replace(/<header class="ptitle">[\s\S]*?<\/header>/,'');
  return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
-<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.filter(byId).length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
-${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
+<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.filter(byId).length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Notez une adresse ou touchez « J’y suis allé » sur sa fiche : elle rejoint votre carnet.','Rate a place, or tap “I’ve been there” on its page: it joins your journal.')}</p>`}</div>
+${jrW(v)}
 <div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
 };
 
@@ -375,9 +374,9 @@ function shopTop(s){
  if(y==='roast'||y==='both')c.push(['roast','flame',t('Torréfie son café','Roasts its coffee')]);
  if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
  if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
- const v=(S.vis||{})[s.id];
+ const v=(S.vis||{})[s.id],w=v||myRev(s.id);
  return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}">${art({cup:'drink',bean:'beans',flame:'roast',bag:'store'}[x[1]],62)}<b>${x[2]}</b></span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Peu d’informations sur Torréo','Little info on Torréo')}</b> ${t('Torréo connaît encore mal cette adresse. Si vous y êtes passé, partagez ce que vous avez vu, plus bas sur cette page.','Torréo doesn’t know this place well yet. If you’ve been there, share what you saw, further down this page.')}</p>`:''}
-<button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
+<button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(w?I.check:I.book,20)}</span><span class="tt"><b>${w?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${w?v&&v.n?esc(v.n.length>70?v.n.slice(0,68).trim()+'…':v.n):t('Ajoutez vos impressions, pour vous seul','Add your notes, only for you'):t('Gardez-la dans votre carnet, avec vos impressions','Keep it in your journal, with your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
 }
 function shopInfo(s){
  const sv=Object.keys(SVC).filter(k=>s.svc&&s.svc.includes(k)),dk=LENS.drink.f(s),mu=s.menu||'';
@@ -391,12 +390,11 @@ function shopMore(s){
 }
 
 /* ---------- feuilles ---------- */
-let VR=0;
 function plusSheet(k,id){
  if(k==='rshop'){const s=shop(id),n=cnt(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),sv=Object.keys(SVC).filter(x=>s.svc&&s.svc.includes(x));
   return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(rowS).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
  if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
-  return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
+  return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
  if(k==='addplace')return {t:t('Proposer une adresse','Suggest a place'),b:`<div class="fld"><label for="pn">${t('Nom','Name')} *</label><input id="pn" class="fi" maxlength="80"></div><div class="fld"><label for="pa">${t('Adresse ou ville','Address or city')} *</label><input id="pa" class="fi" maxlength="160"></div><div class="fld"><label for="pt">Type</label><select id="pt" class="fi"><option value="coffeeshop">Coffee shop</option><option value="roaster">${t('Brûlerie','Roastery')}</option><option value="both">${t('Coffee shop & brûlerie','Coffee shop & roastery')}</option><option value="shop">${t('Boutique de café','Coffee store')}</option></select></div><div class="fld"><label for="pl">${t('Site ou Instagram (facultatif)','Website or Instagram (optional)')}</label><input id="pl" class="fi" maxlength="200"></div>`,f:`<button class="btn pri" data-a="placesend" style="flex:1">${t('Envoyer','Send')}</button>`};
  return null;
 }
@@ -424,9 +422,9 @@ Object.assign(A,{
  walk:e=>{const c=e.dataset.id&&CITIES[e.dataset.id];if(c){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=null}S.walk=Object.assign({n:4,open:true},S.walk,{sd:0,on:false,from:null});nav('walk')},
  walkn:e=>{S.walk.n=+e.dataset.v;render()},walko:()=>{S.walk.open=!S.walk.open;render()},walkmix:()=>{S.walk.sd=(S.walk.sd||0)+1;render()},
  walkmap:()=>{S.walk.on=true;S.mup=false;S.mT=null;S.ml='all';S.mf={};S.mc=null;S.fitW=true;setTab('radar')},
- visit:e=>{VR=((S.vis||{})[e.dataset.id]||{}).r||0;openSheet('visit',e.dataset.id)},
- vrate:e=>{VR=+e.dataset.v;document.querySelectorAll('.star button').forEach((b,i)=>b.classList.toggle('on',i<VR))},
- vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:VR,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
+ visit:e=>openSheet('visit',e.dataset.id),
+ /* r : ancienne note sur 5, plus affichée (v104) mais conservée dans les données de la personne */
+ vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:o&&o.r||0,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
  vdel:e=>{const o=Object.assign({},S.vis);delete o[e.dataset.id];S.vis=o;closeSheet();render()},
  addplace:()=>{if(!ONLINE)return offline();openSheet('addplace')},
  placesend:async()=>{const g=i=>($('#'+i)?.value||'').trim(),n=g('pn'),a=g('pa');if(n.length<2||a.length<2){toast(t('Indiquez un nom et une ville','Enter a name and a city'));return}if(await contribute({kind:'other',shop_id:'nouvelle-adresse',payload:{type:'place',name:n.slice(0,80),addr:a.slice(0,160),kind:g('pt'),link:g('pl').slice(0,200)}})){closeSheet();toast(t('Merci ! L’adresse sera vérifiée puis ajoutée','Thanks! The place will be checked, then added'))}},

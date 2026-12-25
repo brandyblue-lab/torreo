@@ -671,8 +671,6 @@ main.mapon{overflow:hidden;position:relative}
 .cap span{flex:1;display:grid;justify-items:center;text-align:center;gap:5px;padding:9px 6px 12px;border-radius:18px;background:var(--tn);font-size:12.5px;font-weight:600;line-height:1.2}
 .svc{display:flex;flex-wrap:wrap;gap:8px}.svc span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:var(--sf2);font-size:13px;font-weight:500}.svc svg{color:var(--br)}
 .hrs .td{font-weight:700;color:var(--br)}
-.star{display:flex;gap:4px}.star button{width:44px;height:44px;display:grid;place-items:center;color:var(--ln)}.star button.on{color:#C28A1E}
-.str{color:#C28A1E;letter-spacing:1px;font-size:13px}
 
 /* ville, atlas */
 .cth{background:var(--deep);color:#fff;padding:0 18px 22px}.cth .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}.cth .bar .ibtn{border-color:rgb(255 255 255/.25);background:color-mix(in srgb,var(--deep) 90%,#fff);color:#fff}
@@ -1036,6 +1034,9 @@ main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main
 .cth2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center}.cth2 i{font-style:normal;color:var(--mu)}.cth2 .fi{min-height:42px;padding:0 6px;font-size:16px;text-align:center}
 .cth2 input::-webkit-calendar-picker-indicator{display:none}.ctq{display:grid;gap:4px}.ctq button{min-height:30px;padding:0 8px;border-radius:9px;background:var(--sf2);font-size:12px;font-weight:600;color:var(--mu)}
 /* avis */
+.nta{margin:16px 18px 0;padding:16px;display:grid;gap:14px}.nth{display:flex;align-items:center;gap:16px;min-height:52px}.nth .art{flex:none;width:62px;height:52px}.nth>div:last-child{flex:1;min-width:0;display:grid;gap:2px;justify-items:start}.nth h2{font-size:18px;line-height:1.25}.nth p{margin:0;font-size:14px;color:var(--mu);line-height:1.4}.nth .lnk{min-height:32px;font-size:14px}
+.ntf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;font-size:13.5px;color:var(--mu)}.ntf b{color:var(--ink)}.ntf .lnk{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:13.5px}
+.avs{scroll-margin-top:16px}
 .avs{display:grid;gap:10px}.avs .sec-h{margin-bottom:2px}
 .avh{display:flex;align-items:center;gap:22px;padding:16px 18px}.avn{display:flex;align-items:baseline;gap:3px}.avn b{font:600 42px/1 Unbounded,sans-serif;letter-spacing:-.03em}.avn span{color:var(--mu);font-weight:600}
 .avd{flex:1;display:grid;gap:6px}.avd div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}.avd i{height:6px;border-radius:6px;background:var(--sf2);overflow:hidden}.avd i b{display:block;height:100%;border-radius:6px;background:var(--br)}
@@ -1050,6 +1051,10 @@ main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main
 .fld .avk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}.avk input{flex:none;width:22px;height:22px;accent-color:var(--brf);margin:0}
 .avok{display:grid;justify-items:center;text-align:center;padding:14px 10px}.avok p{margin:10px 0 0;font-size:15.5px;line-height:1.5}
 .vph{width:148px;height:148px;border-radius:18px;overflow:hidden;background:var(--sf2)}.vph img{width:100%;height:100%;object-fit:cover;display:block}.vphx{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:14px;display:block}
+/* carnet */
+.jr{padding:12px 14px;display:grid;gap:10px}.jrh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:48px}.jr p{margin:0;font-size:14.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}.jr .sub{font-size:13px;overflow-wrap:anywhere}
+.jrn{flex:none;font-size:13px;font-weight:600;color:var(--mu)}.jrn b{font:600 24px/1 Unbounded,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.jrp{display:flex;gap:8px;flex-wrap:wrap}.jrp>*{width:72px;height:72px;border-radius:12px;object-fit:cover;display:block}.jrs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.jrs .lnk{margin-left:auto;min-height:36px;font-size:13.5px}
 /* envois et contrôle */
 .enr{padding:14px 16px;display:grid;gap:8px}.enh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.enh>div{display:grid}.enh small{font-size:12.5px;color:var(--mu)}.enh .pill{flex:none}.enr .lnk{justify-self:start;min-height:34px}.enp{width:96px;height:96px;object-fit:cover;border-radius:12px}
 .mdg{display:grid;gap:12px;align-items:start}.mdc{padding:16px;display:grid;gap:14px}.mdh{display:flex}.mdh>div{display:grid;gap:2px}.mdh b{font-size:16px}.mdh button{color:var(--br)}.mdh small{font-size:12.5px;color:var(--mu)}
@@ -1859,7 +1864,7 @@ let S=DEF();
 /* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
 const keep=s=>{
  const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
- ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll','jrAll'].forEach(k=>delete o[k]);
  if(g){delete o.loc;delete o.locSet}
  if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
  return o;
@@ -2462,7 +2467,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=103',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=104',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2610,6 +2615,7 @@ V.shop=({id})=>{
 <h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
 <div class="fr">${s.verified?`<span class="pill">${ic(I.check,14,2.6)} ${t('Fiche gérée par l’établissement','Managed by the place')}</span>`:''}${openT(s)?`<span class="pill${s.open?s.cl<=45?' so':' op':''}">${s.open==null?'':'<i class="led"></i>'}${openT(s)}</span>`:''}<span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="btns"><button class="btn gh" data-a="follow" data-id="${id}" aria-pressed="${fol}">${fol?ic(I.check,18):ic(I.bell,18)} ${fol?t('Suivi','Following'):t('Suivre','Follow')}</button><button class="btn lt" data-a="route" data-id="${id}">${ic(I.pin,18)} ${t('Voir sur Maps','View in Maps')}</button></div></div></div>
+${noteW(s)}
 ${shopTop(s)}
 ${s.snote?`<div class="card blk"><h3>${t('Message de l’établissement','From the place')}</h3><div style="font-size:15px">${esc(s.snote)}</div></div>`:''}
 ${hasD(id)?`<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')} (${inr.length})</h2><span class="${f.c}" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600"><span class="dot"></span>${f.c==='f-old'?f.t:dj(f.t,ago(s.h))}</span></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.slice(0,lim).map(rowS).join('')||`<div class="card empty"><h3>${t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3></div>`}${inr.length>lim?`<button class="btn sec2" data-a="shall" data-id="${id}" style="width:100%">${t('Voir tous les cafés','See all coffees')} (${inr.length})</button>`:''}</div></section>`:''}
@@ -3476,14 +3482,13 @@ function tmTick(){
 }
 
 /* ---------- CARNET ---------- */
-const stars=n=>n?`<span class="str" aria-label="${n}/5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
 const follow0=V.follow;
 V.follow=()=>{
- const v=Object.entries(S.vis||{}).filter(x=>shopRaw(x[0])).sort((a,b)=>b[1].at-a[1].at),ci=[...new Set(v.map(x=>shopRaw(x[0]).ck?CITIES[shopRaw(x[0]).ck].n:cityOf(shopRaw(x[0]))).filter(Boolean))];
+ const v=jrL(),ci=[...new Set(v.map(x=>shopRaw(x.id).ck?CITIES[shopRaw(x.id).ck].n:cityOf(shopRaw(x.id))).filter(Boolean))];
  const h=follow0().replace(/<header class="ptitle">[\s\S]*?<\/header>/,'');
  return `<header class="ptitle"><h1>${t('Carnet','Journal')}</h1></header>
-<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.filter(byId).length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Sur la fiche d’une adresse, touchez « J’y suis allé » : elle rejoint votre carnet, avec votre note et vos impressions.','On a place’s page, tap “I’ve been there”: it joins your journal, with your rating and notes.')}</p>`}</div>
-${v.length?`<section class="sec">${secH(t('Mes visites','My visits'))}<div class="rows">${v.slice(0,30).map(([id,x])=>{const s=shop(id);return `<button class="row" data-a="shop" data-id="${id}">${avi(s,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),new Date(x.at).toLocaleDateString(en()?'en-GB':'fr-FR',{day:'numeric',month:'short'})))}</span>${stars(x.r)}${x.n?`<span class="row-t">${esc(x.n)}</span>`:''}</span></button>`}).join('')}</div></section>`:''}
+<div class="pass"><h2>${t('Votre passeport café','Your coffee passport')}</h2>${v.length?`<div class="nb3"><div><b>${v.length}</b><span>${v.length>1?t('adresses','places'):t('adresse','place')}</span></div><div><b>${ci.length}</b><span>${ci.length>1?t('villes','cities'):t('ville','city')}</span></div><div><b>${S.favs.filter(byId).length}</b><span>${t('cafés suivis','coffees saved')}</span></div></div><div class="tp">${ci.slice(0,12).map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:`<p style="margin:8px 0 0;color:#E3CFB3;font-size:14px;line-height:1.5">${t('Notez une adresse ou touchez « J’y suis allé » sur sa fiche : elle rejoint votre carnet.','Rate a place, or tap “I’ve been there” on its page: it joins your journal.')}</p>`}</div>
+${jrW(v)}
 <div class="pad" style="margin-top:22px"><h2 style="font-size:18px">${t('Mes suivis','Following')}</h2></div>${h}`;
 };
 
@@ -3495,9 +3500,9 @@ function shopTop(s){
  if(y==='roast'||y==='both')c.push(['roast','flame',t('Torréfie son café','Roasts its coffee')]);
  if(n||y==='store'||y==='roast')c.push([n?'bean':'store',n?'bean':'bag',n?pl(n,t('café en grains',''),'').replace('café en grainss','cafés en grains')||'':t('Café à emporter','Coffee to take home')]);
  if(n&&en())c[c.length-1][2]=n+' bean coffee'+(n>1?'s':'');
- const v=(S.vis||{})[s.id];
+ const v=(S.vis||{})[s.id],w=v||myRev(s.id);
  return `<div class="cap">${c.map(x=>`<span class="t-${x[0]}">${art({cup:'drink',bean:'beans',flame:'roast',bag:'store'}[x[1]],62)}<b>${x[2]}</b></span>`).join('')}</div>${s.spe?`<p class="maybp"><b>${t('Peu d’informations sur Torréo','Little info on Torréo')}</b> ${t('Torréo connaît encore mal cette adresse. Si vous y êtes passé, partagez ce que vous avez vu, plus bas sur cette page.','Torréo doesn’t know this place well yet. If you’ve been there, share what you saw, further down this page.')}</p>`:''}
-<button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(v?I.check:I.star,20)}</span><span class="tt"><b>${v?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${v?(stars(v.r)||t('Ajoutez votre note','Add your rating')):t('Notez l’adresse, gardez vos impressions','Rate it, keep your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
+<button class="tbtn" data-a="visit" data-id="${s.id}"><span class="ti">${ic(w?I.check:I.book,20)}</span><span class="tt"><b>${w?t('Dans votre carnet','In your journal'):t('J’y suis allé','I’ve been there')}</b><small>${w?v&&v.n?esc(v.n.length>70?v.n.slice(0,68).trim()+'…':v.n):t('Ajoutez vos impressions, pour vous seul','Add your notes, only for you'):t('Gardez-la dans votre carnet, avec vos impressions','Keep it in your journal, with your notes')}</small></span><span class="tg2">${v?t('Modifier','Edit'):t('Ajouter','Add')}</span></button>`;
 }
 function shopInfo(s){
  const sv=Object.keys(SVC).filter(k=>s.svc&&s.svc.includes(k)),dk=LENS.drink.f(s),mu=s.menu||'';
@@ -3511,12 +3516,11 @@ function shopMore(s){
 }
 
 /* ---------- feuilles ---------- */
-let VR=0;
 function plusSheet(k,id){
  if(k==='rshop'){const s=shop(id),n=cnt(id),cs=all().filter(c=>c.s===id&&inRayon(c)).sort((a,b)=>score(b)-score(a)),sv=Object.keys(SVC).filter(x=>s.svc&&s.svc.includes(x));
   return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(rowS).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
  if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
-  return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
+  return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
  if(k==='addplace')return {t:t('Proposer une adresse','Suggest a place'),b:`<div class="fld"><label for="pn">${t('Nom','Name')} *</label><input id="pn" class="fi" maxlength="80"></div><div class="fld"><label for="pa">${t('Adresse ou ville','Address or city')} *</label><input id="pa" class="fi" maxlength="160"></div><div class="fld"><label for="pt">Type</label><select id="pt" class="fi"><option value="coffeeshop">Coffee shop</option><option value="roaster">${t('Brûlerie','Roastery')}</option><option value="both">${t('Coffee shop & brûlerie','Coffee shop & roastery')}</option><option value="shop">${t('Boutique de café','Coffee store')}</option></select></div><div class="fld"><label for="pl">${t('Site ou Instagram (facultatif)','Website or Instagram (optional)')}</label><input id="pl" class="fi" maxlength="200"></div>`,f:`<button class="btn pri" data-a="placesend" style="flex:1">${t('Envoyer','Send')}</button>`};
  return null;
 }
@@ -3544,9 +3548,9 @@ Object.assign(A,{
  walk:e=>{const c=e.dataset.id&&CITIES[e.dataset.id];if(c){S.locSet=true;S.loc={n:c.n,lat:c.c[0],lng:c.c[1]};S.mc=null;S.mz=null}S.walk=Object.assign({n:4,open:true},S.walk,{sd:0,on:false,from:null});nav('walk')},
  walkn:e=>{S.walk.n=+e.dataset.v;render()},walko:()=>{S.walk.open=!S.walk.open;render()},walkmix:()=>{S.walk.sd=(S.walk.sd||0)+1;render()},
  walkmap:()=>{S.walk.on=true;S.mup=false;S.mT=null;S.ml='all';S.mf={};S.mc=null;S.fitW=true;setTab('radar')},
- visit:e=>{VR=((S.vis||{})[e.dataset.id]||{}).r||0;openSheet('visit',e.dataset.id)},
- vrate:e=>{VR=+e.dataset.v;document.querySelectorAll('.star button').forEach((b,i)=>b.classList.toggle('on',i<VR))},
- vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:VR,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
+ visit:e=>openSheet('visit',e.dataset.id),
+ /* r : ancienne note sur 5, plus affichée (v104) mais conservée dans les données de la personne */
+ vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:o&&o.r||0,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
  vdel:e=>{const o=Object.assign({},S.vis);delete o[e.dataset.id];S.vis=o;closeSheet();render()},
  addplace:()=>{if(!ONLINE)return offline();openSheet('addplace')},
  placesend:async()=>{const g=i=>($('#'+i)?.value||'').trim(),n=g('pn'),a=g('pa');if(n.length<2||a.length<2){toast(t('Indiquez un nom et une ville','Enter a name and a city'));return}if(await contribute({kind:'other',shop_id:'nouvelle-adresse',payload:{type:'place',name:n.slice(0,80),addr:a.slice(0,160),kind:g('pt'),link:g('pl').slice(0,200)}})){closeSheet();toast(t('Merci ! L’adresse sera vérifiée puis ajoutée','Thanks! The place will be checked, then added'))}},
@@ -3681,7 +3685,6 @@ wrapA('fav',e=>{const b=$(`#main [data-a=fav][data-id="${CSS.escape(e.dataset.id
 wrapA('follow',e=>{const b=$(`#main [data-a=follow][data-id="${CSS.escape(e.dataset.id)}"]`);if(S.follows.includes(e.dataset.id)){fxEl(b,'fx-ring');beansOut(b,6)}});
 wrapA('cmp',()=>fx('#cbar .cbar .t','fx-pop'));
 wrapA('dose',()=>fx('.dos .st b','fx-num',260));
-wrapA('vrate',e=>{document.querySelectorAll('.star button').forEach((b,i)=>{if(i<VR)setTimeout(()=>fxEl(b,'fx-pop'),i*45)})});
 wrapA('mapme',()=>fx('.mapc [data-a=mapme]','fx-pop'));
 wrapA('walkmix',()=>document.querySelectorAll('.wks').forEach((x,i)=>{if(!CALM())x.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}));
 wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9)});
@@ -4329,23 +4332,31 @@ function myLoad(f){if(!SBUSER||!SBC)return Promise.resolve(null);if(MY&&!f)retur
 const myRev=id=>MY&&MY.reviews.find(x=>x.shop_id===id);
 const n10=x=>String(Math.round(x*10)/10).replace('.',en()?'.':',');
 const RW=['',['À éviter','Avoid'],['À éviter','Avoid'],['Décevant','Disappointing'],['Décevant','Disappointing'],['Correct','Fair'],['Correct','Fair'],['Bon','Good'],['Très bon','Very good'],['Excellent','Excellent'],['Exceptionnel','Exceptional']];
-function avisW(s){
+const rvAvg=d=>d.r.reduce((a,x)=>a+x.rating,0)/d.r.length;
+/* la note sur 10, juste sous l'en-tête de la fiche : moyenne, puis échelle à toucher */
+function noteW(s){
  if(!s.live||!ONLINE)return '';
- const d=RV[s.id]||{r:[],p:[],n:0},n=d.r.length,m=myRev(s.id),lim=d.all?200:d.n||3;if(!RV[s.id])setTimeout(()=>rvLoad(s.id),0);
+ const d=RV[s.id]||{r:[],p:[]},n=d.r.length,m=myRev(s.id),id=esc(s.id);if(!RV[s.id])setTimeout(()=>rvLoad(s.id),0);
  if(SBUSER&&!MY&&!MYP)myLoad().then(x=>{if(x&&cur().id===s.id&&myRev(s.id))render()});
- const avg=n?d.r.reduce((a,x)=>a+x.rating,0)/n:0;
+ const st=m&&(m.status==='rejected'?t('Non publié','Not published')+(m.review_note?t(' : ',': ')+esc(m.review_note):''):m.status==='accepted'?t('Publié','Published'):t('En cours de vérification','Being checked'));
+ return `<section class="card nta" aria-label="${t('Note sur 10','Score out of 10')}"><div class="nth">${n?`<div class="avn"><b>${n10(rvAvg(d))}</b><span>/10</span></div><div><h2>${t('Note des visiteurs','Visitor score')}</h2><button class="lnk" data-a="avgo">${n>1?t(`Lire les ${n} avis`,`Read the ${n} reviews`):t('Lire l’avis','Read the review')}</button></div>`:`${art('drink',62)}<div><h2>${m?t('Votre avis','Your review'):t('Notez cette adresse','Rate this place')}</h2><p>${m?st:t('Soyez le premier à donner votre avis','Be the first to review it')}</p></div>`}</div>
+<div class="avg" role="group" aria-label="${t('Votre note sur 10','Your score out of 10')}">${Array.from({length:10},(_,i)=>`<button data-a="avis" data-id="${id}" data-v="${i+1}" class="${m&&i<m.rating?'on':''}" aria-label="${t('Noter','Rate')} ${i+1}/10">${i+1}</button>`).join('')}</div>
+<div class="ntf"><span>${m?`<b>${t('Votre note : ','Your score: ')}${+m.rating}/10</b>${n?' · '+st:''}`:t('Touchez votre note','Tap your score')}</span><button class="lnk" data-a="avis" data-id="${id}">${ic(m?I.pen:I.cam,17)} ${m?t('Modifier','Edit'):t('Commentaire, photos','Comment, photos')}</button></div></section>`;
+}
+/* plus bas : photos et avis publiés, seulement s'il y en a */
+function avisW(s){
+ const d=RV[s.id];if(!s.live||!ONLINE||!d||!(d.r.length||d.p.length))return '';
+ const n=d.r.length,lim=d.all?200:d.n||3;
  return `${d.p.length?`<section class="sec">${secH(t('Photos des visiteurs','Visitor photos'))}<div class="hs">${d.p.map((p,i)=>`<button class="vph" data-a="vph" data-id="${esc(s.id)}" data-v="${i}" aria-label="${t('Agrandir la photo de','Enlarge the photo by')} ${esc(p.author)}"><img src="${esc(phU(p.public_path))}" alt="" loading="lazy" decoding="async" width="${+p.w}" height="${+p.h}"></button>`).join('')}</div></section>`:''}
-<section class="sec avs">${secH(t('Avis','Reviews')+(n?` (${n})`:''))}${n?`<div class="card avh"><div class="avn"><b>${n10(avg)}</b><span>/10</span></div><div class="avd" aria-hidden="true">${[[9,10],[7,8],[5,6],[1,4]].map(b=>{const k=d.r.filter(x=>x.rating>=b[0]&&x.rating<=b[1]).length;return `<div><span>${b[0]}–${b[1]}</span><i><b style="width:${k/n*100}%"></b></i></div>`}).join('')}</div></div>`:''}
-${m&&m.status!=='accepted'?`<div class="card avr mine"><div class="avt"><span class="avb">${+m.rating}</span><div><b>${t('Votre avis','Your review')}</b><small>${m.status==='rejected'?t('Non publié','Not published')+(m.review_note?t(' : ',': ')+esc(m.review_note):''):t('En cours de vérification','Being checked')}</small></div></div></div>`:''}
+<section class="sec avs">${n?secH(t('Avis','Reviews')+` (${n})`)+`<div class="card avh"><div class="avn"><b>${n10(rvAvg(d))}</b><span>/10</span></div><div class="avd" aria-hidden="true">${[[9,10],[7,8],[5,6],[1,4]].map(b=>{const k=d.r.filter(x=>x.rating>=b[0]&&x.rating<=b[1]).length;return `<div><span>${b[0]}–${b[1]}</span><i><b style="width:${k/n*100}%"></b></i></div>`}).join('')}</div></div>`:''}
 ${d.r.slice(0,lim).map(r=>`<article class="card avr"><div class="avt"><span class="avb">${+r.rating}</span><div><b>${esc(r.author)}</b><small>${dj(t('Visite : ','Visited ')+moF(r.visited),t('publié le ','published ')+dF(r.published_at),r.edited&&t('modifié le ','edited ')+dF(r.updated_at))}</small></div></div>${r.body?`<p>${esc(r.body)}</p>`:''}</article>`).join('')}
 ${n>lim?`<button class="btn sec2" data-a="avall" data-id="${esc(s.id)}" style="width:100%">${t('Voir tous les avis','See all reviews')}</button>`:''}
-<button class="tbtn" data-a="avis" data-id="${esc(s.id)}" style="width:100%;margin:0"><span class="ti ta">${art('drink',58)}</span><span class="tt"><b>${m?t('Modifier mon avis','Edit my review'):n?t('Donner mon avis','Write a review'):t('Donner le premier avis','Write the first review')}</b><small>${t('Une note sur 10, un commentaire, des photos','A score out of 10, a comment, photos')}</small></span></button>
-${n||d.p.length?`<p class="sub avl">${t('Avis relus avant publication, du plus récent au plus ancien, sans contrepartie.','Reviews are checked before publishing, newest first, with nothing given in return.')} <button class="lnk" data-a="go" data-v="legal">${t('En savoir plus','Learn more')}</button> <a class="lnk" href="mailto:${LMAIL}?subject=${encodeURIComponent(t('Signaler un avis ou une photo : ','Report a review or photo: ')+s.name)}">${t('Signaler un contenu','Report content')}</a></p>`:''}</section>`;
+<p class="sub avl">${t('Avis relus avant publication, du plus récent au plus ancien, sans contrepartie.','Reviews are checked before publishing, newest first, with nothing given in return.')} <button class="lnk" data-a="go" data-v="legal">${t('En savoir plus','Learn more')}</button> <a class="lnk" href="mailto:${LMAIL}?subject=${encodeURIComponent(t('Signaler un avis ou une photo : ','Report a review or photo: ')+s.name)}">${t('Signaler un contenu','Report content')}</a></p></section>`;
 }
 const contribW=s=>s.live?`<button class="card blk ctc" data-a="ct" data-id="${esc(s.id)}"><span class="cti">${ic(I.shield,22)}</span><span><b>${t('Ces informations sont-elles exactes ?','Is this information right?')}</b><small>${s.okAt?t('Dernière vérification par un visiteur : ','Last checked by a visitor: ')+dF(s.okAt)+'.':t('Confirmez ou corrigez les horaires, les cafés, les prix ou les services.','Confirm or correct the hours, coffees, prices or services.')}</small></span>${ic(I.chev,18)}</button>`:'';
 
 /* ---------- avis et photos : écriture ---------- */
-let AV=null,NEXT=null;
+let AV=null,NEXT=null,NEXTR=0;
 const PMAX=4,phOld=id=>MY?MY.photos.filter(p=>p.shop_id===id&&p.status!=='rejected').length:0;
 function avSheet(){
  const s=shop(AV.id),now=new Date,ms=Array.from({length:13},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return [d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01',d]});
@@ -4369,12 +4380,12 @@ async function avAdd(fs){
  for(const f of fs.slice(0,PMAX-AV.ph.length)){try{const p=await shrink(f);if(AV!==A0)return;AV.ph.push(Object.assign(p,{id:uid4(),u:URL.createObjectURL(p.b)}))}catch(e){toast(t('Cette photo ne peut pas être lue','This photo can’t be read'))}}
  if(sheet&&sheet.k==='avis')renderSheet();
 }
-async function avOpen(id){
+async function avOpen(id,r){
  try{await sb()}catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return}
- if(!SBUSER){NEXT=id;A.compte();return}
- await myLoad();const o=myRev(id),v=(S.vis||{})[id],n=new Date;let au='';try{au=localStorage.getItem('torreo.nom')||''}catch(e){}
+ if(!SBUSER){NEXT=id;NEXTR=r||0;A.compte();return}
+ await myLoad();const o=myRev(id),n=new Date;let au='';try{au=localStorage.getItem('torreo.nom')||''}catch(e){}
  if(AV)AV.ph.forEach(p=>URL.revokeObjectURL(p.u));
- AV={id,old:!!o,r:o?o.rating:0,body:o?o.body:'',au:o?o.author:au,mo:o?String(o.visited).slice(0,8)+'01':n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',ph:[],ok:false};
+ AV={id,old:!!o,r:r||(o?o.rating:0),body:o?o.body:'',au:o?o.author:au,mo:o?String(o.visited).slice(0,8)+'01':n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',ph:[],ok:false};
  openSheet('avis',id);
 }
 async function avSend(){
@@ -4398,6 +4409,27 @@ async function avSend(){
  }catch(e){return ko()}
  a.busy=false;a.done=true;await myLoad(true);delete RV[a.id];modPing();render();
  if(sheet&&sheet.k==='avis'&&AV===a){openSheet('avis',a.id);beansOut($('#sheet .avok .art'),9)}
+}
+
+/* ---------- carnet : visites et avis de la personne, réunis par adresse ---------- */
+const jrT=x=>Date.parse(x)||0,MPH={};
+function jrL(){
+ const m={},g=id=>m[id]||(m[id]={id,at:0,ph:[]});
+ Object.entries(S.vis||{}).forEach(([id,x])=>{const e=g(id);e.v=x;e.at=x.at});
+ if(MY){MY.reviews.forEach(x=>{const e=g(x.shop_id);e.r=x;e.at=Math.max(e.at,jrT(x.at))});MY.photos.forEach(x=>{const e=g(x.shop_id);e.ph.push(x);if(!e.r)e.at=Math.max(e.at,jrT(x.at))})}
+ return Object.values(m).filter(x=>shopRaw(x.id)).sort((a,b)=>b.at-a.at);
+}
+/* une photo en attente n'est lisible que par son auteur : elle vient de l'espace privé */
+function mphU(p){
+ if(p.public_path)return phU(p.public_path);const o=MPH[p.id];if(o)return o.u;
+ if(SBC&&p.status==='pending'){MPH[p.id]={u:''};SBC.storage.from('depot').download(p.path).then(({data,error})=>{if(error||!data)return;MPH[p.id]={u:URL.createObjectURL(data)};if(cur().r==='follow')render()}).catch(()=>{})}
+ return '';
+}
+function jrW(l){
+ if(SBUSER&&!MY&&!MYP)myLoad().then(x=>{if(x&&cur().r==='follow')render()});
+ if(!l.length)return '';
+ return `<section class="sec">${secH(t('Mes visites et mes avis','My visits and reviews'))}<div class="rows">${l.slice(0,S.jrAll?1e3:30).map(x=>{const s=shop(x.id),r=x.r,ph=x.ph.filter(p=>p.status!=='rejected'),q=r||x.ph[0],n=x.v&&x.v.n;
+  return `<article class="card jr" data-id="${esc(x.id)}"><button class="jrh" data-a="shop" data-id="${esc(x.id)}">${avi(s)}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),r?moF(r.visited):x.at&&dF(x.at)))}</span></span>${r?`<span class="jrn"><b>${+r.rating}</b>/10</span>`:ic(I.chev,18)}</button>${r&&r.body?`<p>${esc(r.body)}</p>`:''}${ph.length?`<div class="jrp">${ph.map(p=>{const u=mphU(p);return u?`<img src="${esc(u)}" alt="${t('Votre photo','Your photo')}" loading="lazy">`:'<span class="sk"></span>'}).join('')}</div>`:''}${n?`<div class="sub">${t('Pour vous seul : ','Only for you: ')}${esc(n)}</div>`:''}${q?`<div class="jrs">${stP(q.status)}${q.status==='rejected'&&q.review_note?`<span class="sub">${t('Motif : ','Reason: ')}${esc(q.review_note)}</span>`:''}<button class="lnk" data-a="avis" data-id="${esc(x.id)}">${r?t('Modifier','Edit'):t('Ajouter une note','Add a score')}</button></div>`:''}</article>`}).join('')}${l.length>30&&!S.jrAll?`<button class="btn sec2" data-a="jrall" style="width:100%">${t('Tout voir','See all')} (${l.length})</button>`:''}</div></section>`;
 }
 
 /* ---------- mes contributions ---------- */
@@ -4506,11 +4538,13 @@ async function modSet(k,id,st,note){
 }}
 {const o=V.profile;V.profile=a=>{const ac=accCard();return o(a).replace('</header>'+ac,()=>'</header>'+(MODN!=null?`<button class="tbtn${MODN?' new':''}" data-a="go" data-v="modo" style="max-width:720px"><span class="cti">${ic(I.shield,24)}</span><span class="tt"><b>${t('Contrôle des contributions','Contribution review')}</b><small>${MODN?pl(MODN,t('envoi','item'),'item')+' '+t('à vérifier','to check'):t('Tout est à jour','All caught up')}</small></span><span class="tg2">${t('Ouvrir','Open')}</span></button>`:'')+ac+(SBUSER?`<button class="tbtn" data-a="go" data-v="envois" style="max-width:720px"><span class="cti">${ic(I.pen,24)}</span><span class="tt"><b>${t('Mes contributions','My contributions')}</b><small>${t('Avis, photos et corrections envoyés','Reviews, photos and corrections sent')}</small></span><span class="tg2">${t('Voir','See')}</span></button>`:''))}}
 {const o=onAuth;onAuth=e=>{
- if(e==='SIGNED_IN'&&SBUSER){modPing();const id=NEXT;NEXT=null;if(id&&ACC.sent)setTimeout(()=>avOpen(id),900)}
- if(e==='SIGNED_OUT'){MY=null;MODN=null;MD.l=null;MD.fix={};NEXT=null}
+ if(e==='SIGNED_IN'&&SBUSER){modPing();const id=NEXT;NEXT=null;if(id&&ACC.sent)setTimeout(()=>avOpen(id,NEXTR),900)}
+ if(e==='SIGNED_OUT'){MY=null;Object.keys(MPH).forEach(k=>{if(MPH[k].u)URL.revokeObjectURL(MPH[k].u);delete MPH[k]});MODN=null;MD.l=null;MD.fix={};NEXT=null}
  if(o)o(e);
 }}
-{const o=authReturn;authReturn=async function(){await o();if(SBUSER){modPing();if(cur().r==='modo'||cur().r==='envois'){MD.l=null;render()}}}}
+{const o=authReturn;authReturn=async function(){await o();if(SBUSER){modPing();if(cur().r==='modo'||cur().r==='envois'||cur().r==='follow'){MD.l=null;render()}}}}
+/* à l'ouverture du carnet, l'état des avis est relu : ils ont pu être acceptés entre-temps */
+{const o=setTab;setTab=function(v,...a){o(v,...a);if(v==='follow'&&MY){const b=JSON.stringify(MY);myLoad(true).then(x=>{if(x&&JSON.stringify(x)!==b&&cur().r==='follow')render()})}}}
 {const o=A.compte;A.compte=e=>{if(e)NEXT=null;o(e)}}
 {const o=A.go;A.go=e=>{if(e.dataset.v==='modo')MD.l=null;if(e.dataset.v==='envois')MY=null;o(e)}}
 Object.assign(A,{
@@ -4536,9 +4570,11 @@ Object.assign(A,{
    return {kind:m.op==='ok'?'confirm':'edit',shop_id:id,coffee_id:k.startsWith('c:')?k.slice(2):null,payload:p,batch:b}});
   if(await contribute(rows)){CT=null;closeSheet();toast(t('Merci ! Torréo vérifie avant de publier','Thanks! Torréo checks before publishing'));modPing()}else if(sheet&&sheet.k==='ct')renderSheet();
  },
- avis:e=>{if(!ONLINE)return offline();avOpen(e.dataset.id)},
+ avis:e=>{if(!ONLINE)return offline();avOpen(e.dataset.id,+e.dataset.v||0)},
+ avgo:()=>$('#main .avs')?.scrollIntoView({behavior:CALM()?'auto':'smooth',block:'start'}),
  avn:e=>{AV.r=+e.dataset.v;renderSheet();fx('.avw b','fx-pop')},
  avpx:e=>{const p=AV.ph.splice(+e.dataset.v,1)[0];URL.revokeObjectURL(p.u);if(p.up)rmFiles('depot',[SBUSER.id+'/'+p.id+'.jpg']).catch(()=>{});renderSheet()},
+ jrall:()=>{S.jrAll=true;render()},
  avsend:()=>{if(!AV.busy)avSend()},
  avall:e=>{RV[e.dataset.id].all=true;render()},
  vph:e=>{openSheet('vph',e.dataset.id);sheet.i=+e.dataset.v;renderSheet()},

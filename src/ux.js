@@ -111,7 +111,6 @@ wrapA('fav',e=>{const b=$(`#main [data-a=fav][data-id="${CSS.escape(e.dataset.id
 wrapA('follow',e=>{const b=$(`#main [data-a=follow][data-id="${CSS.escape(e.dataset.id)}"]`);if(S.follows.includes(e.dataset.id)){fxEl(b,'fx-ring');beansOut(b,6)}});
 wrapA('cmp',()=>fx('#cbar .cbar .t','fx-pop'));
 wrapA('dose',()=>fx('.dos .st b','fx-num',260));
-wrapA('vrate',e=>{document.querySelectorAll('.star button').forEach((b,i)=>{if(i<VR)setTimeout(()=>fxEl(b,'fx-pop'),i*45)})});
 wrapA('mapme',()=>fx('.mapc [data-a=mapme]','fx-pop'));
 wrapA('walkmix',()=>document.querySelectorAll('.wks').forEach((x,i)=>{if(!CALM())x.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:320,delay:i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}));
 wrapA('vsave',()=>{beansOut($('#main .tbtn .ti'),9)});

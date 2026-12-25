@@ -1352,7 +1352,7 @@ let S=DEF();
 /* Mémoire de l'appareil. Au retour, on repart de l'accueil : recherche, filtres, vue de carte et position GPS ne sont pas gardés. */
 const keep=s=>{
  const o=Object.assign({},s),g=o.loc&&typeof o.loc==='object'&&(o.loc.auto||o.loc.geo);
- ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll'].forEach(k=>delete o[k]);
+ ['stack','tab','q','f','sort','mc','mz','ml','mf','mT','mup','pick','fitW','fitF','radK','fit0','shAll','jrAll'].forEach(k=>delete o[k]);
  if(g){delete o.loc;delete o.locSet}
  if(o.walk)o.walk=Object.assign({},o.walk,{on:false});
  return o;
@@ -1978,6 +1978,7 @@ V.shop=({id})=>{
 <h1>${esc(s.name)}</h1><p>${esc(L(s.kind))} · ${esc(s.addr)}</p>
 <div class="fr">${s.verified?`<span class="pill">${ic(I.check,14,2.6)} ${t('Fiche gérée par l’établissement','Managed by the place')}</span>`:''}${openT(s)?`<span class="pill${s.open?s.cl<=45?' so':' op':''}">${s.open==null?'':'<i class="led"></i>'}${openT(s)}</span>`:''}<span class="pill">${km(s.dist)} · ${walk(s.dist)}</span></div>
 <div class="btns"><button class="btn gh" data-a="follow" data-id="${id}" aria-pressed="${fol}">${fol?ic(I.check,18):ic(I.bell,18)} ${fol?t('Suivi','Following'):t('Suivre','Follow')}</button><button class="btn lt" data-a="route" data-id="${id}">${ic(I.pin,18)} ${t('Voir sur Maps','View in Maps')}</button></div></div></div>
+${noteW(s)}
 ${shopTop(s)}
 ${s.snote?`<div class="card blk"><h3>${t('Message de l’établissement','From the place')}</h3><div style="font-size:15px">${esc(s.snote)}</div></div>`:''}
 ${hasD(id)?`<section class="sec"><div class="sec-h"><h2>${t('En rayon','In stock')} (${inr.length})</h2><span class="${f.c}" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600"><span class="dot"></span>${f.c==='f-old'?f.t:dj(f.t,ago(s.h))}</span></div>${s.catalogFrom&&shopRaw(s.catalogFrom)?`<p class="sub" style="margin:-4px 0 12px">${t('Catalogue commun avec','Same catalogue as')} <button class="lnk" style="min-height:0;display:inline" data-a="shop" data-id="${esc(s.catalogFrom)}">${esc(shopRaw(s.catalogFrom).name)}</button></p>`:''}<div class="rows">${inr.slice(0,lim).map(rowS).join('')||`<div class="card empty"><h3>${t('Rien en rayon pour l’instant','Nothing in stock right now')}</h3></div>`}${inr.length>lim?`<button class="btn sec2" data-a="shall" data-id="${id}" style="width:100%">${t('Voir tous les cafés','See all coffees')} (${inr.length})</button>`:''}</div></section>`:''}

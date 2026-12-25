@@ -95,8 +95,6 @@ main.mapon{overflow:hidden;position:relative}
 .cap span{flex:1;display:grid;justify-items:center;text-align:center;gap:5px;padding:9px 6px 12px;border-radius:18px;background:var(--tn);font-size:12.5px;font-weight:600;line-height:1.2}
 .svc{display:flex;flex-wrap:wrap;gap:8px}.svc span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:var(--sf2);font-size:13px;font-weight:500}.svc svg{color:var(--br)}
 .hrs .td{font-weight:700;color:var(--br)}
-.star{display:flex;gap:4px}.star button{width:44px;height:44px;display:grid;place-items:center;color:var(--ln)}.star button.on{color:#C28A1E}
-.str{color:#C28A1E;letter-spacing:1px;font-size:13px}
 
 /* ville, atlas */
 .cth{background:var(--deep);color:#fff;padding:0 18px 22px}.cth .bar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-inline:0}.cth .bar .ibtn{border-color:rgb(255 255 255/.25);background:color-mix(in srgb,var(--deep) 90%,#fff);color:#fff}

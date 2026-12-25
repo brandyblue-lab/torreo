@@ -182,23 +182,31 @@ function myLoad(f){if(!SBUSER||!SBC)return Promise.resolve(null);if(MY&&!f)retur
 const myRev=id=>MY&&MY.reviews.find(x=>x.shop_id===id);
 const n10=x=>String(Math.round(x*10)/10).replace('.',en()?'.':',');
 const RW=['',['À éviter','Avoid'],['À éviter','Avoid'],['Décevant','Disappointing'],['Décevant','Disappointing'],['Correct','Fair'],['Correct','Fair'],['Bon','Good'],['Très bon','Very good'],['Excellent','Excellent'],['Exceptionnel','Exceptional']];
-function avisW(s){
+const rvAvg=d=>d.r.reduce((a,x)=>a+x.rating,0)/d.r.length;
+/* la note sur 10, juste sous l'en-tête de la fiche : moyenne, puis échelle à toucher */
+function noteW(s){
  if(!s.live||!ONLINE)return '';
- const d=RV[s.id]||{r:[],p:[],n:0},n=d.r.length,m=myRev(s.id),lim=d.all?200:d.n||3;if(!RV[s.id])setTimeout(()=>rvLoad(s.id),0);
+ const d=RV[s.id]||{r:[],p:[]},n=d.r.length,m=myRev(s.id),id=esc(s.id);if(!RV[s.id])setTimeout(()=>rvLoad(s.id),0);
  if(SBUSER&&!MY&&!MYP)myLoad().then(x=>{if(x&&cur().id===s.id&&myRev(s.id))render()});
- const avg=n?d.r.reduce((a,x)=>a+x.rating,0)/n:0;
+ const st=m&&(m.status==='rejected'?t('Non publié','Not published')+(m.review_note?t(' : ',': ')+esc(m.review_note):''):m.status==='accepted'?t('Publié','Published'):t('En cours de vérification','Being checked'));
+ return `<section class="card nta" aria-label="${t('Note sur 10','Score out of 10')}"><div class="nth">${n?`<div class="avn"><b>${n10(rvAvg(d))}</b><span>/10</span></div><div><h2>${t('Note des visiteurs','Visitor score')}</h2><button class="lnk" data-a="avgo">${n>1?t(`Lire les ${n} avis`,`Read the ${n} reviews`):t('Lire l’avis','Read the review')}</button></div>`:`${art('drink',62)}<div><h2>${m?t('Votre avis','Your review'):t('Notez cette adresse','Rate this place')}</h2><p>${m?st:t('Soyez le premier à donner votre avis','Be the first to review it')}</p></div>`}</div>
+<div class="avg" role="group" aria-label="${t('Votre note sur 10','Your score out of 10')}">${Array.from({length:10},(_,i)=>`<button data-a="avis" data-id="${id}" data-v="${i+1}" class="${m&&i<m.rating?'on':''}" aria-label="${t('Noter','Rate')} ${i+1}/10">${i+1}</button>`).join('')}</div>
+<div class="ntf"><span>${m?`<b>${t('Votre note : ','Your score: ')}${+m.rating}/10</b>${n?' · '+st:''}`:t('Touchez votre note','Tap your score')}</span><button class="lnk" data-a="avis" data-id="${id}">${ic(m?I.pen:I.cam,17)} ${m?t('Modifier','Edit'):t('Commentaire, photos','Comment, photos')}</button></div></section>`;
+}
+/* plus bas : photos et avis publiés, seulement s'il y en a */
+function avisW(s){
+ const d=RV[s.id];if(!s.live||!ONLINE||!d||!(d.r.length||d.p.length))return '';
+ const n=d.r.length,lim=d.all?200:d.n||3;
  return `${d.p.length?`<section class="sec">${secH(t('Photos des visiteurs','Visitor photos'))}<div class="hs">${d.p.map((p,i)=>`<button class="vph" data-a="vph" data-id="${esc(s.id)}" data-v="${i}" aria-label="${t('Agrandir la photo de','Enlarge the photo by')} ${esc(p.author)}"><img src="${esc(phU(p.public_path))}" alt="" loading="lazy" decoding="async" width="${+p.w}" height="${+p.h}"></button>`).join('')}</div></section>`:''}
-<section class="sec avs">${secH(t('Avis','Reviews')+(n?` (${n})`:''))}${n?`<div class="card avh"><div class="avn"><b>${n10(avg)}</b><span>/10</span></div><div class="avd" aria-hidden="true">${[[9,10],[7,8],[5,6],[1,4]].map(b=>{const k=d.r.filter(x=>x.rating>=b[0]&&x.rating<=b[1]).length;return `<div><span>${b[0]}–${b[1]}</span><i><b style="width:${k/n*100}%"></b></i></div>`}).join('')}</div></div>`:''}
-${m&&m.status!=='accepted'?`<div class="card avr mine"><div class="avt"><span class="avb">${+m.rating}</span><div><b>${t('Votre avis','Your review')}</b><small>${m.status==='rejected'?t('Non publié','Not published')+(m.review_note?t(' : ',': ')+esc(m.review_note):''):t('En cours de vérification','Being checked')}</small></div></div></div>`:''}
+<section class="sec avs">${n?secH(t('Avis','Reviews')+` (${n})`)+`<div class="card avh"><div class="avn"><b>${n10(rvAvg(d))}</b><span>/10</span></div><div class="avd" aria-hidden="true">${[[9,10],[7,8],[5,6],[1,4]].map(b=>{const k=d.r.filter(x=>x.rating>=b[0]&&x.rating<=b[1]).length;return `<div><span>${b[0]}–${b[1]}</span><i><b style="width:${k/n*100}%"></b></i></div>`}).join('')}</div></div>`:''}
 ${d.r.slice(0,lim).map(r=>`<article class="card avr"><div class="avt"><span class="avb">${+r.rating}</span><div><b>${esc(r.author)}</b><small>${dj(t('Visite : ','Visited ')+moF(r.visited),t('publié le ','published ')+dF(r.published_at),r.edited&&t('modifié le ','edited ')+dF(r.updated_at))}</small></div></div>${r.body?`<p>${esc(r.body)}</p>`:''}</article>`).join('')}
 ${n>lim?`<button class="btn sec2" data-a="avall" data-id="${esc(s.id)}" style="width:100%">${t('Voir tous les avis','See all reviews')}</button>`:''}
-<button class="tbtn" data-a="avis" data-id="${esc(s.id)}" style="width:100%;margin:0"><span class="ti ta">${art('drink',58)}</span><span class="tt"><b>${m?t('Modifier mon avis','Edit my review'):n?t('Donner mon avis','Write a review'):t('Donner le premier avis','Write the first review')}</b><small>${t('Une note sur 10, un commentaire, des photos','A score out of 10, a comment, photos')}</small></span></button>
-${n||d.p.length?`<p class="sub avl">${t('Avis relus avant publication, du plus récent au plus ancien, sans contrepartie.','Reviews are checked before publishing, newest first, with nothing given in return.')} <button class="lnk" data-a="go" data-v="legal">${t('En savoir plus','Learn more')}</button> <a class="lnk" href="mailto:${LMAIL}?subject=${encodeURIComponent(t('Signaler un avis ou une photo : ','Report a review or photo: ')+s.name)}">${t('Signaler un contenu','Report content')}</a></p>`:''}</section>`;
+<p class="sub avl">${t('Avis relus avant publication, du plus récent au plus ancien, sans contrepartie.','Reviews are checked before publishing, newest first, with nothing given in return.')} <button class="lnk" data-a="go" data-v="legal">${t('En savoir plus','Learn more')}</button> <a class="lnk" href="mailto:${LMAIL}?subject=${encodeURIComponent(t('Signaler un avis ou une photo : ','Report a review or photo: ')+s.name)}">${t('Signaler un contenu','Report content')}</a></p></section>`;
 }
 const contribW=s=>s.live?`<button class="card blk ctc" data-a="ct" data-id="${esc(s.id)}"><span class="cti">${ic(I.shield,22)}</span><span><b>${t('Ces informations sont-elles exactes ?','Is this information right?')}</b><small>${s.okAt?t('Dernière vérification par un visiteur : ','Last checked by a visitor: ')+dF(s.okAt)+'.':t('Confirmez ou corrigez les horaires, les cafés, les prix ou les services.','Confirm or correct the hours, coffees, prices or services.')}</small></span>${ic(I.chev,18)}</button>`:'';
 
 /* ---------- avis et photos : écriture ---------- */
-let AV=null,NEXT=null;
+let AV=null,NEXT=null,NEXTR=0;
 const PMAX=4,phOld=id=>MY?MY.photos.filter(p=>p.shop_id===id&&p.status!=='rejected').length:0;
 function avSheet(){
  const s=shop(AV.id),now=new Date,ms=Array.from({length:13},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return [d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01',d]});
@@ -222,12 +230,12 @@ async function avAdd(fs){
  for(const f of fs.slice(0,PMAX-AV.ph.length)){try{const p=await shrink(f);if(AV!==A0)return;AV.ph.push(Object.assign(p,{id:uid4(),u:URL.createObjectURL(p.b)}))}catch(e){toast(t('Cette photo ne peut pas être lue','This photo can’t be read'))}}
  if(sheet&&sheet.k==='avis')renderSheet();
 }
-async function avOpen(id){
+async function avOpen(id,r){
  try{await sb()}catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return}
- if(!SBUSER){NEXT=id;A.compte();return}
- await myLoad();const o=myRev(id),v=(S.vis||{})[id],n=new Date;let au='';try{au=localStorage.getItem('torreo.nom')||''}catch(e){}
+ if(!SBUSER){NEXT=id;NEXTR=r||0;A.compte();return}
+ await myLoad();const o=myRev(id),n=new Date;let au='';try{au=localStorage.getItem('torreo.nom')||''}catch(e){}
  if(AV)AV.ph.forEach(p=>URL.revokeObjectURL(p.u));
- AV={id,old:!!o,r:o?o.rating:0,body:o?o.body:'',au:o?o.author:au,mo:o?String(o.visited).slice(0,8)+'01':n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',ph:[],ok:false};
+ AV={id,old:!!o,r:r||(o?o.rating:0),body:o?o.body:'',au:o?o.author:au,mo:o?String(o.visited).slice(0,8)+'01':n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',ph:[],ok:false};
  openSheet('avis',id);
 }
 async function avSend(){
@@ -251,6 +259,27 @@ async function avSend(){
  }catch(e){return ko()}
  a.busy=false;a.done=true;await myLoad(true);delete RV[a.id];modPing();render();
  if(sheet&&sheet.k==='avis'&&AV===a){openSheet('avis',a.id);beansOut($('#sheet .avok .art'),9)}
+}
+
+/* ---------- carnet : visites et avis de la personne, réunis par adresse ---------- */
+const jrT=x=>Date.parse(x)||0,MPH={};
+function jrL(){
+ const m={},g=id=>m[id]||(m[id]={id,at:0,ph:[]});
+ Object.entries(S.vis||{}).forEach(([id,x])=>{const e=g(id);e.v=x;e.at=x.at});
+ if(MY){MY.reviews.forEach(x=>{const e=g(x.shop_id);e.r=x;e.at=Math.max(e.at,jrT(x.at))});MY.photos.forEach(x=>{const e=g(x.shop_id);e.ph.push(x);if(!e.r)e.at=Math.max(e.at,jrT(x.at))})}
+ return Object.values(m).filter(x=>shopRaw(x.id)).sort((a,b)=>b.at-a.at);
+}
+/* une photo en attente n'est lisible que par son auteur : elle vient de l'espace privé */
+function mphU(p){
+ if(p.public_path)return phU(p.public_path);const o=MPH[p.id];if(o)return o.u;
+ if(SBC&&p.status==='pending'){MPH[p.id]={u:''};SBC.storage.from('depot').download(p.path).then(({data,error})=>{if(error||!data)return;MPH[p.id]={u:URL.createObjectURL(data)};if(cur().r==='follow')render()}).catch(()=>{})}
+ return '';
+}
+function jrW(l){
+ if(SBUSER&&!MY&&!MYP)myLoad().then(x=>{if(x&&cur().r==='follow')render()});
+ if(!l.length)return '';
+ return `<section class="sec">${secH(t('Mes visites et mes avis','My visits and reviews'))}<div class="rows">${l.slice(0,S.jrAll?1e3:30).map(x=>{const s=shop(x.id),r=x.r,ph=x.ph.filter(p=>p.status!=='rejected'),q=r||x.ph[0],n=x.v&&x.v.n;
+  return `<article class="card jr" data-id="${esc(x.id)}"><button class="jrh" data-a="shop" data-id="${esc(x.id)}">${avi(s)}<span class="row-b"><span class="row-n">${esc(s.name)}</span><span class="row-m">${esc(dj(cityOf(s),r?moF(r.visited):x.at&&dF(x.at)))}</span></span>${r?`<span class="jrn"><b>${+r.rating}</b>/10</span>`:ic(I.chev,18)}</button>${r&&r.body?`<p>${esc(r.body)}</p>`:''}${ph.length?`<div class="jrp">${ph.map(p=>{const u=mphU(p);return u?`<img src="${esc(u)}" alt="${t('Votre photo','Your photo')}" loading="lazy">`:'<span class="sk"></span>'}).join('')}</div>`:''}${n?`<div class="sub">${t('Pour vous seul : ','Only for you: ')}${esc(n)}</div>`:''}${q?`<div class="jrs">${stP(q.status)}${q.status==='rejected'&&q.review_note?`<span class="sub">${t('Motif : ','Reason: ')}${esc(q.review_note)}</span>`:''}<button class="lnk" data-a="avis" data-id="${esc(x.id)}">${r?t('Modifier','Edit'):t('Ajouter une note','Add a score')}</button></div>`:''}</article>`}).join('')}${l.length>30&&!S.jrAll?`<button class="btn sec2" data-a="jrall" style="width:100%">${t('Tout voir','See all')} (${l.length})</button>`:''}</div></section>`;
 }
 
 /* ---------- mes contributions ---------- */
@@ -359,11 +388,13 @@ async function modSet(k,id,st,note){
 }}
 {const o=V.profile;V.profile=a=>{const ac=accCard();return o(a).replace('</header>'+ac,()=>'</header>'+(MODN!=null?`<button class="tbtn${MODN?' new':''}" data-a="go" data-v="modo" style="max-width:720px"><span class="cti">${ic(I.shield,24)}</span><span class="tt"><b>${t('Contrôle des contributions','Contribution review')}</b><small>${MODN?pl(MODN,t('envoi','item'),'item')+' '+t('à vérifier','to check'):t('Tout est à jour','All caught up')}</small></span><span class="tg2">${t('Ouvrir','Open')}</span></button>`:'')+ac+(SBUSER?`<button class="tbtn" data-a="go" data-v="envois" style="max-width:720px"><span class="cti">${ic(I.pen,24)}</span><span class="tt"><b>${t('Mes contributions','My contributions')}</b><small>${t('Avis, photos et corrections envoyés','Reviews, photos and corrections sent')}</small></span><span class="tg2">${t('Voir','See')}</span></button>`:''))}}
 {const o=onAuth;onAuth=e=>{
- if(e==='SIGNED_IN'&&SBUSER){modPing();const id=NEXT;NEXT=null;if(id&&ACC.sent)setTimeout(()=>avOpen(id),900)}
- if(e==='SIGNED_OUT'){MY=null;MODN=null;MD.l=null;MD.fix={};NEXT=null}
+ if(e==='SIGNED_IN'&&SBUSER){modPing();const id=NEXT;NEXT=null;if(id&&ACC.sent)setTimeout(()=>avOpen(id,NEXTR),900)}
+ if(e==='SIGNED_OUT'){MY=null;Object.keys(MPH).forEach(k=>{if(MPH[k].u)URL.revokeObjectURL(MPH[k].u);delete MPH[k]});MODN=null;MD.l=null;MD.fix={};NEXT=null}
  if(o)o(e);
 }}
-{const o=authReturn;authReturn=async function(){await o();if(SBUSER){modPing();if(cur().r==='modo'||cur().r==='envois'){MD.l=null;render()}}}}
+{const o=authReturn;authReturn=async function(){await o();if(SBUSER){modPing();if(cur().r==='modo'||cur().r==='envois'||cur().r==='follow'){MD.l=null;render()}}}}
+/* à l'ouverture du carnet, l'état des avis est relu : ils ont pu être acceptés entre-temps */
+{const o=setTab;setTab=function(v,...a){o(v,...a);if(v==='follow'&&MY){const b=JSON.stringify(MY);myLoad(true).then(x=>{if(x&&JSON.stringify(x)!==b&&cur().r==='follow')render()})}}}
 {const o=A.compte;A.compte=e=>{if(e)NEXT=null;o(e)}}
 {const o=A.go;A.go=e=>{if(e.dataset.v==='modo')MD.l=null;if(e.dataset.v==='envois')MY=null;o(e)}}
 Object.assign(A,{
@@ -389,9 +420,11 @@ Object.assign(A,{
    return {kind:m.op==='ok'?'confirm':'edit',shop_id:id,coffee_id:k.startsWith('c:')?k.slice(2):null,payload:p,batch:b}});
   if(await contribute(rows)){CT=null;closeSheet();toast(t('Merci ! Torréo vérifie avant de publier','Thanks! Torréo checks before publishing'));modPing()}else if(sheet&&sheet.k==='ct')renderSheet();
  },
- avis:e=>{if(!ONLINE)return offline();avOpen(e.dataset.id)},
+ avis:e=>{if(!ONLINE)return offline();avOpen(e.dataset.id,+e.dataset.v||0)},
+ avgo:()=>$('#main .avs')?.scrollIntoView({behavior:CALM()?'auto':'smooth',block:'start'}),
  avn:e=>{AV.r=+e.dataset.v;renderSheet();fx('.avw b','fx-pop')},
  avpx:e=>{const p=AV.ph.splice(+e.dataset.v,1)[0];URL.revokeObjectURL(p.u);if(p.up)rmFiles('depot',[SBUSER.id+'/'+p.id+'.jpg']).catch(()=>{});renderSheet()},
+ jrall:()=>{S.jrAll=true;render()},
  avsend:()=>{if(!AV.busy)avSend()},
  avall:e=>{RV[e.dataset.id].all=true;render()},
  vph:e=>{openSheet('vph',e.dataset.id);sheet.i=+e.dataset.v;renderSheet()},
