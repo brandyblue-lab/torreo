@@ -6,10 +6,10 @@ import os, re, json
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = f'{OUT}/src/app.html'
-VER='102'
+VER='103'
 
 h = open(SRC, encoding='utf-8').read()
-for mark, name in (('/*@ART*/', 'art.js'), ('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@GOUTS*/', 'gouts.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css')):
+for mark, name in (('/*@ART*/', 'art.js'), ('/*@PLUS*/', 'plus.js'), ('/*@PLUSCSS*/', 'plus.css'), ('/*@UX*/', 'ux.js'), ('/*@GOUTS*/', 'gouts.js'), ('/*@COMPTE*/', 'compte.js'), ('/*@UXCSS*/', 'ux.css'), ('/*@CONTRIB*/', 'contrib.js'), ('/*@CONTRIBCSS*/', 'contrib.css')):
     h = h.replace(mark, open(f'{OUT}/src/{name}', encoding='utf-8').read())
 h = h.replace('/*@HTILES*/', ' '.join(sorted(f"{x}/{y.split('.')[0]}" for x in os.listdir(f'{OUT}/tiles/12') for y in os.listdir(f'{OUT}/tiles/12/{x}'))))
 
@@ -56,8 +56,10 @@ h = h.replace(old_loader, '''(async()=>{
  const docs=o=>Object.entries(o||{}).map(([id,x])=>({id,data:()=>x}));
  try{
   const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const upd=Promise.race([getUpdates(),new Promise(r=>setTimeout(()=>r([]),3000))]);
   const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
   clearTimeout(timer);const nn=document.getElementById('nonet');if(nn)nn.remove();
+  withUpdates(ss,cs,await upd);
   const sd=docs(ss);if(!sd.length)return fail();
   applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
  }catch(e){clearTimeout(timer);if(LIVE)throw e;fail()}

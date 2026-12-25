@@ -554,6 +554,7 @@ details.how summary::-webkit-details-marker{display:none}
 .top .locp{max-width:118px}
 /*@PLUSCSS*/
 /*@UXCSS*/
+/*@CONTRIBCSS*/
 </style>
 </head>
 <body>
@@ -1736,18 +1737,18 @@ function mountMap(){
 /* ---------- contributions & shop space (Supabase; on torreo.fr only) ---------- */
 const ONLINE=!window.claude;
 const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
-let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
+let MODN=null,CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
 const CID=()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}};
 const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
 const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
-async function contribute(row){
+let contribute=async function(row){
  if(!ONLINE)return offline();
  try{
   const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({client_id:CID(),payload:{}},row))});
   if(!r.ok){const tx=await r.text();toast(/rate_limited/.test(tx)?t('Merci, cela fait beaucoup pour aujourd’hui : revenez demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return false}
   return true;
  }catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return false}
-}
+};
 async function loadShopLive(){
  if(!ONLINE)return;
  try{const r=await fetch(SB.u+'/rest/v1/shop_live?select=*',{headers:{apikey:SB.k}});if(!r.ok)return;LIVEROWS=await r.json();if(LIVEROWS.length){applyShopLive();render()}}catch(e){}
@@ -1822,19 +1823,6 @@ ${MINE.cf.map((x,i)=>`<div class="mcf"><input id="cn${i}" class="fi" value="${es
 <div class="act"><button class="btn sec2" data-a="mout">${t('Se déconnecter','Sign out')}</button><button class="btn pri" data-a="msave"${st==='verified'?'':' disabled'}>${t('Publier','Publish')}</button></div>`;
 };
 const CA={
- seen:(e)=>{if(!ONLINE)return offline();openSheet('seen',e.dataset.id)},
- hrsfix:(e)=>{if(!ONLINE)return offline();openSheet('hrsfix',e.dataset.id)},
- seensend:async(e)=>{
-  const id=e.dataset.id,n=($('#sn')?.value||'').trim();
-  if(n.length<2){toast(t('Indiquez au moins le nom du café','Enter at least the coffee name'));$('#sn')?.focus();return}
-  const p=parseFloat(String($('#sp')?.value||'').replace(',','.'));
-  const ok=await contribute({kind:'coffee_seen',shop_id:id,payload:{name:n.slice(0,80),price:p>0&&p<500?p:null,grams:+($('#sg')?.value)||null,origin:($('#so')?.value||'').trim().slice(0,40),notes:($('#sx')?.value||'').trim().slice(0,160)}});
-  if(ok){closeSheet();toast(t('Merci ! Torréo vérifie et l’ajoute sous 24 h','Thanks! Torréo checks it and adds it within 24 h'))}
- },
- hrssend:async(e)=>{
-  const tx=($('#ht')?.value||'').trim();if(tx.length<4){toast(t('Décrivez les bons horaires','Describe the right hours'));return}
-  if(await contribute({kind:'hours',shop_id:e.dataset.id,payload:{text:tx.slice(0,400)}})){closeSheet();toast(t('Merci ! Les horaires seront vérifiés','Thanks! The hours will be checked'))}
- },
  claim:async(e)=>{
   if(!ONLINE)return offline();const id=e.dataset.id;openSheet('claim',id);
   try{await sb();await loadClaims()}catch(x){}
@@ -1869,12 +1857,6 @@ const CA={
 };
 function contribSheet(k,id){
  const s=id?shop(id):null;
- if(k==='seen')return {t:t('J’ai vu un café ici','I saw a coffee here'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Un café en grains en rayon chez ${esc(s.name)}${NB}? Torréo le vérifie puis l’ajoute pour tout le monde.`,`A whole-bean coffee on the shelf at ${esc(s.name)}? Torréo checks it, then adds it for everyone.`)}</p>
-<div class="fld"><label for="sn">${t('Nom du café','Coffee name')} *</label><input id="sn" class="fi" maxlength="80" placeholder="${t('ex. Éthiopie Guji','e.g. Ethiopia Guji')}"></div>
-<div class="fi2"><div class="fld"><label for="sp">${t('Prix (€)','Price (€)')}</label><input id="sp" class="fi" inputmode="decimal" placeholder="14,50"></div><div class="fld"><label for="sg">${t('Format','Size')}</label><select id="sg" class="fi"><option value="250">250 g</option><option value="200">200 g</option><option value="500">500 g</option><option value="1000">1 kg</option><option value="">${t('Je ne sais pas','Not sure')}</option></select></div></div>
-<div class="fld"><label for="so">${t('Origine','Origin')}</label><input id="so" class="fi" maxlength="40" placeholder="${t('ex. Éthiopie','e.g. Ethiopia')}"></div>
-<div class="fld"><label for="sx">${t('Process, arômes (facultatif)','Process, flavours (optional)')}</label><input id="sx" class="fi" maxlength="160" placeholder="${t('ex. Lavé, agrumes, jasmin','e.g. Washed, citrus, jasmine')}"></div>`,f:`<button class="btn pri" data-a="seensend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
- if(k==='hrsfix')return {t:t('Horaires incorrects ?','Wrong opening hours?'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Indiquez les horaires que vous avez vus chez ${esc(s.name)} (vitrine, site…).`,`Tell us the hours you saw at ${esc(s.name)} (door sign, website…).`)}</p><textarea id="ht" aria-label="${t('Horaires','Opening hours')}" class="fi" maxlength="400" placeholder="${t('ex. Lun–ven 8h–18h, sam 9h–19h, fermé dim','e.g. Mon–Fri 8–18, Sat 9–19, closed Sun')}"></textarea>`,f:`<button class="btn pri" data-a="hrssend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
  if(k==='claim'){
   const st=CLAIMS[id];
   let b,f='';
@@ -1978,7 +1960,7 @@ ${c.roast!=null?`<div class="card blk"><h3>${t('Fraîcheur de torréfaction','Ro
 ${same.length?`<section class="sec"><div class="sec-h"><h2>${t('Même lot ailleurs','Same lot elsewhere')}</h2></div><div class="rows">${same.map(x=>{const d=x.price*250/x.g-c.price*250/c.g;return `<button class="row" data-a="coffee" data-id="${x.id}">${avi(x.shop,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(x.shop.name)}</span><span class="row-m">${dj(km(x.shop.dist),x.roast!=null&&t(`torréfié il y a ${x.roast}${NB}j`,`roasted ${x.roast} days ago`))}</span>${x.price>0&&c.price>0?`<span class="row-m" style="font-weight:600;color:${d<0?'var(--ok)':'var(--mu)'}">${d<0?eur(-d)+' '+t('moins cher','cheaper'):d>0?eur(d)+' '+t('plus cher','more'):t('Même prix','Same price')}</span>`:''}</span><span class="row-p"><b>${pE(x)}</b><small>${kgT(x)}</small></span></button>`}).join('')}</div></section>`:''}
 <div class="card blk"><h3>${t('Encore en rayon ?','Still in stock?')}</h3><div class="sub">${t(`Vous êtes passé chez ${esc(s.name)}${NB}? Votre retour met l’info à jour pour tout le monde.`,`Been to ${esc(s.name)}? Your feedback updates the info for everyone.`)}</div>
 <div class="vote"><button class="y" data-a="vote" data-id="${c.id}" data-v="yes" aria-pressed="${v==='yes'}">${ic(I.check,18,2.4)} ${t('Il y est','It’s there')}</button><button class="n2" data-a="vote" data-id="${c.id}" data-v="no" aria-pressed="${v==='no'}">${ic(I.close,18,2.4)} ${t('Plus en stock','Sold out')}</button></div>
-${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Torréo vérifie votre signalement avant de mettre la fiche à jour.','Thanks! Torréo checks your report before updating the page.'):t('Merci, votre confirmation est bien reçue.','Thanks, your confirmation has been received.')}</div>`:''}</div>
+${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Torréo vérifie votre signalement avant de mettre la fiche à jour.','Thanks! Torréo checks your report before updating the page.'):t('Merci, votre confirmation est bien reçue.','Thanks, your confirmation has been received.')}</div>`:''}${c.live?`<button class="lnk" data-a="ct" data-id="${esc(s.id)}" data-k="c:${esc(c.id)}" style="justify-self:start">${t('Corriger le prix, l’origine ou les arômes','Correct the price, origin or flavours')}</button>`:''}</div>
 ${sim.length?`<section class="sec"><div class="sec-h"><h2>${t('Dans le même esprit','In the same spirit')}</h2></div><div class="hs">${sim.map(x=>card(x)).join('')}</div></section>`:''}
 <section class="sec">${secH(t('Comment le préparer','How to brew it'),'data-a="go" data-v="guide"')}<div class="hs">${BREW.filter(b=>c.use==='Omni'||(c.use==='Espresso')===(b.id==='espresso'||b.id==='moka')).slice(0,5).map(gdc).join('')}</div></section>
 <div class="card blk"><h3>${t('D’où viennent ces infos','Where this info comes from')}</h3><div class="src">${t('Stock','Stock')} ${L(SRC[s.src].l)}, ${ago(s.h)}. ${c.live?s.src==='menu'?t('Fiche relevée sur le site du shop.','Details read from the shop’s website.'):t('Fiche relevée sur l’e-shop du torréfacteur.','Details read from the roaster’s online shop.'):t('Fiche technique extraite de la page du torréfacteur, complétée par celle de l’importateur.','Details taken from the roaster’s page, completed with the importer’s.')}${c.url&&/^https:\/\//.test(c.url)?` <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:600">${t('Voir la fiche','See the page')}</a>`:''}</div></div>
@@ -2003,8 +1985,9 @@ ${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemm
 <div class="cols">${hoursW(s)}
 ${hasD(id)?(net?`<div class="card blk"><h3>${t('En ligne','Online')}</h3>${net}</div>`:''):`<div class="card blk"><h3>${LENS.drink.f(s)?t('Découvrir ses cafés','Discover its coffees'):t('Ses cafés','Its coffees')}</h3><div class="sub">${LENS.drink.f(s)?(siteOk(s)?t('Passez les goûter sur place, ou jetez un œil à son site.','Drop by to taste them, or have a look at its website.'):t('Passez les goûter sur place.','Drop by to taste them.')):(siteOk(s)?t('Passez en boutique, ou jetez un œil à son site.','Drop by the store, or have a look at its website.'):t('Passez en boutique : on vous conseillera selon vos goûts.','Drop by the store: they’ll advise you to your taste.'))}</div>${net}</div>`}
 ${shopInfo(s)}
-${s.live?`<div class="card blk"><h3>${t('Vous y êtes passé ?','Been there?')}</h3><div class="sub">${t('Signalez ce que vous avez vu : Torréo vérifie et met la fiche à jour pour tout le monde.','Tell us what you saw: Torréo checks it and updates the listing for everyone.')}</div><div class="vote"><button class="y" data-a="seen" data-id="${id}">${ic(I.plus,18,2.4)} ${t('J’ai vu un café','I saw a coffee')}</button><button class="n2" data-a="hrsfix" data-id="${id}">${ic(I.clock,18)} ${s.week?t('Horaires faux ?','Wrong hours?'):t('Ses horaires','Its hours')}</button></div></div>
+${s.live?`${contribW(s)}
 <button class="ownr" data-a="claim" data-id="${id}"><span><b>${t('Vous gérez cette adresse ?','Do you run this place?')}</b><small>${t('Mettez à jour vos horaires et vos cafés, gratuitement','Update your hours and coffees, for free')}</small></span>${ic(I.chev,18)}</button>`:''}</div>
+${avisW(s)}
 ${shopMore(s)}
 ${s.live?`<p class="note">${s.ov?t('Adresse : Overture Maps Foundation (CDLA-Permissive 2.0).','Address: Overture Maps Foundation (CDLA-Permissive 2.0).'):t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale.')}${hasD(id)?s.src==='menu'?t(' Cafés : relevés sur la carte publiée par le shop.',' Coffees: read from the menu published by the shop.'):t(' Cafés : relevés sur la boutique en ligne.',' Coffees: read from the online shop.'):''}</p>`:dataNote()}`;
 };
@@ -2236,7 +2219,7 @@ function render(anim){mapBack();
  const unr=LOADING?0:ALERTS.filter(a=>!S.read.includes(a.id)).length;
  const T=[['discover',t('Accueil','Home'),I.compass],['radar',t('Carte','Map'),I.pin],['beans',t('Grains','Beans'),I.bean],['follow',t('Carnet','Journal'),I.book],['profile',t('Profil','Profile'),I.user]];
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
- morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join(''));
+ morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:x[0]==='profile'&&MODN?`<span class="bdg">${MODN}</span>`:''}</button>`).join(''));
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
  const cbh=show?`<div class="cbar${c.r==='coffee'?' low':S.stack.length?' nt':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
  if(show){cb.querySelector('.bye')?.remove();morphIn(cb,cbh)}else cbOut(cb);
@@ -2298,7 +2281,7 @@ const A={
  cmp:(e)=>{const id=e.dataset.id;if(S.cmp.includes(id))S.cmp=S.cmp.filter(x=>x!==id);else cmpAdd(id);render()},
  cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
  compare:()=>{const c=cur();if(c.r==='coffee'&&byId(c.id))cmpAdd(c.id);nav('compare')},
- vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute({kind:v==='yes'?'in_stock':'out_of_stock',shop_id:c.s,coffee_id:String(id).slice(0,200)})},
+ vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute(v==='yes'?{kind:'confirm',shop_id:c.s,coffee_id:id,payload:{field:'coffee'}}:{kind:'edit',shop_id:c.s,coffee_id:id,payload:{field:'coffee',value:{stock:'out'}}})},
  route:(e)=>{const s=shop(e.dataset.id);if(!s)return;let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
   d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi cfmr2">${ic(I.pin,24,2)}</span><h3 id="cfmt">${t('Voir ','See ')}${esc(s.name)}${t(' dans…',' in…')}</h3><p>${esc(s.addr||'')}</p><div class="cfmr"><a class="btn sec2" href="${esc(gmap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.pin,18)} Google Maps</a><a class="btn sec2" href="${esc(amap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div><button class="cfmx" data-a="resetno">${t('Annuler','Cancel')}</button></div>`;
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
@@ -2362,6 +2345,7 @@ addEventListener('claude:export',e=>{e.detail?.setRows?.('#list',results().map(c
 /*@UX*/
 /*@GOUTS*/
 /*@COMPTE*/
+/*@CONTRIB*/
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
 const start=d=>{if(d&&d.prefs)S=Object.assign(DEF(),d);if(S.tasteSet===undefined)S.tasteSet=false;if(!S.r1){if(S.prefs&&S.prefs.radius===3)S.prefs.radius=1;if(S.f&&S.f.radius===3)S.f.radius=1;S.r1=true;save()}S.onb=true;renderStatic();splash();render();autoLoc()};
@@ -2386,7 +2370,7 @@ const KIND={roaster:['Brûlerie','Roastery'],coffeeshop:['Coffee shop','Coffee s
 function frontIn(f){if(!f||typeof f.u!=='string'||!(/^img\/front\/[\w.-]+\.(jpe?g|png|webp)$/.test(f.u)||/^https:\/\/[^\s"'<>]+$/.test(f.u)))return null;const z=x=>typeof x==='string'?x.slice(0,120):'';return {u:f.u,by:z(f.by),lic:z(f.lic),src:typeof f.src==='string'&&/^https:\/\/[^\s"'<>]+$/.test(f.src)?f.src:'',k:['front','in','rep','br'].includes(f.k)?f.k:'shop'}}
 function applyLive(shops,coffees,meta){
  const now=Date.now();
- SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',front:frontIn(x.front),catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,ov:x.src==='overture',src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':x.catalog==='menu'?'menu':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',drinks:drinksIn(x.drinks),hoursOk:Date.parse(x.hoursOk||0)||0,okAt:x.okAt||'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',front:frontIn(x.front),catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,ov:x.src==='overture',src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':x.catalog==='menu'?'menu':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
  C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String((x.origin==='El Salvador'?'Salvador':x.origin)||(/blend|assembl|m[ée]lange/i.test(x.name||'')?'Assemblage':'')),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',uu:!['Filtre','Espresso','Omni'].includes(x.use),notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price||0,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s));
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});

@@ -5,4 +5,5 @@
 - `map/build_style.py` : génère `map/torreo-light.json` et `map/torreo-dark.json` (style de carte OpenFreeMap aux couleurs Torréo).
 - `map/duo.py` : recoloration des tuiles raster de secours (`tiles/`).
 - `cropimg.py` : recadrage des photos de cafés (pipeline photos).
+- `contrib.js`, `contrib.css` : confirmations et corrections d'une fiche, avis sur 10, photos, espace de contrôle réservé à l'éditeur (`#/moderation`). Les contributions acceptées (table `shop_updates`) sont posées sur les données à l'ouverture du site.
 - `compte.js` : compte visiteur (connexion par e-mail, synchronisation du carnet et des goûts). `COMPTES_OUVERTS` à `false` le masque à tous, en cas de problème d'envoi des e-mails.

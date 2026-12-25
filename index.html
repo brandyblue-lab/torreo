@@ -1018,6 +1018,50 @@ main.fade .int .art{animation:pose .6s cubic-bezier(.2,1.25,.4,1) backwards}main
 @media(max-width:359px){.qg{gap:8px}.qx2 b{font-size:12.5px}.qx2 small{font-size:11px}.qo{padding:10px 4px}.ql .qa .art{width:76px;height:64px}.qz h3{font-size:19px}.qrs h3{font-size:22px}}
 @media(hover:hover){.qo:hover .qa{transform:translateY(-3px) scale(1.05)}}
 
+/* contributions, avis, photos, espace de contrôle */
+.ctc{display:flex;align-items:center;gap:14px;width:calc(100% - 36px);text-align:left}.ctc>span:nth-child(2){flex:1;display:grid;gap:3px}.ctc b{font-size:15px;line-height:1.3}.ctc small{font-size:13px;color:var(--mu);line-height:1.4}.ctc>svg{flex:none;color:var(--mu)}
+.cti{flex:none;display:grid;place-items:center;color:var(--br)}
+.ctg{display:grid;gap:0}.ctg h3{font-size:15px;margin-bottom:4px}
+.ctr{padding:14px 0;border-bottom:1px solid var(--ln);display:grid;gap:10px}.ctg .ctr:last-child{border-bottom:0}
+.cth3{display:flex;gap:12px;align-items:flex-start}.cth3>div{flex:1;font-size:15px;line-height:1.35}.cth3 .cti{margin-top:1px}.cth3 em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--br);margin-left:8px}
+.ctr.no .cth3 em{color:var(--ch)}
+.ctv{font-size:14px;color:var(--mu);line-height:1.5;margin-top:2px;overflow-wrap:anywhere}.ctv a,.mdw a{color:var(--br);font-weight:600}
+.wkl{display:block}.wkl b{display:inline-block;min-width:82px;font-weight:500;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctr .cta{padding-left:30px}
+.cta button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:transform .18s var(--ease),background-color .18s}.cta button:active{transform:scale(.97)}.cta button[disabled]{opacity:.45;pointer-events:none}
+.cta .y{color:var(--br);border-color:currentColor}.cta .n{color:var(--ch)}.cta .ctu{border-color:transparent;background:none;color:var(--mu);padding:0}
+.cte{display:grid;gap:12px}.cte .fld{margin:0}.cte .fld label{font-size:13px;color:var(--mu)}.ctb{display:flex;gap:10px}.ctb .btn{height:46px;flex:1}
+.ctadd{display:flex;align-items:center;gap:10px;min-height:50px;margin-top:6px;padding:0 14px;border-radius:14px;border:1.5px dashed var(--ln);font-size:14.5px;font-weight:600;color:var(--br);width:100%}
+.ctw{display:grid;gap:10px}.ctd{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center}.ctd>b{font-size:14px}.ctd>div:nth-child(2){display:grid;gap:6px}
+.cth2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center}.cth2 i{font-style:normal;color:var(--mu)}.cth2 .fi{min-height:42px;padding:0 6px;font-size:16px;text-align:center}
+.cth2 input::-webkit-calendar-picker-indicator{display:none}.ctq{display:grid;gap:4px}.ctq button{min-height:30px;padding:0 8px;border-radius:9px;background:var(--sf2);font-size:12px;font-weight:600;color:var(--mu)}
+/* avis */
+.avs{display:grid;gap:10px}.avs .sec-h{margin-bottom:2px}
+.avh{display:flex;align-items:center;gap:22px;padding:16px 18px}.avn{display:flex;align-items:baseline;gap:3px}.avn b{font:600 42px/1 Unbounded,sans-serif;letter-spacing:-.03em}.avn span{color:var(--mu);font-weight:600}
+.avd{flex:1;display:grid;gap:6px}.avd div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}.avd i{height:6px;border-radius:6px;background:var(--sf2);overflow:hidden}.avd i b{display:block;height:100%;border-radius:6px;background:var(--br)}
+.avr{padding:14px 16px;display:grid;gap:10px}.avr p,.mdb{margin:0;font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}.avr.mine{border-style:dashed}
+.avt{display:flex;align-items:center;gap:12px}.avt>div{display:grid;flex:1}.avt b{font-size:15px;overflow-wrap:anywhere}.avt small{font-size:12.5px;color:var(--mu);line-height:1.4}
+.avb{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#F1D9A8;font:600 16px/1 Unbounded,sans-serif}
+.avl{margin:0;font-size:12.5px}.avl .lnk{font-size:inherit;min-height:28px;margin-right:8px;text-decoration:none}
+.avg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.avg button{height:46px;border-radius:11px;background:var(--sf2);text-align:center;font-weight:700;font-size:14.5px;color:var(--mu);transition:background-color .18s,color .18s,transform .18s var(--ease)}.avg button.on{background:var(--brf);color:#fff}.avg button:active{transform:scale(.92)}
+.avw{min-height:24px;font-size:14px;color:var(--mu)}.avw b{display:inline-block;color:var(--ink);font:600 16px/1.4 Unbounded,sans-serif;margin-right:6px}
+.avp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.avpi,.avpa{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.avpi img{width:100%;height:100%;object-fit:cover;display:block}.avpi button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgb(30 18 10/.7);color:#fff;display:grid;place-items:center}
+.fld .avpa{display:grid;place-content:center;justify-items:center;gap:4px;border:1.5px dashed var(--ln);color:var(--br);font-size:12.5px;cursor:pointer}.avpa input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.avpa:focus-within{outline:3px solid var(--br);outline-offset:2px}
+.fld .avk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}.avk input{flex:none;width:22px;height:22px;accent-color:var(--brf);margin:0}
+.avok{display:grid;justify-items:center;text-align:center;padding:14px 10px}.avok p{margin:10px 0 0;font-size:15.5px;line-height:1.5}
+.vph{width:148px;height:148px;border-radius:18px;overflow:hidden;background:var(--sf2)}.vph img{width:100%;height:100%;object-fit:cover;display:block}.vphx{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:14px;display:block}
+/* envois et contrôle */
+.enr{padding:14px 16px;display:grid;gap:8px}.enh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.enh>div{display:grid}.enh small{font-size:12.5px;color:var(--mu)}.enh .pill{flex:none}.enr .lnk{justify-self:start;min-height:34px}.enp{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.mdg{display:grid;gap:12px;align-items:start}.mdc{padding:16px;display:grid;gap:14px}.mdh{display:flex}.mdh>div{display:grid;gap:2px}.mdh b{font-size:16px}.mdh button{color:var(--br)}.mdh small{font-size:12.5px;color:var(--mu)}
+.mdl{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--ln)}.mdt{font-size:14.5px}.mdt span{color:var(--mu)}
+.mdw{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.5;color:var(--mu);overflow-wrap:anywhere}.mdw small{font-size:12.5px;line-height:21px}.mdw.new{color:var(--ink)}.mdw.new>div{font-weight:600}.mdw.new .wkl b{font-weight:600}
+.mdp{width:100%;max-height:420px;object-fit:contain;border-radius:14px;background:var(--sf2);display:block}
+.pxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.pxs div{display:grid;gap:1px;padding:10px 12px;border-radius:13px;background:var(--sf2)}.pxs small{font-size:12px;color:var(--mu)}.pxs b{font-size:15px}
+@media(min-width:1000px){.cols .ctc{display:inline-flex}.mdg{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}.vph{width:190px;height:190px}.avs{max-width:760px}.avs .sec-h{display:block}}
+@media(max-width:359px){.avg{gap:3px}.avg button{font-size:13px;border-radius:9px}.ctd{grid-template-columns:32px minmax(0,1fr) auto}}
+.tbtn .cti{width:40px}.tbtn.new .cti{color:#F1D9A8}
+.mdc .cta{gap:6px}.mdc .cta button{padding:0 11px}
+
 </style>
 </head>
 <body>
@@ -2220,18 +2264,18 @@ function mountRaster(){
 /* ---------- contributions & shop space (Supabase; on torreo.fr only) ---------- */
 const ONLINE=!window.claude;
 const SB={u:'https://mzafouzwitnogpejkpmo.supabase.co',k:'sb_publishable_KYaLQws5zxHEbYKLrWL3kw_B1R3XjoZ'};
-let CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
+let MODN=null,CREV=0,LIVEROWS=[],SBC=null,SBUSER=null,CLAIMS={},CLAIMSENT='',MINE=null,onAuth=null;
 const CID=()=>{const mk=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{let c=localStorage.getItem('torreo.cid');if(!c){c=mk();localStorage.setItem('torreo.cid',c)}return c}catch(e){return mk()}};
 const offline=()=>{toast(t('Disponible sur torreo.fr','Available on torreo.fr'));return false};
 const DAYF=[['Lundi','Monday'],['Mardi','Tuesday'],['Mercredi','Wednesday'],['Jeudi','Thursday'],['Vendredi','Friday'],['Samedi','Saturday'],['Dimanche','Sunday']];
-async function contribute(row){
+let contribute=async function(row){
  if(!ONLINE)return offline();
  try{
   const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(Object.assign({client_id:CID(),payload:{}},row))});
   if(!r.ok){const tx=await r.text();toast(/rate_limited/.test(tx)?t('Merci, cela fait beaucoup pour aujourd’hui : revenez demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant','Couldn’t send right now'));return false}
   return true;
  }catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return false}
-}
+};
 async function loadShopLive(){
  if(!ONLINE)return;
  try{const r=await fetch(SB.u+'/rest/v1/shop_live?select=*',{headers:{apikey:SB.k}});if(!r.ok)return;LIVEROWS=await r.json();if(LIVEROWS.length){applyShopLive();render()}}catch(e){}
@@ -2306,19 +2350,6 @@ ${MINE.cf.map((x,i)=>`<div class="mcf"><input id="cn${i}" class="fi" value="${es
 <div class="act"><button class="btn sec2" data-a="mout">${t('Se déconnecter','Sign out')}</button><button class="btn pri" data-a="msave"${st==='verified'?'':' disabled'}>${t('Publier','Publish')}</button></div>`;
 };
 const CA={
- seen:(e)=>{if(!ONLINE)return offline();openSheet('seen',e.dataset.id)},
- hrsfix:(e)=>{if(!ONLINE)return offline();openSheet('hrsfix',e.dataset.id)},
- seensend:async(e)=>{
-  const id=e.dataset.id,n=($('#sn')?.value||'').trim();
-  if(n.length<2){toast(t('Indiquez au moins le nom du café','Enter at least the coffee name'));$('#sn')?.focus();return}
-  const p=parseFloat(String($('#sp')?.value||'').replace(',','.'));
-  const ok=await contribute({kind:'coffee_seen',shop_id:id,payload:{name:n.slice(0,80),price:p>0&&p<500?p:null,grams:+($('#sg')?.value)||null,origin:($('#so')?.value||'').trim().slice(0,40),notes:($('#sx')?.value||'').trim().slice(0,160)}});
-  if(ok){closeSheet();toast(t('Merci ! Torréo vérifie et l’ajoute sous 24 h','Thanks! Torréo checks it and adds it within 24 h'))}
- },
- hrssend:async(e)=>{
-  const tx=($('#ht')?.value||'').trim();if(tx.length<4){toast(t('Décrivez les bons horaires','Describe the right hours'));return}
-  if(await contribute({kind:'hours',shop_id:e.dataset.id,payload:{text:tx.slice(0,400)}})){closeSheet();toast(t('Merci ! Les horaires seront vérifiés','Thanks! The hours will be checked'))}
- },
  claim:async(e)=>{
   if(!ONLINE)return offline();const id=e.dataset.id;openSheet('claim',id);
   try{await sb();await loadClaims()}catch(x){}
@@ -2353,12 +2384,6 @@ const CA={
 };
 function contribSheet(k,id){
  const s=id?shop(id):null;
- if(k==='seen')return {t:t('J’ai vu un café ici','I saw a coffee here'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Un café en grains en rayon chez ${esc(s.name)}${NB}? Torréo le vérifie puis l’ajoute pour tout le monde.`,`A whole-bean coffee on the shelf at ${esc(s.name)}? Torréo checks it, then adds it for everyone.`)}</p>
-<div class="fld"><label for="sn">${t('Nom du café','Coffee name')} *</label><input id="sn" class="fi" maxlength="80" placeholder="${t('ex. Éthiopie Guji','e.g. Ethiopia Guji')}"></div>
-<div class="fi2"><div class="fld"><label for="sp">${t('Prix (€)','Price (€)')}</label><input id="sp" class="fi" inputmode="decimal" placeholder="14,50"></div><div class="fld"><label for="sg">${t('Format','Size')}</label><select id="sg" class="fi"><option value="250">250 g</option><option value="200">200 g</option><option value="500">500 g</option><option value="1000">1 kg</option><option value="">${t('Je ne sais pas','Not sure')}</option></select></div></div>
-<div class="fld"><label for="so">${t('Origine','Origin')}</label><input id="so" class="fi" maxlength="40" placeholder="${t('ex. Éthiopie','e.g. Ethiopia')}"></div>
-<div class="fld"><label for="sx">${t('Process, arômes (facultatif)','Process, flavours (optional)')}</label><input id="sx" class="fi" maxlength="160" placeholder="${t('ex. Lavé, agrumes, jasmin','e.g. Washed, citrus, jasmine')}"></div>`,f:`<button class="btn pri" data-a="seensend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
- if(k==='hrsfix')return {t:t('Horaires incorrects ?','Wrong opening hours?'),b:`<p class="sub" style="margin:0 0 14px;font-size:14px">${t(`Indiquez les horaires que vous avez vus chez ${esc(s.name)} (vitrine, site…).`,`Tell us the hours you saw at ${esc(s.name)} (door sign, website…).`)}</p><textarea id="ht" aria-label="${t('Horaires','Opening hours')}" class="fi" maxlength="400" placeholder="${t('ex. Lun–ven 8h–18h, sam 9h–19h, fermé dim','e.g. Mon–Fri 8–18, Sat 9–19, closed Sun')}"></textarea>`,f:`<button class="btn pri" data-a="hrssend" data-id="${esc(id)}" style="flex:1">${t('Envoyer','Send')}</button>`};
  if(k==='claim'){
   const st=CLAIMS[id];
   let b,f='';
@@ -2437,7 +2462,7 @@ window.__glReady=()=>{if($('#map')&&!(MAP&&MAP.gl))mountMap();hmSoon()};
 function mountMapGL(){
  const el=$('#map');if(!el)return false;
  if(MAP&&!MAP.gl)MAP.destroy();
- const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=102',h=here(),c0=S.mc||h,recenter=!S.mc;
+ const sty='map/torreo-'+(isDark()?'dark':'light')+'.json?v=103',h=here(),c0=S.mc||h,recenter=!S.mc;
  el.innerHTML='';el.style.cursor='auto';
  if(!GLM){
   GLEL=document.createElement('div');GLEL.className='glw';el.appendChild(GLEL);
@@ -2567,7 +2592,7 @@ ${c.roast!=null?`<div class="card blk"><h3>${t('Fraîcheur de torréfaction','Ro
 ${same.length?`<section class="sec"><div class="sec-h"><h2>${t('Même lot ailleurs','Same lot elsewhere')}</h2></div><div class="rows">${same.map(x=>{const d=x.price*250/x.g-c.price*250/c.g;return `<button class="row" data-a="coffee" data-id="${x.id}">${avi(x.shop,';margin-left:4px')}<span class="row-b"><span class="row-n">${esc(x.shop.name)}</span><span class="row-m">${dj(km(x.shop.dist),x.roast!=null&&t(`torréfié il y a ${x.roast}${NB}j`,`roasted ${x.roast} days ago`))}</span>${x.price>0&&c.price>0?`<span class="row-m" style="font-weight:600;color:${d<0?'var(--ok)':'var(--mu)'}">${d<0?eur(-d)+' '+t('moins cher','cheaper'):d>0?eur(d)+' '+t('plus cher','more'):t('Même prix','Same price')}</span>`:''}</span><span class="row-p"><b>${pE(x)}</b><small>${kgT(x)}</small></span></button>`}).join('')}</div></section>`:''}
 <div class="card blk"><h3>${t('Encore en rayon ?','Still in stock?')}</h3><div class="sub">${t(`Vous êtes passé chez ${esc(s.name)}${NB}? Votre retour met l’info à jour pour tout le monde.`,`Been to ${esc(s.name)}? Your feedback updates the info for everyone.`)}</div>
 <div class="vote"><button class="y" data-a="vote" data-id="${c.id}" data-v="yes" aria-pressed="${v==='yes'}">${ic(I.check,18,2.4)} ${t('Il y est','It’s there')}</button><button class="n2" data-a="vote" data-id="${c.id}" data-v="no" aria-pressed="${v==='no'}">${ic(I.close,18,2.4)} ${t('Plus en stock','Sold out')}</button></div>
-${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Torréo vérifie votre signalement avant de mettre la fiche à jour.','Thanks! Torréo checks your report before updating the page.'):t('Merci, votre confirmation est bien reçue.','Thanks, your confirmation has been received.')}</div>`:''}</div>
+${v?`<div class="sub" style="color:var(--br)">${v==='no'?t('Merci ! Torréo vérifie votre signalement avant de mettre la fiche à jour.','Thanks! Torréo checks your report before updating the page.'):t('Merci, votre confirmation est bien reçue.','Thanks, your confirmation has been received.')}</div>`:''}${c.live?`<button class="lnk" data-a="ct" data-id="${esc(s.id)}" data-k="c:${esc(c.id)}" style="justify-self:start">${t('Corriger le prix, l’origine ou les arômes','Correct the price, origin or flavours')}</button>`:''}</div>
 ${sim.length?`<section class="sec"><div class="sec-h"><h2>${t('Dans le même esprit','In the same spirit')}</h2></div><div class="hs">${sim.map(x=>card(x)).join('')}</div></section>`:''}
 <section class="sec">${secH(t('Comment le préparer','How to brew it'),'data-a="go" data-v="guide"')}<div class="hs">${BREW.filter(b=>c.use==='Omni'||(c.use==='Espresso')===(b.id==='espresso'||b.id==='moka')).slice(0,5).map(gdc).join('')}</div></section>
 <div class="card blk"><h3>${t('D’où viennent ces infos','Where this info comes from')}</h3><div class="src">${t('Stock','Stock')} ${L(SRC[s.src].l)}, ${ago(s.h)}. ${c.live?s.src==='menu'?t('Fiche relevée sur le site du shop.','Details read from the shop’s website.'):t('Fiche relevée sur l’e-shop du torréfacteur.','Details read from the roaster’s online shop.'):t('Fiche technique extraite de la page du torréfacteur, complétée par celle de l’importateur.','Details taken from the roaster’s page, completed with the importer’s.')}${c.url&&/^https:\/\//.test(c.url)?` <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--br);font-weight:600">${t('Voir la fiche','See the page')}</a>`:''}</div></div>
@@ -2592,8 +2617,9 @@ ${out.length?`<section class="sec"><div class="sec-h"><h2>${t('Épuisés récemm
 <div class="cols">${hoursW(s)}
 ${hasD(id)?(net?`<div class="card blk"><h3>${t('En ligne','Online')}</h3>${net}</div>`:''):`<div class="card blk"><h3>${LENS.drink.f(s)?t('Découvrir ses cafés','Discover its coffees'):t('Ses cafés','Its coffees')}</h3><div class="sub">${LENS.drink.f(s)?(siteOk(s)?t('Passez les goûter sur place, ou jetez un œil à son site.','Drop by to taste them, or have a look at its website.'):t('Passez les goûter sur place.','Drop by to taste them.')):(siteOk(s)?t('Passez en boutique, ou jetez un œil à son site.','Drop by the store, or have a look at its website.'):t('Passez en boutique : on vous conseillera selon vos goûts.','Drop by the store: they’ll advise you to your taste.'))}</div>${net}</div>`}
 ${shopInfo(s)}
-${s.live?`<div class="card blk"><h3>${t('Vous y êtes passé ?','Been there?')}</h3><div class="sub">${t('Signalez ce que vous avez vu : Torréo vérifie et met la fiche à jour pour tout le monde.','Tell us what you saw: Torréo checks it and updates the listing for everyone.')}</div><div class="vote"><button class="y" data-a="seen" data-id="${id}">${ic(I.plus,18,2.4)} ${t('J’ai vu un café','I saw a coffee')}</button><button class="n2" data-a="hrsfix" data-id="${id}">${ic(I.clock,18)} ${s.week?t('Horaires faux ?','Wrong hours?'):t('Ses horaires','Its hours')}</button></div></div>
+${s.live?`${contribW(s)}
 <button class="ownr" data-a="claim" data-id="${id}"><span><b>${t('Vous gérez cette adresse ?','Do you run this place?')}</b><small>${t('Mettez à jour vos horaires et vos cafés, gratuitement','Update your hours and coffees, for free')}</small></span>${ic(I.chev,18)}</button>`:''}</div>
+${avisW(s)}
 ${shopMore(s)}
 ${s.live?`<p class="note">${s.ov?t('Adresse : Overture Maps Foundation (CDLA-Permissive 2.0).','Address: Overture Maps Foundation (CDLA-Permissive 2.0).'):t('Adresse : OpenStreetMap (ODbL) ou Base Adresse Nationale.','Address: OpenStreetMap (ODbL) or Base Adresse Nationale.')}${hasD(id)?s.src==='menu'?t(' Cafés : relevés sur la carte publiée par le shop.',' Coffees: read from the menu published by the shop.'):t(' Cafés : relevés sur la boutique en ligne.',' Coffees: read from the online shop.'):''}</p>`:dataNote()}`;
 };
@@ -2825,7 +2851,7 @@ function render(anim){mapBack();
  const unr=LOADING?0:ALERTS.filter(a=>!S.read.includes(a.id)).length;
  const T=[['discover',t('Accueil','Home'),I.compass],['radar',t('Carte','Map'),I.pin],['beans',t('Grains','Beans'),I.bean],['follow',t('Carnet','Journal'),I.book],['profile',t('Profil','Profile'),I.user]];
  const tabs=$('#tabs');tabs.hidden=S.stack.length>0;
- morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:''}</button>`).join(''));
+ morphIn(tabs,T.map(x=>`<button data-a="tab" data-v="${x[0]}" ${S.tab===x[0]&&!S.stack.length?'aria-current="page"':''}>${ic(x[2],22)}<span>${x[1]}</span>${x[0]==='follow'&&unr?`<span class="bdg">${unr}</span>`:x[0]==='profile'&&MODN?`<span class="bdg">${MODN}</span>`:''}</button>`).join(''));
  const cb=$('#cbar'),show=S.cmp.length&&c.r!=='compare'&&c.r!=='pro';
  const cbh=show?`<div class="cbar${c.r==='coffee'?' low':S.stack.length?' nt':''}"><span class="mini">${S.cmp.map(byId).filter(Boolean).map(x=>`<span>${bag(x,26)}</span>`).join('')}</span><span class="t">${pl(S.cmp.length,'café','coffee')} ${t('à comparer','to compare')}</span><button class="go" data-a="compare">${t('Comparer','Compare')}</button><button class="ibtn" data-a="cmpclear" aria-label="${t('Vider la comparaison','Clear comparison')}">${ic(I.close,18)}</button></div>`:'';
  if(show){cb.querySelector('.bye')?.remove();morphIn(cb,cbh)}else cbOut(cb);
@@ -2887,7 +2913,7 @@ const A={
  cmp:(e)=>{const id=e.dataset.id;if(S.cmp.includes(id))S.cmp=S.cmp.filter(x=>x!==id);else cmpAdd(id);render()},
  cmpclear:()=>{S.cmp=[];if(cur().r==='compare')goBack();else render()},
  compare:()=>{const c=cur();if(c.r==='coffee'&&byId(c.id))cmpAdd(c.id);nav('compare')},
- vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute({kind:v==='yes'?'in_stock':'out_of_stock',shop_id:c.s,coffee_id:String(id).slice(0,200)})},
+ vote:(e)=>{const id=e.dataset.id,v=e.dataset.v,o=Object.assign({},S.votes),on=o[id]!==v;if(on)o[id]=v;else delete o[id];S.votes=o;render();const c=byId(id);if(on&&c&&c.live&&ONLINE)contribute(v==='yes'?{kind:'confirm',shop_id:c.s,coffee_id:id,payload:{field:'coffee'}}:{kind:'edit',shop_id:c.s,coffee_id:id,payload:{field:'coffee',value:{stock:'out'}}})},
  route:(e)=>{const s=shop(e.dataset.id);if(!s)return;let d=$('#cfm');if(d)d.remove();d=document.createElement('div');d.id='cfm';d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cfmt');
   d.innerHTML=`<div class="cfmb" data-a="resetno"></div><div class="cfmd"><span class="cfmi cfmr2">${ic(I.pin,24,2)}</span><h3 id="cfmt">${t('Voir ','See ')}${esc(s.name)}${t(' dans…',' in…')}</h3><p>${esc(s.addr||'')}</p><div class="cfmr"><a class="btn sec2" href="${esc(gmap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.pin,18)} Google Maps</a><a class="btn sec2" href="${esc(amap(s))}" target="_blank" rel="noopener" onclick="setTimeout(()=>window.cfmClose&&window.cfmClose(),80)">${ic(I.route,18)} ${t('Apple Plans','Apple Maps')}</a></div><button class="cfmx" data-a="resetno">${t('Annuler','Cancel')}</button></div>`;
   ($('.app')||document.body).appendChild(d);requestAnimationFrame(()=>d.classList.add('on'))},
@@ -3409,16 +3435,19 @@ V.legal=()=>{
 h(t('Éditeur','Publisher'))+q(t('Torréo (torreo.fr) est un site gratuit, sans publicité ni vente, édité à titre non professionnel par un particulier.','Torréo (torreo.fr) is a free website with no ads or sales, published by a private individual on a non-professional basis.'))+q('Contact'+t(' : ',': ')+m)
 +h(t('Hébergeur','Host'))+q('GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, '+t('États-Unis','United States')+'.')
 +h(t('Contenus','Content'))+q(t('Adresses : © contributeurs OpenStreetMap (ODbL), Overture Maps Foundation (données Places, licence CDLA-Permissive 2.0), Foursquare Open Source Places (© Foursquare Labs, Inc., <a href="vendor/foursquare-os-places/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--br)">licence Apache 2.0</a>, données triées et modifiées par Torréo, <a href="vendor/foursquare-os-places/NOTICE.txt" target="_blank" rel="noopener" style="color:var(--br)">avis complet</a>) et Base Adresse Nationale. Les noms, logos et photos des établissements appartiennent à leurs propriétaires. L’auteur et la licence des photos de devantures sont indiqués sur chaque photo ; sans photo, la vitrine est un dessin. Horaires, cafés et prix sont donnés à titre indicatif : seul l’établissement fait foi.','Addresses: © OpenStreetMap contributors (ODbL), Overture Maps Foundation (Places data, CDLA-Permissive 2.0 licence), Foursquare Open Source Places (© Foursquare Labs, Inc., <a href="vendor/foursquare-os-places/LICENSE.txt" target="_blank" rel="noopener" style="color:var(--br)">Apache 2.0 licence</a>, data filtered and modified by Torréo, <a href="vendor/foursquare-os-places/NOTICE.txt" target="_blank" rel="noopener" style="color:var(--br)">full notice</a>) and Base Adresse Nationale. Names, logos and photos belong to their owners. The author and licence of storefront photos are shown on each photo; without a photo, the shop window is a drawing. Opening hours, coffees and prices are indicative: only the place itself is authoritative.'))
-+q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`))].join('')}</div>${box(t('Confidentialité','Privacy'),
++q(t(`Vous gérez un établissement et souhaitez corriger ou retirer un contenu ? Écrivez à ${m}.`,`You run a place and want something corrected or removed? Write to ${m}.`))].join('')}</div>${box(t('Avis et photos des visiteurs','Visitor reviews and photos'),q(t('<br>Tout visiteur disposant d’un compte peut noter une adresse sur 10, la commenter et ajouter des photos. Il y a un avis par compte et par adresse. Aucune contrepartie n’est offerte.','<br>Any visitor with an account can score a place out of 10, comment on it and add photos. There is one review per account and per place. Nothing is given in return.'))
++ul([t('Contrôle : chaque avis et chaque photo est lu par l’éditeur avant publication. L’éditeur ne vérifie pas la réalité de la visite, mais peut écrire à l’auteur en cas de doute. Les avis ne sont ni réécrits ni triés selon leur note.','Checks: the publisher reads every review and photo before publishing. The publisher does not verify that the visit took place, but may write to the author if in doubt. Reviews are neither rewritten nor sorted by score.'),t('Affichage : du plus récent au plus ancien, avec le mois de la visite et la date de publication. La note affichée est la moyenne simple des avis publiés.','Display: newest first, with the month of the visit and the publication date. The score shown is the plain average of published reviews.'),t('Refus : propos injurieux ou discriminatoires, hors sujet, publicité ou conflit d’intérêts, données personnelles, visite peu crédible ; pour les photos, personne reconnaissable, image illisible ou prise ailleurs. L’auteur voit le motif dans « Mes contributions ».','Declined: abusive or discriminatory language, off topic, advertising or conflict of interest, personal data, visit not credible; for photos, recognisable people, unreadable or borrowed images. The author sees the reason in “My contributions”.'),t('Modification : l’auteur peut modifier ou supprimer son avis à tout moment. Un avis modifié est relu avant d’être publié de nouveau.','Changes: authors can edit or delete their review at any time. An edited review is checked before it is published again.'),t('Photos : leur auteur en garde les droits et autorise Torréo à les afficher sur le site, gratuitement, jusqu’à leur suppression.','Photos: authors keep their rights and allow Torréo to show them on the site, free of charge, until they are deleted.')])
++q(t(`Un établissement ou un visiteur peut signaler gratuitement un contenu, ou un doute motivé sur l’authenticité d’un avis, en écrivant à ${m}.`,`A place or a visitor can report content free of charge, or a reasoned doubt about a review’s authenticity, by writing to ${m}.`)))}${box(t('Confidentialité','Privacy'),
 q(t('<br>Torréo n’utilise ni publicité, ni mesure d’audience, ni cookie de suivi. Aucune donnée n’est vendue. Le responsable du traitement est l’éditeur du site.','<br>Torréo uses no ads, no analytics and no tracking cookies. No data is sold. The data controller is the publisher of this website.'))
 +h(t('Votre position','Your location'))+q(t('Elle n’est lue qu’avec votre accord et sert à trier les adresses sur votre appareil. Torréo ne l’enregistre pas. Quand vous cherchez une adresse, votre texte et une position arrondie à environ un kilomètre sont envoyés au service public d’adresses (Géoplateforme de l’IGN).','It is only read with your consent and is used to sort places on your device. Torréo does not store it. When you search for an address, your text and a location rounded to about one kilometre are sent to the French public address service (IGN Géoplateforme).'))
 +h(t('Vos réglages','Your settings'))+q(t('Goûts, suivis, carnet et ville choisie sont gardés sur votre appareil pour votre prochaine visite. « Réinitialiser mes réglages », dans Profil, les efface.','Tastes, follows, journal and chosen city are kept on your device for your next visit. “Reset my settings”, in Profile, erases them.'))
-+(COMPTES?h(t('Votre compte (facultatif)','Your account (optional)'))+q(t('Si vous créez un compte, votre adresse e-mail, votre carnet, vos suivis, vos avis sur les stocks, vos goûts et vos réglages d’affichage sont enregistrés chez Supabase pour vous suivre d’un appareil à l’autre. Votre position ne l’est pas. Les autres visiteurs n’y ont pas accès. Base légale : exécution du service demandé. Ces données sont gardées jusqu’à la suppression du compte, possible à tout moment dans Profil.','If you create an account, your e-mail address, journal, follows, stock feedback, tastes and display settings are stored with Supabase so they follow you from one device to another. Your location is not. Other visitors cannot access them. Legal basis: providing the service requested. This data is kept until the account is deleted, which you can do at any time in Profile.')):'')
-+h(t('Ce que vous envoyez','What you send'))+ul([t('Contributions (café vu, horaires, menu, nouvelle adresse) : leur contenu, la date et un identifiant aléatoire qui limite les abus. Aucun nom ni e-mail n’est demandé. Base légale : intérêt légitime à tenir les fiches à jour.','Contributions (coffee seen, hours, menu, new place): their content, the date and a random identifier that limits abuse. No name or e-mail is requested. Legal basis: legitimate interest in keeping listings up to date.'),t('Gestion d’une fiche par un établissement : l’adresse e-mail utilisée pour la connexion et la vérification. Base légale : exécution du service demandé.','Listing management by a place: the e-mail address used for sign-in and verification. Legal basis: providing the service requested.')])
++(COMPTES?h(t('Votre compte (facultatif)','Your account (optional)'))+q(t('Si vous créez un compte, votre adresse e-mail, votre carnet, vos suivis, vos avis sur les stocks, vos goûts et vos réglages d’affichage sont enregistrés chez Supabase pour vous suivre d’un appareil à l’autre. Votre position ne l’est pas. Les autres visiteurs n’y ont pas accès, sauf aux avis et photos que vous choisissez de publier. Base légale : exécution du service demandé. Ces données sont gardées jusqu’à la suppression du compte, possible à tout moment dans Profil.','If you create an account, your e-mail address, journal, follows, stock feedback, tastes and display settings are stored with Supabase so they follow you from one device to another. Your location is not. Other visitors cannot access them, except for the reviews and photos you choose to publish. Legal basis: providing the service requested. This data is kept until the account is deleted, which you can do at any time in Profile.')):'')
++h(t('Ce que vous envoyez','What you send'))+ul([t('Confirmations et corrections d’une fiche (horaires, cafés, prix, contact, nouvelle adresse) : leur contenu, la date et un identifiant aléatoire qui limite les abus, ainsi que votre compte si vous êtes connecté. Aucun nom ni e-mail n’est demandé. Base légale : intérêt légitime à tenir les fiches à jour.','Confirmations and corrections of a listing (hours, coffees, prices, contact, new place): their content, the date and a random identifier that limits abuse, plus your account if you are signed in. No name or e-mail is requested. Legal basis: legitimate interest in keeping listings up to date.'),t('Avis et photos : la note, le commentaire, le mois de la visite, les photos, le nom que vous choisissez d’afficher et votre compte. La position enregistrée dans les photos est effacée avant l’envoi. Seuls la note, le commentaire, les photos, le mois, les dates et ce nom sont publiés. Base légale : exécution du service demandé.','Reviews and photos: the score, comment, month of the visit, photos, the name you choose to display and your account. Any location stored in the photos is erased before sending. Only the score, comment, photos, month, dates and that name are published. Legal basis: providing the service requested.'),t('Gestion d’une fiche par un établissement : l’adresse e-mail utilisée pour la connexion et la vérification. Base légale : exécution du service demandé.','Listing management by a place: the e-mail address used for sign-in and verification. Legal basis: providing the service requested.')])
 +q(t('Ces données sont lues par l’éditeur et stockées chez Supabase, sur des serveurs situés à Paris. Les contributions sont gardées le temps de les vérifier et de tenir la fiche à jour ; l’adresse e-mail, tant que l’établissement gère sa fiche. Vous pouvez en demander la suppression à tout moment.','This data is read by the publisher and stored with Supabase, on servers located in Paris. Contributions are kept as long as needed to check them and maintain the listing; the e-mail address, as long as the place manages its listing. You can ask for deletion at any time.'))
-+h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements), OpenFreeMap (fond de carte), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places), OpenFreeMap (base map), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
++q(t('Un avis ou une photo reste en ligne jusqu’à sa suppression par son auteur, dans Profil puis « Mes contributions », ou jusqu’à la suppression du compte, qui efface les deux.','A review or photo stays online until its author deletes it, in Profile then “My contributions”, or until the account is deleted, which erases both.'))
++h(t('Services externes','External services'))+q(t('Pour afficher les pages, votre navigateur contacte d’autres services, qui reçoivent votre adresse IP : GitHub (hébergement), Supabase (mises à jour des établissements, avis et photos), OpenFreeMap (fond de carte), ainsi que les sites des établissements pour leurs logos et photos. Certains sont situés hors de l’Union européenne, notamment aux États-Unis.','To display pages, your browser contacts other services, which receive your IP address: GitHub (hosting), Supabase (updates from places, reviews and photos), OpenFreeMap (base map), and the places’ own websites for their logos and photos. Some are located outside the European Union, notably in the United States.'))
 +h(t('Vos droits','Your rights'))+q(t(`Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur utilisation, en écrivant à ${m}. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>.`,`You can ask to access, correct, erase, restrict or port your data, or object to its use, by writing to ${m}. You can also contact the <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener" style="color:var(--br)">CNIL</a>, the French data protection authority.`))
-+q(`<small class="sub">${t('Dernière mise à jour : 23 décembre 2026','Last updated: 23 December 2026')}</small>`))}<div style="height:40px"></div>`;
++q(`<small class="sub">${t('Dernière mise à jour : 25 décembre 2026','Last updated: 25 December 2026')}</small>`))}<div style="height:40px"></div>`;
 };
 let TM={on:false,t:0,at:0,id:null};
 const BD={};
@@ -3473,7 +3502,7 @@ function shopTop(s){
 function shopInfo(s){
  const sv=Object.keys(SVC).filter(k=>s.svc&&s.svc.includes(k)),dk=LENS.drink.f(s),mu=s.menu||'';
  return `${sv.length||s.phone?`<div class="card blk"><h3>${t('Sur place','On site')}</h3>${sv.length?`<div class="svc">${sv.map(k=>`<span>${ic(I[SVC[k][0]],16)}${t(SVC[k][1],SVC[k][2])}</span>`).join('')}</div>`:''}${s.phone?`<a class="btn sec2" style="height:44px;text-decoration:none" href="tel:${esc(s.phone)}">${ic(I.phone,18)} ${esc(s.phone.replace(/^(0\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5'))}</a>`:''}</div>`:''}
-${dk&&s.live?`<div class="card blk"><h3>${t('La carte','The menu')}</h3>${mu?`<a class="btn pri" style="height:46px;text-decoration:none" href="${esc(mu)}" target="_blank" rel="noopener">${ic(I.list,18)} ${t('Voir le menu','See the menu')}</a>`:`<div class="sub">${t('Espresso, filtre, flat white : dites aux autres combien vous avez payé.','Espresso, filter, flat white: tell others what you paid.')}</div>`}<button class="btn sec2" style="height:44px" data-a="menuadd" data-id="${s.id}">${ic(I.plus,18)} ${t('Partager les prix vus sur place','Share the prices you saw')}</button></div>`:''}`;
+${dk&&s.live&&(mu||s.drinks)?`<div class="card blk"><h3>${t('La carte','The menu')}</h3>${s.drinks?`<div class="pxs">${DRK.filter(x=>s.drinks[x[0]]).map(x=>`<div><small>${esc(drkN(x))}</small><b>${eur(s.drinks[x[0]])}</b></div>`).join('')}</div>`:''}${mu?`<a class="btn pri" style="height:46px;text-decoration:none" href="${esc(mu)}" target="_blank" rel="noopener">${ic(I.list,18)} ${t('Voir le menu','See the menu')}</a>`:''}</div>`:''}`;
 }
 function shopMore(s){
  const nm=nrm(mapN(s)),sib=SHOPS.filter(x=>x.id!==s.id&&nrm(mapN(x))===nm).map(x=>shop(x.id)).sort((a,b)=>geoD([s.lat,s.lng],[a.lat,a.lng]).dist-geoD([s.lat,s.lng],[b.lat,b.lng]).dist).slice(0,10);
@@ -3488,8 +3517,6 @@ function plusSheet(k,id){
   return {t:esc(s.name),s:`${tyTag(s)}<div style="margin-top:6px">${esc(s.addr)}</div>`,b:`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${s.open?'p-new':'p-dec'}">${openT(s)}</span><span class="pill p-dec">${km(s.dist)}${walk(s.dist)?' · '+walk(s.dist):''}</span></div>${sv.length?`<div class="svc">${sv.map(x=>`<span>${ic(I[SVC[x][0]],16)}${t(SVC[x][1],SVC[x][2])}</span>`).join('')}</div>`:''}${cs.length?`<div class="rows">${cs.slice(0,2).map(rowS).join('')}</div>`:''}`,f:`<button class="btn sec2" data-a="route" data-id="${id}">${ic(I.pin,18)} Maps</button><button class="btn pri" data-a="shop" data-id="${id}" style="flex:1">${n?t('Fiche et','Page and')+' '+pl(n,'café','coffee'):t('Voir la fiche','See the page')}</button>`};}
  if(k==='visit'){const s=shop(id),v=(S.vis||{})[id]||{};
   return {t:t('Votre visite','Your visit'),s:esc(s.name),b:`<div class="fld"><span class="lb">${t('Votre note','Your rating')}</span><div class="star" role="group">${[1,2,3,4,5].map(i=>`<button data-a="vrate" data-v="${i}" class="${i<=VR?'on':''}" aria-label="${i}/5" aria-pressed="${i===VR}"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I.star}</svg></button>`).join('')}</div></div><div class="fld"><label for="vn">${t('Vos impressions (pour vous seul)','Your notes (only for you)')}</label><textarea id="vn" class="fi" maxlength="300" placeholder="${t('Ce que vous avez bu, l’ambiance…','What you drank, the mood…')}">${esc(v.n||'')}</textarea></div>`,f:`${v.at?`<button class="btn sec2" data-a="vdel" data-id="${id}">${t('Retirer','Remove')}</button>`:''}<button class="btn pri" data-a="vsave" data-id="${id}" style="flex:1">${t('Enregistrer','Save')}</button>`};}
- if(k==='menuadd'){const s=shop(id),F=[['espresso','Espresso'],['filtre',t('Filtre','Filter')],['flat_white','Flat white'],['latte','Latte']];
-  return {t:t('Prix vus sur place','Prices seen on site'),s:esc(s.name),b:`<div class="fi2">${F.map(f=>`<div class="fld"><label for="m-${f[0]}">${f[1]} (€)</label><input id="m-${f[0]}" class="fi" inputmode="decimal" placeholder="${t('3,50','3.50')}"></div>`).join('')}</div><div class="fld"><label for="m-link">${t('Lien vers la carte (facultatif)','Link to the menu (optional)')}</label><input id="m-link" class="fi" maxlength="300" inputmode="url" placeholder="https://"></div>`,f:`<button class="btn pri" data-a="menusend" data-id="${id}" style="flex:1">${t('Envoyer','Send')}</button>`};}
  if(k==='addplace')return {t:t('Proposer une adresse','Suggest a place'),b:`<div class="fld"><label for="pn">${t('Nom','Name')} *</label><input id="pn" class="fi" maxlength="80"></div><div class="fld"><label for="pa">${t('Adresse ou ville','Address or city')} *</label><input id="pa" class="fi" maxlength="160"></div><div class="fld"><label for="pt">Type</label><select id="pt" class="fi"><option value="coffeeshop">Coffee shop</option><option value="roaster">${t('Brûlerie','Roastery')}</option><option value="both">${t('Coffee shop & brûlerie','Coffee shop & roastery')}</option><option value="shop">${t('Boutique de café','Coffee store')}</option></select></div><div class="fld"><label for="pl">${t('Site ou Instagram (facultatif)','Website or Instagram (optional)')}</label><input id="pl" class="fi" maxlength="200"></div>`,f:`<button class="btn pri" data-a="placesend" style="flex:1">${t('Envoyer','Send')}</button>`};
  return null;
 }
@@ -3521,8 +3548,6 @@ Object.assign(A,{
  vrate:e=>{VR=+e.dataset.v;document.querySelectorAll('.star button').forEach((b,i)=>b.classList.toggle('on',i<VR))},
  vsave:e=>{const id=e.dataset.id,o=(S.vis||{})[id];S.vis=Object.assign({},S.vis,{[id]:{at:o?o.at:Date.now(),r:VR,n:($('#vn')?.value||'').trim().slice(0,300)}});closeSheet();render();toast(t('Ajouté à votre carnet','Added to your journal'))},
  vdel:e=>{const o=Object.assign({},S.vis);delete o[e.dataset.id];S.vis=o;closeSheet();render()},
- menuadd:e=>openSheet('menuadd',e.dataset.id),
- menusend:async e=>{const p={type:'menu'};['espresso','filtre','flat_white','latte'].forEach(k=>{const v=parseFloat(String($('#m-'+k)?.value||'').replace(',','.'));if(v>0&&v<30)p[k]=v});const l=($('#m-link')?.value||'').trim();if(/^https:\/\/\S+$/.test(l))p.link=l.slice(0,300);if(Object.keys(p).length<2){toast(t('Indiquez au moins un prix','Enter at least one price'));return}if(await contribute({kind:'other',shop_id:e.dataset.id,payload:p})){closeSheet();toast(t('Merci ! Torréo vérifie avant de publier','Thanks! Torréo checks before publishing'))}},
  addplace:()=>{if(!ONLINE)return offline();openSheet('addplace')},
  placesend:async()=>{const g=i=>($('#'+i)?.value||'').trim(),n=g('pn'),a=g('pa');if(n.length<2||a.length<2){toast(t('Indiquez un nom et une ville','Enter a name and a city'));return}if(await contribute({kind:'other',shop_id:'nouvelle-adresse',payload:{type:'place',name:n.slice(0,80),addr:a.slice(0,160),kind:g('pt'),link:g('pl').slice(0,200)}})){closeSheet();toast(t('Merci ! L’adresse sera vérifiée puis ajoutée','Thanks! The place will be checked, then added'))}},
  share:async()=>{const u=location.href,c=cur(),n=c.r==='shop'?shop(c.id).name:c.r==='coffee'?(byId(c.id)||{}).name:c.r==='city'?CITIES[c.id].n:'Torréo';try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:n+' · Torréo',url:u});return}}catch(x){if(x&&x.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast(t('Lien copié','Link copied'))}catch(x){toast(t('Copie impossible ici','Can’t copy here'))}}
@@ -4109,9 +4134,9 @@ Object.assign(A,{
   if(error)toast(error.status?t('Code incorrect ou expiré','Wrong or expired code'):t('Pas de connexion : réessayez plus tard','No connection: try again later'));
  }),
  accout:e=>accBusy(e,async()=>{if(await signOut()){renderStatic();render('fade');toast(t('Déconnecté : votre carnet vous attend dans votre compte','Signed out: your journal is waiting in your account'))}}),
- accdel:()=>ask(t('Supprimer votre compte\u00a0?','Delete your account?'),t('Votre adresse e-mail et le carnet enregistré en ligne seront effacés définitivement. Le carnet de cet appareil reste en place.','Your e-mail address and the journal saved online will be permanently erased. The journal on this device stays.'),'accdelgo',t('Supprimer','Delete')),
+ accdel:()=>ask(t('Supprimer votre compte\u00a0?','Delete your account?'),t('Votre adresse e-mail, le carnet enregistré en ligne, vos avis et vos photos seront effacés définitivement. Le carnet de cet appareil reste en place.','Your e-mail address, the journal saved online, your reviews and your photos will be permanently erased. The journal on this device stays.'),'accdelgo',t('Supprimer','Delete')),
  accdelgo:e=>accBusy(e,async()=>{
-  await sync();const {error}=await SBC.rpc('delete_my_account');A.resetno();
+  await sync();await wipePhotos();const {error}=await SBC.rpc('delete_my_account');A.resetno();
   if(error){toast(t('Suppression impossible pour l’instant','Couldn’t delete right now'));return}
   baseSet(null);SBUSER=null;CLAIMS={};MINE=null;ACC.st='';try{await SBC.auth.signOut({scope:'local'})}catch(x){}
   render();toast(t('Compte supprimé','Account deleted'));
@@ -4119,6 +4144,418 @@ Object.assign(A,{
  mout:e=>COMPTES?accBusy(e,async()=>{if(await signOut()){A.back();toast(t('Déconnecté','Signed out'))}}):mout0(e)
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const a={'acc-mail':'accsend','acc-code':'acccode'}[e.target.id];if(a){e.preventDefault();$(`#sheet [data-a=${a}]`)?.click()}});
+
+/* ================= Contributions des visiteurs : confirmer ou corriger une fiche, avis sur 10, photos, espace de contrôle =================
+   Rien n'est publié sans l'accord de l'éditeur. Base : fonctions et tables décrites dans contributions-et-avis.sql (fichiers du projet).
+   Corrections : avec ou sans compte. Avis et photos : avec un compte. */
+Object.assign(I,{
+ pen:'<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>',
+ cam:'<path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.500" r="3.700"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.600-3 8.400-7 10-4-1.600-7-5.400-7-10V6z"/><path d="M8.800 12.200l2.200 2.200 4.200-4.400"/>',
+ trash:'<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7M10.500 11v5M13.500 11v5"/>'
+});
+Object.assign(HR,{envois:'contributions',modo:'moderation'});
+
+/* ---------- petites aides ---------- */
+const uid4=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const dF=(x,o)=>{const d=new Date(x);return isNaN(d)?'':d.toLocaleDateString(en()?'en-GB':'fr-FR',o||{day:'numeric',month:'long',year:'numeric'})};
+const moF=x=>dF(String(x).slice(0,10)+'T12:00:00',{month:'long',year:'numeric'});
+const webOk=u=>/^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/.test(u);
+const SOCRE=/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i;
+const isStr=(x,n=300)=>typeof x==='string'&&x.length>0&&x.length<=n;
+const wkOk=w=>Array.isArray(w)&&w.length===7&&w.every(d=>Array.isArray(d)&&d.length<=3&&d.every(r=>Array.isArray(r)&&r.length===2&&r.every(h=>/^([01]\d|2[0-3]):[0-5]\d$/.test(h))&&r[0]<r[1]));
+const DRK=[['espresso','Espresso'],['filtre',['Filtre','Filter']],['cappuccino','Cappuccino'],['flat_white','Flat white'],['latte','Latte']];
+const drkN=x=>typeof x[1]==='string'?x[1]:L(x[1]);
+const drinksIn=v=>{const o={};if(v&&typeof v==='object')DRK.forEach(([k])=>{const n=+v[k];if(n>0&&n<30)o[k]=Math.round(n*100)/100});return Object.keys(o).length?o:null};
+const numIn=x=>{const n=parseFloat(String(x??'').replace(',','.'));return isFinite(n)?n:NaN};
+const numOut=x=>x==null||x===''?'':String(x).replace('.',en()?'.':',');
+
+/* ---------- ce qui a été accepté, posé sur les données avant l'affichage ----------
+   shops[id].vu : date jusqu'à laquelle les contributions acceptées ont déjà été recopiées dans la base. */
+async function getUpdates(){
+ if(!ONLINE)return [];
+ try{const r=await fetch(SB.u+'/rest/v1/shop_updates?select=contribution_id,shop_id,coffee_id,field,action,value,at&order=at.desc&limit=1000',{headers:{apikey:SB.k}});if(!r.ok)return [];const d=await r.json();return Array.isArray(d)?d.reverse():[]}catch(e){return []}
+}
+const CFK={name:v=>isStr(v,80),origin:v=>isStr(v,40),process:v=>isStr(v,40),variety:v=>isStr(v,60),use:v=>['Filtre','Espresso','Omni'].includes(v),price:v=>v>0&&v<500,grams:v=>v>=50&&v<=5000,notes:v=>Array.isArray(v)&&v.length<=6&&v.every(x=>isStr(x,40))};
+const cfPick=v=>{const o={};if(v&&typeof v==='object')Object.keys(CFK).forEach(k=>{if(v[k]!=null&&CFK[k](v[k]))o[k]=v[k]});return o};
+function withUpdates(ss,cs,rows){
+ Object.keys(ss).forEach(k=>{if(ss[k].closed===true)delete ss[k]});
+ (rows||[]).forEach(r=>{
+  const s=ss[r.shop_id],v=r.value,at=Date.parse(r.at);if(!s||!at)return;
+  if(r.action==='confirm'){
+   if(r.field==='hours')s.hoursOk=r.at;
+   if(r.field==='coffee'){const c=cs[r.coffee_id];if(c&&at>(Date.parse(c.checkedAt||0)||0)){c.checkedAt=r.at;c.available=true}}
+   s.okAt=r.at;return;
+  }
+  if(s.vu&&at<=Date.parse(s.vu))return;
+  switch(r.field){
+   case'name':if(isStr(v,80))s.name=v;break;
+   case'kind':if(KIND[v])s.kind=v;break;
+   case'addr':if(v&&isStr(v.addr,160)){s.addr=v.addr;if(isFinite(v.lat)&&isFinite(v.lng)&&v.lat){s.lat=+v.lat;s.lng=+v.lng}}break;
+   case'hours':if(wkOk(v)){s.week=v;s.hoursAt=s.hoursOk=r.at}break;
+   case'phone':if(/^\+?\d{6,14}$/.test(v))s.phone=v;break;
+   case'site':if(isStr(v)&&webOk(v))s.site=v;break;
+   case'social':if(isStr(v)&&SOCRE.test(v))s.social=v;break;
+   case'menu':if(isStr(v)&&webOk(v))s.menu=v;break;
+   case'svc':if(typeof v==='string'&&/^[TWPVE]{0,5}$/.test(v))s.svc=v;break;
+   case'drinks':{const d=drinksIn(v);if(d)s.drinks=Object.assign({},s.drinks,d);break}
+   case'closed':if(v===true)delete ss[r.shop_id];break;
+   case'coffee_add':{const c=cfPick(v);if(c.name)cs[r.shop_id+'--visiteur-'+r.contribution_id]=Object.assign(c,{shop:r.shop_id,available:true,firstSeen:r.at,checkedAt:r.at,source:'client'});break}
+   case'coffee':{const c=cs[r.coffee_id];if(!c||at<=(Date.parse(c.checkedAt||0)||0))break;Object.assign(c,cfPick(v));if(v&&v.stock==='out')c.available=false;c.checkedAt=r.at;break}
+  }
+  s.okAt=r.at;
+ });
+}
+
+/* ---------- les informations d'une fiche : afficher, modifier, vérifier ---------- */
+const wkTx=w=>{if(!wkOk(w))return '';const o=[];for(let i=0;i<7;){let j=i;while(j<6&&JSON.stringify(w[j+1])===JSON.stringify(w[i]))j++;o.push(`<span class="wkl"><b>${L(DAYS[i]).slice(0,3)}${i===j?'':' – '+L(DAYS[j]).slice(0,3)}</b> ${L(spanF(w[i]))}</span>`);i=j+1}return o.join('')};
+const svcTx=v=>Object.keys(SVC).filter(k=>String(v||'').includes(k)).map(k=>t(SVC[k][1],SVC[k][2])).join(', ')||t('Aucun','None');
+const cfTx=v=>{v=v||{};return dj(v.name&&`<b>${esc(v.name)}</b>`,v.stock==='out'&&t('épuisé','sold out'),v.price>0&&eur(+v.price),v.grams&&esc(v.grams)+NB+'g',v.origin&&esc(coN(v.origin)),v.process&&esc(procN(v.process)),v.variety&&esc(v.variety),v.use&&esc(useN(v.use)),Array.isArray(v.notes)&&v.notes.length&&esc(v.notes.join(', ')))};
+const linkTx=v=>webOk(v||'')?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(String(v).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:esc(v||'');
+const inp=(k,la,v,x='')=>`<div class="fld"><label for="ct-${k}">${la}</label><input id="ct-${k}" class="fi" data-ct="${k}" value="${esc(v??'')}" ${x}></div>`;
+class Bad extends Error{}
+const bad=m=>{throw new Bad(m)};
+const KINDS=[['coffeeshop'],['both'],['roaster'],['shop']].map(x=>x[0]);
+/* get : valeur actuelle ; ini : brouillon de l'éditeur ; ed : formulaire ; out : valeur vérifiée à envoyer */
+const FD={
+ hours:{n:['Horaires','Opening hours'],i:'clock',get:s=>wkOk(s.week)?s.week:null,tx:wkTx,
+  ini:v=>({d:(v||Array(7).fill(null)).map(d=>d?{c:!d.length,r:d.length?d.map(r=>r.slice()):[['','']]}:{c:false,r:[['','']]})}),
+  ed:D=>`<div class="ctw">${D.d.map((d,i)=>`<div class="ctd"><b>${L(DAYS[i]).slice(0,3)}.</b><div>${d.c?`<span class="sub">${t('Fermé','Closed')}</span>`:d.r.map((r,j)=>`<span class="cth2"><input type="time" class="fi" data-ct="d.${i}.r.${j}.0" value="${esc(r[0])}" aria-label="${L(DAYS[i])}, ${t('ouverture','opening')}"><i>–</i><input type="time" class="fi" data-ct="d.${i}.r.${j}.1" value="${esc(r[1])}" aria-label="${L(DAYS[i])}, ${t('fermeture','closing')}"></span>`).join('')}</div><div class="ctq">${d.c?'':`<button data-a="ctcut" data-id="${i}" data-v="${d.r.length}">${d.r.length>1?t('Sans coupure','No break'):t('Coupure','Break')}</button>`}<button data-a="ctshut" data-id="${i}" aria-pressed="${d.c}">${d.c?t('Ouvert','Open'):t('Fermé','Closed')}</button></div></div>`).join('')}<button class="lnk" data-a="ctcopy">${t('Copier le lundi sur les autres jours','Copy Monday to the other days')}</button></div>`,
+  out:D=>{const w=D.d.map((d,i)=>{if(d.c)return [];const r=d.r.filter(x=>x[0]||x[1]);if(!r.length)bad(t(`${L(DAYS[i])} : indiquez les horaires ou « Fermé »`,`${L(DAYS[i])}: enter the hours or “Closed”`));return r.map(x=>x.slice()).sort((a,b)=>a[0]<b[0]?-1:1)});if(!wkOk(w)||w.some(d=>d.length>1&&d[0][1]>d[1][0]))bad(t('Vérifiez les horaires : ouverture avant fermeture','Check the hours: opening before closing'));if(w.every(d=>!d.length))bad(t('Indiquez au moins un jour ouvert','Enter at least one open day'));return w}},
+ drinks:{n:['Prix des boissons','Drink prices'],i:'cup',get:s=>s.drinks||null,tx:v=>{const d=drinksIn(v);return d?DRK.filter(x=>d[x[0]]).map(x=>esc(drkN(x))+' '+eur(d[x[0]])).join(', '):''},
+  ini:v=>Object.fromEntries(DRK.map(x=>[x[0],numOut((v||{})[x[0]])])),
+  ed:D=>`<div class="fi2">${DRK.map(x=>inp(x[0],drkN(x)+' (€)',D[x[0]],`inputmode="decimal" maxlength="6" placeholder="${t('3,50','3.50')}"`)).join('')}</div>`,
+  out:D=>{const o={};DRK.forEach(([k])=>{if(!String(D[k]||'').trim())return;const n=numIn(D[k]);if(!(n>0&&n<30))bad(t('Vérifiez les prix','Check the prices'));o[k]=Math.round(n*100)/100});return drinksIn(o)||bad(t('Indiquez au moins un prix','Enter at least one price'))}},
+ menu:{n:['Lien vers la carte','Link to the menu'],i:'list',get:s=>s.menu||null,tx:linkTx,url:1},
+ svc:{n:['Services','Services'],i:'sun',get:s=>s.svc||null,tx:svcTx,ini:v=>({v:v||''}),
+  ed:D=>`<div class="chips">${Object.keys(SVC).map(k=>`<button class="chip" data-a="ctsvc" data-v="${k}" aria-pressed="${D.v.includes(k)}">${ic(I[SVC[k][0]],16)} ${t(SVC[k][1],SVC[k][2])}</button>`).join('')}</div>`,out:D=>Object.keys(SVC).filter(k=>D.v.includes(k)).join('')},
+ phone:{n:['Téléphone','Phone'],i:'phone',get:s=>s.phone||null,tx:v=>esc(String(v||'').replace(/^(0\d)(\d\d)(\d\d)(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5')),ini:v=>({v:v||''}),ed:D=>inp('v',t('Numéro','Number'),D.v,'type="tel" inputmode="tel" maxlength="24"'),
+  out:D=>{const x=D.v.replace(/[\s.()-]/g,'').replace(/^(\+|00)33(0)?(?=\d{9}$)/,'0');return /^\+?\d{6,14}$/.test(x)?x:bad(t('Vérifiez le numéro','Check the number'))}},
+ site:{n:['Site web','Website'],i:'globe',get:s=>s.site||null,tx:linkTx,url:1},
+ social:{n:['Réseau social','Social page'],i:'share',get:s=>s.social||null,tx:linkTx,ini:v=>({v:v||''}),ed:D=>inp('v',t('Lien ou nom du compte Instagram','Link or Instagram handle'),D.v,'maxlength="200" autocapitalize="off" placeholder="@moncafe"'),
+  out:D=>{let x=D.v.trim();if(/^@?[\w.]{2,30}$/.test(x)&&!/\.com$/i.test(x))x='https://www.instagram.com/'+x.replace('@','')+'/';else if(!/^https?:/i.test(x))x='https://'+x;x=x.replace(/^http:/i,'https:').replace(/[?#].*$/,'');return SOCRE.test(x)?x:bad(t('Collez le lien du compte','Paste the link to the page'))}},
+ name:{n:['Nom','Name'],i:'bag',get:s=>s.name,tx:v=>esc(v),ini:v=>({v:v||''}),ed:D=>inp('v',t('Nom','Name'),D.v,'maxlength="80"'),out:D=>D.v.trim().length>1?D.v.trim():bad(t('Indiquez le nom','Enter the name'))},
+ addr:{n:['Adresse','Address'],i:'pin',get:s=>s.addr?{addr:s.addr}:null,tx:v=>esc(v&&v.addr||''),ini:v=>({v:v&&v.addr||''}),ed:D=>inp('v',t('Numéro, rue, code postal et ville','Number, street, postcode and city'),D.v,'maxlength="160"'),out:D=>D.v.trim().length>5?{addr:D.v.trim()}:bad(t('Indiquez l’adresse complète','Enter the full address'))},
+ kind:{n:['Type d’adresse','Type of place'],i:'cup',get:s=>s.k,tx:v=>KIND[v]?L(KIND[v]):'',ini:v=>({v:v||'coffeeshop'}),ed:D=>`<div class="chips">${KINDS.map(k=>`<button class="chip" data-a="ctkind" data-v="${k}" aria-pressed="${D.v===k}">${L(KIND[k])}</button>`).join('')}</div>`,out:D=>D.v},
+ closed:{n:['Fermé définitivement','Permanently closed'],i:'close',get:()=>null,tx:()=>t('L’adresse n’existe plus','The place no longer exists')},
+ note:{n:['Autre remarque','Anything else'],i:'pen',get:()=>null,tx:v=>esc(v),ini:v=>({v:v||''}),ed:D=>`<div class="fld"><label for="ct-v">${t('Votre remarque pour Torréo (non publiée)','Your note to Torréo (not published)')}</label><textarea id="ct-v" class="fi" data-ct="v" maxlength="600">${esc(D.v)}</textarea></div>`,out:D=>D.v.trim().length>2?D.v.trim():bad(t('Écrivez votre remarque','Write your note'))},
+ coffee:{n:['Café','Coffee'],i:'bean',tx:cfTx,ini:v=>cfIni(v),ed:D=>cfEd(D),out:D=>cfOut(D)},
+ coffee_add:{n:['Café à ajouter','Coffee to add'],i:'bean',get:()=>null,tx:cfTx,ini:v=>cfIni(v),ed:D=>cfEd(D),out:D=>cfOut(D)},
+ place:{n:['Nouvelle adresse','New place'],i:'pin',tx:v=>dj(`<b>${esc(v.name)}</b>`,esc(v.addr),KIND[v.kind]&&L(KIND[v.kind]),v.link&&linkTx(v.link))}
+};
+['menu','site'].forEach(k=>Object.assign(FD[k],{ini:v=>({v:v||''}),ed:D=>inp('v',t('Adresse web','Web address'),D.v,'type="url" inputmode="url" autocapitalize="off" maxlength="300" placeholder="https://"'),out:D=>{let x=D.v.trim();if(x&&!/^https?:/i.test(x))x='https://'+x;return webOk(x)?x:bad(t('Vérifiez l’adresse web','Check the web address'))}}));
+function cfIni(v){v=v||{};return {name:v.name||'',price:numOut(v.price),grams:v.grams||'',origin:v.origin||'',process:v.process||'',variety:v.variety||'',use:v.use||'',notes:(v.notes||[]).join(', ')}}
+const cfEd=D=>inp('name',t('Nom du café','Coffee name'),D.name,'maxlength="80"')+`<div class="fi2">${inp('price',t('Prix (€)','Price (€)'),D.price,'inputmode="decimal" maxlength="7"')}${inp('grams',t('Poids du sachet (g)','Bag weight (g)'),D.grams,'inputmode="numeric" maxlength="4" placeholder="250"')}${inp('origin',t('Origine','Origin'),D.origin,`maxlength="40" placeholder="${t('Éthiopie','Ethiopia')}"`)}${inp('process','Process',D.process,`maxlength="40" placeholder="${t('Lavé','Washed')}"`)}${inp('variety',t('Variété','Variety'),D.variety,'maxlength="60"')}<div class="fld"><label for="ct-use">${t('Méthode','Method')}</label><select id="ct-use" class="fi" data-ct="use">${[['',t('Je ne sais pas','Not sure')],['Filtre',useN('Filtre')],['Espresso','Espresso'],['Omni',t('Les deux','Both')]].map(o=>`<option value="${o[0]}"${D.use===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div></div>`+inp('notes',t('Arômes, séparés par des virgules','Flavours, separated by commas'),D.notes,'maxlength="160"');
+function cfOut(D){
+ const o={name:D.name.trim()};if(o.name.length<2)bad(t('Indiquez au moins le nom du café','Enter at least the coffee name'));
+ if(String(D.price).trim()){o.price=numIn(D.price);if(!CFK.price(o.price))bad(t('Vérifiez le prix','Check the price'))}
+ if(String(D.grams).trim()){o.grams=Math.round(numIn(D.grams));if(!CFK.grams(o.grams))bad(t('Vérifiez le poids du sachet','Check the bag weight'))}
+ ['origin','process','variety','use'].forEach(k=>{const v=String(D[k]).trim();if(v)o[k]=v});
+ const n=D.notes.split(/[,;·]/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,6);if(n.length)o.notes=n;
+ return cfPick(o);
+}
+const cfOf=c=>cfPick({name:c.name,price:c.price||null,grams:c.gu?null:c.g,origin:c.co,process:c.proc,variety:c.var,use:c.uu?null:c.use,notes:c.notes.slice()});
+/* seulement ce qui change ; vider une case n'efface rien */
+const cfDiff=(a,b)=>{const o={};Object.keys(b).forEach(k=>{if(JSON.stringify(a[k])!==JSON.stringify(b[k]))o[k]=b[k]});return o};
+
+/* ---------- envoi ---------- */
+contribute=async function(rows){
+ if(!ONLINE)return offline();
+ rows=(Array.isArray(rows)?rows:[rows]).map(r=>({kind:r.kind,shop_id:r.shop_id,coffee_id:r.coffee_id||null,payload:r.payload||{},batch:r.batch||null,client_id:CID(),user_id:SBUSER?SBUSER.id:null}));
+ const lim=x=>/rate_limited/.test(x)?t('Merci, cela fait beaucoup pour aujourd’hui : revenez demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant','Couldn’t send right now');
+ try{
+  if(SBUSER&&SBC){const {error}=await SBC.from('contributions').insert(rows);if(error){toast(lim(error.message||''));return false}MY=null;return true}
+  const r=await fetch(SB.u+'/rest/v1/contributions',{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows)});
+  if(!r.ok){toast(lim(await r.text()));return false}
+  return true;
+ }catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return false}
+};
+
+/* ---------- fenêtre « confirmer ou corriger » ---------- */
+let CT=null;
+const ctN=()=>CT?Object.keys(CT.m).length:0;
+const ctCur=k=>{if(k.startsWith('c:')){const c=byId(k.slice(2));return c?cfOf(c):null}if(k.startsWith('new:'))return null;return FD[k].get(shop(CT.id))};
+const ctF=k=>k.startsWith('c:')?'coffee':k.startsWith('new:')?'coffee_add':k;
+function ctRow(k){
+ const f=FD[ctF(k)],m=CT.m[k],cur=ctCur(k),op=CT.ed===k,isC=k.startsWith('c:'),v=m&&m.op==='set'?(isC?Object.assign({},cur,m.v):m.v):cur,has=cur!=null&&cur!=='',ti=isC?esc(cur?cur.name:''):k.startsWith('new:')?t('Nouveau café','New coffee'):L(f.n);
+ const st=m?m.op==='ok'?['ok',t('Confirmé','Confirmed')]:m.op==='out'?['no',t('Épuisé','Sold out')]:['ed',k==='closed'?t('Signalé','Reported'):has?t('Corrigé','Corrected'):t('Ajouté','Added')]:null;
+ let tx=v!=null&&v!==''?(isC?cfTx(Object.assign({},v,{name:''})):f.tx(v)):'';if(k==='closed')tx=t('Le lieu a fermé pour de bon','The place has closed for good');
+ const act=op?'':m?`<button class="ctu" data-a="ctundo" data-id="${esc(k)}">${t('Annuler','Undo')}</button>`:k==='closed'?`<button data-a="ctshutdown">${t('Signaler','Report')}</button>`:!has?`<button data-a="cted" data-id="${esc(k)}">${ic(I.plus,16,2.4)} ${k==='note'?t('Écrire','Write'):t('Ajouter','Add')}</button>`:`<button class="y" data-a="ctok" data-id="${esc(k)}">${ic(I.check,16,2.6)} ${isC?t('Il y est','It’s there'):'Exact'}</button>${isC?`<button class="n" data-a="ctout" data-id="${esc(k)}">${t('Épuisé','Sold out')}</button>`:''}<button data-a="cted" data-id="${esc(k)}">${ic(I.pen,16)} ${t('Corriger','Correct')}</button>`;
+ return `<div class="ctr${m?' '+st[0]:''}${op?' op':''}" data-id="${esc(k)}"><div class="cth3"><span class="cti">${ic(I[f.i]||I.info,18)}</span><div><b>${ti}</b>${st?`<em>${st[1]}</em>`:''}${tx&&!op?`<div class="ctv">${tx}</div>`:''}</div></div>${op?`<div class="cte">${f.ed(CT.d)}<div class="ctb"><button class="btn sec2" data-a="ctno">${t('Annuler','Cancel')}</button><button class="btn pri" data-a="ctyes">${t('Valider','Done')}</button></div></div>`:`<div class="cta">${act}</div>`}</div>`;
+}
+function ctSheet(){
+ const s=shop(CT.id),cs=CT.cf,lim=CT.all?1e3:6,g=(ti,a)=>`<section class="ctg"><h3>${ti}</h3>${a.join('')}</section>`,dk=LENS.drink.f(s),nw=Object.keys(CT.m).concat(CT.ed||[]).filter((k,i,a)=>k.startsWith('new:')&&a.indexOf(k)===i),n=ctN();
+ return {t:t('Confirmer ou corriger','Confirm or correct'),s:esc(s.name),b:`<p class="sub" style="margin:0">${t('Une seule information suffit. Torréo vérifie chaque envoi avant de le publier.','A single detail is enough. Torréo checks everything before publishing it.')}</p>
+${g(t('Sur place','On site'),['hours'].concat(dk?['drinks','menu']:[],'svc').map(ctRow))}
+${g(t('Cafés en grains','Whole beans'),cs.slice(0,lim).map(c=>ctRow('c:'+c)).concat(cs.length>lim?[`<button class="lnk" data-a="ctall">${t('Voir les','See all')} ${cs.length} ${t('cafés','coffees')}</button>`]:[],nw.map(ctRow),`<button class="ctadd" data-a="ctnew">${ic(I.plus,18)} ${t('Ajouter un café vu en rayon','Add a coffee seen on the shelf')}</button>`))}
+${g(t('Contact','Contact'),['phone','site','social'].map(ctRow))}
+${g(t('L’adresse','The place'),['name','addr','kind','closed','note'].map(ctRow))}`,f:`<button class="btn pri" data-a="ctsend" style="flex:1"${n||CT.ed?'':' disabled'}>${n?t('Envoyer','Send')+' ('+n+')':t('Envoyer','Send')}</button>`};
+}
+function ctOpen(id,k){const cs=all().filter(c=>c.s===id&&(inRayon(c)||'c:'+c.id===k)).map(c=>c.id);if(k&&k.startsWith('c:')){const i=cs.indexOf(k.slice(2));if(i>0)cs.unshift(cs.splice(i,1)[0])}CT={id,m:{},ed:null,d:null,cf:cs,all:false,n:0};if(k)ctEdit(k);openSheet('ct',id);if(k)ctSee(k)}
+function ctEdit(k){const m=CT.m[k],cur=ctCur(k);CT.ed=k;CT.d=FD[ctF(k)].ini(m&&m.op==='set'?(k.startsWith('c:')?Object.assign({},cur,m.v):m.v):cur)}
+function ctSee(k,foc){const e=$(`#sheet .ctr[data-id="${CSS.escape(k)}"]`);if(!e)return;e.scrollIntoView({block:'nearest',behavior:CALM()?'auto':'smooth'});if(foc){const i=e.querySelector('input:not([type=time]),textarea');if(i)i.focus({preventScroll:true})}}
+/* valide l'éditeur ouvert ; faux s'il reste une erreur */
+function ctCommit(){
+ if(!CT.ed)return true;const k=CT.ed,f=FD[ctF(k)],cur=ctCur(k);let v;
+ try{v=f.out(CT.d)}catch(e){if(!(e instanceof Bad))throw e;toast(e.message);return false}
+ if(k.startsWith('c:')){v=cfDiff(cur,v);if(!Object.keys(v).length)v=null}
+ else if(JSON.stringify(v)===JSON.stringify(cur))v=null;
+ CT.ed=CT.d=null;if(v===null)CT.m[k]={op:'ok'};else CT.m[k]={op:'set',v};
+ return true;
+}
+/* un champ de formulaire data-ct="a.0.b" écrit dans le brouillon ouvert */
+document.addEventListener('input',e=>{
+ const p=e.target.dataset&&e.target.dataset.ct;
+ if(p){const D=sheet&&sheet.k==='modfix'?MD.d:CT&&CT.d;if(!D)return;const a=p.split('.'),l=a.pop();let o=D;for(const x of a)o=o[x];o[l]=e.target.value;return}
+ if(e.target.id==='av-b'&&AV){AV.body=e.target.value;$('#av-c').textContent=AV.body.length+'/1500'}
+ if(e.target.id==='av-n'&&AV)AV.au=e.target.value;
+});
+document.addEventListener('change',e=>{
+ if(!AV)return;const i=e.target.id;
+ if(i==='av-m')AV.mo=e.target.value;if(i==='av-k')AV.ok=e.target.checked;
+ if(i==='av-f'){avAdd([...e.target.files]);e.target.value=''}
+});
+const edD=()=>sheet&&sheet.k==='modfix'?MD.d:CT.d;
+
+/* ---------- avis et photos : lecture ---------- */
+const RV={};let MY=null,MYP=null;
+const phU=p=>SB.u+'/storage/v1/object/public/photos/'+String(p).split('/').map(encodeURIComponent).join('/');
+async function rvLoad(id){
+ if(!ONLINE||RV[id])return;RV[id]={r:[],p:[],n:0};
+ const g=async q=>{const r=await fetch(SB.u+'/rest/v1/'+q,{headers:{apikey:SB.k}});if(!r.ok)throw r.status;return r.json()},q=encodeURIComponent('eq.'+id);
+ try{const [r,p]=await Promise.all([g('reviews?shop_id='+q+'&select=id,rating,body,author,visited,edited,published_at,updated_at&order=published_at.desc&limit=200'),g('shop_photos?shop_id='+q+'&select=id,author,public_path,w,h,published_at&order=published_at.desc&limit=60')]);RV[id]={r,p,n:3};if((r.length||p.length)&&cur().r==='shop'&&cur().id===id)render()}catch(e){delete RV[id];RV[id]={r:[],p:[],n:0,ko:Date.now()}}
+}
+function myLoad(f){if(!SBUSER||!SBC)return Promise.resolve(null);if(MY&&!f)return Promise.resolve(MY);if(MYP)return MYP;MYP=SBC.rpc('my_contributions').then(({data,error})=>{MYP=null;if(error||!data)return null;MY=data;return MY},()=>{MYP=null;return null});return MYP}
+const myRev=id=>MY&&MY.reviews.find(x=>x.shop_id===id);
+const n10=x=>String(Math.round(x*10)/10).replace('.',en()?'.':',');
+const RW=['',['À éviter','Avoid'],['À éviter','Avoid'],['Décevant','Disappointing'],['Décevant','Disappointing'],['Correct','Fair'],['Correct','Fair'],['Bon','Good'],['Très bon','Very good'],['Excellent','Excellent'],['Exceptionnel','Exceptional']];
+function avisW(s){
+ if(!s.live||!ONLINE)return '';
+ const d=RV[s.id]||{r:[],p:[],n:0},n=d.r.length,m=myRev(s.id),lim=d.all?200:d.n||3;if(!RV[s.id])setTimeout(()=>rvLoad(s.id),0);
+ if(SBUSER&&!MY&&!MYP)myLoad().then(x=>{if(x&&cur().id===s.id&&myRev(s.id))render()});
+ const avg=n?d.r.reduce((a,x)=>a+x.rating,0)/n:0;
+ return `${d.p.length?`<section class="sec">${secH(t('Photos des visiteurs','Visitor photos'))}<div class="hs">${d.p.map((p,i)=>`<button class="vph" data-a="vph" data-id="${esc(s.id)}" data-v="${i}" aria-label="${t('Agrandir la photo de','Enlarge the photo by')} ${esc(p.author)}"><img src="${esc(phU(p.public_path))}" alt="" loading="lazy" decoding="async" width="${+p.w}" height="${+p.h}"></button>`).join('')}</div></section>`:''}
+<section class="sec avs">${secH(t('Avis','Reviews')+(n?` (${n})`:''))}${n?`<div class="card avh"><div class="avn"><b>${n10(avg)}</b><span>/10</span></div><div class="avd" aria-hidden="true">${[[9,10],[7,8],[5,6],[1,4]].map(b=>{const k=d.r.filter(x=>x.rating>=b[0]&&x.rating<=b[1]).length;return `<div><span>${b[0]}–${b[1]}</span><i><b style="width:${k/n*100}%"></b></i></div>`}).join('')}</div></div>`:''}
+${m&&m.status!=='accepted'?`<div class="card avr mine"><div class="avt"><span class="avb">${+m.rating}</span><div><b>${t('Votre avis','Your review')}</b><small>${m.status==='rejected'?t('Non publié','Not published')+(m.review_note?t(' : ',': ')+esc(m.review_note):''):t('En cours de vérification','Being checked')}</small></div></div></div>`:''}
+${d.r.slice(0,lim).map(r=>`<article class="card avr"><div class="avt"><span class="avb">${+r.rating}</span><div><b>${esc(r.author)}</b><small>${dj(t('Visite : ','Visited ')+moF(r.visited),t('publié le ','published ')+dF(r.published_at),r.edited&&t('modifié le ','edited ')+dF(r.updated_at))}</small></div></div>${r.body?`<p>${esc(r.body)}</p>`:''}</article>`).join('')}
+${n>lim?`<button class="btn sec2" data-a="avall" data-id="${esc(s.id)}" style="width:100%">${t('Voir tous les avis','See all reviews')}</button>`:''}
+<button class="tbtn" data-a="avis" data-id="${esc(s.id)}" style="width:100%;margin:0"><span class="ti ta">${art('drink',58)}</span><span class="tt"><b>${m?t('Modifier mon avis','Edit my review'):n?t('Donner mon avis','Write a review'):t('Donner le premier avis','Write the first review')}</b><small>${t('Une note sur 10, un commentaire, des photos','A score out of 10, a comment, photos')}</small></span></button>
+${n||d.p.length?`<p class="sub avl">${t('Avis relus avant publication, du plus récent au plus ancien, sans contrepartie.','Reviews are checked before publishing, newest first, with nothing given in return.')} <button class="lnk" data-a="go" data-v="legal">${t('En savoir plus','Learn more')}</button> <a class="lnk" href="mailto:${LMAIL}?subject=${encodeURIComponent(t('Signaler un avis ou une photo : ','Report a review or photo: ')+s.name)}">${t('Signaler un contenu','Report content')}</a></p>`:''}</section>`;
+}
+const contribW=s=>s.live?`<button class="card blk ctc" data-a="ct" data-id="${esc(s.id)}"><span class="cti">${ic(I.shield,22)}</span><span><b>${t('Ces informations sont-elles exactes ?','Is this information right?')}</b><small>${s.okAt?t('Dernière vérification par un visiteur : ','Last checked by a visitor: ')+dF(s.okAt)+'.':t('Confirmez ou corrigez les horaires, les cafés, les prix ou les services.','Confirm or correct the hours, coffees, prices or services.')}</small></span>${ic(I.chev,18)}</button>`:'';
+
+/* ---------- avis et photos : écriture ---------- */
+let AV=null,NEXT=null;
+const PMAX=4,phOld=id=>MY?MY.photos.filter(p=>p.shop_id===id&&p.status!=='rejected').length:0;
+function avSheet(){
+ const s=shop(AV.id),now=new Date,ms=Array.from({length:13},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return [d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01',d]});
+ if(AV.done)return {t:t('Merci !','Thank you!'),b:`<div class="avok">${art('drink',116)}<p>${t(`Votre contribution sur ${esc(s.name)} est bien arrivée. Elle sera relue, puis publiée.`,`Your contribution about ${esc(s.name)} has arrived. It will be checked, then published.`)}</p></div>`,f:`<button class="btn sec2" data-a="envois">${t('Mes contributions','My contributions')}</button><button class="btn pri" data-a="close" style="flex:1">${t('Terminé','Done')}</button>`};
+ return {t:t('Votre avis','Your review'),s:esc(s.name),b:`<div class="fld"><span class="lb" id="av-l">${t('Votre note sur 10','Your score out of 10')}</span><div class="avg" role="group" aria-labelledby="av-l">${Array.from({length:10},(_,i)=>`<button data-a="avn" data-v="${i+1}" class="${i<AV.r?'on':''}" aria-pressed="${AV.r===i+1}" aria-label="${i+1}/10">${i+1}</button>`).join('')}</div><div class="avw">${AV.r?`<b>${AV.r}/10</b> ${L(RW[AV.r])}`:t('Touchez un chiffre','Tap a number')}</div></div>
+<div class="fld"><label for="av-b">${t('Votre commentaire (facultatif)','Your comment (optional)')}</label><textarea id="av-b" class="fi" maxlength="1500" placeholder="${t('Ce que vous avez bu, l’accueil, l’ambiance…','What you drank, the welcome, the mood…')}">${esc(AV.body)}</textarea><small class="sub" id="av-c" style="text-align:right">${AV.body.length}/1500</small></div>
+<div class="fld"><span class="lb">${t('Vos photos (facultatif)','Your photos (optional)')}</span><div class="avp">${AV.ph.map((p,i)=>`<span class="avpi" data-id="${p.id}"><img src="${p.u}" alt="${t('Photo','Photo')} ${i+1}"><button data-a="avpx" data-v="${i}" aria-label="${t('Retirer cette photo','Remove this photo')}">${ic(I.close,15,2.6)}</button></span>`).join('')}${AV.ph.length<PMAX?`<label class="avpa"><input id="av-f" type="file" accept="image/*" multiple>${ic(I.cam,24)}<span>${t('Ajouter','Add')}</span></label>`:''}</div><small class="sub">${t(`${PMAX} photos au plus. Évitez les visages reconnaissables.`,`Up to ${PMAX} photos. Avoid recognisable faces.`)}</small>${AV.ph.length?`<label class="avk"><input type="checkbox" id="av-k"${AV.ok?' checked':''}><span>${t('J’ai pris ces photos et j’autorise Torréo à les publier.','I took these photos and allow Torréo to publish them.')}</span></label>`:''}</div>
+<div class="fi2"><div class="fld"><label for="av-m">${t('Mois de la visite','Month of the visit')}</label><select id="av-m" class="fi">${ms.map(m=>`<option value="${m[0]}"${AV.mo===m[0]?' selected':''}>${m[1].toLocaleDateString(en()?'en-GB':'fr-FR',{month:'long',year:'numeric'})}</option>`).join('')}</select></div><div class="fld"><label for="av-n">${t('Nom affiché','Displayed name')}</label><input id="av-n" class="fi" maxlength="40" autocomplete="nickname" value="${esc(AV.au)}" placeholder="${t('Prénom ou pseudo','First name or nickname')}"></div></div>
+<p class="sub" style="margin:0;font-size:12.5px">${AV.old?t('Votre avis modifié sera relu avant d’être publié de nouveau.','Your edited review will be checked before it is published again.'):t('Tout est relu avant publication. Votre adresse e-mail n’est jamais affichée.','Everything is checked before publishing. Your e-mail address is never shown.')}</p>`,f:`<button class="btn pri" data-a="avsend" style="flex:1"${AV.busy?' disabled':''}>${AV.busy?t('Envoi…','Sending…'):t('Envoyer','Send')}</button>`};
+}
+/* photo réduite et réenregistrée : la position et les autres données cachées du fichier disparaissent */
+async function shrink(b,max=1600,q=.84){
+ let im,off=()=>{};
+ try{im=await createImageBitmap(b,{imageOrientation:'from-image'})}catch(e){const u=URL.createObjectURL(b);off=()=>URL.revokeObjectURL(u);im=new Image;im.src=u;try{await im.decode()}catch(x){off();throw x}}
+ const W=im.width||im.naturalWidth,H=im.height||im.naturalHeight,k=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);off();
+ const o=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!o)throw new Error('toBlob');return {b:o,w:c.width,h:c.height};
+}
+async function avAdd(fs){
+ const A0=AV;if(fs.length>PMAX-AV.ph.length)toast(t(`${PMAX} photos au plus`,`Up to ${PMAX} photos`));
+ for(const f of fs.slice(0,PMAX-AV.ph.length)){try{const p=await shrink(f);if(AV!==A0)return;AV.ph.push(Object.assign(p,{id:uid4(),u:URL.createObjectURL(p.b)}))}catch(e){toast(t('Cette photo ne peut pas être lue','This photo can’t be read'))}}
+ if(sheet&&sheet.k==='avis')renderSheet();
+}
+async function avOpen(id){
+ try{await sb()}catch(e){toast(t('Pas de connexion : réessayez plus tard','No connection: try again later'));return}
+ if(!SBUSER){NEXT=id;A.compte();return}
+ await myLoad();const o=myRev(id),v=(S.vis||{})[id],n=new Date;let au='';try{au=localStorage.getItem('torreo.nom')||''}catch(e){}
+ if(AV)AV.ph.forEach(p=>URL.revokeObjectURL(p.u));
+ AV={id,old:!!o,r:o?o.rating:0,body:o?o.body:'',au:o?o.author:au,mo:o?String(o.visited).slice(0,8)+'01':n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',ph:[],ok:false};
+ openSheet('avis',id);
+}
+async function avSend(){
+ const a=AV,o=myRev(a.id),chg=!o||o.rating!==a.r||o.body!==a.body.trim()||o.author!==a.au.trim()||String(o.visited).slice(0,8)!==a.mo.slice(0,8);
+ const au=a.au.trim();
+ if(!a.r&&(a.body.trim()||!a.ph.length)){toast(t('Donnez une note sur 10','Give a score out of 10'));return}
+ if(au.length<2){toast(t('Indiquez le nom à afficher','Enter the name to display'));$('#av-n')?.focus();return}
+ if(a.ph.length&&!a.ok){toast(t('Cochez la case d’autorisation des photos','Tick the photo permission box'));return}
+ if(!chg&&!a.ph.length){toast(t('Aucun changement à envoyer','Nothing to send'));return}
+ a.busy=true;renderSheet();
+ const ko=x=>{a.busy=false;renderSheet();toast(/rate_limited/.test(x||'')?t('Merci, cela fait beaucoup pour aujourd’hui : revenez demain','Thanks, that’s plenty for today: come back tomorrow'):t('Envoi impossible pour l’instant : rien n’est perdu, réessayez','Couldn’t send right now: nothing is lost, try again'))};
+ try{
+  try{localStorage.setItem('torreo.nom',au)}catch(e){}
+  while(a.ph.length){
+   const p=a.ph[0],path=SBUSER.id+'/'+p.id+'.jpg',st=SBC.storage.from('depot');
+   if(!p.up){const {error}=await st.upload(path,p.b,{contentType:'image/jpeg'});if(error&&!/exist|duplicate/i.test(error.message||''))return ko(error.message);p.up=1}
+   const {error}=await SBC.rpc('submit_photo',{p_shop:a.id,p_path:path,p_author:au,p_w:p.w,p_h:p.h});if(error&&error.code!=='23505')return ko(error.message);
+   URL.revokeObjectURL(p.u);a.ph.shift();
+  }
+  if(a.r&&chg){const {error}=await SBC.rpc('submit_review',{p_shop:a.id,p_rating:a.r,p_body:a.body.trim(),p_author:au,p_visited:a.mo});if(error)return ko(error.message)}
+ }catch(e){return ko()}
+ a.busy=false;a.done=true;await myLoad(true);delete RV[a.id];modPing();render();
+ if(sheet&&sheet.k==='avis'&&AV===a){openSheet('avis',a.id);beansOut($('#sheet .avok .art'),9)}
+}
+
+/* ---------- mes contributions ---------- */
+const stP=x=>`<span class="pill ${x==='accepted'?'p-new':x==='rejected'?'p-low':'p-dec'}">${x==='accepted'?t('Publié','Published'):x==='rejected'?t('Refusé','Declined'):t('En vérification','Being checked')}</span>`;
+const shN=id=>{const s=SHOPS.find(x=>x.id===id);return s?s.name:id==='nouvelle-adresse'?t('Nouvelle adresse','New place'):id};
+V.envois=()=>{
+ const h=back(t('Mes contributions','My contributions'));
+ if(!SBUSER)return h+`<div class="empty">${art('drink',104)}<h3>${t('Connectez-vous pour les retrouver','Sign in to find them')}</h3><button class="btn pri" data-a="compte">${t('Se connecter','Sign in')}</button></div>`;
+ if(!MY){myLoad().then(x=>{if(cur().r==='envois'&&x)render()});return h+`<div class="pad" style="display:grid;gap:10px;padding-top:12px">${'<span class="sk" style="height:84px"></span>'.repeat(3)}</div>`}
+ const why=x=>x.status==='rejected'&&x.review_note?`<div class="sub">${t('Motif : ','Reason: ')}${esc(x.review_note)}</div>`:'',row=(x,ti,b,k)=>`<div class="card enr"><div class="enh"><div><b>${esc(shN(x.shop_id))}</b><small>${dj(ti,dF(x.at))}</small></div>${stP(x.status)}</div>${b}${why(x)}${k?`<button class="lnk" data-a="envdel" data-v="${k}" data-id="${esc(x.id)}">${t('Supprimer','Delete')}</button>`:''}</div>`;
+ const A1=MY.reviews.map(x=>row(x,t('Avis','Review'),`<div class="ctv"><b>${+x.rating}/10</b>${x.body?' · '+esc(x.body):''}</div>`,'r')),A2=MY.photos.map(x=>row(x,t('Photo','Photo'),x.public_path?`<img class="enp" src="${esc(phU(x.public_path))}" alt="" loading="lazy">`:'','p')),A3=MY.edits.map(x=>{const n=modN(x);return row(x,L(n.f.n),n.op==='confirm'?`<div class="ctv">${t('Information confirmée','Information confirmed')}</div>`:`<div class="ctv">${n.v!=null?n.f.tx(n.v):esc(n.text||'')}</div>`)});
+ const all3=A1.concat(A2,A3);
+ return h+`<div class="pad" style="display:grid;gap:10px;padding-top:12px">${all3.join('')||`<div class="empty">${art('drink',104)}<h3>${t('Rien pour l’instant','Nothing yet')}</h3><span>${t('Vos avis, vos photos et vos corrections apparaîtront ici.','Your reviews, photos and corrections will show here.')}</span></div>`}</div><div style="height:40px"></div>`;
+};
+async function rmFiles(b,p){p=p.filter(Boolean);if(!p.length)return;const {error}=await SBC.storage.from(b).remove(p);if(error)throw error}
+/* avant la suppression du compte : ses fichiers partent aussi */
+async function wipePhotos(){const m=await myLoad(true);if(!m)throw new Error('my_contributions');await rmFiles('depot',m.photos.filter(p=>p.status!=='accepted').map(p=>p.path));await rmFiles('photos',m.photos.map(p=>p.public_path))}
+
+/* ---------- espace de contrôle, réservé à l'éditeur ---------- */
+let MD={tab:'todo',l:null,fix:{},ko:false,busy:new Set,d:null,no:null};const MB={};
+async function modPing(){if(!SBC||!SBUSER){MODN=null;return}try{const {data,error}=await SBC.rpc('mod_count');const o=MODN;MODN=error||data==null?null:data;if(o!==MODN&&LIVE&&!typing())render()}catch(e){}}
+async function modLoad(){MD.ko=false;try{const {data,error}=await SBC.rpc('mod_list',{p_done:MD.tab==='done'});if(error)throw error;MD.l=data}catch(e){MD.l=null;MD.ko=true}if(cur().r==='modo')render()}
+/* une ligne de la base, anciens envois compris, ramenée à {field, op, v, was, cid, text} */
+function modN(x){
+ const p=x.payload||{},o={field:p.field,op:x.kind==='confirm'?'confirm':'set',v:p.value,was:p.was,cid:x.coffee_id,text:''};
+ if(x.kind==='coffee_seen'){o.field='coffee_add';o.v=cfPick(Object.assign({},p,{notes:String(p.notes||'').split(/[,;·]/).map(s=>s.trim()).filter(Boolean).slice(0,6)}))}
+ else if(x.kind==='in_stock'){o.field='coffee';o.op='confirm'}
+ else if(x.kind==='out_of_stock'){o.field='coffee';o.v={stock:'out'}}
+ else if(x.kind==='hours'){o.field='hours';o.v=null;o.text=String(p.text||'')}
+ else if(x.kind==='other'){if(p.type==='menu'){o.field='drinks';o.v=drinksIn(p);o.text=String(p.link||'')}else if(p.type==='place'){o.field='place';o.v={name:String(p.name||''),addr:String(p.addr||''),kind:p.kind,link:String(p.link||'')}}}
+ if(!FD[o.field]){o.text=o.text||JSON.stringify(p).slice(0,400);o.field='note';o.v=null}
+ if(MD.fix[x.id]!==undefined){o.v=MD.fix[x.id];o.fixed=true}
+ o.f=FD[o.field];return o;
+}
+const modOk=n=>n.op==='confirm'||n.v!=null;
+const modW=x=>x.account?t('Avec un compte','With an account'):t('Sans compte','No account');
+const mBt=(a,k,id,la,i,c='',x='')=>`<button class="${c}" data-a="${a}" data-v="${k}" data-id="${esc(id)}"${MD.busy.has(k+id)?' disabled':''}${x}>${i?ic(I[i],17,2.3)+' ':''}${la}</button>`;
+function modEd(x){
+ const n=modN(x),co=n.cid?byId(n.cid):null,done=MD.tab==='done',isC=n.field==='coffee',ti=isC?esc(co?cName(co):n.cid||''):'';
+ const was=n.op==='set'&&n.was!=null&&n.was!==''?`<div class="mdw"><small>${t('Avant','Before')}</small><div>${n.f.tx(n.was)}</div></div>`:'';
+ const val=n.op==='confirm'?`<div class="ctv">${isC?t('Vu en rayon','Seen on the shelf'):t('Confirme ce qui est affiché','Confirms what is shown')}${!isC&&n.v!=null?' : '+n.f.tx(n.v):''}</div>`:`${was}<div class="mdw new"><small>${n.fixed?t('Votre version','Your version'):was?t('Après','After'):t('Proposé','Suggested')}</small><div>${n.v!=null?n.f.tx(n.v):`« ${esc(n.text)} »`}</div></div>`;
+ const id=String(x.id);
+ return `<div class="mdl" data-id="${id}"><div class="mdt"><b>${L(n.f.n)}</b>${ti?` <span>${ti}</span>`:''}</div>${val}${n.text&&n.v!=null?`<div class="sub">${linkTx(n.text)}</div>`:''}${x.review_note?`<div class="sub">${t('Motif : ','Reason: ')}${esc(x.review_note)}</div>`:''}
+<div class="cta">${done?`${stP(x.status)}${mBt('modback','e',id,t('Remettre à vérifier','Back to check'),'')}`:`${modOk(n)||n.field==='note'?mBt('modyes','e',id,n.field==='note'?t('Lu','Read'):n.op==='confirm'?t('Valider','Approve'):t('Accepter','Accept'),'check','y'):''}${n.op==='set'&&n.f.ed&&n.field!=='note'?mBt('modfix','e',id,t('Retoucher','Adjust'),'pen'):''}${n.field==='note'?'':mBt('modno','e',id,t('Refuser','Decline'),'close','n')}`}</div></div>`;
+}
+function modPh(x){
+ const id=x.id,u=MD.tab==='done'?(x.public_path?phU(x.public_path):''):(MB[id]||{}).u||'';
+ if(MD.tab!=='done'&&!MB[id]&&SBC){MB[id]={};SBC.storage.from('depot').download(x.path).then(({data,error})=>{if(error||!data){MB[id]={ko:1}}else MB[id]={b:data,u:URL.createObjectURL(data)};if(cur().r==='modo')render()})}
+ return `<div class="card mdc" data-id="${id}">${modHd(x,t('Photo de ','Photo by ')+esc(x.author))}${u?`<img class="mdp" src="${esc(u)}" alt="">`:(MB[id]||{}).ko?`<div class="sub">${t('Fichier supprimé par son auteur','File deleted by its author')}</div>`:MD.tab==='done'?'':'<span class="sk" style="height:200px"></span>'}${x.review_note?`<div class="sub">${t('Motif : ','Reason: ')}${esc(x.review_note)}</div>`:''}<div class="cta">${MD.tab==='done'?stP(x.status)+(x.status==='accepted'?mBt('modno','p',id,t('Retirer du site','Take down'),'close','n'):''):`${u?mBt('modyes','p',id,t('Publier','Publish'),'check','y'):''}${mBt('modno','p',id,t('Refuser','Decline'),'close','n')}`}</div></div>`;
+}
+const modHd=(x,l)=>{const s=SHOPS.find(z=>z.id===x.shop_id);return `<div class="mdh"><div>${s?`<button data-a="shop" data-id="${esc(s.id)}"><b>${esc(s.name)}</b></button>`:`<b>${esc(shN(x.shop_id))}</b>`}<small>${dj(s&&esc(cityOf(s)),l,ago((Date.now()-Date.parse(x.at))/3.6e6))}</small></div></div>`};
+V.modo=()=>{
+ const h=back(t('Contrôle des contributions','Contribution review'));
+ if(!SBUSER)return h+`<div class="empty">${art('drink',104)}<h3>${t('Réservé à l’éditeur du site','For the site’s publisher only')}</h3><button class="btn pri" data-a="compte">${t('Se connecter','Sign in')}</button></div>`;
+ const seg=`<div class="pad" style="padding-top:8px"><div class="seg" role="group">${[['todo',t('À vérifier','To check')+(MODN?' ('+MODN+')':'')],['done',t('Traités','Done')]].map(x=>`<button data-a="modtab" data-v="${x[0]}" aria-pressed="${MD.tab===x[0]}">${x[1]}</button>`).join('')}</div></div>`;
+ if(MD.ko)return h+`<div class="empty">${art('drink',104)}<h3>${t('Accès impossible','No access')}</h3><span>${t('Cet espace est réservé à l’éditeur, ou la connexion est coupée.','This space is for the publisher only, or you’re offline.')}</span><button class="btn pri" data-a="modtab" data-v="${MD.tab}">${t('Réessayer','Try again')}</button></div>`;
+ if(!MD.l){if(!MD.w){MD.w=1;setTimeout(()=>modLoad().then(()=>{MD.w=0}),0)}return h+seg+`<div class="pad" style="display:grid;gap:10px;padding-top:14px">${'<span class="sk" style="height:130px"></span>'.repeat(3)}</div>`}
+ const l=MD.l,done=MD.tab==='done',G=[],by={};l.edits.forEach(x=>{const k=x.batch?x.batch+x.shop_id:'i'+x.id;if(!by[k])G.push(by[k]=[]);by[k].push(x)});
+ const sec=(ti,a)=>a.length?`<section class="sec">${secH(ti+' ('+a.length+')')}<div class="mdg">${a.join('')}</div></section>`:'';
+ const cl=l.claims.map(x=>{const s=SHOPS.find(z=>z.id===x.shop_id),dom=String(x.email).split('@')[1]||'',sd=s&&siteOk(s)?(()=>{try{return new URL(s.site).hostname.replace(/^www\./,'')}catch(e){return ''}})():'';return `<div class="card mdc" data-id="c${x.id}">${modHd(x,'')}<div class="ctv">${esc(x.email)}</div><div class="sub">${sd?dom===sd?t('Même domaine que le site de l’adresse.','Same domain as the place’s website.'):t('Domaine différent du site : ','Domain differs from the website: ')+linkTx(s.site):t('Aucun site connu pour comparer.','No known website to compare with.')}</div><div class="cta">${done?`<span class="pill ${x.status==='verified'?'p-new':'p-low'}">${x.status==='verified'?t('Accès donné','Access given'):t('Refusé','Declined')}</span>${mBt('modback','c',x.id,t('Remettre à vérifier','Back to check'),'')}`:mBt('modyes','c',x.id,t('Donner l’accès','Give access'),'check','y')+mBt('modno','c',x.id,t('Refuser','Decline'),'close','n')}</div></div>`});
+ const rv=l.reviews.map(x=>`<div class="card mdc" data-id="r${x.id}">${modHd(x,esc(x.author))}<div class="avt"><span class="avb">${+x.rating}</span><div><b>${+x.rating}/10</b><small>${dj(t('Visite : ','Visited ')+moF(x.visited),x.edited&&t('avis modifié','edited review'))}</small></div></div>${x.body?`<p class="mdb">${esc(x.body)}</p>`:`<div class="sub">${t('Note sans commentaire','Score without a comment')}</div>`}${x.review_note?`<div class="sub">${t('Motif : ','Reason: ')}${esc(x.review_note)}</div>`:''}<div class="cta">${done?stP(x.status)+mBt('modback','r',x.id,t('Remettre à vérifier','Back to check'),''):mBt('modyes','r',x.id,t('Publier','Publish'),'check','y')+mBt('modno','r',x.id,t('Refuser','Decline'),'close','n')}</div></div>`);
+ const ed=G.map(g=>{const x=g[0],k=g.filter(y=>modOk(modN(y))).length;return `<div class="card mdc" data-id="g${x.id}">${modHd(x,modW(x)+(x.ok||x.ko?t(` · ${x.ok} acceptées, ${x.ko} refusées`,` · ${x.ok} accepted, ${x.ko} declined`):''))}${g.map(modEd).join('')}${!done&&k>1?`<button class="btn pri" data-a="modall" data-id="${x.id}" style="width:100%;height:46px">${t('Tout accepter','Accept all')} (${k})</button>`:''}</div>`});
+ const body=sec(t('Avis','Reviews'),rv)+sec(t('Photos','Photos'),l.photos.map(modPh))+sec(t('Fiches','Listings'),ed)+sec(t('Demandes de gestion','Management requests'),cl);
+ return h+seg+(body||`<div class="empty">${art('drink',116)}<h3>${done?t('Rien pour l’instant','Nothing yet'):t('Tout est à jour','All caught up')}</h3><span>${done?t('Vos décisions apparaîtront ici.','Your decisions will show here.'):t('Les prochains envois des visiteurs apparaîtront ici.','New visitor contributions will show here.')}</span></div>`)+'<div style="height:40px"></div>';
+};
+const NOY={r:[['Hors sujet','Off topic'],['Propos injurieux ou discriminatoires','Abusive or discriminatory language'],['Publicité ou conflit d’intérêts','Advertising or conflict of interest'],['Données personnelles d’un tiers','Someone else’s personal data'],['Ne semble pas décrire une vraie visite','Doesn’t seem to describe a real visit']],p:[['Personne reconnaissable','Recognisable person'],['Floue ou trop sombre','Blurry or too dark'],['Hors sujet','Off topic'],['Semble venir d’un autre site','Seems to come from another website']],e:[['Impossible à vérifier','Can’t be verified'],['Contredit par une source officielle','Contradicted by an official source'],['Information déjà à jour','Already up to date'],['Hors sujet','Off topic']]};
+const modFind=(k,id)=>MD.l&&MD.l[{e:'edits',r:'reviews',p:'photos',c:'claims'}[k]].find(x=>String(x.id)===String(id));
+const modGone=(k,id)=>{const n={e:'edits',r:'reviews',p:'photos',c:'claims'}[k];if(MD.l)MD.l[n]=MD.l[n].filter(x=>String(x.id)!==String(id));if(MD.tab==='todo'&&MODN)MODN--;RV_drop()};
+const RV_drop=()=>Object.keys(RV).forEach(k=>delete RV[k]);
+const rpc=async(f,a)=>{const {error}=await SBC.rpc(f,a);if(error)throw error};
+/* position de la nouvelle adresse (Base Adresse Nationale) */
+async function geoOf(v){try{const r=await fetch('https://data.geopf.fr/geocodage/search?index=address&limit=1&q='+encodeURIComponent(v.addr)),j=await r.json(),f=j.features&&j.features[0];if(f&&f.properties.score>.55)return {addr:v.addr,lat:Math.round(f.geometry.coordinates[1]*1e6)/1e6,lng:Math.round(f.geometry.coordinates[0]*1e6)/1e6}}catch(e){}return null}
+async function modSet(k,id,st,note){
+ const x=modFind(k,id);if(!x||MD.busy.has(k+id))return false;MD.busy.add(k+id);if(cur().r==='modo')render();let ok=false;
+ try{
+  if(k==='r')await rpc('mod_review',{p_id:x.id,p_status:st,p_at:x.at,p_note:note||null});
+  else if(k==='c')await rpc('mod_claim',{p_id:x.id,p_status:st==='accepted'?'verified':st});
+  else if(k==='e'){
+   let up=null;const n=modN(x);
+   if(st==='accepted'&&!['place','note'].includes(n.field)){
+    let v=n.op==='confirm'?null:n.v;
+    if(n.field==='addr'&&v){v=await geoOf(v);if(!v){toast(t('Adresse introuvable sur la carte : retouchez-la avant d’accepter','Address not found on the map: adjust it before accepting'));throw null}}
+    up={field:n.field,action:n.op,coffee_id:n.cid?String(n.cid).split('@')[0]:null,value:v};
+   }
+   await rpc('mod_edit',{p_id:x.id,p_status:st,p_update:up,p_note:note||null});if(st==='pending')delete MD.fix[x.id];
+  }else if(k==='p'){
+   if(st==='accepted'){
+    /* on publie exactement l'image affichée, réenregistrée sans données cachées */
+    const p=await shrink(MB[id].b),path=String(x.shop_id).replace(/[^\w-]/g,'_')+'/'+uid4()+'.jpg',{error}=await SBC.storage.from('photos').upload(path,p.b,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+    try{await rpc('mod_photo',{p_id:id,p_status:'accepted',p_public_path:path})}catch(e){rmFiles('photos',[path]).catch(()=>{});throw e}
+    rmFiles('depot',[x.path]).catch(()=>{});
+   }else{if(x.public_path)await rmFiles('photos',[x.public_path]);await rpc('mod_photo',{p_id:id,p_status:'rejected',p_note:note||null});if(!x.public_path)rmFiles('depot',[x.path]).catch(()=>{})}
+  }
+  modGone(k,id);ok=true;
+ }catch(e){if(e)toast(/not_found/.test(e.message||'')?t('Modifié entre-temps : la liste est rechargée','Changed in the meantime: the list is reloading'):t('Action impossible pour l’instant','Couldn’t do that right now'));if(e&&/not_found/.test(e.message||''))MD.l=null}
+ MD.busy.delete(k+id);if(cur().r==='modo')render();return ok;
+}
+
+/* ---------- branchements ---------- */
+{const o=sheetHTML;sheetHTML=function(k,id){
+ if(k==='ct'&&CT)return ctSheet();if(k==='avis'&&AV)return avSheet();
+ if(k==='vph'){const d=RV[id],p=d&&d.p[sheet.i||0];if(!p)return {t:'',b:''};return {t:t('Photo de ','Photo by ')+esc(p.author),s:dF(p.published_at),b:`<img class="vphx" src="${esc(phU(p.public_path))}" alt="" width="${+p.w}" height="${+p.h}">`,f:d.p.length>1?`<button class="btn sec2" data-a="vphn" data-v="-1" style="flex:1">${t('Précédente','Previous')}</button><button class="btn sec2" data-a="vphn" data-v="1" style="flex:1">${t('Suivante','Next')}</button>`:''}}
+ if(k==='modfix'){const n=modN(modFind('e',id));return {t:t('Retoucher avant d’accepter','Adjust before accepting'),s:L(n.f.n),b:(n.text?`<div class="sub">« ${esc(n.text)} »</div>`:'')+`<div class="cte">${n.f.ed(MD.d)}</div>`,f:`<button class="btn pri" data-a="modfixok" data-id="${esc(id)}" style="flex:1">${t('Enregistrer','Save')}</button>`}}
+ if(k==='modno'&&MD.no){const c=MD.no.k==='c'?[]:NOY[MD.no.k];return {t:MD.no.k==='p'&&MD.tab==='done'?t('Retirer cette photo ?','Take this photo down?'):t('Refuser','Decline'),b:`<p class="sub" style="margin:0">${t('Le motif est visible par son auteur dans « Mes contributions ».','The author sees the reason in “My contributions”.')}</p><div class="chips">${c.map((x,i)=>`<button class="chip" data-a="modwhy" data-v="${i}" aria-pressed="${MD.no.i===i}" style="white-space:normal;height:auto;min-height:40px;text-align:left">${L(x)}</button>`).join('')}</div>`,f:`<button class="btn sec2" data-a="close">${t('Annuler','Cancel')}</button><button class="btn rstb2" data-a="modnogo" style="flex:1"${MD.no.i==null?' disabled':''}>${t('Refuser','Decline')}</button>`}}
+ return o(k,id);
+}}
+{const o=V.profile;V.profile=a=>{const ac=accCard();return o(a).replace('</header>'+ac,()=>'</header>'+(MODN!=null?`<button class="tbtn${MODN?' new':''}" data-a="go" data-v="modo" style="max-width:720px"><span class="cti">${ic(I.shield,24)}</span><span class="tt"><b>${t('Contrôle des contributions','Contribution review')}</b><small>${MODN?pl(MODN,t('envoi','item'),'item')+' '+t('à vérifier','to check'):t('Tout est à jour','All caught up')}</small></span><span class="tg2">${t('Ouvrir','Open')}</span></button>`:'')+ac+(SBUSER?`<button class="tbtn" data-a="go" data-v="envois" style="max-width:720px"><span class="cti">${ic(I.pen,24)}</span><span class="tt"><b>${t('Mes contributions','My contributions')}</b><small>${t('Avis, photos et corrections envoyés','Reviews, photos and corrections sent')}</small></span><span class="tg2">${t('Voir','See')}</span></button>`:''))}}
+{const o=onAuth;onAuth=e=>{
+ if(e==='SIGNED_IN'&&SBUSER){modPing();const id=NEXT;NEXT=null;if(id&&ACC.sent)setTimeout(()=>avOpen(id),900)}
+ if(e==='SIGNED_OUT'){MY=null;MODN=null;MD.l=null;MD.fix={};NEXT=null}
+ if(o)o(e);
+}}
+{const o=authReturn;authReturn=async function(){await o();if(SBUSER){modPing();if(cur().r==='modo'||cur().r==='envois'){MD.l=null;render()}}}}
+{const o=A.compte;A.compte=e=>{if(e)NEXT=null;o(e)}}
+{const o=A.go;A.go=e=>{if(e.dataset.v==='modo')MD.l=null;if(e.dataset.v==='envois')MY=null;o(e)}}
+Object.assign(A,{
+ ct:e=>{if(!ONLINE)return offline();ctOpen(e.dataset.id,e.dataset.k)},
+ cted:e=>{if(CT.ed&&!ctCommit())return;ctEdit(e.dataset.id);renderSheet();ctSee(CT.ed,true)},
+ ctno:()=>{CT.ed=CT.d=null;renderSheet()},
+ ctyes:()=>{const k=CT.ed;if(ctCommit()){renderSheet();ctSee(k)}},
+ ctok:e=>{CT.m[e.dataset.id]={op:'ok'};renderSheet()},
+ ctout:e=>{CT.m[e.dataset.id]={op:'out'};renderSheet()},
+ ctundo:e=>{delete CT.m[e.dataset.id];renderSheet()},
+ ctshutdown:()=>{CT.m.closed={op:'set',v:true};renderSheet()},
+ ctall:()=>{CT.all=true;renderSheet()},
+ ctnew:()=>{if(CT.ed&&!ctCommit())return;ctEdit('new:'+(++CT.n));renderSheet();ctSee(CT.ed,true)},
+ ctcut:e=>{const d=edD().d[+e.dataset.id];if(d.r.length>1)d.r=[[d.r[0][0],d.r[d.r.length-1][1]]];else d.r.push(['','']);renderSheet()},
+ ctshut:e=>{const d=edD().d[+e.dataset.id];d.c=!d.c;renderSheet()},
+ ctcopy:()=>{const D=edD();D.d=D.d.map(()=>JSON.parse(JSON.stringify(D.d[0])));renderSheet()},
+ ctsvc:e=>{const D=edD(),k=e.dataset.v;D.v=D.v.includes(k)?D.v.replace(k,''):D.v+k;renderSheet()},
+ ctkind:e=>{edD().v=e.dataset.v;renderSheet()},
+ ctsend:async e=>{
+  if(!ctCommit())return;if(!ctN()){renderSheet();return}const b=uid4(),id=CT.id;e.disabled=true;
+  const rows=Object.entries(CT.m).map(([k,m])=>{const f=ctF(k),cu=ctCur(k),p={field:f};let was=cu;if(f==='coffee'&&m.op==='set'){was={};Object.keys(m.v).forEach(i=>{if(cu[i]!=null)was[i]=cu[i]})}
+   if(m.op==='ok'){if(f!=='coffee')p.value=cu}else{p.value=m.op==='out'?{stock:'out'}:m.v;if(was!=null&&m.op!=='out')p.was=was}
+   return {kind:m.op==='ok'?'confirm':'edit',shop_id:id,coffee_id:k.startsWith('c:')?k.slice(2):null,payload:p,batch:b}});
+  if(await contribute(rows)){CT=null;closeSheet();toast(t('Merci ! Torréo vérifie avant de publier','Thanks! Torréo checks before publishing'));modPing()}else if(sheet&&sheet.k==='ct')renderSheet();
+ },
+ avis:e=>{if(!ONLINE)return offline();avOpen(e.dataset.id)},
+ avn:e=>{AV.r=+e.dataset.v;renderSheet();fx('.avw b','fx-pop')},
+ avpx:e=>{const p=AV.ph.splice(+e.dataset.v,1)[0];URL.revokeObjectURL(p.u);if(p.up)rmFiles('depot',[SBUSER.id+'/'+p.id+'.jpg']).catch(()=>{});renderSheet()},
+ avsend:()=>{if(!AV.busy)avSend()},
+ avall:e=>{RV[e.dataset.id].all=true;render()},
+ vph:e=>{openSheet('vph',e.dataset.id);sheet.i=+e.dataset.v;renderSheet()},
+ vphn:e=>{const n=RV[sheet.id].p.length;sheet.i=((sheet.i||0)+(+e.dataset.v)+n)%n;renderSheet()},
+ envois:()=>{closeSheet();nav('envois')},
+ envdel:e=>{MD.del={k:e.dataset.v,id:e.dataset.id};ask(t('Supprimer cette contribution\u00a0?','Delete this contribution?'),t('Elle disparaît du site et de votre compte.','It disappears from the site and your account.'),'envdelgo',t('Supprimer','Delete'))},
+ envdelgo:e=>accBusy(e,async()=>{const {k,id}=MD.del;if(k==='p'){const p=MY.photos.find(x=>x.id===id);if(p){await rmFiles('photos',[p.public_path]);if(p.status!=='accepted')await rmFiles('depot',[p.path])}await rpc('delete_my_photo',{p_id:id})}else await rpc('delete_my_review',{p_id:+id});A.resetno();RV_drop();await myLoad(true);render();toast(t('Contribution supprimée','Contribution deleted'))}),
+ modtab:e=>{MD.tab=e.dataset.v;MD.l=null;MD.ko=false;render();modPing()},
+ modyes:e=>modSet(e.dataset.v,e.dataset.id,'accepted').then(ok=>{if(ok)toast(t('Accepté','Accepted'))}),
+ modall:async e=>{const x=modFind('e',e.dataset.id);if(!x)return;e.disabled=true;const g=MD.l.edits.filter(y=>y.batch===x.batch&&y.shop_id===x.shop_id&&modOk(modN(y)));let n=0;for(const y of g)if(await modSet('e',y.id,'accepted'))n++;if(n)toast(pl(n,t('envoi accepté','item accepted'),'item').replace('envoi acceptés','envois acceptés'))},
+ modback:e=>modSet(e.dataset.v,e.dataset.id,'pending').then(ok=>{if(ok){toast(t('Remis à vérifier','Back in the list'));modPing()}}),
+ modno:e=>{const k=e.dataset.v;MD.no={k,id:e.dataset.id,i:k==='c'?0:null};openSheet('modno')},
+ modwhy:e=>{MD.no.i=+e.dataset.v;renderSheet()},
+ modnogo:()=>{const n=MD.no,w=NOY[n.k]&&NOY[n.k][n.i];closeSheet();modSet(n.k,n.id,'rejected',w?w[0]:'').then(ok=>{if(ok)toast(t('Refusé','Declined'))})},
+ modfix:e=>{const n=modN(modFind('e',e.dataset.id));let v=n.v;if(n.field==='coffee'){const c=n.cid&&byId(n.cid);v=Object.assign(c?cfOf(c):{},v)}MD.d=n.f.ini(v);openSheet('modfix',e.dataset.id)},
+ modfixok:e=>{const x=modFind('e',e.dataset.id),n=modN(x);let v;try{v=n.f.out(MD.d)}catch(b){if(!(b instanceof Bad))throw b;toast(b.message);return}if(n.field==='coffee'){const c=n.cid&&byId(n.cid);if(c)v=cfDiff(cfOf(c),v)}MD.fix[x.id]=v;closeSheet();render()}
+});
 
 const H=window.claude?.hot;
 H?.snapshot?.(()=>S);
@@ -4145,7 +4582,7 @@ const KIND={roaster:['Brûlerie','Roastery'],coffeeshop:['Coffee shop','Coffee s
 function frontIn(f){if(!f||typeof f.u!=='string'||!(/^img\/front\/[\w.-]+\.(jpe?g|png|webp)$/.test(f.u)||/^https:\/\/[^\s"'<>]+$/.test(f.u)))return null;const z=x=>typeof x==='string'?x.slice(0,120):'';return {u:f.u,by:z(f.by),lic:z(f.lic),src:typeof f.src==='string'&&/^https:\/\/[^\s"'<>]+$/.test(f.src)?f.src:'',k:['front','in','rep','br'].includes(f.k)?f.k:'shop'}}
 function applyLive(shops,coffees,meta){
  const now=Date.now();
- SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',front:frontIn(x.front),catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,ov:x.src==='overture',src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':x.catalog==='menu'?'menu':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
+ SHOPS=shops.map(d=>{const x=d.data(),pc=(String(x.addr||'').match(/\b75(?:0(\d\d)|1(16))\b/)||[]).slice(1).find(Boolean),ly=(String(x.addr||'').match(/\b6900([1-9])\b/)||[])[1],ms=+(String(x.addr||'').match(/\b130([01]\d)\b/)||[])[1]||0;return {id:d.id,live:true,name:String(x.name||d.id),kind:KIND[x.kind]||KIND.coffeeshop,k:KIND[x.kind]?x.kind:'coffeeshop',ck:cityAt(+x.lat,+x.lng),svc:typeof x.svc==='string'?x.svc:'',spe:x.spe==='maybe'?1:0,phone:/^\+?\d{6,14}$/.test(x.phone||'')?x.phone:'',drinks:drinksIn(x.drinks),hoursOk:Date.parse(x.hoursOk||0)||0,okAt:x.okAt||'',menu:typeof x.menu==='string'&&/^https?:\/\/[^\s"'<>]+$/.test(x.menu)?x.menu:'',area:pc?'Paris '+(+pc)+(+pc===1?'er':'e'):ly?'Lyon '+ly+(ly==='1'?'er':'e'):ms?'Marseille '+ms+(ms===1?'er':'e'):((String(x.addr||'').match(/\b\d{5}\s+([^,]+?)\s*$/)||[])[1]||(x.city==='paris'?'Paris':'')),addr:String(x.addr||''),lat:+x.lat,lng:+x.lng,site:x.site||'',social:typeof x.social==='string'&&/^https:\/\/(www\.|m\.)?(instagram|facebook|tiktok|x|twitter|linkedin|youtube)\.com\/[^\s"'<>]+$/i.test(x.social)?x.social:'',logo:typeof x.logo==='string'&&/^https:\/\//.test(x.logo)?x.logo:'',logoBg:x.logoBg==='dark'?'dark':'',photo:typeof x.photo==='string'&&/^https:\/\//.test(x.photo)?x.photo:'',front:frontIn(x.front),catalog:x.catalog||'eshop',catalogFrom:typeof x.catalogFrom==='string'?x.catalogFrom:null,week:x.week||null,ov:x.src==='overture',src:x.catalog==='pending'?'pending':x.catalog==='none'?'none':x.catalog==='menu'?'menu':'eshop',at:x.catalog==='pending'?0:(Date.parse(x.checkedAt||0)||0),col:hcol(d.id)}}).filter(s=>isFinite(s.lat)&&isFinite(s.lng));
  const ids=new Set(SHOPS.map(s=>s.id));
  C=coffees.map(d=>{const x=d.data(),notes=Array.isArray(x.notes)?x.notes.map(String).slice(0,6):[],first=Date.parse(x.firstSeen||0)||0;return {id:d.id,live:true,s:String(x.shop||''),lot:x.lot||null,name:String(x.name||'Café'),co:String((x.origin==='El Salvador'?'Salvador':x.origin)||(/blend|assembl|m[ée]lange/i.test(x.name||'')?'Assemblage':'')),reg:String(x.region||''),prod:x.producer?[String(x.producer),String(x.producer)]:null,var:x.variety||'',proc:x.process||'',alt:+x.altitude||null,use:['Filtre','Espresso','Omni'].includes(x.use)?x.use:'Omni',uu:!['Filtre','Espresso','Omni'].includes(x.use),notes,fam:Array.isArray(x.families)&&x.families.length?x.families:famOf(notes),price:+x.price||0,g:+x.grams||250,gu:!(+x.grams>0),pb:procBase(x.process),roast:null,stock:x.available===false?'out':x.lowStock?'low':'in',b:null,dec:!!x.decaf,first,url:x.url||'',img:typeof x.img==='string'?x.img:'',iu:typeof x.imageUrl==='string'?x.imageUrl:''}}).filter(c=>ids.has(c.s));
  const byShop={},f0={};C.forEach(c=>{(byShop[c.s]=byShop[c.s]||[]).push(c);if(c.first&&(!f0[c.s]||c.first<f0[c.s]))f0[c.s]=c.first});
@@ -4168,8 +4605,10 @@ function dataNote(){
  const docs=o=>Object.entries(o||{}).map(([id,x])=>({id,data:()=>x}));
  try{
   const get=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const upd=Promise.race([getUpdates(),new Promise(r=>setTimeout(()=>r([]),3000))]);
   const [ss,cs,ms]=await Promise.all([get('data/shops.json'),get('data/coffees.json'),get('data/meta.json').catch(()=>({}))]);
   clearTimeout(timer);const nn=document.getElementById('nonet');if(nn)nn.remove();
+  withUpdates(ss,cs,await upd);
   const sd=docs(ss);if(!sd.length)return fail();
   applyLive(sd,docs(cs),ms||{});LOADING=false;renderStatic();render();loadShopLive().then(authReturn);
  }catch(e){clearTimeout(timer);if(LIVE)throw e;fail()}

@@ -158,9 +158,9 @@ Object.assign(A,{
   if(error)toast(error.status?t('Code incorrect ou expiré','Wrong or expired code'):t('Pas de connexion : réessayez plus tard','No connection: try again later'));
  }),
  accout:e=>accBusy(e,async()=>{if(await signOut()){renderStatic();render('fade');toast(t('Déconnecté : votre carnet vous attend dans votre compte','Signed out: your journal is waiting in your account'))}}),
- accdel:()=>ask(t('Supprimer votre compte\u00a0?','Delete your account?'),t('Votre adresse e-mail et le carnet enregistré en ligne seront effacés définitivement. Le carnet de cet appareil reste en place.','Your e-mail address and the journal saved online will be permanently erased. The journal on this device stays.'),'accdelgo',t('Supprimer','Delete')),
+ accdel:()=>ask(t('Supprimer votre compte\u00a0?','Delete your account?'),t('Votre adresse e-mail, le carnet enregistré en ligne, vos avis et vos photos seront effacés définitivement. Le carnet de cet appareil reste en place.','Your e-mail address, the journal saved online, your reviews and your photos will be permanently erased. The journal on this device stays.'),'accdelgo',t('Supprimer','Delete')),
  accdelgo:e=>accBusy(e,async()=>{
-  await sync();const {error}=await SBC.rpc('delete_my_account');A.resetno();
+  await sync();await wipePhotos();const {error}=await SBC.rpc('delete_my_account');A.resetno();
   if(error){toast(t('Suppression impossible pour l’instant','Couldn’t delete right now'));return}
   baseSet(null);SBUSER=null;CLAIMS={};MINE=null;ACC.st='';try{await SBC.auth.signOut({scope:'local'})}catch(x){}
   render();toast(t('Compte supprimé','Account deleted'));
